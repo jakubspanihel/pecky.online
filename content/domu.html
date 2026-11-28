@@ -3,6 +3,81 @@
   </section>
 
 <script>
+  // ===== Pás jednání přes celé okno: vzdálenost sloupce s textem od okraje okna (bez svislého posuvníku) =====
+  (function(){
+    var pas = document.querySelector('.zaznamy-pas');
+    if (!pas) return;
+    function bleed(){
+      var sekce = pas.parentElement;
+      sekce.style.setProperty('--zaznamy-bleed', Math.max(0, sekce.getBoundingClientRect().left) + 'px');
+    }
+    window.addEventListener('resize', bleed);
+    bleed();
+
+    // šipky v záhlaví: posun vždy o jednu kartu; na krajích jsou neaktivní
+    var sipky = pas.parentElement.querySelector('.zaznamy-sipky');
+    var zpet = sipky.querySelector('.zaznamy-zpet'), dal = sipky.querySelector('.zaznamy-dal');
+    var cil = null, casovac = null;   // cíl běžícího posunu, aby rychlé klikání přeskakovalo po kartách
+    function maximum(){ return pas.scrollWidth - pas.clientWidth; }
+    function pozice(){   // posun, při kterém je daná karta zarovnaná s textem stránky
+      var okraj = parseFloat(getComputedStyle(pas).scrollPaddingLeft) || 0;
+      var zaklad = pas.getBoundingClientRect().left + okraj - pas.scrollLeft;
+      return Array.prototype.map.call(pas.children, function(li){
+        return Math.max(0, Math.min(maximum(), li.getBoundingClientRect().left - zaklad));
+      });
+    }
+    function stav(){
+      var x = cil === null ? pas.scrollLeft : cil;
+      sipky.hidden = maximum() <= 1;
+      zpet.disabled = x <= 1;
+      dal.disabled = x >= maximum() - 1;
+    }
+    function posun(smer){
+      var x = cil === null ? pas.scrollLeft : cil, p = pozice();
+      var dalsi = smer > 0 ? p.filter(function(v){ return v > x + 2; })[0]
+                           : p.filter(function(v){ return v < x - 2; }).pop();
+      if (dalsi === undefined) return;
+      cil = dalsi;
+      pas.scrollTo({left: dalsi, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      stav();
+    }
+    // okna s články patří přímo do <body>, ať nepřebírají styly karty
+    pas.querySelectorAll('.zaznam-clanek').forEach(function(d){
+      document.body.appendChild(d);
+      d.querySelector('.zaznam-clanek-zavrit').addEventListener('click', function(){ d.close(); });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (document.querySelector('.zaznam-clanek[open]')) return;
+      var videt = pas.getBoundingClientRect();   // klávesy jen když je pás v záběru
+      if (videt.bottom < 0 || videt.top > window.innerHeight) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      e.preventDefault();
+      posun(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    pas.addEventListener('click', function(e){
+      var btn = e.target.closest('.zaznam-shrnuti-btn');
+      if (btn) {   // článek se otevře přes celou obrazovku
+        var okno = document.getElementById(btn.getAttribute('aria-controls'));
+        okno.showModal();
+        okno.scrollTop = 0;
+      }
+    });
+    zpet.addEventListener('click', function(){ posun(-1); });
+    dal.addEventListener('click', function(){ posun(1); });
+    pas.addEventListener('scroll', function(){
+      clearTimeout(casovac);
+      casovac = setTimeout(function(){ cil = null; stav(); }, 150);
+      if (cil === null) stav();
+    }, {passive: true});
+    window.addEventListener('resize', stav);
+
+    stav();
+  })();
+</script>
+
+<script>
   // ===== Zpětná kompatibilita: staré odkazy z jednostránkového webu =====
   // Odkazy typu pecky.online/#pozemky
   // mohly být nasdílené na Facebooku, v novinách apod. — po migraci na

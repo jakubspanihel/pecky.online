@@ -58,6 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Domů](domu/README.md) | odvozená | — | 28. 11. 2026 | Nahoře jsou Dnes, Pečecké noviny a Nově na webu; pod nimi pás „Poslední jednání“ s 10 kartami rady a zastupitelstva, zakončený odkazy na všechna jednání, přijatá usnesení, docházku zastupitelů a video z posledního zastupitelstva; bloky Výbory a komise a Spolky z města jsou na konci stránky |
 | [Jednání](jednani/README.md) | týdně | 28. 11. 2026 | 28. 11. 2026 | Nové body „Nejdůležitější témata“ u rady a zastupitelstva: 5–6 bodů se samostatně srozumitelnými titulky |
 | [Na oběd](naobed/README.md) | denně | 28. 11. 2026 | 28. 11. 2026 | U Marka: nové menu na 28. 11. 2026; školní jídelna: jídelníček od 30. 11. do 4. 12. 2026 |
 | [Kalendář](kalendar/README.md) | týdně | 27. 11. 2026 | 26. 11. 2026 | rezervace sportovní haly aktualizovány z rezervačního systému do 31. 12. 2026 |
@@ -79,7 +80,6 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [Volby](volby/README.md) | odvozená | — | 10. 10. 2026 | graf „Volební účast stoupá“ doplněn o sloupec 2026 (53,68 %, 1 964 lidí), upraven text pod grafem a zdroje |
 | [Volby 2014](volby/2014/README.md) | uzavřené | — | 10. 10. 2026 | nová stránka `/volby/2014/`: výsledky pěti uskupení, tabulka 21 zvolených podle osobních hlasů s funkcemi, tlačítko ročníku v rozcestníku |
 | [Volby 2022](volby/2022/README.md) | uzavřené | — | 10. 10. 2026 | nový blok „Kolik kdo dostal hlasů od voličů?“: tabulka 21 zvolených zastupitelů podle osobních hlasů s pořadím na kandidátce, funkcemi a legendou uskupení; odstraněn blok „Kdo byl zvolen“ |
-| [Domů](domu/README.md) | odvozená | — | 8. 10. 2026 | widget Pečecké noviny přepracován na zelený banner (`.banner--green`, `.banner--media`): obálka posledního čísla vlevo, počet vydání v archivu, tlačítko „Hledat v novinách“ a odkaz „Redakce“ |
 | [PečkyBot](peckybot/README.md) | odvozená | 8. 10. 2026 | 8. 10. 2026 | index doplněn o 72 starších jednání z úřední desky (≈ 900 úryvků) a podstránky Noviny, Zhlédnutí, Odpracované hodiny, Nejdelší body; rejstřík 6 020 úryvků |
 | [Zakázky](zakazky/README.md) | týdně | 24. 11. 2026 | 6. 8. 2026 | zkontrolováno, beze změny — 193 výsledků na Hlídači stejně jako 5. 10., žádné nové ID |
 | [Pokladna](pokladna/README.md) | na vyžádání | 6. 8. 2026 | 6. 8. 2026 | blok Bankovní účty |

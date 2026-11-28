@@ -458,6 +458,61 @@ function jResLabel(n){
   return (n || '').replace(/^U[RZ]-/, 'Usnesení ');
 }
 
+// Nápověda ke štítku „Ustavující zasedání“ (.ustav-btn v pásu jednání na Domů).
+// Nápověda je jedna pro celou stránku a leží v <body> s pevnou polohou, aby ji neořízl vodorovný pruh ani řádek
+// jednání. Myší se ukáže po najetí, kliknutím (dotykem, klávesou Enter) zůstane otevřená; zavře ji klik jinam,
+// Esc, posun stránky nebo změna velikosti okna.
+(function(){
+  if (typeof document === 'undefined') return;
+  let box = null, btn = null, drzet = false, timer = null;
+  function zavri(){
+    clearTimeout(timer);
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (box) box.remove();
+    box = btn = null; drzet = false;
+  }
+  function otevri(b){
+    if (b === btn) { clearTimeout(timer); return; }
+    zavri();
+    btn = b;
+    const rok = b.dataset.rok, termin = b.dataset.termin;
+    box = document.createElement('div');
+    box.className = 'ustav-help'; box.id = 'ustav-help'; box.setAttribute('role', 'note');
+    box.innerHTML = '<p><strong>Ustavující zasedání</strong> je první jednání nově zvoleného zastupitelstva po komunálních volbách. Zastupitelé na něm skládají slib a volí starostu, místostarosty a radu města.</p>'
+      + (rok ? `<p>Toto zasedání se konalo po volbách <span style="white-space:nowrap">${jEscapeHtml(termin)}</span>.</p><p><a href="${jWithBase('/volby/' + rok + '/')}">Volby ${jEscapeHtml(rok)}: kandidáti a výsledky</a></p>` : '');
+    document.body.appendChild(box);
+    b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-describedby', 'ustav-help');
+    const r = b.getBoundingClientRect(), sirka = document.documentElement.clientWidth;
+    box.style.left = Math.max(16, Math.min(r.left, sirka - box.offsetWidth - 16)) + 'px';
+    const pod = r.bottom + 8;
+    box.style.top = (pod + box.offsetHeight > window.innerHeight - 8 ? Math.max(8, r.top - 8 - box.offsetHeight) : pod) + 'px';
+    box.addEventListener('mouseenter', () => clearTimeout(timer));
+    box.addEventListener('mouseleave', odjezd);
+  }
+  function odjezd(){ clearTimeout(timer); if (!drzet) timer = setTimeout(zavri, 200); }
+  function prepni(b){
+    if (b === btn && drzet) { zavri(); return; }
+    otevri(b); drzet = true;
+  }
+  // zachytávací fáze: klik na štítek nesmí rozbalit řádek jednání pod ním
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.ustav-btn');
+    if (b) { e.stopPropagation(); e.preventDefault(); prepni(b); }
+    else if (!e.target.closest('.ustav-help')) zavri();
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') zavri();
+    else if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.ustav-btn')) { e.preventDefault(); e.stopPropagation(); prepni(e.target.closest('.ustav-btn')); }
+  }, true);
+  const mys = matchMedia('(hover: hover)');
+  document.addEventListener('mouseover', e => { const b = mys.matches && e.target.closest('.ustav-btn'); if (b) otevri(b); });
+  document.addEventListener('mouseout', e => {
+    const b = e.target.closest('.ustav-btn');
+    if (b && b === btn && !b.contains(e.relatedTarget)) odjezd();
+  });
+  window.addEventListener('scroll', () => { if (box) zavri(); }, true);
+  window.addEventListener('resize', zavri);
+})();
 // Úvodní část věty usnesení („Rada města schvaluje“, „Zastupitelstvo města bere na vědomí“…) = nadpis,
 // zbytek věty = text. Bez úvodní části (návrhy bez znění apod.) je nadpis prázdný.
 function jResSplit(text){

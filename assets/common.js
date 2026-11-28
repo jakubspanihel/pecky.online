@@ -157,6 +157,7 @@ function relDatum(iso) {
 
   if (n === 0) return 'dnes';
   if (n === 1) return 'včera';
+  if (n === 2) return 'předevčírem';
   if (n < 0) return 'plánováno';          // datum v budoucnu (např. ohlášené jednání)
 
   // detail klesá se stářím: dny -> týdny -> měsíce -> roky (7. pád po "před")
@@ -206,6 +207,15 @@ document.querySelectorAll('.rel-chip[data-date]').forEach(el => {
   });
 })();
 
+// ===== Název dne v týdnu u karet jednání na Domů: jen do data-max-stari dní zpětně =====
+// Build starší den vůbec nevypíše; tady se skryje na stránce, která od buildu zestárla.
+document.querySelectorAll('.zaznam-den[data-max-stari]').forEach(el => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(el.getAttribute('data-date') || '');
+  if (!m) return;
+  const n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(+m[1], +m[2] - 1, +m[3])) / 86400000);
+  if (n > +el.getAttribute('data-max-stari')) el.hidden = true;
+});
+
 // ===== Chip s relativním stářím minulého data (karty událostí) =====
 // <span class="tag rel-chip" data-date="YYYY-MM-DD"></span> — text dopočítá
 // relDatum() v prohlížeči; bez JS (nebo u budoucího data) chip zůstane prázdný a skrytý.
@@ -217,6 +227,9 @@ document.querySelectorAll('.rel-chip[data-date]').forEach(el => {
     // relDatum() od 4 týdnů zaokrouhluje na „před měsícem“ — u karet je detail týdnů čitelnější
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
     const n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(+m[1], +m[2] - 1, +m[3])) / 86400000);
+    // data-max-stari="N": starší než N dní už chip se stářím nemá
+    const max = el.getAttribute('data-max-stari');
+    if (max && n > +max) { el.hidden = true; return; }
     if (n >= 28 && n < 90) t = 'před ' + Math.floor(n / 7) + ' týdny';
     el.title = iso;
     el.textContent = t;
@@ -610,62 +623,3 @@ document.addEventListener('click', e => {
   window.addEventListener('resize', set);
   window.addEventListener('load', set);
 })();
-
-
-// Banner „Z rady města“ (Domů): šipky listují mezi jednáními rady (slide 0 = nejnovější);
-// starší jednání než ta v HTML se při prvním listování načtou z jednani/rada-shrnuti.json
-document.querySelectorAll('.dash-zm--shrnuti').forEach(function(box){
-  const prev = box.querySelector('.rada-prev'), next = box.querySelector('.rada-next');
-  if (!prev || !next) return;
-  const total = parseInt(box.dataset.total, 10) || 1;
-  const body = box.querySelector('.banner-body');
-  let slides = Array.from(box.querySelectorAll('.rada-slide'));
-  let i = 0, loading = null;
-  function show(n) {
-    i = Math.max(0, Math.min(total - 1, n));
-    slides.forEach((s, k) => { s.hidden = k !== i; });
-    const chip = box.querySelector('.rada-chip .tag');
-    if (chip && slides[i]) {
-      chip.setAttribute('data-date', slides[i].dataset.date);
-      // budoucí jednání (z pozvánky) má chip „za N dní“, proběhlé „před N dny“
-      const fut = relBudouci(slides[i].dataset.date);
-      const t = fut || relDatum(slides[i].dataset.date);
-      chip.className = fut ? 'tag probiha fut-chip' : 'tag rel-chip';
-      if (t && t !== 'plánováno') chip.textContent = t;
-    }
-    prev.disabled = i === total - 1;
-    next.disabled = i === 0;
-  }
-  function loadOlder() {
-    if (slides.length >= total) return Promise.resolve();
-    if (!loading) {
-      loading = fetch(box.dataset.json || '/jednani/rada-shrnuti.json').then(r => r.json()).then(list => {
-        const tpl = document.createElement('div');
-        tpl.innerHTML = list.join('');
-        Array.from(tpl.children).forEach(el => body.appendChild(el));
-        slides = Array.from(box.querySelectorAll('.rada-slide'));
-        box.querySelectorAll('.rel-chip[data-date]').forEach(el => {
-          const t = relDatum(el.getAttribute('data-date'));
-          if (t && t !== 'plánováno') el.textContent = t;
-        });
-      }).catch(() => { loading = null; });
-    }
-    return loading;
-  }
-  prev.addEventListener('click', () => { if (i + 1 >= slides.length) loadOlder().then(() => show(i + 1)); else show(i + 1); });
-  next.addEventListener('click', () => show(i - 1));
-  show(0);
-  // gesta přes celý widget: swipe vlevo = › (novější), vpravo = ‹ (starší)
-  let sx = 0, sy = 0, tracking = false;
-  box.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1) { tracking = false; return; }
-    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
-  }, {passive: true});
-  box.addEventListener('touchend', e => {
-    if (!tracking) return;
-    tracking = false;
-    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    (dx < 0 ? next : prev).click();
-  }, {passive: true});
-});

@@ -49,7 +49,7 @@ MANIFEST = {
         '/', f'Do Peček . cz — {SLOGAN}',
         'Neoficiální občanský transparentní web o městě Pečky (okres Kolín): '
         'zastupitelstvo, rada, smlouvy, zakázky a Pečecké noviny na jednom místě.',
-        False),
+        True),   # helpers.js: nápověda štítku „Ustavující zasedání“ v pásu jednání
     'jednani': (
         '/jednani/', 'Jednání',
         'Archiv jednání zastupitelstva a rady města Pečky s usneseními, '
@@ -612,12 +612,12 @@ def _dash_jednani(dnes):
     posledni_vybory = [m for m in posledni_vybory if m]
     if posledni_vybory:
         posledni_vybory.sort(key=lambda m: m['date'], reverse=True)
-        out.append('  <h4>Výbory a komise</h4>\n  <ul class="dash-list">')
+        out.append('  <h4>Kdy naposledy jednali</h4>\n  <ul class="dash-list">')
         for m in posledni_vybory:
             out.append(f'    <li><span><a href="/jednani/#{slug(m)}">{esc(nazev(m))}</a></span>'
                        f'<span class="rel-date" data-date="{m["date"]}">{esc(iso_to_cz(m["date"]))}</span></li>')
         out.append('  </ul>')
-    return _dash_card('Poslední jednání výborů', '/jednani/', 'Všechna jednání', '\n'.join(out), 'jednani', tag='h2')
+    return _dash_card('Výbory a komise', '/jednani/', 'Všechna jednání', '\n'.join(out), 'jednani', tag='h2')
 
 
 def _spolek_odkazy(o, zdroje):
@@ -1030,6 +1030,8 @@ def _rel_minule(dny):
         return 'dnes'
     if dny == 1:
         return 'včera'
+    if dny == 2:
+        return 'předevčírem'
     if dny < 14:
         return f'před {dny} dny'
     if dny < 28:
@@ -1109,10 +1111,28 @@ def _temata_z_programu(m, kolik=3):
             for b in body[:kolik]]
 
 
+MESICE_2P = ('ledna', 'února', 'března', 'dubna', 'května', 'června', 'července',
+             'srpna', 'září', 'října', 'listopadu', 'prosince')
+
+
 def _datum_cz(iso):
-    """'2026-11-04' -> '4. 11. 2026'."""
+    """'2026-11-04' -> '4. listopadu 2026'."""
     y, m, d = (int(x) for x in iso.split('-'))
-    return f'{d}. {m}. {y}'
+    return f'{d}. {MESICE_2P[m - 1]} {y}'
+
+
+DNY_V_TYDNU = ('pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota', 'neděle')
+
+
+def _den_v_tydnu(iso):
+    """'2026-11-30' -> 'pondělí'."""
+    from datetime import date
+    return DNY_V_TYDNU[date.fromisoformat(iso).weekday()]
+
+
+# v záhlaví karty jednání na Domů: do kolika dní zpětně se ukazuje stáří slovně a název dne v týdnu
+ZAZNAM_STARI_MAX = 14
+ZAZNAM_DEN_MAX = 7
 
 
 def _rel_budouci(n):
@@ -1177,16 +1197,6 @@ def _jednani_insta_json():
         json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 
-def _dash_rada_shrnuti():
-    """Banner „Z rady města“ (viz _dash_shrnuti)."""
-    return _dash_shrnuti('rada')
-
-
-def _dash_zm_shrnuti():
-    """Modrý banner „Ze zastupitelstva“ (viz _dash_shrnuti)."""
-    return _dash_shrnuti('zm')
-
-
 def _zvyrazni(html):
     """Zvýraznění v tématech jednání: jen ručně označené `==text==` ve shrnutí se obalí do
     `<mark>` (žluté pozadí, viz `.banner mark`). Co a jak značit (nejvýš jedno na bod, jen
@@ -1211,19 +1221,140 @@ def _odkaz_parcely(html):
     return re.sub(r'parc\.\s*(?:č\.\s*)?(\d{1,5}(?:/\d{1,3})?)', _nahrad, html, flags=re.I)
 
 
+def _zaznam_chipy(m, obdobi):
+    """Řádek chipů v záhlaví karty jednání: stáří (u budoucího „za N dní“; u jednání
+    starších než ZAZNAM_STARI_MAX dní chybí), datum,
+    a nakonec „Ustavující zasedání“ s nápovědou (stejná značka jako jUstavujiciHtml() v assets/helpers.js)."""
+    from datetime import date
+    rozdil = (date.fromisoformat(m['date']) - date.today()).days
+    out = []
+    if rozdil >= 0:
+        out.append(f'<span class="tag probiha fut-chip" data-date="{m["date"]}">{_rel_budouci(rozdil)}</span>')
+    elif -rozdil <= ZAZNAM_STARI_MAX:
+        # data-max-stari: stránka bez nového buildu chip po uplynutí lhůty skryje sama
+        out.append(f'<span class="tag rel-chip" data-date="{m["date"]}" '
+                   f'data-max-stari="{ZAZNAM_STARI_MAX}">{_rel_minule(-rozdil)}</span>')
+    den = ''
+    if -rozdil <= ZAZNAM_DEN_MAX:
+        den = (f'<span class="zaznam-den" data-date="{m["date"]}" data-max-stari="{ZAZNAM_DEN_MAX}">'
+               f'{_den_v_tydnu(m["date"])} </span>')
+    out.append(f'<span class="tag zaznam-datum">{den}{_datum_cz(m["date"])}</span>')
+    o = next((o for o in obdobi if o['date'] == m['date']), None)
+    if m['type'] == 'Zastupitelstvo' and o:
+        v = o.get('volby') or {}
+        out.append('<span class="tag tag-ustavujici ustav-btn" role="button" tabindex="0" aria-expanded="false" '
+                   f'aria-label="Ustavující zasedání: co to je" data-rok="{esc(str(v.get("rok", "")))}" '
+                   f'data-termin="{esc(v.get("termin", ""))}">Ustavující zasedání<span class="ustav-q" aria-hidden="true">?</span></span>')
+    return f'<p class="zaznam-chipy">{"".join(out)}</p>'
+
+
+# místo konání rady ve tvaru „kde“ (6. pád) pro kartu budoucího jednání na Domů
+MISTO_V = {'obřadní síň': 'v obřadní síni'}
+
+
+def _zaznam_video(m):
+    """Malý chip „Video“ nad avatary karty jednání; pravidlo jako uVideoChip() v content/usneseni.html:
+    jen zastupitelstvo, links.youtube, jinak links.livestream."""
+    links = m.get('links') or {}
+    video = m['type'] == 'Zastupitelstvo' and (links.get('youtube') or links.get('livestream'))
+    if not video:
+        return ''
+    return (f'<a class="tag zaznam-video" href="{esc(video)}" target="_blank" rel="noopener">'
+            '<img src="/img/favicons/youtube-com.png" alt="" width="13" height="13" loading="lazy">Video</a>')
+
+
+def _zaznam_bod(t):
+    """Bod karty jednání na Domů: tučný název; popis (část za pomlčkou nebo dvojtečkou, s velkým
+    počátečním písmenem) stejně velkým netučným písmem hned za názvem na stejném řádku, oddělený dvojtečkou."""
+    t = _bez_cisel_usneseni(t)
+    m = re.match(r'^\*\*(.+?)\*\*\s*(?:[—–:]\s*)?(.*)$', t, re.S)
+    nazev, popis = (m.group(1).rstrip(':'), m.group(2).strip()) if m else (t.replace('**', ''), '')
+    if popis:
+        i = 2 if popis.startswith('==') else 0
+        popis = popis[:i] + popis[i:i + 1].upper() + popis[i + 1:]
+    if popis:   # dvojtečka patří k názvu; tečka na konci názvu by před ní překážela
+        html = f'<strong>{esc(nazev.rstrip(" ."))}:</strong> <span class="zaznam-popis">{esc(popis)}</span>'
+    else:
+        html = f'<strong>{esc(nazev)}</strong>'
+    return '<p>' + _odkaz_parcely(_zvyrazni(re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', html))) + '</p>'
+
+
+def _odkazy_na_jednani(html, jednani):
+    """Zmínky „UR-345-41/26“ / „UZ-35-6/26“ (jednání, na kterém bylo usnesení přijato),
+    „RM 36/2026“ a „ZM 25. 11. 2026“ -> odkaz na jednání; obdoba jLinkRefs() v helpers.js.
+    Co se v datech nenajde, zůstane textem."""
+    typ = {'ZM': 'Zastupitelstvo', 'RM': 'Rada', 'UZ': 'Zastupitelstvo', 'UR': 'Rada'}
+
+    def nahrad(x):
+        if x.group('ur'):
+            t, kde = typ[x.group('ur')], lambda m: m.get('number') == int(x.group('uc')) and m['date'][2:4] == x.group('ur_rok')
+        elif x.group('cislo'):
+            t, kde = typ[x.group('druh')], lambda m: m.get('number') == int(x.group('cislo')) and m['date'][:4] == x.group('rok')
+        else:
+            iso = f'{x.group("r")}-{int(x.group("mes")):02d}-{int(x.group("den")):02d}'
+            t, kde = typ[x.group('druh')], lambda m: m['date'] == iso
+        m = next((m for m in jednani if m['type'] == t and kde(m)), None)
+        if not m:
+            return x.group(0)
+        return f'<a href="/jednani/#{"rada" if t == "Rada" else "zastupitelstvo"}-{m["date"]}">{x.group(0)}</a>'
+
+    return re.sub(r'\b(?:(?P<ur>U[RZ])-\d+-(?P<uc>\d{1,2})/(?P<ur_rok>\d{2})|(?P<druh>ZM|RM) (?:(?P<cislo>\d{1,2})/(?P<rok>20\d\d)|(?P<den>\d{1,2})\. (?P<mes>\d{1,2})\. (?P<r>20\d\d)))\b',
+                  nahrad, html)
+
+
+def _zaznam_shrnuti(m, kdo):
+    """MOMENTÁLNĚ NEPOUŽITÁ (28. 11. 2026 zmizela ikona PečkyBota z karet, okno se nedalo otevřít).
+    Celý blok „## Shrnutí“ ze souboru jednani/shrnuti/{datum}-{typ}.md jako okno s článkem PečkyBota
+    ke kartě proběhlého jednání se zápisem: odstavce, odrážky a závěrečná poznámka kurzívou.
+    Zmínky usnesení a jednání se prolinkují už při buildu (_odkazy_na_jednani)."""
+    cesta = f'jednani/shrnuti/{m["date"]}-{kdo}.md'
+    if not (ROOT / cesta).exists():
+        return ''
+    blok = re.search(r'^##\s+Shrnutí\s*\n(.*?)(?=^##\s|\Z)', read(cesta), re.S | re.M)
+    if not blok:
+        return ''
+
+    def radek(t):
+        t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', esc(t.replace('==', '')))
+        return _odkaz_parcely(_odkazy_na_jednani(t, jednani))
+
+    jednani = json.loads(read('jednani/pecky-jednani.json'))['meetings']
+    out, body = [], []
+    for odstavec in [l.strip() for l in blok.group(1).split('\n') if l.strip()] + ['']:
+        if odstavec.startswith('- '):
+            body.append(f'<li>{radek(odstavec[2:])}</li>')
+            continue
+        if body:
+            out.append(f'<ul>{"".join(body)}</ul>')
+            body = []
+        if not odstavec:
+            continue
+        pozn = re.match(r'^\*([^*].*?)\*$', odstavec)
+        out.append(f'<p class="zaznam-zdroj">{radek(pozn.group(1))}</p>' if pozn else f'<p>{radek(odstavec)}</p>')
+    if not out:
+        return ''
+    id_ = f'shrnuti-{kdo}-{m["date"]}'
+    # okno přes celou obrazovku; content/domu.html ho po načtení přesune na konec <body>
+    return (f'<dialog class="zaznam-clanek" id="{id_}" aria-labelledby="{id_}-nadpis">'
+            '<button type="button" class="zaznam-clanek-zavrit" autofocus>✕ Zavřít</button>'
+            '<div class="zaznam-clanek-obsah"><div class="zaznam-clanek-hlava">'
+            '<img src="/img/peckybot/ikona-192.png" alt="" width="96" height="96" loading="lazy">'
+            f'<h2 id="{id_}-nadpis">PečkyBot píše článek</h2></div>'
+            f'<div class="zaznam-clanek-text">{"".join(out)}</div></div></dialog>')
+
+
 def _dash_shrnuti(druh):
-    """Banner „Z rady města“ / „Ze zastupitelstva“ pod bannery zasedání. Rada: nejdůležitější
-    témata z jednání, která mají soubor jednani/shrnuti/{datum}-rada.md (blok „## Nejdůležitější
-    témata“, číslované položky `**Název** — věta.`). Zastupitelstvo: témata z programu
-    jednání (_zm_temata), jen proběhlá jednání. Vykreslí se všechna taková
-    jednání (nejnovější první), šipkami v záhlaví (common.js, `.rada-pager`) se
-    listuje ke starším. Bez jednání je výstup ''. Postup:
-    jednani/INSTRUKCE-shrnuti-schuzky.md."""
+    """Karty jednání rady / zastupitelstva do pásu jednání na Domů: seznam dvojic
+    (datum jednání, HTML karty), nejnovější první. Rada: nejdůležitější témata z jednání,
+    která mají soubor jednani/shrnuti/{datum}-rada.md (blok „## Nejdůležitější témata“,
+    číslované položky `**Název** — věta.`), bez zápisu program z pozvánky. Budoucí jednání
+    v pásu nejsou; rada v den konání už ano, zastupitelstvo až od dalšího dne. Postup: jednani/INSTRUKCE-shrnuti-schuzky.md."""
     from datetime import date, date as _date
     zm = druh == 'zm'
     meetings = json.loads(read('jednani/pecky-jednani.json'))['meetings']
-    # každé jednání s tématy; bez zápisu (jen Pozvánka) slide uvádí, že zápis chybí
-    slides = []
+    # každé jednání s tématy; bez zápisu (jen Pozvánka) karta uvádí, že zápis chybí
+    karty = []
+    obdobi = json.loads(read('jednani/volebni-obdobi.json'))['obdobi']
     people = {p['id']: p for p in json.loads(read('lide/people.json'))['people']}
     aff = json.loads(read('lide/affiliations.json'))['affiliations']
     dnes = date.today().isoformat()
@@ -1233,8 +1364,8 @@ def _dash_shrnuti(druh):
         cesta = f'jednani/shrnuti/{m["date"]}-{kdo}.md'
         zapis = (m.get('links') or {}).get('minutes')
         budouci = m['date'] >= dnes
-        if zm and budouci:
-            continue  # banner „Ze zastupitelstva“ ukazuje jen proběhlá zasedání; budoucí je v bordó banneru nahoře
+        if m['date'] > dnes or (zm and budouci):
+            continue  # budoucí jednání v pásu nejsou; zastupitelstvo až po dni konání (do té doby je v banneru nahoře)
         if (ROOT / cesta).exists():
             md = read(cesta)
             blok = re.search(r'^##\s+Nejdůležitější témata\s*\n(.*?)(?=^##\s|\Z)', md, re.S | re.M)
@@ -1246,51 +1377,46 @@ def _dash_shrnuti(druh):
             continue
         if not pol:
             continue
-        li = ''.join('<li>' + _odkaz_parcely(_zvyrazni(re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', esc(_bez_cisel_usneseni(t))))) + '</li>' for t in pol)
-        if zapis:
-            nota = ''
-        elif budouci:
-            nota = (f'<p class="banner-note"><mark>Vybrané body z pozvánky. Jednání se koná {_datum_cz(m["date"])}'
-                    + (f' ({esc(m["venue"].split(",")[0])})' if m.get('venue') else '') + '.</mark></p>')
-        else:
-            nota = '<p class="banner-note"><mark>Vybrané body z pozvánky. Zápis zatím není k dispozici.</mark></p>'
-        slides.append(
-            f'<div class="rada-slide" data-date="{m["date"]}"{" hidden" if slides else ""}>'
-            + _rada_avatary(m, people, aff, zm) +
-            nota + f'<ul class="banner-topics">{li}</ul>' +
-            f'<div class="banner-actions"><a class="banner-cta" href="/jednani/#{kdo}-{m["date"]}">'
-            f'{"Zastupitelstvo č." if zm else "Rada č."} {m["number"]}/{m["year"]}</a>'
-            f'<a class="banner-more" href="/jednani/#{kdo}">Všechna jednání</a>'
+        li = ''.join(_zaznam_bod(t) for t in pol)
+        # jednání bez zápisu (budoucí rada i proběhlé jednání): nadpis nad body, žádné
+        # hlavní tlačítko, kliknutelná je celá karta; budoucí rada má dole informaci o neveřejnosti
+        upozorneni = ''
+        nota = ''
+        pod_carou = ''
+        if not zapis and budouci:
+            nota = '<h4 class="zaznam-nadpis">Bude se jednat o:</h4>'
+            misto = (m.get('venue') or '').split(',')[0].strip()
+            kde = ''
+            if misto:
+                if misto not in MISTO_V:
+                    raise SystemExit(f'CHYBA: dashboard - doplnit 6. pád místa „{misto}“ do MISTO_V')
+                kde = f' {MISTO_V[misto]}'
+            pod_carou = f'<p class="zaznam-misto">Jednání se koná{kde} a je neveřejné</p>'
+        elif not zapis:
+            upozorneni = '<mark>Zápis zatím není k dispozici</mark>'
+        # chip „Video“ stojí za upozorněním; bez upozornění (zápis už je) samotný na stejném místě
+        upozorneni += _zaznam_video(m)
+        if upozorneni:
+            upozorneni = f'<p class="zaznam-upozorneni">{upozorneni}</p>'
+        nazev = f'{"Zastupitelstvo" if zm else "Rada města"} {m["number"]}/{m["year"]}'
+        # hlavní tlačítko i klik na plochu karty vedou na detail jednání
+        detail = f'/jednani/#{kdo}-{m["date"]}'
+        cta = f'<a class="banner-cta banner-cta--outline" href="{detail}">Detail jednání</a>'
+        avatary = _rada_avatary(m, people, aff, zm)
+        # odkaz přes celou plochu karty; pro klávesnici a čtečky stačí tlačítko „Detail jednání“
+        prekryv = f'<a class="zaznam-prekryv" href="{detail}" tabindex="-1" aria-hidden="true"></a>'
+        karty.append((m['date'],
+            f'<aside class="banner{" banner--slate" if zm else ""} zaznam-karta zaznam-karta--klik">{prekryv}<div class="banner-body">'
+            f'<h3 class="banner-title">{nazev}</h3>'
+            + _zaznam_chipy(m, obdobi)
+            + upozorneni
+            + avatary +
+            nota + f'<div class="zaznam-temata">{li}</div>' + pod_carou +
+            f'<div class="banner-actions">{cta}'
             f'<a class="banner-share" href="/jednani/insta.html#{kdo}-{m["date"]}" title="Obrázek jednání pro sociální sítě" aria-label="Sdílet jednání jako obrázek">'
             '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-            '<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></a></div></div>')
-    if not slides:
-        return ''
-    # na Domů je rovnou v HTML jen pár nejnovějších, starší se načtou z JSON při prvním listování
-    INLINE = 5
-    celkem = len(slides)
-    starsi = slides[INLINE:]
-    slides = slides[:INLINE]
-    json_soubor = 'zm-shrnuti.json' if zm else 'rada-shrnuti.json'
-    (ROOT / 'jednani' / json_soubor).write_text(
-        json.dumps(starsi, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    pager = ''
-    if celkem > 1:
-        pager = ('<div class="rada-pager">'
-                 f'<button type="button" class="rada-prev" aria-label="Starší jednání {"zastupitelstva" if zm else "rady"}">‹</button>'
-                 f'<button type="button" class="rada-next" aria-label="Novější jednání {"zastupitelstva" if zm else "rady"}" disabled>›</button></div>')
-    nejnovejsi = max(re.search(r'data-date="([^"]+)"', s).group(1) for s in slides)
-    rozdil = (_date.fromisoformat(nejnovejsi) - date.today()).days
-    if rozdil >= 0:
-        chip = (f'<span class="rada-chip"><span class="tag probiha fut-chip" data-date="{nejnovejsi}">'
-                f'{_rel_budouci(rozdil)}</span></span>')
-    else:
-        chip = (f'<span class="rada-chip"><span class="tag rel-chip" data-date="{nejnovejsi}">'
-                f'{_rel_minule(-rozdil)}</span></span>')
-    return (f'<div class="dash-zm dash-zm--shrnuti{" dash-zm--shrnuti-zm" if zm else ""}" data-total="{celkem}" data-json="/jednani/{json_soubor}">\n'
-            f'  <aside class="banner{" banner--slate" if zm else ""}"><div class="banner-body">'
-            f'<div class="banner-head"><div class="banner-headtext"><h3 class="banner-title">{"Ze zastupitelstva" if zm else "Z rady města"}</h3>{chip}</div>{pager}</div>'
-            + ''.join(slides) + '</div></aside>\n</div>')
+            '<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></a></div></div></aside>'))
+    return karty
 
 
 def _noviny_cislo(slug):
@@ -1480,7 +1606,7 @@ def _dash_dnes(dnes):
 
 def _dash_noviny():
     """Zelený banner Pečeckých novin na Domů: obálka posledního čísla vlevo,
-    poslední vydání (label z pecky-noviny.json), tlačítko do vyhledávání a odkaz na redakci."""
+    poslední vydání (label z pecky-noviny.json), počet čísel s odkazem na redakci a tlačítko do vyhledávání."""
     editions = json.loads(read('noviny/pecky-noviny.json'))['editions']
     ed = max(editions, key=lambda e: e['slug'])
     pdf = ed['url'] or f'/noviny/Data/PN%20{ed["year"]}/{ed["slug"]}.pdf'
@@ -1495,10 +1621,9 @@ def _dash_noviny():
             f'  {img}\n'
             '  <div class="banner-body">\n'
             f'    <h3 class="banner-title">Pečecké noviny</h3>\n'
-            f'    <p class="banner-text">Poslední vydání: <a class="tag rel-chip" href="{pdf}">{esc(ed["label"])}</a><br>{pocet}</p>\n'
+            f'    <p class="banner-text">Poslední vydání: <a class="tag rel-chip" href="{pdf}">{esc(ed["label"])}</a><br>{pocet} · <a href="/noviny/redakce.html">Redakce</a></p>\n'
             '    <div class="banner-actions">'
             f'<a class="banner-cta" href="/noviny/">{ICO_LUPA}Prohledat archiv</a>'
-            '<a class="banner-link" href="/noviny/redakce.html">Redakce</a>'
             '<a class="banner-share" href="/noviny/insta.html" title="Obrázek pro sociální sítě" aria-label="Sdílet poslední číslo jako obrázek">'
             '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
             '<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></a></div>\n'
@@ -1535,6 +1660,49 @@ def _dash_zmeny():
     return '\n'.join(out)
 
 
+def _zaznam_vse():
+    """Sloupec menších šedých karet na konci pásu jednání, každá klikací celá: všechna jednání
+    (s rozsahem archivu zápisů — rada, zastupitelstvo, výbory, komise, školská rada; počítá se
+    z dat), přijatá usnesení, docházka zastupitelů a video z posledního proběhlého zastupitelstva na YouTube."""
+    zapisy = [m['date'] for f in ('pecky-jednani', 'vybory', 'komise', 'skolska-rada')
+              for m in json.loads(read(f'jednani/{f}.json'))['meetings'] if (m.get('links') or {}).get('minutes')]
+    # video z posledního proběhlého zastupitelstva (stejné pravidlo odkazu jako _zaznam_video)
+    from datetime import date
+    s_videem = [m for m in json.loads(read('jednani/pecky-jednani.json'))['meetings']
+                if m['date'] < date.today().isoformat() and _zaznam_video(m)]
+    zm = max(s_videem, key=lambda m: m['date'])
+    video = zm['links'].get('youtube') or zm['links']['livestream']
+    karty = [
+        ('/jednani/', 'Všechna jednání',
+         f'V archivu je {len(zapisy)} zápisů od roku {min(zapisy)[:4]}, včetně výborů a komisí. Kompletní dokumenty tak, jak je zveřejňuje město.'),
+        ('/usneseni/', 'Přijatá usnesení', 'Pouze přijatá rozhodnutí radních a zastupitelů'),
+        ('/jednani/absence.html', 'Docházka zastupitelů',
+         'Účast zastupitelů, radních a členů výborů na jednáních, spočítaná ze zápisů'),
+        (video, 'Jednání zastupitelstva na YouTube',
+         f'Video z posledního jednání: Zastupitelstvo {zm["number"]}/{zm["year"]}, {_datum_cz(zm["date"])}'),
+    ]
+    NOVY_PANEL = ' target="_blank" rel="noopener"'
+    return ('<div class="zaznam-vse">' + ''.join(
+        f'<a class="zaznam-vse-polozka" href="{esc(url)}"{NOVY_PANEL if url.startswith("http") else ""}><span class="zaznam-vse-nazev">{nazev}&nbsp;→</span><span class="zaznam-vse-popis">{popis}</span></a>'
+        for url, nazev, popis in karty) + '</div>')
+
+
+def _dash_zaznamy(kolik=10):
+    """Vodorovně posuvný pás nad kartami témat: `kolik` nejnovějších karet jednání rady
+    a zastupitelstva dohromady (viz _dash_shrnuti), seřazených podle data konání,
+    nejnovější vlevo."""
+    vyber = sorted(_dash_shrnuti('rada') + _dash_shrnuti('zm'), key=lambda k: k[0], reverse=True)[:kolik]
+    if not vyber:
+        raise SystemExit('CHYBA: dashboard - žádné jednání rady ani zastupitelstva s tématy')
+    return ('<section class="zaznamy" aria-labelledby="zaznamy-nadpis">\n'
+            '  <div class="zaznamy-hlava"><h2 class="display" id="zaznamy-nadpis"><a href="/jednani/">Poslední jednání</a></h2>'
+            '<div class="zaznamy-sipky" hidden>'
+            '<button type="button" class="zaznamy-zpet" aria-label="Předchozí karta" aria-controls="zaznamy-pas">‹</button>'
+            '<button type="button" class="zaznamy-dal" aria-label="Další karta" aria-controls="zaznamy-pas">›</button></div></div>\n'
+            '  <ol class="zaznamy-pas" id="zaznamy-pas">' + ''.join(f'<li>{html}</li>' for _, html in vyber)
+            + f'<li>{_zaznam_vse()}</li></ol>\n</section>\n')
+
+
 def _dash_temata():
     """Tři karty s hlavními tématy nad patičkou Domů: obrázek + název tématu, celá karta je odkaz.
     Obrázky: Obchvat = situační mapa v repu, Voda a Tělocvična = titulní obrázky z jejich stránek."""
@@ -1554,21 +1722,20 @@ def render_dashboard(stav_rows):
     from datetime import date
     dnes = date.today().isoformat()
     zm, _volby = _dash_zastupitelstvo(dnes)  # banner „Zastupitelé pro období“ na Domů už není (odkaz je ve flashnews)
-    # dva samostatné sloupce (vlevo banner voleb + jednání + noviny, vpravo akce, flashnews): sloupce se nenatahují podle sebe, takže mezi bloky nevznikají mezery;
+    # dva samostatné sloupce (vlevo Dnes a flashnews, vpravo noviny): sloupce se nenatahují podle sebe, takže mezi bloky nevznikají mezery;
     # na užších displejích se sloupce rozpustí do mřížky (grid-area v styles.css)
-    # banery „Z rady města“ (bordó) a „Ze zastupitelstva“ (modrý): novější jednání nahoře
-    # (podle data nejnovějšího slidu, tj. i budoucí jednání z pozvánky); grid-area s1/s2 drží pořadí i v mřížce
-    bloky = [b for b in (_dash_rada_shrnuti(), _dash_zm_shrnuti()) if b]
-    klic = lambda b: re.search(r'data-date="([^"]+)"', b).group(1)
-    bloky.sort(key=klic, reverse=True)
-    bloky = [b.replace('dash-zm dash-zm--shrnuti', f'dash-zm dash-zm--s{i + 1} dash-zm--shrnuti', 1) for i, b in enumerate(bloky)]
-    levy = [_dash_dnes(dnes), _dash_zmeny()] + bloky
-    pravy = [_dash_noviny(), _dash_jednani(dnes), _dash_spolky()]
+    levy = [_dash_dnes(dnes)]
+    pravy = [_dash_noviny(), _dash_zmeny()]
+    konec = [_dash_jednani(dnes), _dash_spolky()]   # až na konci stránky, pod kartami témat
     sloupec = lambda karty: '<div class="dash-col">\n' + '\n'.join(karty) + '\n</div>'
     return (zm + '\n'
-            + f'<div class="dash-grid dash-bento{" dash-bento--rada" if bloky else ""}">\n'
+            # .dash-vrch drží horní bloky a pás jednání pohromadě, ať jde na mobilu pás před noviny
+            + '<div class="dash-vrch">\n'
+            + f'<div class="dash-grid dash-bento">\n'
             + sloupec(levy) + '\n' + sloupec(pravy) + '\n</div>\n'
-            + _dash_temata())
+            + _dash_zaznamy() + '\n</div>\n'
+            + _dash_temata() + '\n'
+            + '<div class="dash-grid dash-konec">\n' + '\n'.join(konec) + '\n</div>')
 
 
 # Znovupoužitelná komponenta "rozcestník volebních ročníků" - řádek buttonů,

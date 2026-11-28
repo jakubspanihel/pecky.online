@@ -4,6 +4,146 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+28. listopadu 2026 (Domů, karta YouTube na konci pásu). Karta „Jednání zastupitelstva na YouTube“ vede přímo na video z posledního proběhlého zastupitelstva (teď ZM 9/2026) místo na přehled zhlédnutí; popis uvádí číslo a datum jednání (`scripts/build.py`, `domu/README.md`).
+
+28. listopadu 2026 (Domů, konec pásu jednání). Šedou kartu nahradily menší karty pod sebou, každá je klikací celá: „Všechna jednání“, „Přijatá usnesení“ a nově „Docházka zastupitelů“ a „Jednání zastupitelstva na YouTube“, všechny s popisem (`scripts/build.py`, `assets/styles.css`, `domu/README.md`).
+
+28. listopadu 2026 (Domů, výška šedé karty v pásu jednání). Karta „Všechna jednání“ už se nenatahuje na výšku nejvyšší karty, výšku má podle obsahu (`assets/styles.css`, `domu/README.md`).
+
+28. listopadu 2026 (Domů, šedá karta v pásu jednání). Text v kartě je zarovnaný vlevo a bloky „Všechna jednání“ a „Přijatá usnesení“ odděluje vodorovná čára (`assets/styles.css`, `domu/README.md`).
+
+28. listopadu 2026 (Domů: popis u Přijatých usnesení). Popis pod odkazem „Přijatá usnesení“ v pásu jednání zní „Pouze přijatá rozhodnutí radních a zastupitelů“. Změny: `scripts/build.py`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: popis archivu v pásu jednání). Za počet zápisů pod odkazem „Všechna jednání“ přibyla věta „Kompletní dokumenty tak, jak je zveřejňuje město.“ Změny: `scripts/build.py`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: šedá karta na konci pásu jednání). Pod odkazem „Všechna jednání“ je počet zápisů v archivu a rok nejstaršího z nich, obojí se počítá z dat. Přibyl druhý odkaz „Přijatá usnesení“ s popisem „Rozhodnutí, která přijali radní a zastupitelé“. Změny: `scripts/build.py`, `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: bez ikony PečkyBota). Z karet jednání zmizela ikona PečkyBota. S ní se přestalo vytvářet i okno „PečkyBot píše článek“, protože ho nic jiného neotevíralo; blok „Shrnutí“ se teď na stránkách webu neukazuje, PečkyBot ho dostává dál. Změny: `scripts/build.py`, `domu/README.md`, `CLAUDE.md`, `jednani/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md`.
+
+28. listopadu 2026 (Domů: okno PečkyBota). Z okna „PečkyBot píše článek“ zmizel podtitulek „a chce být lepší než Pečecké noviny“. Změny: `scripts/build.py`, `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: limity data v kartách jednání). Stáří slovně („před 12 dny“) se v kartě ukazuje nejvýš 14 dní zpětně (dřív 21) a název dne v týdnu nejvýš 7 dní zpětně. Starší karty mají jen datum. Když stránka mezi buildy zestárne, oba údaje skryje `assets/common.js`. Změny: `scripts/build.py`, `assets/common.js`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: bez aktivní karty). V pásu jednání se už žádná karta neoznačuje jako aktivní a zmizel její silný rámeček. Šipky v záhlaví i klávesy se šipkami jen posouvají pás o kartu. Změny: `content/domu.html`, `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: výška karet jednání). Karty jednání v pásu mají výšku podle obsahu a jsou zarovnané nahoře. Šedá karta „Všechna jednání“ dál sahá do výšky nejvyšší karty. Změny: `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: řádkování v kartách jednání). Body v kartách jednání mají těsnější řádkování (1,3 místo 1,5) a menší mezery mezi sebou (8 px místo 12 px). Popis má stejně velké písmo jako název bodu, jen není tučný. Změny: `assets/styles.css`, `scripts/build.py`.
+
+28. listopadu 2026 (Domů: popis na řádku s názvem). V kartách jednání stojí popis bodu hned za tučným názvem na stejném řádku, oddělený dvojtečkou. Texty shrnutí se nemění. Změny: `scripts/build.py`, `assets/styles.css`, `domu/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md`.
+
+28. listopadu 2026 (Domů: podnadpis bloku výborů). Blok „Výbory a komise“ má nad seznamem podnadpis „Kdy naposledy jednali“. Změny: `scripts/build.py`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: nadpis bloku výborů). Blok na konci stránky má nadpis „Výbory a komise“ místo „Poslední jednání výborů“. Stejně znějící podnadpis nad seznamem zmizel, aby se text neopakoval. Změny: `scripts/build.py`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: pořadí na mobilu). Na obrazovkách do 720 px jsou bloky v pořadí Dnes, Poslední jednání, Pečecké noviny a Nově na webu. Na širších obrazovkách se nic nemění. Změny: `scripts/build.py`, `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: nadpis pásu jednání). Nadpis pásu s kartami rady a zastupitelstva se změnil z „Jednání rady a zastupitelstva“ na „Poslední jednání“. Dál vede do sekce Jednání. Změny: `scripts/build.py`, `domu/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md`.
+
+28. listopadu 2026 (Domů: zlom horních sloupců). Horní dva sloupce se skládají pod sebe až do 720 px, dřív už od 980 px. Chovají se tak stejně jako dvojice bloků na konci stránky. Změny: `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: výška horních bloků). Horní bloky už nikdo nenatahuje: Dnes, Pečecké noviny i Nově na webu mají výšku podle obsahu. Natahování dělaly styly, ne skript. Změny: `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: odkaz Redakce). V bloku Pečecké noviny je odkaz „Redakce“ za počtem vydaných čísel, ne vedle tlačítka „Prohledat archiv“. Změny: `scripts/build.py`.
+
+28. listopadu 2026 (Domů: Nově na webu). Blok „Nově na webu“ se přesunul z levého sloupce pod Pečecké noviny, na mobilu je taky pod nimi. Oba horní sloupce končí ve stejné výšce. Změny: `scripts/build.py`, `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: místo ikony PečkyBota). Ikona PečkyBota je poslední mezi přítomnými, před čárkou s nepřítomnými. Vlastní čárka před ní zmizela. Změny: `scripts/build.py`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: bez budoucích jednání). Pás jednání na Domů neukazuje budoucí jednání, takže z něj vypadla Rada města 43/2026 (30. 11. 2026). Rada se v pásu objeví od dne konání, zastupitelstvo den po něm, vždy až po novém buildu. Změny: `scripts/build.py`, `domu/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md`.
+
+28. listopadu 2026 (Domů: upozornění a video v kartách jednání). Upozornění u jednání bez zápisu teď zní „Zápis zatím není k dispozici“, bez zmínky o docházce. „Video“ už není tlačítko pod body, ale malý chip za tímto upozorněním. U jednání se zápisem stojí na stejném místě samotný. Změny: `scripts/build.py`, `assets/styles.css`, `domu/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md`.
+
+28. listopadu 2026 (Domů: popisy bodů na mobilu). Karty jednání ukazují popisy bodů zase i na mobilu. Všechny šířky obrazovky teď mají stejný výpis: odrážka, název a popis. Změny: `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: odrážky v kartách jednání). Body v kartách mají odrážky na všech šířkách obrazovky, nejen na mobilu. Popisy se dál skrývají jen do 600 px. Změny: `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: karty jednání na mobilu). Na obrazovkách do 600 px ukazují karty jen názvy bodů s odrážkami, bez popisů. Na širších obrazovkách se nic nemění. Změny: `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: oddělení ikony PečkyBota). Ikonu PečkyBota na konci řady avatarů odděluje stejná svislá čárka jako nepřítomné. Změny: `scripts/build.py`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: klik na kartu jednání). Hlavní tlačítko všech karet je „Detail jednání“ a klik na plochu karty vede na stejné místo. Tlačítko „Přijatá usnesení“ z karet zmizelo. Klik už kartu neoznačuje jako aktivní, aktivní karta se přesouvá jen šipkami. Ikona PečkyBota je proto vidět na všech kartách se zápisem, ne jen na aktivní. Změny: `scripts/build.py`, `content/domu.html`, `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: místo budoucího jednání). Věta „Jednání se koná v obřadní síni a je neveřejné“ už není žlutě zvýrazněná nad avatary. Je obyčejným textem za body jednání, oddělená čarou. Žluté upozornění na chybějící zápis zůstává nad avatary. Změny: `scripts/build.py`, `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: video v kartách jednání). Odkaz na video už není chip v záhlaví karty, ale obrysové tlačítko „Video“ pod vybranými body. Pravidlo, kdy se ukazuje, se nemění. Změny: `scripts/build.py`, `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: úprava data v kartách jednání). Stáří a datum v záhlaví karty mají menší písmo. Stáří je vždy tučné a u budoucího (i dnešního) jednání má žluté pozadí. Před datem je den v týdnu („pondělí 30. listopadu 2026“). Změny: `scripts/build.py`, `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: datum v kartách jednání). Stáří („pozítří“, „před 5 dny“) a datum v záhlaví karty už nejsou chipy, ale obyčejný text oddělený tečkou. Zrušilo se i žluté zvýraznění stáří; že chybí zápis, dál říká žluté upozornění nad avatary. „Video“ a „Ustavující zasedání“ zůstávají chipy. Změny: `scripts/build.py`, `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: body v kartách jednání). Body jednání v kartách už nejsou seznam s odrážkami, ale obyčejné odstavce: tučný název, pod ním popis, mezi body mezera. Změny: `scripts/build.py`, `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: titulek karty zastupitelstva). Karta zastupitelstva v pásu jednání má titulek bez slova „města“, například „Zastupitelstvo 9/2026“. Karta rady zůstává „Rada města N/RRRR“. Změny: `scripts/build.py`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: překryv avatarů). Avatary v kartách jednání se teď překrývají o 14 px místo 2 px, takže zaberou méně místa. Avatar pod ukazatelem nebo se zaměřením vystoupí nad sousedy. Platí jen pro karty v pásu jednání. Změny: `assets/styles.css`, `domu/README.md`.
+
+28. listopadu 2026 (Domů: ikona PečkyBota). Textový odkaz „PečkyBot“ pod body jednání nahradila kulatá ikona na konci řady avatarů, až za nepřítomnými. Dál se ukazuje jen na aktivní kartě se zápisem. Okno s článkem má vlevo od nadpisu a perexu větší ikonu PečkyBota. Změny: `scripts/build.py`, `assets/styles.css`, `img/peckybot/ikona-192.png`, `domu/README.md`.
+
+27. listopadu 2026 (Domů: pořadí chipů). Chip „Ustavující zasedání“ je v záhlaví karty jednání poslední, až za chipem „Video“. Změny: `scripts/build.py`, `domu/README.md`.
+
+27. listopadu 2026 (Domů: chipy v kartách jednání). V záhlaví karet rady a zastupitelstva je teď první chip se stářím slovně („za 3 dny“, „předevčírem“) a za ním datum. Měsíc v datu je slovem („30. listopadu 2026“). U jednání starších než 21 dní chip se stářím chybí; když se lhůta překročí bez nového buildu, skryje ho `assets/common.js` podle `data-max-stari`. Změny: `scripts/build.py`, `assets/common.js`, `assets/styles.css`, `domu/README.md`.
+
+27. listopadu 2026 (Domů: výchozí aktivní karta, na žádost uživatele). Po načtení stránky je v pásu jednání aktivní vždy první karta v seznamu, dřív nejnovější jednání se zápisem (`content/domu.html`, `scripts/build.py`). `domu/README.md`: upraven popis.
+
+27. listopadu 2026 (Domů: článek PečkyBota v okně, na žádost uživatele). Odkaz pod body jednání se jmenuje „PečkyBot“ a shrnutí neotevírá v kartě, ale v okně přes celou obrazovku s nadpisem „PečkyBot píše článek“, podtitulkem „a chce být lepší než Pečecké noviny“ a pevným červeným tlačítkem „Zavřít“ (`scripts/build.py`, `assets/styles.css`, `content/domu.html`). Popisy upraveny v `domu/README.md`, `jednani/README.md` a `CLAUDE.md`.
+
+27. listopadu 2026 (Domů: nadpis pásu a obrysové tlačítko, na žádost uživatele). Nadpis „Jednání rady a zastupitelstva“ vede do sekce Jednání. Odkaz „Detail jednání“ má podobu obrysového tlačítka: nová třída `.banner-cta--outline` v `assets/styles.css` (`scripts/build.py`). `domu/README.md`: doplněn popis.
+
+27. listopadu 2026 (Domů: stálé popisy v kartách a nové pořadí bloků, na žádost uživatele). Karty jednání už nemění šířku a popisy bodů mají zobrazené všechny; klik na kartu ji jen označí jako aktivní nebo označení zruší (`content/domu.html`, `assets/styles.css`, `scripts/build.py`). Bloky „Poslední jednání výborů“ a „Spolky z města“ se přesunuly na konec stránky pod karty témat. `domu/README.md` a `jednani/INSTRUKCE-shrnuti-schuzky.md`: upraven popis.
+
+27. listopadu 2026 (Domů: přilepené záhlaví pásu jednání, na žádost uživatele). Nadpis „Jednání rady a zastupitelstva“ se šipkami drží při posouvání stránky pod lištou menu, dokud je pás na obrazovce (`assets/styles.css`, `content/domu.html`). `domu/README.md`: doplněn popis.
+
+27. listopadu 2026 (Domů: okraj aktivní karty a výchozí stav, na žádost uživatele). `assets/styles.css`: rámeček s mezerou nahradil vnější okraj 8 px v barvě karty. `content/domu.html`: po načtení se pás na aktivní kartu neposouvá; šipky mezi kartami přecházejí jen tehdy, když je aktivní karta celá vidět, jinak posouvají pás. `domu/README.md`: upraven popis.
+
+27. listopadu 2026 (Domů: odkaz PečkyBota a rámeček aktivní karty, na žádost uživatele). Odkaz „PečkyBot píše článek“ je pod body jednání a s otevřeným článkem má na konci „(skrýt)“. Aktivní karta má místo žlutého vnitřního rámečku vnější rámeček v barvě karty, oddělený mezerou (`scripts/build.py`, `assets/styles.css`). `domu/README.md`: upraven popis.
+
+27. listopadu 2026 (Domů: výchozí aktivní karta a odkaz PečkyBota, na žádost uživatele). Odkaz „Shrnutí“ se jmenuje „PečkyBot píše článek“ a je jen na aktivní kartě; klik na aktivní kartu ji celou sbalí. Po načtení stránky je aktivní nejnovější jednání se zápisem. Klávesy ← → přepínají karty, jen když je pás v záběru (`scripts/build.py`, `assets/styles.css`, `content/domu.html`). Popisy upraveny v `domu/README.md`, `jednani/README.md` a `CLAUDE.md`.
+
+27. listopadu 2026 (Domů: aktivní karta jednání jako v Usnesení, na žádost uživatele). Rozbalená karta má žlutý rámeček, rozšiřuje se plynule a posune se k okraji textu stránky; klávesami ← → i šipkami v záhlaví pásu se přechází na sousední kartu (`content/domu.html`, `assets/styles.css`). `domu/README.md`: doplněn popis.
+
+27. listopadu 2026 (Domů: rozšíření karet jednání, na žádost uživatele). `assets/styles.css`: rozbalená karta se rozšíří jen na 600 px (dřív 840 px). `content/domu.html`: rozbalená je vždy jen jedna karta, otevření popisů nebo shrnutí sbalí ostatní. `domu/README.md`: upraven popis.
+
+27. listopadu 2026 (Domů: odkaz na detail u karet bez zápisu, na žádost uživatele). `scripts/build.py`: karta jednání bez zápisu má místo hlavního tlačítka textový odkaz „Detail jednání“. `domu/README.md`: doplněn popis.
+
+27. listopadu 2026 (Domů: klik na kartu jednání, na žádost uživatele). Klik na kartu už nevede do Usnesení ani Jednání: ukáže nebo skryje popisy jednotlivých bodů a na širším displeji kartu rozšíří (`scripts/build.py`, `assets/styles.css`, `content/domu.html`). Na usnesení vede tlačítko „Přijatá usnesení“. `domu/README.md` a `jednani/INSTRUKCE-shrnuti-schuzky.md`: upraven popis.
+
+27. listopadu 2026 (Domů: odkaz „Shrnutí“ v kartách, na žádost uživatele). Karty jednání mají opět společnou výšku. Zmizela čára nad shrnutím a odkaz „Shrnutí“ s ikonou PečkyBota stojí mezi tlačítkem „Přijatá usnesení“ a sdílením (`scripts/build.py`, `assets/styles.css`, `content/domu.html`; nový soubor `img/peckybot/ikona-64.png`, zmenšenina `profil_ctverec.png`). Popisy upraveny v `domu/README.md`, `jednani/README.md` a `CLAUDE.md`.
+
+27. listopadu 2026 (Domů: sbalené shrnutí v kartách, na žádost uživatele). Shrnutí v kartách jednání je ve výchozím stavu skryté a otevírá ho textový přepínač „Zobrazit shrnutí“. S otevřeným shrnutím se karta na širším displeji rozšíří až na 840 px a zarovná se s textem stránky (`scripts/build.py`, `assets/styles.css`, `content/domu.html`). `domu/README.md` a `CLAUDE.md`: upraven popis.
+
+27. listopadu 2026 (Domů: výška karet jednání, na žádost uživatele). `assets/styles.css`: karty v pásu jsou vysoké podle svého obsahu a zarovnané nahoru; poslední karta „Všechna jednání“ má výšku aspoň 460 px. `domu/README.md`: upraven popis.
+
+27. listopadu 2026 (Domů: shrnutí jednání v kartách, na žádost uživatele). `scripts/build.py` a `assets/styles.css`: informace o neveřejném jednání budoucí rady je nad avatary se žlutým podkladem; proběhlá jednání se zápisem mají pod body za čarou celý blok Shrnutí ze souboru shrnutí, zmínky usnesení a jednání v něm vedou na příslušné jednání. `CLAUDE.md`, `jednani/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md` a `domu/README.md`: upraveno pravidlo, že se blok Shrnutí na webu nezobrazuje.
+
+27. listopadu 2026 (Domů: stručnější karty jednání, na žádost uživatele). `scripts/build.py` a `assets/styles.css`: z karet zmizel odkaz „Všechny body jednání“, nadpis „Jednalo se o:“ a popisy bodů; u bodu zůstal jen název. Budoucí jednání má dál nadpis „Bude se jednat o:“. `domu/README.md` a `jednani/INSTRUKCE-shrnuti-schuzky.md`: upraven popis.
+
+27. listopadu 2026 (Domů: 10 karet jednání a odkazy do Usnesení, na žádost uživatele). `scripts/build.py` a `assets/styles.css`: pás ukazuje 10 jednání; poznámka zní „Zápis a docházka zatím nejsou k dispozici“; pod body je odkaz „Všechny body jednání“; tlačítko se jmenuje „Přijatá usnesení“ a karta se zápisem celá vede na stejné místo v Usnesení. `content/usneseni.html`: nový odkaz na jedno jednání (`#rada-RRRR-MM-DD`, `#zastupitelstvo-RRRR-MM-DD`) posune výpis na jeho blok. Popisy upraveny v `domu/README.md`, `usneseni/README.md` a `jednani/INSTRUKCE-shrnuti-schuzky.md`.
+
+27. listopadu 2026 (Domů: šipky u pásu jednání, na žádost uživatele). V záhlaví pásu nahradily odkaz „Všechna jednání“ šipky, které posouvají vždy o jednu kartu a na krajích jsou neaktivní (`scripts/build.py`, `content/domu.html`, `assets/styles.css`). Odkaz na všechna jednání zůstává v poslední kartě pásu. `domu/README.md`: upraven popis.
+
+27. listopadu 2026 (Domů: vzhled bodů v kartách jednání, na žádost uživatele). `scripts/build.py`: „(Zápis zatím není k dispozici)“ stojí nad avatary, nadpis „Jednalo se o:“ mají i karty se zápisem a každý bod se vypisuje jako tučný název a pod ním popis na samostatném řádku (`_zaznam_bod()`, popis začíná velkým písmenem). `assets/styles.css`: nadpis nad body je bezpatkový a popisy mají menší písmo. `domu/README.md` a `jednani/INSTRUKCE-shrnuti-schuzky.md`: upraven popis.
+
+27. listopadu 2026 (relativní datum slovem na celém webu, na žádost uživatele). Datum o dva dny zpět se píše „předevčírem“ místo „před 2 dny“: `assets/common.js` (`relDatum()`), `scripts/build.py` (`_rel_minule()`) a hláška o chybějícím menu v `content/naobed.html`. `content/jednani.html`: u jednání za dva dny je chip „Pozítří“ místo názvu dne. `content/usneseni.html`: odstraněna vlastní výjimka pro „předevčírem“, kterou už řeší společná funkce. „Zítra“ a „pozítří“ u budoucích dat už ostatní převody používaly.
+
+27. listopadu 2026 (Domů: karty jednání bez zápisu, na žádost uživatele). `scripts/build.py` a `assets/styles.css`: karta rady i zastupitelstva bez zápisu má žlutý chip stáří, nadpis h4 „Bude se jednat o:“ nebo „Jednalo se o:“ se žlutě podloženým „(Zápis zatím není k dispozici)“ a nemá hlavní tlačítko ani textový odkaz „Všechny body z pozvánky...“; kliknutelná je celá karta. `domu/README.md` a `jednani/INSTRUKCE-shrnuti-schuzky.md`: upraven popis.
+
+27. listopadu 2026 (Domů: úprava karty budoucího jednání, na žádost uživatele). `scripts/build.py`: text dole na kartě budoucí rady zní „Jednání se koná v obřadní síni a je neveřejné“ (bez data, místo v 6. pádě ze slovníku `MISTO_V`). `assets/styles.css`: text je menší a chip „za N dní“ v záhlaví karet rady i zastupitelstva je žlutý. Popisy upraveny v `domu/README.md` a `jednani/INSTRUKCE-shrnuti-schuzky.md`.
+
+27. listopadu 2026 (Domů: karta budoucí rady, na žádost uživatele). `scripts/build.py` a `assets/styles.css`: karta rady, která se teprve bude konat, má nad body nadpis „Bude se jednat o“, dole text o termínu, místě a neveřejnosti jednání a místo hlavního tlačítka jen odkaz „Všechny body z pozvánky...“. Ostatní karty beze změny. Popisy doplněny v `domu/README.md` a `jednani/INSTRUKCE-shrnuti-schuzky.md`.
+
+27. listopadu 2026 (Domů: pás jednání přes celé okno, na žádost uživatele). `assets/styles.css` a `content/domu.html`: pás se roztahuje na celou šířku okna a první karta zůstává zarovnaná s textem stránky, stejně jako v Usnesení. `scripts/build.py`: na konec pásu přibyla šedá karta stejného rozměru s odkazem „Všechna jednání“. `domu/README.md`: upraven popis.
+
+27. listopadu 2026 (Domů: úprava karet jednání, na žádost uživatele). `scripts/build.py`: z karet zmizel textový odkaz „Všechna jednání“ (zůstává v záhlaví pásu). Chip „Video“ se řídí stejným pravidlem jako v Usnesení: jen zastupitelstvo s odkazem na záznam nebo živé vysílání. `domu/README.md` a `jednani/INSTRUKCE-shrnuti-schuzky.md`: upraven popis.
+
+27. listopadu 2026 (Domů: nové záhlaví karet jednání, na žádost uživatele). `scripts/build.py`: karty v pásu mají název „Rada města N/RRRR“ / „Zastupitelstvo města N/RRRR“ a pod ním chipy (`_zaznam_chipy()`): datum, stáří jednání, u ustavujícího zasedání štítek s nápovědou a u proběhlého jednání se záznamem odkaz „Video“. Domů nově načítá `assets/helpers.js` kvůli nápovědě. `assets/styles.css`: styly `.zaznam-chipy`, menší nadpis karty. Popisy upraveny v `domu/README.md`, `jednani/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md`, `jednani/automation-katastr-parcely.md` a `CLAUDE.md`.
+
+27. listopadu 2026 (Domů: vyrovnání sloupců, na žádost uživatele). `scripts/build.py`: blok „Poslední jednání výborů“ se přesunul z pravého sloupce do levého pod „Nově na webu“. Vlevo jsou Dnes, Nově na webu a jednání výborů, vpravo Pečecké noviny a Spolky z města. Pořadí na mobilu se nemění. `domu/README.md`: doplněno rozložení sloupců.
+
+27. listopadu 2026 (Domů: bannery jednání přesunuty do pásu, na žádost uživatele). `scripts/build.py`: z levého sloupce zmizely bannery „Z rady města“ a „Ze zastupitelstva“; `_dash_shrnuti()` teď vrací jednotlivé karty se stejným obsahem a `_dash_zaznamy()` z nich skládá pás (5 nejnovějších, nahrazuje dopolední stručné karty). Šipky pro starší a novější jednání zrušeny: smazán jejich skript v `assets/common.js`, styly v `assets/styles.css` a soubory `jednani/rada-shrnuti.json` a `jednani/zm-shrnuti.json`. Popisy upraveny v `domu/README.md`, `jednani/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md`, `jednani/automation-katastr-parcely.md` a `CLAUDE.md`.
+
+27. listopadu 2026 (Domů: pás posledních jednání, na žádost uživatele). `scripts/build.py`: nová funkce `_dash_zaznamy()` vykreslí nad kartami témat 5 nejnovějších proběhlých jednání rady a zastupitelstva dohromady, seřazených od nejnovějšího (datum, tři témata, počet usnesení nebo stav zápisu, odkaz na detail). `assets/styles.css`: styly `.zaznamy*` a `.zaznam-*` s vodorovným posunem. `domu/README.md`: doplněn řádek v tabulce bloků. Stávající bloky homepage se nemění.
+
 28. listopadu 2026 (Jednání: dvě zvýraznění na jednání). Každé jednání rady a zastupitelstva s alespoň dvěma body má nejméně dvě zvýraznění, přednostně částky. Do části popisů přibyly částky z usnesení (u rady 42/2026 součet příspěvků 44,7 mil. Kč). Kde vhodná částka k bodu nebyla, je zvýrazněný jiný číselný údaj nebo klíčová fráze. Celkem 605 zvýraznění. Změny: `jednani/shrnuti/*.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md`.
 
 28. listopadu 2026 (Jednání: zvýraznění v bodech shrnutí). Build už sám nezvýrazňuje všechny částky a procenta. V „Nejdůležitějších tématech“ je ručně označená jen jedna krátká fráze na bod, a to u údajů od 500 000 Kč (kromě spolkových dotací), u změn pro obyvatele a u několika hlasování; celkem 50 bodů. Změny: `jednani/shrnuti/*.md`, `scripts/build.py` (`_zvyrazni`, `_zm_temata_li`), `jednani/INSTRUKCE-shrnuti-schuzky.md`.
