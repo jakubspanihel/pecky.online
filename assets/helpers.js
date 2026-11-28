@@ -14,14 +14,7 @@ function jEscapeHtml(s){
 }
 
 function jHighlight(text, rawQuery){
-  let html = jEscapeHtml(text || '');
-  const words = (rawQuery || '').trim().split(/\s+/).filter(w => w.length > 1);
-  words.forEach(w => {
-    const esc = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    if (!esc) return;
-    try { html = html.replace(new RegExp('(' + esc + ')', 'gi'), '<mark>$1</mark>'); } catch (e) {}
-  });
-  return html;
+  return hZvyrazni(jEscapeHtml(text || ''), hSlova(rawQuery, 2));   // assets/hledani.js
 }
 
 const J_TITLE_RE = /^(Ing\.|Mgr\.|Bc\.|MUDr\.|PhDr\.|JUDr\.|RNDr\.|MgA\.|PaedDr\.|Ph\.D\.|CSc\.|DiS\.|MSc\.|M\.Sc\.|MBA|MPA|arch\.|doc\.|prof\.|LL\.M\.|ml\.|st\.)$/i;
@@ -39,6 +32,55 @@ function jInitials(name){
 function jNameKey(name){
   const parts = (name || '').split(/[\s,]+/).filter(p => p && !J_TITLE_RE.test(p));
   return jNorm(parts.join(' '));
+}
+
+// ===== Avatary účasti na jednání (sdílí Jednání a Usnesení) =====
+let PEOPLE_PHOTOS = {};  // jNameKey(jméno) -> URL fotky, z lide/people.json
+let PEOPLE_GENDER = {};  // jNameKey(jméno) -> 'm' / 'f', z lide/people.json (skloňování)
+function jSetPeople(people){
+  people.forEach(p => {
+    const key = jNameKey([p.first_name, p.last_name].filter(Boolean).join(' '));
+    if (p.gender) PEOPLE_GENDER[key] = p.gender;
+    // photos je řazené nejnovější první (§3.7 SPEC.md) - vždy ta aktuální
+    if (p.photos && p.photos.length) PEOPLE_PHOTOS[key] = p.photos[0].url;
+  });
+}
+
+function jAvatarHtml(name, extraClass, title){
+  const photo = PEOPLE_PHOTOS[jNameKey(name)];
+  const cls = extraClass ? ' ' + extraClass : '';
+  return photo
+    ? `<img class="av-img${cls}" src="${jWithBase(photo)}" alt="${jEscapeHtml(name)}" title="${jEscapeHtml(title)}" loading="lazy">`
+    : `<span class="av-init${cls}" style="background:#5B5347;" title="${jEscapeHtml(title)}">${jInitials(name)}</span>`;
+}
+
+function jAttendanceAvatarsHtml(m){
+  const a = m.attendance;
+  if (!a || (!a.present_names && !a.absent_names)) return '';
+  const leftAt = {}, arrivedAt = {};
+  (a.left_early || []).forEach(x => { leftAt[x.name] = x.time; });
+  (a.arrived_late || []).forEach(x => { arrivedAt[x.name] = x.time; });
+  const present = (a.present_names || []).map(n => {
+    const extra = [arrivedAt[n] ? `${jPrisel(n)} v ${arrivedAt[n]}` : '', n in leftAt ? `${jOdesel(n)}${leftAt[n] ? ` v ${leftAt[n]}` : ' během jednání'}` : '']
+      .filter(Boolean).join(', ');
+    return jAvatarHtml(n, '', extra ? `${n} (${extra})` : n);
+  }).join('');
+  const absent = (a.absent_names || []).map(x =>
+    jAvatarHtml(x.name, 'av-absent', `${x.name} (${x.note})`)
+  ).join('');
+  if (!present && !absent) return '';
+  const sep = present && absent ? '<span class="attendance-sep" aria-hidden="true"></span>' : '';
+  return `${present}${sep}${absent}`;
+}
+
+function jPrisel(name){
+  const g = PEOPLE_GENDER[jNameKey(name)];
+  return g === 'f' ? 'přišla' : g === 'm' ? 'přišel' : 'přišel/přišla';
+}
+
+function jOdesel(name){
+  const g = PEOPLE_GENDER[jNameKey(name)];
+  return g === 'f' ? 'odešla' : g === 'm' ? 'odešel' : 'odešel/odešla';
 }
 
 // kořenově-absolutní interní odkaz (z JSON dat, ne ze statického HTML) na
@@ -458,7 +500,25 @@ function jResLabel(n){
   return (n || '').replace(/^U[RZ]-/, 'Usnesení ');
 }
 
-// Nápověda ke štítku „Ustavující zasedání“ (.ustav-btn v pásu jednání na Domů).
+// Úvodní část věty usnesení („Rada města schvaluje“, „Zastupitelstvo města bere na vědomí“…) = nadpis,
+// zbytek věty = text. Bez úvodní části (návrhy bez znění apod.) je nadpis prázdný.
+// Hranice volebních období mezi dvěma sousedními jednáními výpisu seřazeného od nejnovějšího: novější je
+// z ustavujícího zasedání nebo po něm, starší před ním. Oddělovač tak stojí před ustavujícím zasedáním
+// v časovém sledu. Sdílí ho Jednání a Usnesení; `obdobi` = pole obdobi z jednani/volebni-obdobi.json.
+function jVolbyMezi(obdobi, novejsi, starsi){
+  if (!novejsi) return [];
+  return (obdobi || []).filter(o => o.volby && novejsi >= o.date && starsi < o.date).map(o => o.volby);
+}
+// ustavující zasedání = jednání zastupitelstva v den zapsaný v jednani/volebni-obdobi.json (obdobi[].date)
+function jJeUstavujici(obdobi, m){
+  return m.type === 'Zastupitelstvo' && (obdobi || []).some(o => o.date === m.date);
+}
+// štítek „Ustavující zasedání“ s nápovědou „co to je“ (Jednání i Usnesení); prázdné, když jednání ustavující není
+function jUstavujiciHtml(obdobi, m){
+  if (!jJeUstavujici(obdobi, m)) return '';
+  const v = obdobi.find(o => o.date === m.date).volby;
+  return `<span class="tag tag-ustavujici ustav-btn" role="button" tabindex="0" aria-expanded="false" aria-label="Ustavující zasedání: co to je" data-rok="${jEscapeHtml(v ? v.rok : '')}" data-termin="${jEscapeHtml(v ? v.termin : '')}">Ustavující zasedání<span class="ustav-q" aria-hidden="true">?</span></span>`;
+}
 // Nápověda je jedna pro celou stránku a leží v <body> s pevnou polohou, aby ji neořízl vodorovný pruh ani řádek
 // jednání. Myší se ukáže po najetí, kliknutím (dotykem, klávesou Enter) zůstane otevřená; zavře ji klik jinam,
 // Esc, posun stránky nebo změna velikosti okna.
@@ -513,8 +573,20 @@ function jResLabel(n){
   window.addEventListener('scroll', () => { if (box) zavri(); }, true);
   window.addEventListener('resize', zavri);
 })();
-// Úvodní část věty usnesení („Rada města schvaluje“, „Zastupitelstvo města bere na vědomí“…) = nadpis,
-// zbytek věty = text. Bez úvodní části (návrhy bez znění apod.) je nadpis prázdný.
+function jVolbyOdkazHtml(v){
+  return `<a href="${jWithBase('/volby/' + v.rok + '/')}" title="Volby ${jEscapeHtml(v.termin)}: kandidáti a výsledky v sekci Volby">Nové složení rady a zastupitelstva po volbách roku ${jEscapeHtml(v.rok)}</a>`;
+}
+// délka projednávání bodu: „4min“, „1h:05min“ (Jednání i Usnesení)
+function jFormatItemTime(sec){
+  const totalMin = Math.round(sec / 60);
+  const h = Math.floor(totalMin / 60), m = totalMin % 60;
+  return h > 0 ? `${h}h:${String(m).padStart(2, '0')}min` : `${m}min`;
+}
+// nejdéle projednávaný bod jednání (v Jednání i Usnesení má u času 🔥); jen když je měřených bodů víc než jeden
+function jJeNejdelsiBod(m, a){
+  const casy = (m.agenda || []).map(x => x.duration_seconds).filter(d => d != null);
+  return !!a && a.duration_seconds != null && casy.length > 1 && a.duration_seconds === Math.max(...casy);
+}
 function jResSplit(text){
   const t = text || '', m = J_RES_VERB.exec(t);
   return m ? {head: m[1].replace(/\s+/g, ' ').trim(), rest: t.slice(m[0].length).replace(/^[\s:,]+/, '')} : {head: '', rest: t};
@@ -530,13 +602,19 @@ function jResBodyHtml(text, fallback){
 // Pro / Proti / Zdrželi se (/ Nehlasovali) a na konci řádek „Zdroj: …“ s ikonou sdílení.
 // `names` = {pro, proti, zdrzel, nehlasoval} s jmény (jen zastupitelstvo); bez jmen (rada) jsou v řádcích
 // jen počty. `chip` = hotové HTML štítku výsledku. `src` = {url, label, share}: detail usnesení na
-// mesto-pecky.usneseni.cz (text odkazu = označení usnesení) a odkaz na obrázek pro sociální sítě.
+// mesto-pecky.usneseni.cz (text odkazu = označení usnesení), `meeting` = {url, label} zápis celého jednání
+// tamtéž jako první odkaz (jen na stránce Usnesení) a odkaz na obrázek pro sociální sítě.
 const J_OUTLINK_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7 9M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg>';
 const J_SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>';
 function jVotesBlockHtml(r, names, chip, src){
   src = src || {};
   const title = chip ? `<div class="res-votes-title">${chip}</div>` : '';
-  const zdroj = (src.url || src.share) ? `<div class="res-votes-src"><span>${src.url ? `Zdroj: <a href="${jEscapeHtml(src.url)}" target="_blank" rel="noopener">${jEscapeHtml(src.label || 'mesto-pecky.usneseni.cz')}${J_OUTLINK_ICON}</a>` : ''}</span>${src.share ? `<a class="res-share" href="${jEscapeHtml(src.share)}" title="Obrázek usnesení pro sociální sítě" aria-label="Sdílet usnesení jako obrázek">${J_SHARE_ICON}</a>` : ''}</div>` : '';
+  const venku = (url, label, title) => `<a href="${jEscapeHtml(url)}" target="_blank" rel="noopener"${title ? ` title="${jEscapeHtml(title)}"` : ''}>${jEscapeHtml(label)}${J_OUTLINK_ICON}</a>`;
+  const odkazy = [
+    src.meeting ? venku(src.meeting.url, src.meeting.label, 'Zápis z celého jednání na mesto-pecky.usneseni.cz') : '',
+    src.url ? venku(src.url, src.label || 'mesto-pecky.usneseni.cz') : ''
+  ].filter(Boolean).join(' · ');
+  const zdroj = (odkazy || src.share) ? `<div class="res-votes-src"><span>${odkazy ? 'Zdroj: ' + odkazy : ''}</span>${src.share ? `<a class="res-share" href="${jEscapeHtml(src.share)}" title="Obrázek usnesení pro sociální sítě" aria-label="Sdílet usnesení jako obrázek">${J_SHARE_ICON}</a>` : ''}</div>` : '';
   if (r.pro == null && !names) return `<div class="res-votes">${title}<div class="res-votes-row">hlasování zápis neuvádí</div>${zdroj}</div>`;
   const rows = [['pro', 'Pro'], ['proti', 'Proti'], ['zdrzel', 'Zdrželi se'], ['nehlasoval', 'Nehlasovali']].map(([k, label]) => {
     if (names) {

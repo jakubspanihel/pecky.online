@@ -38,6 +38,7 @@
     document.head.appendChild(ga);
   }
 </script>
+<script src="/assets/hledani.js"></script>
 
 </head>
 <body>
@@ -82,7 +83,7 @@
 <main>
   <section class="panel active" id="panel-kalendar">
     <h2 class="title display kal-title"><span id="kal-month-label">…</span> <small class="kal-banner-min banner--yellow" id="kal-banner-min" hidden><a href="#" id="kal-banner-open">iCal</a></small><button type="button" class="kal-add-min" id="kal-add-min" aria-label="Zobrazit, jak přidat akci do kalendáře" title="Jak přidat akci do kalendáře">+</button></h2>
-    <p class="lastmod" data-date="2026-11-27">Poslední kontrola: 27. 11. 2026</p>
+    <p class="lastmod" data-date="2026-11-28">Poslední kontrola: 28. 11. 2026</p>
 
     <aside class="kal-banner banner--yellow" id="kal-banner">
       <button type="button" class="kal-banner-close" id="kal-banner-close" aria-label="Zavřít banner" title="Zavřít">×</button>
@@ -255,7 +256,7 @@
   function kalShoda(e){
     if (!KAL_QUERY) return true;
     const hay = kalNorm([e.title, e.description, e.place, e.note, e.tag, e.organizer_name, e.time].join(' '));
-    return KAL_QUERY.split(/\s+/).every(w => hay.includes(w));
+    return hHledac(KAL_QUERY).test(hay);
   }
   // dnešní akce se zadaným časem, která začala před víc než 2 hodinami
   function kalSkoncila(e){
@@ -792,16 +793,18 @@
     const pohled = KAL_VIEW === 'seznam' ? 'seznam' : KAL_VIEW === '3dny' ? '3dny' : 'kalendar';
     // „Jen budoucí“ je ve výchozím stavu vypnuté; zapnuté se zapisuje jako `budouci`
     const minule = KAL_ONLY_FUTURE ? '/budouci' : '';
-    if (org && kalYear === kalNow.getFullYear() && kalMonth === kalNow.getMonth()) return `#org=${org}/${pohled}${minule}`;
-    return `#${kalYear}-${kalPad(kalMonth + 1)}` + (pohled === 'kalendar' ? '' : '/' + pohled) + (org ? `/org=${org}` : '') + minule;
+    // hledaný text (lomítko je v něm zakódované, takže segmenty nerozbije)
+    const hledat = KAL_QUERY_RAW ? '/hledat=' + hHashKod(KAL_QUERY_RAW) : '';
+    if (org && kalYear === kalNow.getFullYear() && kalMonth === kalNow.getMonth()) return `#org=${org}/${pohled}${minule}${hledat}`;
+    return `#${kalYear}-${kalPad(kalMonth + 1)}` + (pohled === 'kalendar' ? '' : '/' + pohled) + (org ? `/org=${org}` : '') + minule + hledat;
   }
   function kalWriteHash(){
     if (window.location.hash !== kalHash()) history.replaceState(null, '', kalHash());
   }
   // načte hash do stavu; vrací false, když hash není platný kalendářní stav
   function kalReadHash(){
-    // segmenty v libovolném pořadí: RRRR-MM, seznam|kalendar|3dny, dalsi, org=<id>, minule
-    let rok = null, mesic = null, pohled = '', dalsi = false, org = '', minule = false, budouci = false;
+    // segmenty v libovolném pořadí: RRRR-MM, seznam|kalendar|3dny, dalsi, org=<id>, minule, hledat=<text>
+    let rok = null, mesic = null, pohled = '', dalsi = false, org = '', minule = false, budouci = false, hledat = '';
     for (const seg of window.location.hash.slice(1).split('/')) {
       let m;
       if ((m = seg.match(/^(\d{4})-(\d{2})$/)) && +m[2] >= 1 && +m[2] <= 12) { rok = +m[1]; mesic = +m[2] - 1; }
@@ -810,9 +813,13 @@
       else if (seg === 'budouci') budouci = true;   // „Jen budoucí“ zapnuto
       else if (seg === 'minule') minule = true;   // starší odkazy: výchozí stav (vypnuto), segment se jen toleruje
       else if ((m = seg.match(/^org=([a-z0-9-]+)$/))) org = m[1];
+      else if (seg.startsWith('hledat=')) hledat = hHashDekod(seg.slice(7)).trim();
       else return false;
     }
-    if (rok === null && !org) return false;
+    if (rok === null && !org && !hledat) return false;
+    KAL_QUERY_RAW = hledat;
+    KAL_QUERY = kalNorm(hledat).trim();
+    document.getElementById('kal-search').value = hledat;
     // bez měsíce (#org=...) = aktuální měsíc; bez pohledu a bez měsíce výchozí „3 dny“
     kalYear = rok === null ? kalNow.getFullYear() : rok;
     kalMonth = mesic === null ? kalNow.getMonth() : mesic;

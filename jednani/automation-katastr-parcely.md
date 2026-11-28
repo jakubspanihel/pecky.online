@@ -44,8 +44,8 @@ Výstupy skriptu pro tuhle část:
   načítá ji frontend pro obecné prolinkování v Jednání (nahrazuje
   smazaný `katastr-odkazy.json`).
 
-Stejnou plochou mapou se prolinkovávají i témata v bannerech „Z rady města“ /
-„Ze zastupitelstva“ na Domů: `_odkaz_parcely()` v `scripts/build.py` (zmínka
+Stejnou plochou mapou se prolinkovávají i témata v kartách jednání rady
+a zastupitelstva na Domů: `_odkaz_parcely()` v `scripts/build.py` (zmínka
 „parc. č. 359/27“ → odkaz na číslo parcely; číslo bez záznamu v mapě zůstane textem).
 
 ## Starší jednání (úřední deska, archiv města, noviny) — od 18. 10. 2026

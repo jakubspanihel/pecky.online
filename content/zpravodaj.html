@@ -1041,7 +1041,7 @@
     // ukotvila úryvek kdekoliv na stránce, daleko od skutečné shody
     let anchorWord = words[0];
     words.forEach(w => { if (w.length > anchorWord.length) anchorWord = w; });
-    const i = norm.indexOf(anchorWord);
+    const i = norm.search(new RegExp(hVzor(anchorWord)));
     const idx = i === -1 ? 0 : i;
     const radius = 170;
     const start = Math.max(0, idx - radius);
@@ -1055,7 +1055,7 @@
   function nRunSearch(){
     if (!NOVINY_DB) return;
     const rawQuery = document.getElementById('noviny-search').value;
-    const words = jNorm(rawQuery).split(/\s+/).filter(w => w.length > 1);
+    const hledac = hHledac(rawQuery, 2), words = hledac.slova;
     const statusEl = document.getElementById('noviny-status');
     const resultsEl = document.getElementById('noviny-results');
     const archiveEl = document.getElementById('noviny-archive');
@@ -1074,7 +1074,7 @@
     NOVINY_DB.editions.forEach(ed => {
       ed.pages.forEach((text, i) => {
         const norm = ed._normPages[i];
-        if (words.every(w => norm.includes(w))) {
+        if (hledac.test(norm)) {
           hits.push({ ed, page: i + 1, text, norm });
         }
       });
@@ -1126,6 +1126,7 @@
     nSearchTimer = setTimeout(nRunSearch, 120);
   }
   document.getElementById('noviny-search').addEventListener('input', nScheduleSearch);
+  hPoleVHashi(document.getElementById('noviny-search'), nRunSearch);
 
   loadNoviny();
 </script>

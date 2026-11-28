@@ -535,3 +535,11 @@ Zdroj: zápis rady města 40/2026 z 9. 11. 2026 (usneseni.cz). Bod 3 (aktuální
 ## Doplněno 26. 11. 2026: RM 42/2026 (23. 11.), cenová nabídka na stabilizaci základů
 
 Nový řádek v tabulce „Zastavení stavby v roce 2026“ podle bodu 3 zápisu RM 42/2026: cenová nabídka na statické řešení stabilizace základů, zateplení a fasáda zdržené deštěm, kontrolní den 26. 11. Výši ani autora nabídky zápis neuvádí.
+
+## Doplněno 26. 11. 2026: blok „Smlouvy a dodatky“
+
+`content/telocvicna.html`: nový blok „Smlouvy a dodatky“ před „Otevřenými otázkami“ se sbalenou tabulkou ke kuchyni z let 2015–2016. Zdroje: usnesení v `jednani/pecky-jednani.json`, profil zadavatele na vhodne-uverejneni.cz (zveřejněny texty smlouvy o dílo, dodatků č. 1 a 2, smlouvy na technický dozor s dodatkem č. 1 a smlouvy na oplocení; texty se nestahovaly ani nečetly), Hlídač státu (zakázky). U technického dozoru uvádí usnesení 1 418 000 Kč a Hlídač státu 1 419 000 Kč. Registr smluv na dotazy k tělocvičně nic nevrátil.
+
+## Doplněno 27. 11. 2026: cena díla po Dodatku č. 2 v úvodu a v tabulce vývoje cen
+
+Perex a první číselná karta: 180,1 mil. Kč bez DPH (ve smlouvě původně 168,6 mil. bez DPH). Tabulka „Vývoj celkové ceny“: nový řádek 7. 10. 2026, 180,09 mil. Kč bez DPH (+5,33 mil.), zdroj zápis ZM 7/2026, UZ-48-7/26. Řádek o Pečeckých novinách 9/2014 srovnává s toutéž cenou. Částku s DPH zápis ZM 7/2026 neuvádí a nedopočítává se. Nahrazuje poznámku z 9. 10. 2026 o ponechání 211,5 mil. v úvodu.

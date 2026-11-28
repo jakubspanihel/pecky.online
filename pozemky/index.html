@@ -38,6 +38,7 @@
     document.head.appendChild(ga);
   }
 </script>
+<script src="/assets/hledani.js"></script>
 
 </head>
 <body>
@@ -82,7 +83,7 @@
 <main>
   <section class="panel active" id="panel-pozemky">
     <h2 class="title display">Pozemky, které město kupuje nebo prodává</h2>
-    <p class="lastmod" data-date="2026-11-26">Poslední kontrola: 26. 11. 2026</p>
+    <p class="lastmod" data-date="2026-11-27">Poslední kontrola: 27. 11. 2026</p>
     <p class="lede perex">Přehled usnesení rady a zastupitelstva týkajících se nákupu nebo prodeje konkrétních pozemků, sestavený z plných textů usnesení a zápisů (od června 2013 do roku 2026). U každého pozemku je uvedeno katastrální číslo parcely, katastrální území a cena, pokud ji usnesení uvádí. <span class="stamp">ověřeno</span></p>
 
     <div class="list-control">
@@ -351,7 +352,7 @@
         return {label, rows, empty};
       });
       function apply(){
-        const words = norm(input.value).split(' ').filter(Boolean);
+        const hledac = hHledac(input.value), words = hledac.slova;
         if (!words.length) {
           tables.forEach(t => { t.rows.forEach(r => { r.tr.hidden = false; }); t.empty.hidden = true; });
           status.hidden = true;
@@ -359,20 +360,21 @@
         }
         const counts = tables.map(t => {
           let n = 0;
-          t.rows.forEach(r => { const hit = words.every(w => r.text.includes(w)); r.tr.hidden = !hit; if (hit) n++; });
+          t.rows.forEach(r => { const hit = hledac.test(r.text); r.tr.hidden = !hit; if (hit) n++; });
           t.empty.hidden = n > 0;
           return t.label + ': ' + n;
         });
         status.textContent = 'Nalezeno — ' + counts.join(', ');
         status.hidden = false;
       }
-      // hledaný výraz je v URL jako ?q=…, ať jde odkaz zkopírovat z adresního řádku nebo tlačítkem
+      // hledaný výraz je v URL jako #hledat=… (se záložkou #prodej&hledat=…), ať jde odkaz zkopírovat z adresního řádku nebo tlačítkem
       const copyBtn = document.getElementById('pozemky-copy');
       function syncUrl(){
         const q = input.value.trim();
-        const url = new URL(location.href);
-        if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
-        try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (e) { /* bez úpravy URL */ }
+        const qs = new URLSearchParams(location.search);
+        qs.delete('q');   // starší ?q= nahradí hash
+        const zbytek = [hHashCti().zbytek, hHashKod(q) && 'hledat=' + hHashKod(q)].filter(Boolean).join('&');
+        hHashNastav(zbytek, qs.toString() ? '?' + qs : '');
         copyBtn.hidden = !q;
       }
       input.addEventListener('input', () => { apply(); syncUrl(); });
@@ -381,8 +383,15 @@
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, () => window.prompt('Odkaz:', location.href));
         else window.prompt('Odkaz:', location.href);
       });
-      const initial = new URLSearchParams(location.search).get('q');
+      const initial = hHashCti().hledat || new URLSearchParams(location.search).get('q');
       if (initial) { input.value = initial; apply(); syncUrl(); }
+      window.addEventListener('hashchange', () => {
+        const q = hHashCti().hledat;
+        if (q === null && location.hash) return;   // jen jiná záložka, hledání zůstává
+        input.value = q || '';
+        apply();
+        copyBtn.hidden = !input.value.trim();
+      });
     })();
     </script>
   </section>

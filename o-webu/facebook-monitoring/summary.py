@@ -549,13 +549,13 @@ def render_page(months):
       fbFound.textContent = fbHits.length ? 'Nalezeno ' + fbHits.length + ' ' + fbPl(fbHits.length) + (n < fbHits.length ? ' (zobrazeno ' + n + ')' : '') + '.' : 'Nic nenalezeno.';
     }}
     function fbFilter() {{
-      var terms = fbNorm(fbIn.value.trim()).split(/\s+/).filter(Boolean);
+      var hledac = hHledac(fbIn.value), terms = hledac.slova;
       var active = terms.length > 0 || fbG !== '';
       fbPanel.classList.toggle('fb-filtering', active);
       fbRes.hidden = !active;
       if (!active) {{ fbList.textContent = ''; return; }}
       fbHits = fbAll.filter(function (x) {{
-        return (fbG === '' || x.g === fbG) && terms.every(function (t) {{ return x.t.indexOf(t) !== -1; }});
+        return (fbG === '' || x.g === fbG) && hledac.test(x.t);
       }});
       fbList.textContent = ''; fbShown = 0; fbMore();
     }}
@@ -564,7 +564,13 @@ def render_page(months):
       document.querySelectorAll('#fb-filter .segmented-btn').forEach(function (b) {{ b.classList.toggle('active', b.getAttribute('data-g') === ''); }});
       fbFilter();
     }}
-    fbIn.addEventListener('input', function () {{ clearTimeout(fbTimer); fbTimer = setTimeout(fbFilter, 150); }});
+    fbIn.addEventListener('input', function () {{ clearTimeout(fbTimer); fbTimer = setTimeout(function () {{ fbFilter(); hHashZapis('', fbIn.value); }}, 150); }});
+    // hledaný text v URL (#hledat=…); false = hash patří něčemu jinému (měsíc, příspěvek)
+    function fbZHashe() {{
+      var q = hHashCti().hledat;
+      if (q === null && (location.hash || !fbIn.value)) return false;
+      fbIn.value = q || ''; fbFilter(); return true;
+    }}
     document.querySelectorAll('#fb-filter .segmented-btn').forEach(function (b) {{
       b.addEventListener('click', function () {{
         fbG = b.getAttribute('data-g');
@@ -649,9 +655,9 @@ def render_page(months):
         if (fbGo(id)) {{ e.preventDefault(); history.replaceState(null, '', location.pathname + location.search + '#' + id); }}
       }});
     }});
-    window.addEventListener('hashchange', function () {{ fbGo(location.hash.slice(1)); }});
+    window.addEventListener('hashchange', function () {{ if (!fbZHashe()) fbGo(location.hash.slice(1)); }});
     fbSplit();
-    if (location.hash) setTimeout(function () {{ fbGo(location.hash.slice(1)); }}, 50);
+    if (location.hash && !fbZHashe()) setTimeout(function () {{ fbGo(location.hash.slice(1)); }}, 50);
     </script>
   </section>
 '''

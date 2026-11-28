@@ -134,7 +134,8 @@ vede rovnou na zdroj" v „Jak to funguje" níže.
     tlumenější `.tag.kal-blizko`.
   - **Stav v URL** (doplněno 25. 9. 2026 na žádost uživatele) — měsíc
     a pohled se zapisují do hashe: `#RRRR-MM` = mřížka daného měsíce,
-    `#RRRR-MM/seznam` = pohled Seznam. Příchod na `/kalendar/` bez hashe
+    `#RRRR-MM/seznam` = pohled Seznam. Odeslaný fulltext se zapisuje jako segment `hledat=<text>`
+    (`#2026-11/seznam/hledat=j%C3%B3ga`), „Zrušit hledání“ ho odstraní. Příchod na `/kalendar/` bez hashe
     ho hned doplní na aktuální měsíc (`/kalendar/#2026-09`), takže jde
     konkrétní měsíc/pohled nasdílet nebo uložit do záložek. Zápis dělá
     `kalWriteHash()` uvnitř `kalShowView()` přes `history.replaceState`

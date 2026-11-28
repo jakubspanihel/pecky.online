@@ -71,9 +71,9 @@
       return fmt(x.t) + (rel ? ` <span class="tag probiha fut-chip" data-date="${x.t}">${jEscapeHtml(rel)}</span>` : '');
     }
     function render(){
-      const q = jNorm(document.getElementById('ukoly-search').value).split(/\s+/).filter(w => w.length > 1);
+      const q = hHledac(document.getElementById('ukoly-search').value, 2);
       const skryt = document.getElementById('ukoly-hotove').checked;
-      const list = U.filter(x => !(skryt && x.u) && q.every(w => x._norm.includes(w)));
+      const list = U.filter(x => !(skryt && x.u) && q.test(x._norm));
       statusEl.hidden = false;
       statusEl.textContent = list.length ? `${list.length} ${list.length === 1 ? 'úkol' : list.length < 5 ? 'úkoly' : 'úkolů'}` : 'Nic nenalezeno';
       const skup = new Map();
@@ -103,6 +103,7 @@
                   _norm: jNorm([r.text, t.z].filter(Boolean).join(' '))});
         });
       });
+      hPoleVHashi(document.getElementById('ukoly-search'), render);
       render();
       document.getElementById('ukoly-search').addEventListener('input', render);
       document.getElementById('ukoly-hotove').addEventListener('change', render);

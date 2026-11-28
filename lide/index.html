@@ -38,6 +38,7 @@
     document.head.appendChild(ga);
   }
 </script>
+<script src="/assets/hledani.js"></script>
 <script src="/assets/helpers.js"></script>
 </head>
 <body>
@@ -436,8 +437,7 @@
     return k ? k._org : null;
   }
   function lTermText(p){
-    const words = jNorm(L_STATE.q).split(/\s+/).filter(w => w.length > 1);
-    return !words.length || words.every(w => p._haystack.includes(w));
+    return hHledac(L_STATE.q, 2).test(p._haystack);
   }
   function lMatches(p){
     if (L_STATE.everyone) return lTermText(p);
@@ -462,8 +462,7 @@
         L_BODIES.some(b => L_STATE.organs.has(b[0]) && b[2](a)));
       if (!hit) return false;
     }
-    const words = jNorm(L_STATE.q).split(/\s+/).filter(w => w.length > 1);
-    if (words.length && !words.every(w => p._haystack.includes(w))) return false;
+    if (!hHledac(L_STATE.q, 2).test(p._haystack)) return false;
     return true;
   }
 

@@ -63,6 +63,19 @@ Dokumentace neuvádí jinak. Tabulka je řazená podle URL:
 - sdílený JS (nav, subtaby, tabulky) → `assets/common.js`; pomocné
   funkce sdílené mezi Jednáním/Novinami/Lidmi → `assets/helpers.js`;
   JS specifický pro jednu sekci žije přímo v `content/<sekce>.html`
+- každé fulltextové vyhledávání (i v nové sekci) stavět na
+  `assets/hledani.js` (načítá se na všech stránkách): `hHledac(dotaz, min)`
+  nad textem z `hNorm()`, zvýraznění `hZvyrazni()` — hledá bez diakritiky
+  i skloňované tvary. Vlastní porovnávání přes `includes()` nepsat;
+  v generovaných stránkách (monitoringy) upravit generátor
+- každé vyhledávání zapisuje hledaný text do hashe URL (jde poslat odkazem),
+  přes funkce z `assets/hledani.js`: stránka bez jiného použití hashe
+  `#dotace` (`hPoleVHashi(input, překreslit)`; Úkoly, Noviny; Usnesení má
+  vlastní `uWriteHash()` kvůli `&vse`), jinde segment `hledat=` vedle
+  stávajícího hashe (`hHashCti()` / `hHashZapis()`): `#rada&hledat=dotace`
+  (Jednání), `#pozemky-prodej&hledat=…` (Pozemky), `#hledat=…` (monitoringy),
+  `#2026-11/seznam/hledat=…` (Kalendář, oddělovač `/`); Lidé mají vlastní
+  `#lide?q=…`
 - pak spustit `python3 scripts/build.py` (validuje HTML/JS a přegeneruje
   všechny stránky + `sitemap.xml`/`robots.txt`)
 
@@ -165,8 +178,9 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   `jednani/INSTRUKCE-shrnuti-schuzky.md` (Nejdůležitější témata + Shrnutí),
   uložené do **nového souboru** `jednani/shrnuti/{datum}-{typ}.md`
   (název začíná datem, např. `2026-10-12-rada.md`). U Rady města z něj build
-  sestaví banner „Z poslední Rady města“ na Domů; v sekci Jednání se
-  shrnutí nezobrazuje; build ho předá i PečkyBotovi (fulltext a `cti_dokument`). Zařazeno do kroku 8f
+  sestaví kartu rady v pásu jednání na Domů; v sekci Jednání se témata
+  nezobrazují,
+  blok Shrnutí se na stránkách webu nezobrazuje; build ho předá PečkyBotovi (fulltext a `cti_dokument`). Zařazeno do kroku 8f
   `jednani/automation-kontrola-usneseni-cz.md` a do postupů komisí a výborů
   v `jednani/README.md`; do výpisu běhu.
 - Každý běh kontroly končí výpisem provedených změn — u každého dotčeného

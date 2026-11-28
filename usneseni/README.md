@@ -9,8 +9,22 @@ Seznam všech přijatých usnesení rady a zastupitelstva — na rozdíl od sekc
 bez usnesení. Každé usnesení má číslo (odkaz na detail na usneseni.cz), datum,
 odkaz na jednání (`/jednani/#rada-RRRR-MM-DD`), název bodu, plný text,
 štítek výsledku a hlasování. Fulltext, skrývání nedůležitých a nepřijatých, řazení od nejnovějšího.
-Výpis je seskupený podle jednání: každé má nadpis „datum | Rada města / Zastupitelstvo města N/RRRR“
-(odkaz na jednání, počet rozhodnutí); uvnitř skupiny jsou karty podle čísla bodu programu.
+Výpis je seskupený podle jednání: každý blok má nadpis „Rada města / Zastupitelstvo města N/RRRR“
+(odkaz na jednání), pod ním chip textového data (`uStariChip()`: dnes, včera, předevčírem, před N dny,
+před týdnem, před 2 týdny, před měsícem…), datum v černém chipu se světlým textem a další štítky a vedle nich avatary účasti, na mobilu pod datem (přítomní, za oddělovačem
+zeslabení nepřítomní; společný kód s Jednáním `jAttendanceAvatarsHtml()` v `assets/helpers.js`, fotky
+z `lide/people.json`; na mobilu se řada zalomí); uvnitř bloku jsou karty podle čísla bodu programu s nadpisem
+„Důležitá usnesení (zobrazit vše)“, po vypnutí filtru „Všechna usnesení (jen důležitá)“ (`uPocet()`). Text
+v závorce je odkaz (netučný podtržený), který přepíná „Skrýt nedůležité a nepřijaté“ pro celý výpis a drží
+jednání na místě (`uPrepniZNadpisu()`). Nemá-li jednání nic, co filtr skrývá, zůstane jen nadpis bez závorky.
+Nadpis jednání je `h2`. Nejdůležitější témata jednání se na Usnesení nevypisují (zůstávají v detailu jednání
+v sekci Jednání).
+
+Každé jednání je v barevném boxu jako řádky v Jednání (třídy `u-group--rada` bordó, `u-group--zm` cyan).
+Barvy jsou stejné jako v Jednání (`--cyan`, `--burgundy`). Bílý text má na `--cyan` kontrast 3,23 : 1
+(na bordó 6,0 : 1); světlejší cyan je tu záměrně kvůli shodě s Jednáním.
+Nadpisy a odkazy pod kartami jsou bílé (odkazy podtržené), štítek data je bílý s barevným textem, karty zůstávají
+bílé s tmavým textem. Rámeček vybrané karty je žlutý (`--yellow`), aby byl na boxu vidět.
 
 ## Stav
 Stránka je od 8. 11. 2026 zveřejněná: v hlavním menu (za Jednáním, `assets/nav.html`), v sitemapě
@@ -36,30 +50,109 @@ je v `assets/helpers.js` a používá ji i Jednání. Odkazy „ZM 6/2026“ v t
   a kartu zvýrazní. Zmínky ZM/RM míří do Jednání, čísla parcel do KN (`jLinkParcely()`).
 
 ## Výpis
-Bez postranního stromu: výpis ukazuje všechna rozhodnutí v jednom seznamu, od nejnovějšího, seskupená podle
-jednání (sticky nadpis skupiny). Vykresluje se po dávkách 20 jednání (`U_DAVKA` v `content/usneseni.html`),
-další přidává tlačítko „Zobrazit starší“. Při hledání se vykreslují všechny shody; odkaz na konkrétní usnesení
+Bez postranního stromu: výpis je jeden vodorovně posuvný pruh přes celou šířku okna, od nejnovějšího (vlevo); první blok
+je zarovnaný s textem stránky (`uBleed()`). Bloky jednání stojí vedle sebe,
+oddělené svislou linkou, a v bloku jsou vedle sebe karty široké 256 px (`--u-card-w`). Nadpis bloku při posouvání
+drží u levého okraje, dokud blok nezmizí. Karty mají stejnou výšku (název nejvýš na 5 řádků).
+Výjimka: při hledání se nalezené karty vykreslí rozbalené všechny (dvojnásobná šířka, na mobilu nejvýš šířka
+okna), aby byly vidět zvýrazněné shody; i u nich klik na nadpis otevře okno.
+
+### Vybraná karta, šipky a klávesy
+Právě jedna karta ve výpisu je vybraná a má žlutý rámeček 3 px (`u-card--vybrana`, `uVyber()`); ve výchozím
+stavu, po novém hledání a po změně zaškrtávátka je to první karta. V pravém horním rohu každého bloku jednání
+jsou kulatá tlačítka ‹ › (`.u-sipky`; u širokého bloku drží na pravém okraji obsahu). Posouvají výběr o jednu
+kartu zpět nebo vpřed, i přes hranici jednání, a pruh k vybrané kartě tak, že její levý okraj je pod nadpisem
+stránky (`uZarovnej()`; plynule, při omezení pohybu hned). Za poslední vykreslenou kartou se načtou starší
+jednání. Totéž dělají klávesy ← a → (`uSipka()`); Enter otevře okno vybrané karty. V textovém poli, se
+Shift, Ctrl, Alt nebo Cmd fungují klávesy jako obvykle, stejně jako Enter na odkazu nebo tlačítku. Kliknutí
+na šipku myší jí nepředá fokus. Klik na kartu ji vybere. Zmizí-li vybraná karta po ručním posunu celá ze
+záběru, vybere se první karta od levého okraje. Odkaz na jednání vybere jeho první kartu.
+
+### Okno s detailem usnesení
+Klik na kartu otevře okno přes celou obrazovku (`<dialog id="u-popup">`, `uOtevri()` / `uZavri()`); karta se
+nerozbaluje, jen zůstane vybraná. Vpravo nahoře je velké červené tlačítko „Zavřít“, které při posunu
+obsahu zůstává na místě. Na šířce od 900 px jsou dva sloupce: vlevo
+nadpis okna (jednání s odkazem do Jednání a datem, pod ním název bodu) a pod ním text bodu (`.u-bod`, vidět rovnou,
+bez přepínače a bez vlastního nadpisu), vpravo text usnesení ve vzhledu `.info-toggle-text` (`uDetail()`).
+Na užším okně je jeden sloupec v pořadí nadpis, text bodu, usnesení.
+Bez textu bodu je jen nadpis a pod ním usnesení. Obsah okna má stejnou šířku
+a boční okraje jako obsah stránky (`main`: 1040 px včetně okrajů); při změně `main` v `assets/styles.css` upravit
+i `.u-popup-mrizka`. Blok usnesení v okně vypadá jako karta na
+`/usneseni/insta.html`: rada na bordó a zastupitelstvo na cyan přechodu, zaoblené rohy 16 px, bílý text a odkazy,
+nadpis patkovým písmem, částky žlutě, štítky bílé (styly `#u-popup .info-toggle-text` v `content/usneseni.html`;
+při změně vzhledu karty na insta stránce upravit i je). Okno zavírá i Escape a krok Zpět v prohlížeči (i gesto na telefonu): otevření kliknutím
+přidá krok do historie. Po zavření zůstane karta vybraná; je-li mimo záběr, pruh se k ní posune.
+Šipky ← a → na klávesnici otevřou v okně sousední usnesení a posunou i výběr ve výpisu. Odkaz na jiné usnesení v textu ho otevře ve stejném okně, výpis se nemění.
+
+Vykresluje se po dávkách 20 jednání (`U_DAVKA` v `content/usneseni.html`),
+další přidává tlačítko „Zobrazit starší“ na konci pruhu (posun pruhu zůstane). Při hledání se vykreslují všechny shody; odkaz na konkrétní usnesení
 (`#UR-…`, `uGoto()`) vykreslí všechna jednání, pokud cíl není ve výpisu; změna filtrů nebo hledání vrátí první dávku.
 
-## Filtr a hash
-Filtr orgánu (Vše / Rada / Zastupitelstvo) není. Dvě zaškrtávátka, obě ve výchozím stavu zapnutá:
-- „Skrýt nedůležité“ — jen body „Schválení programu jednání“ a „Schválení ověřovatelů zápisu“
-  a „Volba volební komise, způsob volby…“
-  (seznam je i v tooltipu), regex `U_NEDULEZITA_RE` v `content/usneseni.html`. Když jsou zobrazené, mají v řádku netučný nadpis (třída `u-card--nedul`).
-- „Skrýt nepřijaté“ — návrhy, které při hlasování neprošly (viz „Nepřijaté návrhy“).
+Pod kartami je v každém bloku jednání na jednom řádku (šířka karty, při posunu pruhu zůstává vidět) vlevo odkaz „Všechny body jednání“ (`/jednani/#<typ>-<datum>`) a vpravo ikona sdílení, která otevírá obrázek jednání `/jednani/insta.html#<typ>-<datum>`
+(i při hledání). Před odchodem odkazem z pruhu se do historie prohlížeče uloží jeho poloha
+a po návratu zpět se obnoví (`uObnovPozici()`).
 
-Vypnutá volba se pamatuje v hashi: `#nedulezite` (nedůležité zobrazeny), `#neprijata` (nepřijaté
-zobrazeny); lze spojit (`#nedulezite,neprijata`); bez hashe jsou obojí skrytá. Starý tvar `#RRRR-MM` se ignoruje. Hash `#UR-…` / `#UZ-…`
-je odkaz na konkrétní usnesení a filtry podle potřeby zruší.
-Rozbalená karta má stejný vzhled jako text usnesení v Jednání (`.agenda-res > .info-toggle-text`,
-`.res-block-head`, tučné rozhodnutí a částky přes `jResTextHtml()` z `assets/helpers.js`).
+## Oddělovač voleb a ustavující zasedání
+Před ustavujícím zasedáním (v časovém sledu, tedy mezi ním a posledním starším jednáním; v pruhu vpravo od něj)
+je svislá linka s vodorovně psaným odkazem „Nové složení rady a zastupitelstva po volbách roku RRRR“ na
+`/volby/RRRR/` (`uVolby()`). Stejně je tomu v Jednání. Řídí se datem `obdobi[].date` v `jednani/volebni-obdobi.json`
+(`jVolbyMezi()` v `assets/helpers.js`); dokud tam nové ustavující zasedání není, oddělovač se neukáže.
+
+U zasedání zastupitelstva je v záhlaví štítek „Video“ s ikonou YouTube a odkazem na záznam (`uVideoChip()`:
+`links.youtube`, jinak `links.livestream`; bez adresy se nezobrazí).
+
+První jednání zastupitelstva po volbách má v záhlaví žlutý štítek „Ustavující zasedání“ (v Jednání také) s ikonkou
+(?) a nápovědou: co ustavující zasedání je, po kterých volbách se konalo a odkaz na `/volby/RRRR/`
+(`jUstavujiciHtml()` v `assets/helpers.js`; myší po najetí, jinak kliknutím nebo klávesou Enter; klik na štítek
+v Jednání nerozbalí řádek). Určuje ho
+datum `obdobi[].date` v témže souboru (`jJeUstavujici()`).
+
+## Filtr a hash
+Za zaškrtávátkem je ikonka (?) s vysvětlením, co filtr skrývá a proč (`#usneseni-help`): na počítači po najetí
+myší nebo zaostření z klávesnice, všude i klepnutím; klik jinam a Escape ho zavřou. Při změně `U_NEDULEZITA_RE`
+upravit i tento text.
+Filtr orgánu (Vše / Rada / Zastupitelstvo) není. Jedno zaškrtávátko „Skrýt nedůležité a nepřijaté“ (za vyhledávacím polem na stejném řádku, na telefonu pod ním), ve výchozím
+stavu zapnuté. Skrývá:
+- body „Schválení programu jednání“, „Schválení ověřovatelů zápisu“ a „Volba volební komise, způsob volby…“
+  (seznam je i ve vysvětlení u ikonky (?)), regex `U_NEDULEZITA_RE` v `content/usneseni.html`; když jsou zobrazené, mají netučný
+  nadpis (třída `u-card--nedul`);
+- návrhy, které při hlasování neprošly (viz „Nepřijaté návrhy“).
+
+Hash v URL drží stav výpisu, takže jde poslat odkazem (`uWriteHash()` / `uParseHash()`):
+- `#dotace` — hledaný text, (mezery jako `+`, ostatní zakódované);
+- `#vse` — vypnuté skrývání (starší `#nedulezite` a `#neprijata` znamenají totéž), s hledáním `#dotace&vse`;
+- `#UR-…` / `#UZ-…` / `#NP-…` — usnesení otevřené v okně; zavřením okna se z hashe odstraní. S hledáním nebo
+  `vse` jsou části spojené `&` (`#dotace&vse&UR-353-41/26`) a odkaz obnoví vše. Samotné číslo filtry podle
+  potřeby zruší, posune výpis na kartu a otevře ji (`uGoto()`). Číslo zapsané do hledání má v hashi lomítko jako `%2F`, čímž se od karty liší.
+
+Odkaz na jedno jednání `#rada-RRRR-MM-DD` / `#zastupitelstvo-RRRR-MM-DD` (používají ho karty na Domů)
+posune pruh na blok toho jednání (`uUkazJednani()`); je-li celý skrytý filtrem, skrývání se vypne.
+
+Hash se přepisuje bez nového záznamu v historii prohlížeče (výjimkou je otevření okna kliknutím); prázdné pole a zapnuté skrývání hash odstraní.
+Starší parametr `?q=` se dál načte a při první změně ho nahradí hash. Starý tvar `#RRRR-MM` se ignoruje.
+
+Čipy pro rychlé hledání nejsou. Pole má stálý popisek s příklady `např. "odměny", "obchvat", "tělocvična",
+"dotace"`. Hledají se všechna slova bez ohledu na diakritiku, i ve skloňovaných tvarech; shody se zvýrazní, karty
+se rozbalí a vykreslí se všechny.
+
+**Skloňované tvary** (sdílené všemi vyhledávacími poli webu, `assets/hledani.js`): z hledaného slova se odtrhne jedna běžná koncovka, zbýt musí
+aspoň 4 znaky („dotace“ → „dotac“ najde „dotaci“, „dotacím“), řeší se pohyblivé e („pozemek“ / „pozemku“)
+a „smlouva“ / „smluv“. Slova s číslicemi a kratší slova se hledají jako přesná část textu. Nejde o plnou českou
+gramatiku: kratší kmen může najít i příbuzná slova („město“ → „městský“) a některé tvary chybí („dům“ / „domu“).
+Zvýrazní se celé nalezené slovo.
+Detail usnesení (v okně i u karet rozbalených hledáním) má stejný vzhled jako text usnesení v Jednání (`.agenda-res > .info-toggle-text`,
+`.res-block-head`, tučné rozhodnutí a částky přes `jResTextHtml()` z `assets/helpers.js`). Šedý blok nemá kolem
+sebe okraje: u karty doléhá na její boky a spodek. Blok „Zdroje dat“ pod výpisem je vždy rozbalený a má nadpis uvnitř.
 
 ## Jmenovité hlasování (zastupitelstvo)
-Rozbalená karta začíná nadpisem = úvodem věty usnesení („Rada města schvaluje“, `jResSplit()` v
+Detail začíná nadpisem = úvodem věty usnesení („Rada města schvaluje“, `jResSplit()` v
 `assets/helpers.js`), pod ním je zbytek textu. Končí blokem hlasování (`jVotesBlockHtml()` v `assets/helpers.js`,
 stejný jako v Jednání): plnobarevný štítek výsledku, pod ním Pro / Proti / Zdrželi se (případně
 Nehlasovali) a na konci řádek „Zdroj: Usnesení 48-7/26“ (odkaz na detail na usneseni.cz s ikonou odkazu ven)
 s ikonou sdílení vpravo, která otevírá `/usneseni/insta.html#<číslo usnesení>`.
+Řádek „Zdroj“ na této stránce: nejdřív zápis celého jednání na usneseni.cz („Rada 42/2026“, `links.minutes`,
+`uJednaniSrc()`), pak detail usnesení. Nepřijaté návrhy mají jen odkaz na zápis. Když jednání zápis nemá,
+odkaz na něj chybí.
 
 ## Obrázek pro sociální sítě (`/usneseni/insta.html`)
 Nástrojová stránka jako ostatní „insta“ (`content/usneseni-insta.html`, v `EXTRA_PAGES` jako `usneseni-insta`;
@@ -77,7 +170,7 @@ archivu, do té doby u něj karty ukazují větu „Jména hlasujících zatím 
 (nebo jména doplnit do `hlasovani-rucne.json`).
 
 ## Zodpovídá, termín, ukončeno
-Rozbalená karta přijatého usnesení (rada i zastupitelstvo) má před blokem hlasování řádek „Zodpovídá · Termín · Ukončeno“
+Detail přijatého usnesení (rada i zastupitelstvo) má před blokem hlasování řádek „Zodpovídá · Termín · Ukončeno“
 z detailu usnesení na usneseni.cz; stejný řádek (bez „Ukončeno“) je i na kartě v `/usneseni/insta.html`.
 Data jsou v `usneseni/terminy.json` (klíč = číslo usnesení; `z` zodpovídá, `t` termín ISO, `i` = 1 u termínu „IHNED“ —
 zobrazí se „ihned“, `u` datum ukončení). Generuje je `usneseni/update-hlasovani.py` ze dvou zdrojů; přednost mají
@@ -101,13 +194,19 @@ ukončení neuvádí), jinak **Otevřeno**; u budoucího termínu chip s relativ
 pak otevřené podle termínu, nakonec ukončené od nejnovějšího. Filtr: hledání a „Skrýt ukončené“ (ve výchozím stavu zapnuté). Číslo usnesení pod textem vede na detail na usneseni.cz (nová karta). Stav se mění s obnovou
 termínů (krok 5c v `jednani/automation-kontrola-usneseni-cz.md`), build není potřeba.
 
-## Projednávání bodu u rozpočtových opatření
-U usnesení k bodu „Rozpočtové/á opatření“ je sbalovací blok s předkladatelem a důvodovou zprávou
-z programu jednání (`agenda[].duvodova_zprava` v `jednani/pecky-jednani.json`, párování podle názvu bodu).
-Titulek bloku je shrnutí změny rozpočtu z `usneseni/rozpocet-shrnuti.json` (klíč = číslo usnesení,
-„Celkem: zvýšení výdajů o 380 000 Kč“…). Shrnutí je sestavené ručně z důvodové zprávy a jen tam,
-kde text uvádí úplné částky (součty položek se počítají; přesuny mezi výdaji se uvádějí jako přesun).
-U ostatních usnesení (jen dotace bez částek, neúplné položky) je titulek „Projednávání bodu“.
+## Celý text bodu jednání a délka projednávání
+Spodní řádek karty (s „+“, `uKartaPata()`): vlevo u karty rozbalené hledáním přepínač „Celý text“ (v okně je text bodu vidět rovnou, v levém sloupci pod nadpisem),
+vpravo před „+“ délka projednávání bodu („4min“, u nejdéle projednávaného bodu jednání „🔥 34min“ jako v
+Jednání, `jJeNejdelsiBod()`; počítá se ze všech bodů programu, i těch bez karty) (`agenda[].duration_seconds`, i u sbalené
+karty; formát `jFormatItemTime()` jako v Jednání; víc usnesení k jednomu bodu má stejnou délku bodu).
+U karet přepínač ukáže nad rámečkem usnesení (`.u-bod` je mimo `.info-toggle-text`) předkladatele a důvodovou zprávu k bodu (`agenda[].duvodova_zprava` v
+`jednani/pecky-jednani.json`). Je jen u karet, kde zpráva je a bod jde určit (u rozpočtových opatření podle
+přesného názvu, jinak podle čísla bodu z `uOdkazBod()`: spárování podle názvu, při více stejně dobrých bodech
+se neurčí). Text se vykreslí až při otevření okna nebo přepínače a hledání ho neprohledává.
+
+U rozpočtových opatření je pod textem usnesení řádek „Celkem: zvýšení výdajů o 380 000 Kč…“ ze souboru
+`usneseni/rozpocet-shrnuti.json` (klíč = číslo usnesení). Shrnutí je sestavené ručně z důvodové zprávy a jen
+tam, kde text uvádí úplné částky (součty položek se počítají; přesuny mezi výdaji se uvádějí jako přesun).
 Při přidání nového rozpočtového opatření doplnit shrnutí do JSON, pokud zpráva částky uvádí.
 
 ## Nepřijaté návrhy
@@ -118,5 +217,5 @@ Vedle přijatých usnesení výpis ukazuje i návrhy, které při hlasování ne
   Hlasování z jednání novějších než archiv načítá stránka z pole `rejected_vote` u bodu v `jednani/pecky-jednani.json`.
 - Zdroj neuvádí znění návrhu: karta ukazuje název bodu programu, předkladatele a hlasování
   (u dvou návrhů z `rejected_vote` i text). Návrhy stažené před hlasováním v datech nejsou.
-- Ve výchozím stavu jsou skryté (zaškrtávátko „Skrýt nepřijaté“); skupiny mluví o „rozhodnutích“.
+- Ve výchozím stavu jsou skryté (zaškrtávátko „Skrýt nedůležité a nepřijaté“); skupiny mluví o „rozhodnutích“.
 - Číslo karty je `NP-<datum>-<RM|ZM>-<bod>-<pořadí hlasování>`; karty jsou ve výchozím stavu sbalené (datum | nadpis, „+“); chip „Nepřijato“ je vidět už v řádku sbalené karty.

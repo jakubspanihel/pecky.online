@@ -197,7 +197,7 @@ letech (nejnovější rok nahoře, v roce nejnovější měsíc jako první), ka
 karta = obálka + odkaz na PDF (`target="_blank"`). Nad gridem je fulltextové
 vyhledávací pole (`#noviny-search`), které při vstupu do panelu asynchronně
 načte `noviny/pecky-noviny.json` (`loadNoviny()` v `content/zpravodaj.html`)
-a hledá bez ohledu na diakritiku/velikost písmen napříč stránkami všech vydání.
+a hledá bez ohledu na diakritiku/velikost písmen, i skloňované tvary (`assets/hledani.js`), napříč stránkami všech vydání.
 
 **Nejnovější vydání je vyčleněné z gridu roku** do bloku `.noviny-top`: vlevo
 `.noviny-latest` s nadpisem „Poslední číslo“ a velkou kartou (dvojnásobná

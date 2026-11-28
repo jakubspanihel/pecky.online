@@ -45,11 +45,17 @@ o jiný odkaz. Když záznam existuje jen s pozvánkou (bez zápisu,
 `resolutions` prázdné), shrnout jen program a výslovně uvést, že zápis
 ještě není zveřejněn.
 
-Bannery „Z rady města“ a „Ze zastupitelstva“ na Domů zobrazí i jednání, které má jen Pozvánku: u ní
-je nad tlačítkem poznámka „Vybrané body z pozvánky. Zápis zatím není
-k dispozici.“ (generuje build podle chybějícího `links.minutes`). Po
-doplnění zápisu se shrnutí **celé přepíše** podle zápisu (stejný soubor,
-bez ponechání bodů z pozvánky) a poznámka zmizí sama při dalším buildu.
+Karty jednání rady a zastupitelstva v pásu na Domů zobrazí i jednání, které má jen Pozvánku
+(budoucí jednání v pásu nejsou): rada má v den konání nad body nadpis „Bude se jednat o:“, po něm nad avatary
+„Zápis zatím není k dispozici“ (generuje build podle chybějícího
+`links.minutes`). Po doplnění zápisu se shrnutí **celé přepíše** podle zápisu
+(stejný soubor, bez ponechání bodů z pozvánky) a karta se při dalším buildu
+změní na běžnou.
+
+**Celý blok „Shrnutí“ je veřejný**, i když se na stránkách webu nezobrazuje
+(karty na Domů ukazují jen body z „Nejdůležitějších témat“): build ho předá
+PečkyBotovi, který z něj odpovídá. Pravidla textu z §6 (hlavně soukromí) proto
+platí bez výjimky.
 
 ## 1b. Kam se výstup ukládá
 
@@ -316,22 +322,37 @@ Rada města 36/2026 (12. 10. 2026) — viz záznam
 
 ## 9. Zobrazení na webu: banner „Z poslední Rady města“
 
-Shrnutí se **nezobrazuje** v detailu jednání v sekci Jednání (tam je
-program, usnesení a zápis). Využívá se jen takto:
+Shrnutí se využívá takto.
 
+**Kde se ukazují body z „Nejdůležitějších témat“.** Všechna místa čtou
+stejný blok, zvlášť se pro ně nic nepíše. Rozdíly dělá `scripts/build.py`:
+
+| Místo | Co se z bodů ukáže | Bez souboru shrnutí |
+|---|---|---|
+| Karty jednání na Domů (`_dash_shrnuti()`, `_zaznam_bod()`) | název a za ním na stejném řádku popis, oddělený dvojtečkou, bez čísel usnesení | bez zápisu první 3 věcné body z pozvánky; se zápisem karta nevznikne |
+| Obrázek jednání pro sociální sítě (`_jednani_insta_json()`) | název i popis, bez čísel usnesení | bez zápisu 5 bodů z pozvánky; se zápisem jednání chybí |
+| Pozvánka na budoucí zastupitelstvo, tentýž obrázek (`_zm_temata_li()`) | jen názvy a „a další...“ | 5 bodů z pozvánky, pokud není zápis |
+| Banner příštího zastupitelstva na Domů (`_zm_temata()`) | jen názvy, bez čísel usnesení | 5 bodů z pozvánky, pokud není zápis |
+
+Zkrácení bodu v souboru se proto projeví na všech místech najednou.
+Body z pozvánky jsou názvy bodů programu (v kartách a na obrázku
+i s předkladatelem); limity délky z §4 se na ně nevztahují. Když jsou
+dlouhé, napsat soubor shrnutí. Na obrázku se při nedostatku místa
+zmenšuje písmo a ve formátu 1:1 se mohou vynechat avatary.
+
+- **Sekce Jednání** témata ani shrnutí nezobrazuje.
 - **Rada města a zastupitelstvo:** soubory `{datum}-rada.md` a
-  `{datum}-zastupitelstvo.md` se zobrazí v bannerech **„Z rady města“**
-  (bordó) a **„Ze zastupitelstva“** (modrý) na Domů (blok *Nejdůležitější témata*,
-  tlačítko s číslem jednání → `/jednani/#rada-RRRR-MM-DD` resp.
-  `#zastupitelstvo-RRRR-MM-DD`, odkaz „Všechna jednání“). Oba bannery jsou v levém
-  sloupci mřížky Domů pod sebou, **nahoře je ten s novějším jednáním** (podle
-  data konání). Generuje je `_dash_shrnuti()` v `scripts/build.py`; šipky v záhlaví
-  listují ke starším jednáním. V HTML Domů je 5 nejnovějších, ostatní se při
-  listování načtou z `jednani/rada-shrnuti.json` / `zm-shrnuti.json` (generuje
-  build, needitovat). Po vytvoření souboru stačí `python3 scripts/build.py`.
+  `{datum}-zastupitelstvo.md` se zobrazí v kartách **„Rada města N/RRRR“**
+  (bordó) a **„Zastupitelstvo města N/RRRR“** (modrá) na Domů (z bloku *Nejdůležitější témata*: tučné názvy a pod nimi popisy,
+  tlačítko „Přijatá usnesení“ → `/usneseni/#rada-RRRR-MM-DD` resp.
+  `#zastupitelstvo-RRRR-MM-DD`). Karty stojí ve vodorovně
+  posuvném pásu „Poslední jednání“ nad kartami témat: 10 nejnovějších
+  dohromady, seřazených podle data konání, nejnovější vlevo. Generují je
+  `_dash_shrnuti()` a `_dash_zaznamy()` v `scripts/build.py`. Po vytvoření souboru
+  stačí `python3 scripts/build.py`.
   - **Budoucí jednání a jednání jen s pozvánkou:** nemá-li jednání zápis
     (`links.minutes`) ani soubor shrnutí, build samo vezme první věcné body programu
-    z pozvánky (`agenda[]`, bez rutinních bodů) a slide označí chipem „za N dní“
+    z pozvánky (`agenda[]`, bez rutinních bodů) a kartu označí chipem „za N dní“
     a poznámkou „Vybrané body z pozvánky“. Soubor shrnutí z pozvánky psát jen
     tehdy, když má být výběr témat kurátorský; po doplnění zápisu se shrnutí
     napíše (nebo přepíše) podle zápisu.
@@ -346,8 +367,8 @@ program, usnesení a zápis). Využívá se jen takto:
   `scripts/build_peckybot_tools.py`). Nic se nedělá ručně; stačí soubor
   uložit se správným názvem (§1b) a pustit build. Závěrečná kurzívní
   poznámka o zdroji se do PečkyBota nepřenáší.
-- **Ostatní jednání** (výbory, komise, ŠR): na webu se
-  shrnutí zatím nezobrazuje, jen se předá PečkyBotovi (viz výše).
+- **Ostatní jednání** (výbory, komise, ŠR): témata se zobrazí v detailu
+  jednání, celé shrnutí se předá PečkyBotovi; bannery na Domů pro ně nejsou.
 
 Vizuálně je to sdílený `.banner` (výchozí bordó, v levém sloupci mřížky Domů nad Pečeckými novinami, seznam
 `.banner-topics` v `assets/styles.css`). Hotové 15. 10. 2026 (první soubor

@@ -38,6 +38,7 @@
     document.head.appendChild(ga);
   }
 </script>
+<script src="/assets/hledani.js"></script>
 
 </head>
 <body>
@@ -4381,12 +4382,12 @@
     }
     function udFilter() {
       var g = udTheme.value, per = {}, perY = {}, shown = 0;
-      var words = udNorm(udSearch.value).split(/\s+/).filter(Boolean);
+      var hledac = hHledac(udSearch.value), words = hledac.slova;
       document.querySelectorAll('#panel-udmonitoring .ud-card').forEach(function (c) {
         var show = g === '' || c.getAttribute('data-g') === g;
         if (show && words.length) {
           var t = udText(c);
-          show = words.every(function (w) { return t.indexOf(w) !== -1; });
+          show = hledac.test(t);
         }
         c.hidden = !show;
         if (show) {
@@ -4422,8 +4423,18 @@
       }
     }
     udTheme.addEventListener('change', udFilter);
-    udSearch.addEventListener('input', udFilter);
-    udThemeClear.addEventListener('click', function () { udTheme.value = ''; udSearch.value = ''; udFilter(); });
+    var udTimer = null;
+    udSearch.addEventListener('input', function () {
+      udFilter();
+      clearTimeout(udTimer); udTimer = setTimeout(function () { hHashZapis('', udSearch.value); }, 150);
+    });
+    udThemeClear.addEventListener('click', function () { udTheme.value = ''; udSearch.value = ''; udFilter(); hHashZapis('', ''); });
+    // hledaný text v URL (#hledat=…); false = hash patří něčemu jinému (měsíc, dokument)
+    function udZHashe() {
+      var q = hHashCti().hledat;
+      if (q === null && (location.hash || !udSearch.value)) return false;
+      udSearch.value = q || ''; udFilter(); return true;
+    }
     document.querySelectorAll('#ud-tree .ud-tm').forEach(function (b) {
       b.addEventListener('click', function () { udSelect(b, true); });
     });
@@ -4449,9 +4460,9 @@
         if (udGo(id)) { e.preventDefault(); history.replaceState(null, '', location.pathname + location.search + '#' + id); }
       });
     });
-    window.addEventListener('hashchange', function () { udGo(location.hash.slice(1)); });
+    window.addEventListener('hashchange', function () { if (!udZHashe()) udGo(location.hash.slice(1)); });
     udSplit();
-    if (location.hash) setTimeout(function () { udGo(location.hash.slice(1)); }, 50);
+    if (location.hash && !udZHashe()) setTimeout(function () { udGo(location.hash.slice(1)); }, 50);
     </script>
   </section>
 

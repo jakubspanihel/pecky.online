@@ -1,11 +1,12 @@
 {
   "meta": {
-    "popis": "Hranice volebních období — data ustavujících zasedání zastupitelstva, kdy se najednou mění složení zastupitelstva i rady (rada se volí na stejném jednání, viz bod programu „Volba členů Rady města“). Po každých komunálních volbách a jejich ustavujícím zasedání se přidá další záznam.",
+    "popis": "Hranice volebních období — data ustavujících zasedání zastupitelstva, kdy se najednou mění složení zastupitelstva i rady (rada se volí na stejném jednání, viz bod programu „Volba členů Rady města“). Po každých komunálních volbách a jejich ustavujícím zasedání se přidá další záznam. Oddělovač „Nové složení rady a zastupitelstva po volbách roku RRRR“ ve výpisech Jednání a Usnesení se řídí datem ustavujícího zasedání (date); pole volby (rok, termín) dává rok do popisku, adresu /volby/RRRR/ a termín do nápovědy odkazu.",
     "verified": "2026-10-06"
   },
   "obdobi": [
     {
       "date": "2026-11-04",
+      "volby": {"rok": "2026", "termin": "9.–10. 10. 2026"},
       "label": "Ustavující zasedání 2026 — nové složení zastupitelstva i rady",
       "sources": [
         {
@@ -16,6 +17,7 @@
     },
     {
       "date": "2022-10-20",
+      "volby": {"rok": "2022", "termin": "23.–24. 9. 2022"},
       "label": "Ustavující zasedání 2022 — nové složení zastupitelstva i rady",
       "sources": [
         {
@@ -26,6 +28,7 @@
     },
     {
       "date": "2018-11-14",
+      "volby": {"rok": "2018", "termin": "5.–6. 10. 2018"},
       "label": "Ustavující zasedání 2018 — nové složení zastupitelstva i rady",
       "sources": [
         {
@@ -40,6 +43,7 @@
     },
     {
       "date": "2014-11-05",
+      "volby": {"rok": "2014", "termin": "10.–11. 10. 2014"},
       "label": "Ustavující zasedání 2014 — nové složení zastupitelstva i rady",
       "sources": [
         {

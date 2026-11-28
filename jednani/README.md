@@ -604,6 +604,9 @@ rozbalením nového řádku sbalí všechny ostatní (`jCollapseRow()`). Netýk�
 (`jRunSearch()` znovu sestaví celé HTML), kde je jinak rozbalených řádků
 vždy nula.
 
+Doskok na jednání (odkaz i kliknutí na řádek) počítá s přilepeným menu, vyhledáváním a nadpisem roku, aby byl
+vidět celý název jednání (`scroll-margin-top` u `.meeting-row` v `content/jednani.html`, na počítači i mobilu).
+
 ## Fotky u avatarů účastníků (od 31. 8. 2026)
 
 Řádek s avatary účastníků (viz „Jmenovité obsazení" výše) teď u lidí, kde
@@ -650,16 +653,13 @@ bordó (přechod `--burgundy` → `--burgundy-deep`, třída `meeting-row--rada`
 včetně starších jednání z úřední desky, novin a archivu města. Výbory, komise a školská rada
 (`meeting-row--other`) mají hlavičku v šedé rámečku (`--line`) s tmavým textem. Rozbalené jednání má kolem
 celého bloku 3px rámeček v barvě hlavičky (bordó, modrá, šedá).
-V rozbaleném jednání je hlavička na třech řádcích: název (`.meeting-name`, písmo h3 `--fs-h3`), pod ním datum
-(`.meeting-date`) a na vlastním řádku „schůze trvala: …“ (`.meeting-duration--own`, ve sbaleném řádku skrytá — délka
-schůze se zobrazuje jen v rozbaleném stavu). Sbalený řádek zůstává „datum | název“. Avatary účastníků v hlavičce (`.meeting-row-avatars`) mají ve sbaleném řádku 24 px, v rozbaleném 40 px. Detail rozbaleného jednání (`.meeting-row-detail`) má padding 14 px ze všech stran.
-Avatary účastníků jsou v hlavičce u všech typů jednání stejně (přítomní, svislá linka, omluvení/nepřítomní
-zeslabení) — dřív je Zastupitelstvo mělo jen v rozbaleném detailu a v hlavičce text „sešlo se N z M“. Text se
-zobrazí jen u jednání bez jmenné prezence. Od 768 px má hlavička název vlevo (max 45 % šířky) a avatary
-vpravo zalomené v zbylém místě, takže 21 zastupitelů se vejde do několika řad a +/− zůstává vpravo.
-Hlavička rozbaleného jednání se při scrollu nelepí. Velké avatary (40 px) v rozbaleném stavu jsou jen od 768 px,
-na mobilu zůstávají 24 px. Avatary se v hlavičce překrývají (záporný levý margin −6 px, v rozbaleném stavu −10 px) a odděluje je bílý proužek; svislá linka mezi přítomnými a nepřítomnými má vlastní odstup. Styl je v `assets/styles.css` (`--mr-from/-to/-accent`); štítky v hlavičce („plánováno“) jsou
-bílé s barvou jednání. Rozbalený detail zůstává na bílém pozadí.
+Záhlaví je stejné ve sbaleném i rozbaleném stavu (viz „Shrnutí jednání“ níže); rozbalené navíc ukazuje
+„schůze trvala: …“ (`.meeting-duration--own`). Detail rozbaleného jednání (`.meeting-row-detail`) má padding 14 px ze všech stran.
+Avatary účastníků v záhlaví (`.meeting-row-avatars`) mají 32 px a jsou u všech typů jednání stejně (přítomní, svislá
+linka, omluvení/nepřítomní zeslabení); text „sešlo se N z M“ se zobrazí jen u jednání bez jmenné prezence. Od 768 px
+jsou vpravo na řádku s názvem a datem (u zastupitelstva se víc překrývají), na mobilu pod textem. +/− je v pravém
+horním rohu. Hlavička rozbaleného jednání se při scrollu nelepí. Styl je v `assets/styles.css`
+(`--mr-from/-to/-accent`); štítky v hlavičce jsou bílé s barvou jednání. Rozbalený detail zůstává na bílém pozadí.
 
 ## Zamítnuté návrhy usnesení (`agenda[].rejected_vote`, od 25. 9. 2026)
 
@@ -783,13 +783,19 @@ datem (např. `2026-10-12-rada.md`, `2026-08-28-kontrolni-vybor.md`), bloky
 Vzniká při přidání každého nového jednání podle
 [`INSTRUKCE-shrnuti-schuzky.md`](INSTRUKCE-shrnuti-schuzky.md) (Rada/ZM: krok
 8f v `automation-kontrola-usneseni-cz.md`; komise a výbory: postupy níže).
-V sekci Jednání se **nezobrazuje**; z nejnovějšího `*-rada.md` build
-(`_dash_rada_shrnuti()`) sestaví banner „Z poslední Rady města“ na Domů
-(nejdůležitější témata + tlačítko na detail jednání) a všechna shrnutí se při buildu předají PečkyBotovi
+Z nejnovějšího `*-rada.md` build
+(`_dash_shrnuti()`) sestaví kartu rady v pásu jednání na Domů
+(nejdůležitější témata a tlačítko „Detail jednání“; blok Shrnutí se v kartě neukazuje) a všechna shrnutí se při buildu předají PečkyBotovi
 (`chunks_shrnuti()` v `scripts/peckybot_sources.py`, pole `shrnuti_jednani` v `peckybot/data/jednani/<id>.json`).
 Existuje od
-15. 10. 2026 (první: `2026-10-12-rada.md`), starší jednání zpětně doplněna
-nejsou.
+15. 10. 2026 (první: `2026-10-12-rada.md`).
+
+Sekce Jednání témata ani blok „Shrnutí“ nezobrazuje. Záhlaví sbalené karty jednání
+odpovídá kartám posledních jednání na Domů (`jKartaNazev()`, `jKartaChipy()`
+v `content/jednani.html`): název s číslem, stáří · datum, upozornění na chybějící
+zápis a video; avatary jsou od tabletu vpravo na stejném řádku (na mobilu pod
+textem). Místo konání se v záhlaví neuvádí. U rady a zastupitelstva bez zápisu jsou avatary podle
+funkcí platných k datu jednání (`jRoleAvatarsHtml()`), nejde o docházku.
 
 ## Lokální PDF archiv (`Data/`)
 
@@ -1322,9 +1328,21 @@ Zápisy Rady a usnesení Zastupitelstva, která vyšla v Pečeckých novinách *
   3/2011. Text je strojový přepis; u skenů mohou být vsuvky z okolních článků a chyby OCR, u několika jednání je přepis zkrácený
   (`text_note`). Ustavující zasedání 2010, 2006 a 2002 se ve `volebni-obdobi.json` nehledala (výpis nemá dělicí čáru).
 
-**Hranice volebních období (`volebni-obdobi.json`, doplněno 6. 10. 2026):** kromě ustavujících zasedání 4. 11. 2026 a 20. 10. 2022
+**Oddělovač volebního období:** před ustavujícím zasedáním (v časovém sledu: mezi ním a posledním starším
+jednáním, ve výpisu od nejnovějšího tedy pod ním) je čára s odkazem „Nové složení rady a zastupitelstva po volbách
+roku RRRR“ na `/volby/RRRR/`. Řídí se datem ustavujícího zasedání (`date`) ve `volebni-obdobi.json`; pole `volby`
+(`rok`, `termin`) dává popisek, adresu a nápovědu odkazu. Stejně je tomu na Usnesení (`jVolbyMezi()`
+v `assets/helpers.js`). Termíny voleb: 10.–11. 10. 2014, 5.–6. 10. 2018, 23.–24. 9. 2022, 9.–10. 10. 2026.
+
+**Hranice volebních období (`volebni-obdobi.json`):** kromě ustavujících zasedání 4. 11. 2026 a 20. 10. 2022
 (obě se zlatě vyznačují i v grafu `jednani/update-youtube.py`, konstanta `USTAVUJICI`)
 jsou zapsaná i **14. 11. 2018** (PN 11/2018 a 12/2018, s. 3; zasedání se posunulo kvůli návrhu na neplatnost
 voleb) a **5. 11. 2014** (PN 12/2014, s. 2–3, usnesení ustavujícího zasedání). Zdroje jsou odkazy na PDF novin
-s `#page=N`. Díky tomu se i mezi staršími jednáními z úřední desky zobrazí dělicí čára „Ustavující zasedání 2018“
-a „… 2014“. Ustavující zasedání 2010 a starší se nehledala (výpis nesahá před červen 2015).
+s `#page=N`. Ustavující zasedání 2010 a starší se nehledala (výpis nesahá před červen 2015).
+
+## „Zavřít“ na stránkách pro sociální sítě (`*/insta.html`)
+Platí pro všechny čtyři: Jednání, Kalendář (Dnes v Pečkách), Pečecké noviny a Usnesení. Tlačítko „Zavřít“ je
+krok zpět v historii prohlížeče, když se na stránku přišlo z některé stránky webu. Po otevření z odkazu odjinud,
+v nové kartě nebo přímo z adresy vede na odkaz v `href` (nadřazená sekce, např. `/jednani/`). Přepínání jednání
+nebo dne na stránce historii neprodlužuje. Logika je jen v `assets/common.js` (platí pro `a.overlay-close`),
+do jednotlivých stránek se nekopíruje.

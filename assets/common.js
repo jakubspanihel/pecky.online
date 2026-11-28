@@ -5,6 +5,20 @@
 // volebních programů, rozbalovací bloky. Logika specifická pro jednu sekci
 // (Jednání, Pečecké noviny, Lidé) žije přímo v příslušném content/<sekce>.html.
 
+// ===== „Zavřít“ na stránkách pro sociální sítě (*/insta.html) =====
+// Krok zpět v historii, když se sem přišlo z některé stránky webu. Po otevření z odkazu odjinud, v nové kartě
+// nebo přímo z adresy zpět není kam (nebo by vedl mimo web), proto platí odkaz v href (nadřazená sekce).
+(function () {
+  const zavrit = document.querySelector('a.overlay-close');
+  if (!zavrit) return;
+  zavrit.addEventListener('click', ev => {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    let zWebu = false;
+    try { zWebu = new URL(document.referrer).origin === location.origin; } catch (e) { /* bez předchozí stránky */ }
+    if (zWebu && history.length > 1) { ev.preventDefault(); history.back(); }
+  });
+})();
+
 // ===== Tlačítko „Více...“ (#infoFab, poslední položka lišty menu) + overlay-menu =====
 (function () {
   const fab = document.getElementById('infoFab');
@@ -113,18 +127,18 @@ document.querySelectorAll('.subtabs').forEach(nav => {
   links.forEach(link => {
     link.addEventListener('click', () => {
       activate(link.dataset.subpanel, {scroll: true});
-      // zapsat do URL, ať jde záložka nasdílet / uložit do záložek prohlížeče
-      history.replaceState(null, '', '#' + link.dataset.subpanel);
+      // zapsat do URL, ať jde záložka nasdílet / uložit do záložek prohlížeče (hledaný text zůstane)
+      hHashZapis(link.dataset.subpanel, hHashCti().hledat);
     });
   });
 
   // úvodní stav podle hashe v URL (funguje i přímý odkaz na #prodej)
-  const initialHash = window.location.hash.replace(/^#/, '');
+  const initialHash = hHashCti().zbytek;
   if (initialHash) activate(initialHash, {scroll: false});
 
   // ruční změna hashe v adresním řádku / tlačítko Zpět-Vpřed
   window.addEventListener('hashchange', () => {
-    const h = window.location.hash.replace(/^#/, '');
+    const h = hHashCti().zbytek;
     if (h) activate(h, {scroll: false});
   });
 });

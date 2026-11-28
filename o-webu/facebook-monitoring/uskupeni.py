@@ -558,13 +558,13 @@ def render_page(accs):
         if (cur && !cur.parentNode.hidden) show(fm, false); else if (first) show(first.getAttribute('data-ym'), false); else pane.textContent = '';
       }}
       function filt() {{
-        var terms = norm(inp.value.trim()).split(/\\s+/).filter(Boolean);
+        var hledac = hHledac(inp.value), terms = hledac.slova;
         var active = terms.length > 0 || fg !== '';
         panel.classList.toggle('fb-filtering', active);
         res.hidden = !active;
         if (!active) {{ list.textContent = ''; refresh(); return; }}
         hits = all.filter(function (x) {{
-          return (fg === '' || x.g === fg) && (fa === '' || x.a === fa) && terms.every(function (t) {{ return x.t.indexOf(t) !== -1; }});
+          return (fg === '' || x.g === fg) && (fa === '' || x.a === fa) && hledac.test(x.t);
         }});
         hits.sort(function (p, q) {{ return q.el.getAttribute('data-date') < p.el.getAttribute('data-date') ? -1 : (q.el.getAttribute('data-date') > p.el.getAttribute('data-date') ? 1 : 0); }});
         list.textContent = ''; shown = 0; more();
@@ -574,7 +574,13 @@ def render_page(accs):
         document.querySelectorAll('#fb-filter .segmented-btn').forEach(function (b) {{ b.classList.toggle('active', b.getAttribute('data-g') === ''); }});
         filt();
       }}
-      inp.addEventListener('input', function () {{ clearTimeout(timer); timer = setTimeout(filt, 150); }});
+      inp.addEventListener('input', function () {{ clearTimeout(timer); timer = setTimeout(function () {{ filt(); hHashZapis('', inp.value); }}, 150); }});
+      // hledaný text v URL (#hledat=…); false = hash patří něčemu jinému (měsíc uskupení)
+      function zHashe() {{
+        var q = hHashCti().hledat;
+        if (q === null && (location.hash || !inp.value)) return false;
+        inp.value = q || ''; filt(); return true;
+      }}
       sel.addEventListener('change', function () {{ fa = sel.value; filt(); }});
       document.querySelectorAll('#fb-filter .segmented-btn').forEach(function (b) {{
         b.addEventListener('click', function () {{
@@ -603,9 +609,9 @@ def render_page(accs):
           if (go(id)) {{ e.preventDefault(); history.replaceState(null, '', location.pathname + location.search + '#' + id); }}
         }});
       }});
-      window.addEventListener('hashchange', function () {{ go(location.hash.slice(1)); }});
+      window.addEventListener('hashchange', function () {{ if (!zHashe()) go(location.hash.slice(1)); }});
       refresh();
-      if (location.hash) setTimeout(function () {{ go(location.hash.slice(1)); }}, 50);
+      if (location.hash && !zHashe()) setTimeout(function () {{ go(location.hash.slice(1)); }}, 50);
     }})();
     </script>
   </section>

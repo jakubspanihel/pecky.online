@@ -1,63 +1,200 @@
   <section class="panel active" id="panel-usneseni">
-    <h2 class="title display">Usnesení</h2>
-    <p class="lede perex" id="usneseni-lede">Seznam usnesení rady města a zastupitelstva i návrhů, které při hlasování neprošly. U každého je výsledek hlasování a odkaz na jednání, u přijatých i číslo a text usnesení. Body programu bez hlasování tu nejsou. Zdrojem je <a href="https://mesto-pecky.usneseni.cz/verejne/" target="_blank" rel="noopener">mesto-pecky.usneseni.cz/verejne</a>.</p>
+    <h2 class="title display">Co rozhodli radní a zastupitelé</h2>
 
     <div class="list-control">
       <div class="search-bar">
-        <input type="search" id="usneseni-search" placeholder="Hledat" autocomplete="off" aria-label="Hledat v usneseních">
-        <label class="checkbox-label" id="usneseni-nedul-label" title="Skrývají se body:&#10;• Schválení programu jednání&#10;• Schválení ověřovatelů zápisu&#10;• Volba volební komise (způsob volby, volební řád, návrhová a mandátová komise)"><input type="checkbox" id="usneseni-nedul" checked autocomplete="off"> Skrýt nedůležité</label>
-        <label class="checkbox-label" id="usneseni-nepr-label" title="Skrývají se návrhy, které při hlasování neprošly"><input type="checkbox" id="usneseni-nepr" checked autocomplete="off"> Skrýt nepřijaté</label>
+        <input type="search" id="usneseni-search" placeholder='např. "odměny", "obchvat", "tělocvična", "dotace"' autocomplete="off" aria-label="Hledat v usneseních">
+        <div class="u-filtr">
+          <label class="checkbox-label"><input type="checkbox" id="usneseni-skryt" checked autocomplete="off"> Skrýt nedůležité a nepřijaté</label>
+          <button type="button" class="u-help-btn" id="usneseni-help-btn" aria-label="Co filtr skrývá a proč" aria-expanded="false" aria-controls="usneseni-help">?</button>
+          <div class="u-help" id="usneseni-help" role="note">
+            <p><strong>Nedůležité</strong> jsou organizační body, které se týkají jen průběhu samotného jednání, ne chodu města:</p>
+            <ul>
+              <li>Schválení programu jednání</li>
+              <li>Schválení ověřovatelů zápisu</li>
+              <li>Volba volební komise (způsob volby, volební řád, návrhová a mandátová komise)</li>
+            </ul>
+            <p><strong>Nepřijaté</strong> jsou návrhy, které při hlasování neprošly. Nic jimi nebylo rozhodnuto.</p>
+            <p>Po odškrtnutí se ve výpisu zobrazí vše.</p>
+          </div>
+        </div>
       </div>
     </div>
     <h3 class="search-status" id="usneseni-status"><span class="spinner" aria-hidden="true"></span>Načítám usnesení…</h3>
     <style>
-      #usneseni-results{margin-top:var(--space-5);}
-      #usneseni-results h3.u-year{position:sticky; z-index:8; background:var(--material); margin:0 0 12px; padding:var(--space-2) 0; top:calc(var(--nav-h,0px) + var(--title-h,0px) + var(--lc-h,0px));}
-      #usneseni-results h3.u-year a{color:inherit; text-decoration:none;}
-      #usneseni-results h3.u-year a:hover{text-decoration:underline;}
-      #usneseni-results h3.u-year .u-count{font-weight:400; color:var(--ink-soft); font-size:var(--fs-6);}
-      #usneseni-results h3.u-year:not(:first-child){margin-top:var(--space-6);}
-      #usneseni-results .u-more{margin:var(--space-6) 0 0; text-align:center;}
-      #usneseni-more{box-sizing:border-box; height:var(--ctl-h); padding:0 var(--space-9); border:1px solid var(--cyan-deep); border-radius:var(--radius-sm); background:none; color:var(--cyan-deep); font-family:var(--font-mono); font-size:var(--fs-4); cursor:pointer;}
+      /* hledání přes celou šířku, zaškrtávátko s (?) za polem na stejném řádku; na telefonu pod ním */
+      #panel-usneseni .list-control > .search-bar{flex:1 1 100%; align-items:center;}
+      #panel-usneseni .u-filtr{position:relative; flex:none; display:flex; align-items:center; gap:var(--space-2);}
+      #panel-usneseni .u-filtr .checkbox-label{font-size:var(--fs-7);}
+      @media (max-width:767px){
+        #panel-usneseni .list-control > .search-bar{flex-wrap:wrap;}
+        #panel-usneseni .list-control > .search-bar input[type=search]{flex:1 1 100%;}
+      }
+      /* (?) s vysvětlením filtru: na počítači po najetí myší nebo z klávesnice, všude i klepnutím */
+      #panel-usneseni .u-help-btn{flex:none; position:relative; width:22px; height:22px; padding:0; border:1px solid var(--cyan-deep); border-radius:var(--radius-round); background:none; color:var(--cyan-deep); font-family:var(--font-body); font-size:var(--fs-5); font-weight:var(--fw-bold); line-height:1; cursor:pointer;}
+      #panel-usneseni .u-help-btn::after{content:""; position:absolute; inset:-10px;}   /* větší plocha pro prst */
+      #panel-usneseni .u-help-btn:hover, #panel-usneseni .u-help-btn[aria-expanded="true"]{background:var(--cyan-deep); color:var(--white);}
+      #panel-usneseni .u-help{display:none; position:absolute; top:100%; right:0; z-index:40; box-sizing:border-box; width:min(360px, calc(100vw - 2 * var(--space-9))); padding:var(--space-5) var(--space-6); border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--white); color:var(--ink); box-shadow:0 8px 24px rgba(0,0,0,0.18); font-family:var(--font-body); font-size:var(--fs-6); line-height:1.5; text-align:left;}
+      @media (max-width:767px){ #panel-usneseni .u-help{left:0; right:auto;} }
+      #panel-usneseni .u-help p{margin:0 0 var(--space-3);}
+      #panel-usneseni .u-help p:last-child{margin:0;}
+      #panel-usneseni .u-help ul{margin:0 0 var(--space-3); padding-left:var(--space-7);}
+      #panel-usneseni .u-help.u-help--open{display:block;}
+      @media (hover:hover){ #panel-usneseni .u-help-btn:hover + .u-help, #panel-usneseni .u-help:hover{display:block;} }
+      #panel-usneseni .u-help-btn:focus-visible + .u-help{display:block;}
+      /* jeden vodorovný pruh: bloky jednání vedle sebe, v každém bloku karty usnesení vedle sebe */
+      #usneseni-results{--u-card-w:256px; margin-top:var(--space-5); display:flex; align-items:flex-start; gap:var(--space-8); overflow-x:auto; overscroll-behavior-x:contain; padding:var(--space-1) var(--u-bleed,var(--space-1)) var(--space-5);}
+      /* pruh přes celé okno; --u-bleed (dopočítá uBleed()) drží první blok zarovnaný s textem stránky */
+      #usneseni-results{margin-left:calc(-1 * var(--u-bleed,0px)); margin-right:calc(-1 * var(--u-bleed,0px)); scroll-padding-inline:var(--u-bleed,0px);}
+      #usneseni-results .u-group{flex:0 0 auto;}
+      /* jednání v barevném boxu ve stejných barvách jako řádky v Jednání (rada bordó, zastupitelstvo cyan);
+         karty uvnitř zůstávají bílé s tmavým textem */
+      #usneseni-results .u-group{padding:var(--space-6); border-radius:var(--radius-xl); color:var(--white); background:linear-gradient(135deg,var(--u-from) 0%,var(--u-to) 100%);}
+      #usneseni-results .u-group--rada{--u-from:var(--burgundy); --u-to:var(--burgundy-deep); --u-accent:var(--burgundy);}
+      #usneseni-results .u-group--zm{--u-from:var(--cyan); --u-to:var(--cyan); --u-accent:var(--cyan);}
+      #usneseni-results .u-group h2.u-year{color:var(--white);}
+      /* pod kartami: odkaz na jednání a sdílení; šířka karty, při posunu pruhu zůstává vidět */
+      #usneseni-results .u-pata{box-sizing:border-box; position:sticky; left:0; display:flex; align-items:center; justify-content:space-between; gap:var(--space-5); width:var(--u-card-w); margin:var(--space-3) 0 0; font-size:var(--fs-6);}
+      #usneseni-results .u-pata a{color:var(--white); text-decoration:underline;}
+      #usneseni-results .u-pata .meeting-share{display:flex; justify-content:flex-end; width:max-content; margin:0 0 0 auto; padding:var(--space-2) 0 var(--space-2) var(--space-5); opacity:.85;}
+      #usneseni-results .u-pata .meeting-share:hover{opacity:1;}
+      #usneseni-results .u-pata .meeting-share svg{width:20px; height:20px;}
+      #usneseni-results h2.u-year .u-count .tag{background:var(--white); border-color:var(--white); color:var(--u-accent); font-weight:var(--fw-bold);}
+      #usneseni-results h2.u-year .attendance-sep{background:var(--white);}
+      #usneseni-results h2.u-year{display:grid; grid-template-columns:auto auto; justify-content:start; column-gap:var(--space-6); position:sticky; left:0; width:max-content; max-width:calc(100vw - 2 * var(--space-5) - 2 * var(--space-6) - 2 * var(--ctl-h) - var(--space-3) - var(--space-6)); margin:0; min-width:0; font-size:var(--fs-title-mobile); line-height:1.2;}
+      @media (max-width:767px){ #usneseni-results h2.u-year{font-size:var(--fs-h3);} }
+      /* záhlaví: název, pod ním datum se štítky, pod ním avatary účasti (na telefonu se řada avatarů zalomí) */
+      #usneseni-results h2.u-year :is(.u-head, .u-count){grid-column:1;}
+      #usneseni-results h2.u-year .meeting-row-avatars{grid-column:2; grid-row:1 / span 2; align-self:center; display:flex; align-items:center; flex-wrap:nowrap; min-height:26px;}
+      @media (max-width:767px){ #usneseni-results h2.u-year{grid-template-columns:minmax(0,1fr);} #usneseni-results h2.u-year .meeting-row-avatars{grid-column:1; grid-row:auto; margin-top:var(--space-2); flex-wrap:wrap; row-gap:var(--space-1); padding-left:6px;} #usneseni-results h2.u-year .meeting-row-avatars > :first-child{margin-left:-6px;} }
+      #usneseni-results h2.u-year .u-count .tag{white-space:nowrap;}
+      #usneseni-results h2.u-year .u-count .tag.u-datum{background:var(--ink); border-color:var(--ink); color:var(--white);}
+      #usneseni-results h2.u-year .u-count a.u-video{text-decoration:none; white-space:nowrap;}
+      #usneseni-results h2.u-year .u-count a.u-video img{width:12px; height:12px; margin-right:var(--space-2); vertical-align:-2px;}
+      #usneseni-results h2.u-year .u-count a.u-video:hover{text-decoration:underline;}
+      #usneseni-results h2.u-year .u-head a{display:block; white-space:nowrap; color:inherit; text-decoration:none;}
+      #usneseni-results h2.u-year .u-head a:hover{text-decoration:underline;}
+      @media (max-width:767px){ #usneseni-results h2.u-year .u-head a{white-space:normal;} }   /* vedle šipek se dlouhý název zalomí */
+      #usneseni-results h2.u-year .u-count{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); margin-top:var(--space-2); font-family:var(--font-body); font-weight:400; color:var(--white); font-size:var(--fs-6);}
+      /* oddělovač volebního období mezi jednáními: svislá linka s popiskem (obdoba .term-divider ze sekce Jednání);
+         popisek drží nahoře, ať zůstane vidět i ve vysokém pruhu s kartami rozbalenými při hledání */
+      #usneseni-results .u-volby{flex:0 0 180px; align-self:stretch; display:flex; flex-direction:column; align-items:center; gap:var(--space-5); min-height:300px; text-align:center; color:var(--burgundy); font-family:var(--font-mono); font-size:var(--fs-4); letter-spacing:0.04em; text-transform:uppercase; line-height:1.5;}
+      #usneseni-results .u-volby::before, #usneseni-results .u-volby::after{content:""; width:2px; background:var(--burgundy);}
+      #usneseni-results .u-volby::before{flex:0 0 24px;}
+      #usneseni-results .u-volby::after{flex:1 1 24px;}
+      #usneseni-results .u-volby a{color:inherit; font-weight:var(--fw-semibold); text-decoration:underline; text-underline-offset:3px;}
+      #usneseni-results .u-more{flex:0 0 var(--u-card-w); align-self:center; margin:0; text-align:center;}
+      #usneseni-more{box-sizing:border-box; min-height:var(--ctl-h); padding:var(--space-2) var(--space-5); border:1px solid var(--cyan-deep); border-radius:var(--radius-sm); background:none; color:var(--cyan-deep); font-family:var(--font-mono); font-size:var(--fs-4); cursor:pointer;}
       #usneseni-more:hover{background:var(--cyan-deep-a08);}
-      #usneseni-results .u-list{display:flex; flex-direction:column; gap:12px;}
-      #usneseni-results .u-card{border:1px solid var(--line); border-radius:8px; background:var(--white); padding:12px 14px;}
+      #usneseni-results .u-list{display:flex; align-items:flex-start; gap:12px;}
+      /* sloupec karet: nadpis s přepínačem filtru, pod ním karty */
+      #usneseni-results .u-pocet{position:sticky; left:0; width:max-content; max-width:calc(100vw - 2 * var(--space-5) - 2 * var(--space-6)); margin:0 0 var(--space-2); font-size:var(--fs-h4); line-height:1.3; color:var(--white);}
+      #usneseni-results .u-pocet-volba{font-weight:var(--fw-regular);}
+      #usneseni-results .u-zobrazeno{padding:0; border:0; background:none; color:inherit; font:inherit; font-weight:var(--fw-regular); text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
+      #usneseni-results .u-cards{display:flex; align-items:flex-start; gap:12px;}
+      #usneseni-results .u-card{box-sizing:border-box; flex:0 0 var(--u-card-w); width:var(--u-card-w); overflow-wrap:anywhere; border:1px solid var(--line); border-radius:8px; background:var(--white); color:var(--ink); --u-px:14px; --u-py:12px; padding:var(--u-py) var(--u-px);}
+      #usneseni-results .u-card--open{flex-basis:min(calc(2 * var(--u-card-w)), calc(100vw - 2 * var(--space-5) - 2 * var(--space-6))); width:min(calc(2 * var(--u-card-w)), calc(100vw - 2 * var(--space-5) - 2 * var(--space-6)));}
+      #usneseni-results .u-card:not(.u-card--open){display:flex; flex-direction:column; height:184px;}
+      #usneseni-results .u-card:not(.u-card--open) .u-title{flex:1 1 auto;}
+      #usneseni-results .u-card:not(.u-card--open) .u-item{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden;}
       #usneseni-results .u-card{scroll-margin-top:calc(var(--nav-h,0px) + var(--title-h,0px) + var(--lc-h,0px) + 56px);}
-      #usneseni-results .u-card.u-flash{box-shadow:0 0 0 3px var(--burgundy);}
-      #usneseni-results .u-title{display:flex; align-items:center; gap:var(--space-2); cursor:pointer;}
-      #usneseni-results .u-item{flex:1 1 auto;}
+      /* vybraná karta (šipky, Enter): žlutý rámeček; o 2 px menší vnitřní okraj, ať se obsah nepohne */
+      #usneseni-results .u-card.u-card--vybrana{border:3px solid var(--yellow); --u-px:12px; --u-py:10px;}
+      /* místo za posledním blokem, ať se i poslední karta dá zarovnat pod nadpis stránky */
+      #usneseni-results.u-pruh--posunuty::after{content:""; flex:0 0 max(0px, calc(100% - var(--u-card-w)));}
+      /* řádek záhlaví: nadpis jednání drží vlevo, šipky v pravém rohu bloku (u širokého bloku na pravém okraji záběru) */
+      #usneseni-results .u-hlava-radek{display:flex; align-items:flex-start; justify-content:space-between; gap:var(--space-6); margin:0 0 12px;}
+      #usneseni-results .u-sipky{position:sticky; right:0; flex:none; display:flex; gap:var(--space-3);}
+      #usneseni-results .u-sipky button{width:var(--ctl-h); height:var(--ctl-h); padding:0 0 3px; border:0; border-radius:var(--radius-round); background:var(--white); color:var(--u-accent); font-family:var(--font-body); font-size:22px; font-weight:var(--fw-bold); line-height:1; cursor:pointer; box-shadow:var(--shadow-chip);}
+      #usneseni-results .u-sipky button:hover:not(:disabled){background:var(--yellow); color:var(--ink);}
+      #usneseni-results .u-sipky button:disabled{opacity:.4; cursor:default;}
+      #usneseni-results .u-sipky button:focus-visible{outline:2px solid var(--yellow); outline-offset:2px;}
+      #usneseni-results .u-title{display:flex; flex-direction:column; align-items:stretch; gap:var(--space-2); cursor:pointer;}
+      #usneseni-results .u-item{flex:0 0 auto;}
       #usneseni-results .u-card--nedul .u-item{font-weight:var(--fw-regular,400);}
-      #usneseni-results .u-title .meeting-toggle{margin-left:auto;}
-      #usneseni-results .u-title .u-chip{flex:0 0 auto; margin-left:auto;}
-      #usneseni-results .u-title .u-chip + .meeting-toggle{margin-left:0;}
-      #usneseni-results .u-detail{margin-top:8px;}
+      #usneseni-results .u-foot{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2) var(--space-4);}
+      #usneseni-results .u-foot-konec{display:flex; align-items:center; gap:var(--space-4); margin-left:auto;}   /* délka a +/− se zalomí spolu a drží vpravo */
+      #usneseni-results .u-delka{font-family:var(--font-mono); font-size:var(--fs-3); font-weight:var(--fw-regular); color:var(--ink-soft); white-space:nowrap;}
+      #usneseni-results .u-card:not(.u-card--open) .u-bod-btn{display:none;}
+      #usneseni-results .u-card:not(.u-card--open) .u-foot{margin-top:auto;}
+      #usneseni-results .u-title .u-chip{align-self:flex-start; margin:0;}
+      #usneseni-results .u-detail{margin:8px calc(-1 * var(--u-px)) calc(-1 * var(--u-py));}
       #usneseni-results .u-detail[hidden]{display:none;}
-      #usneseni-results .u-detail .info-toggle-text{margin:0;}
-      #usneseni-results .u-detail .res-block-head .hit-number{font-family:var(--font-mono);}
-      #usneseni-results .u-termin{display:flex; flex-wrap:wrap; gap:2px var(--space-4); margin:0 0 var(--space-3); line-height:1.5;}
-  #usneseni-results .u-text{margin:0 0 var(--space-3); white-space:pre-line;}
-      #usneseni-results .u-zapis{margin:0 0 10px;}
-      #usneseni-results .u-zapis > summary{margin:0; cursor:pointer; list-style:none;}
-      #usneseni-results .u-zapis > :not(summary){margin-left:var(--space-2); padding-left:var(--space-5); border-left:3px solid var(--line);}
-      #usneseni-results .u-zapis p{margin:2px 0 0; font-size:var(--fs-6); color:var(--ink-soft); white-space:pre-line;}
+      #usneseni-results .u-detail .info-toggle-text{margin:0; padding:var(--space-4) var(--u-px) var(--u-py); border-radius:0 0 5px 5px;}
+      /* termín a hlasování (vč. řádku „Zdroj“) menším písmem než text usnesení */
+      :is(#usneseni-results, #u-popup) .u-detail :is(.u-termin, .res-votes){font-size:var(--fs-6);}
+      :is(#usneseni-results, #u-popup) .u-detail .res-block-head .hit-number{font-family:var(--font-mono);}
+      :is(#usneseni-results, #u-popup) .u-termin{display:flex; flex-wrap:wrap; gap:2px var(--space-4); margin:0 0 var(--space-3); line-height:1.5;}
+  :is(#usneseni-results, #u-popup) .u-text{margin:0 0 var(--space-3); white-space:pre-line;}
+      /* „celý text bodu jednání“: u karet rozbalených hledáním přepínač ve vzhledu odkazu ve spodním řádku, text se otevře nad nadpisem usnesení; v okně je vidět rovnou */
+      #usneseni-results .u-bod-btn{display:inline-flex; align-items:center; gap:var(--space-2); margin:0; padding:0; border:0; background:none; color:var(--cyan-deep); font-family:var(--font-body); font-size:var(--fs-6); text-decoration:none; cursor:pointer;}
+      #usneseni-results .u-bod-popis{text-decoration:underline; text-underline-offset:3px;}
+      :is(#usneseni-results, #u-popup) .u-bod{margin:0 var(--u-px) var(--space-5); padding-left:var(--space-5); border-left:3px solid var(--line);}
+      :is(#usneseni-results, #u-popup) .u-bod[hidden]{display:none;}
+      :is(#usneseni-results, #u-popup) .u-bod p{margin:2px 0 0; font-size:var(--fs-6); color:var(--ink-soft); white-space:pre-line;}
+      /* okno s detailem usnesení přes celou obrazovku (<dialog>): nahoře lišta se zavíracím tlačítkem, pod ní posuvný obsah */
+      #u-popup{box-sizing:border-box; position:fixed; inset:0; width:100%; max-width:100%; height:100%; height:100dvh; max-height:100%; max-height:100dvh; margin:0; padding:0; border:0; background:var(--white); color:var(--ink);}
+      #u-popup[open]{display:flex; flex-direction:column;}
+      #u-popup .u-popup-lista{flex:none; display:flex; justify-content:flex-end; padding:var(--space-5); padding-top:max(var(--space-5), env(safe-area-inset-top));}
+      #u-popup .u-popup-zavrit{display:inline-flex; align-items:center; gap:var(--space-4); min-height:52px; padding:0 var(--space-9); border:0; border-radius:var(--radius-pill); background:var(--burgundy); color:var(--white); font-family:var(--font-body); font-size:var(--fs-12); font-weight:var(--fw-bold); line-height:1; cursor:pointer; box-shadow:var(--shadow-chip);}
+      #u-popup .u-popup-zavrit:hover{background:var(--burgundy-deep);}
+      #u-popup .u-popup-obsah{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:0 var(--space-11) var(--space-9);}
+      @media (max-width:600px){ #u-popup .u-popup-obsah{padding-inline:var(--space-7);} }
+      /* dva sloupce: vlevo nadpis okna (jednání a název bodu) a pod ním text bodu, vpravo usnesení. Na užších
+         obrazovkách jeden sloupec v pořadí nadpis, text bodu, usnesení. Bez textu bodu jeden sloupec přes celou šířku obsahu */
+      #u-popup .u-popup-mrizka{display:flex; flex-direction:column; gap:var(--space-7); box-sizing:border-box; max-width:calc(1040px - 2 * var(--space-11)); margin:0 auto;}   /* stejná šířka a okraje jako obsah stránky (main v styles.css) */
+      #u-popup .u-popup-jednani{margin:0 0 var(--space-2); font-size:var(--fs-6); color:var(--ink-soft);}
+      #u-popup .u-popup-jednani a{font-weight:var(--fw-semibold);}
+      #u-popup .u-popup-hlava h2{margin:0; font-size:var(--fs-h3); font-weight:var(--fw-semibold); line-height:1.25; overflow-wrap:anywhere;}
+      #u-popup .u-detail{display:contents; overflow-wrap:anywhere; white-space:normal;}
+      #u-popup .u-detail .info-toggle-text{order:2; box-sizing:border-box; flex:none; margin:0; overflow-wrap:anywhere;}
+      #u-popup .u-bod{order:1; margin:0; overflow-wrap:anywhere; white-space:normal;}
+      #u-popup .u-bod p, #u-popup .u-bod .meeting-count{font-size:var(--fs-10);}   /* stejně velké písmo jako ve vedlejším sloupci */
+      @media (min-width:900px){
+        #u-popup .u-popup-mrizka:has(.u-bod){display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto 1fr; column-gap:calc(2 * var(--space-11)); align-items:start;}
+        #u-popup .u-popup-mrizka:has(.u-bod) .u-popup-hlava{grid-column:1; grid-row:1;}
+        #u-popup .u-popup-mrizka:has(.u-bod) .u-bod{grid-column:1; grid-row:2;}
+        #u-popup .u-popup-mrizka:has(.u-bod) .info-toggle-text{grid-column:2; grid-row:1 / span 2;}
+      }
+      /* usnesení v okně jako karta na /usneseni/insta.html: rada bordó, zastupitelstvo cyan, bílý text, částky žlutě */
+      #u-popup .u-detail{--banner-from:var(--burgundy); --banner-to:var(--burgundy-deep); --banner-accent:var(--burgundy);}
+      #u-popup .u-detail.u-detail--zm{--banner-from:var(--cyan); --banner-to:var(--cyan); --banner-accent:var(--cyan);}
+      #u-popup .u-detail .info-toggle-text{padding:var(--space-9); border:0; border-radius:16px; color:var(--white); background:linear-gradient(135deg,var(--banner-from) 0%,var(--banner-to) 100%);}
+      #u-popup .info-toggle-text .res-block-head{margin-bottom:var(--space-5);}
+      #u-popup .info-toggle-text :is(.res-title, .res-block-head .hit-number){font-family:var(--font-banner); font-size:var(--fs-h3); font-weight:var(--fw-semibold); line-height:1.2; color:var(--white);}
+      #u-popup .info-toggle-text :is(a, strong, .meeting-count, .res-votes, .res-votes-title, .res-votes-src, .res-share){color:var(--white);}
+      #u-popup .info-toggle-text .u-text:not(.u-celkem) strong:not(:has(a)), #u-popup .info-toggle-text mark{background:var(--yellow); color:var(--ink); font-weight:var(--fw-semibold); padding:0 var(--space-1); border-radius:var(--radius-xs); -webkit-box-decoration-break:clone; box-decoration-break:clone;}
+      #u-popup .info-toggle-text .res-votes{border-top-color:var(--white-a35);}
+      #u-popup .info-toggle-text :is(.res-block-head, .res-votes) .res-outcome{background:var(--white); border-color:var(--white); color:var(--ink); font-weight:var(--fw-bold);}
+      #u-popup .info-toggle-text :is(.res-block-head, .res-votes) .res-outcome.hotovo{color:var(--field);}
+      #u-popup .info-toggle-text :is(.res-block-head, .res-votes) .res-outcome.probiha{color:var(--gold);}
+      #u-popup .info-toggle-text :is(.res-block-head, .res-votes) .res-outcome:is(.zamitnuto, .revokovano){color:var(--burgundy);}
+      #u-popup .info-toggle-text .tag.fut-chip{background:var(--yellow); border-color:var(--yellow); color:var(--ink);}
+      #u-popup .info-toggle-text :is(a, button):focus-visible{outline-color:var(--white);}
     </style>
     <div class="u-pane" id="usneseni-results"></div>
+    <dialog id="u-popup" aria-labelledby="u-popup-nadpis">
+      <div class="u-popup-lista"><button type="button" class="u-popup-zavrit">Zavřít <span aria-hidden="true">✕</span></button></div>
+      <div class="u-popup-obsah">
+        <div class="u-popup-mrizka">
+          <div class="u-popup-hlava"><p class="u-popup-jednani" id="u-popup-jednani"></p><h2 class="display" id="u-popup-nadpis"></h2></div>
+          <div class="u-detail agenda-res" id="u-popup-telo"></div>
+        </div>
+      </div>
+    </dialog>
 
-    <details class="collapsible" style="margin-top:36px;">
-      <summary style="cursor:pointer; list-style:none;"><h3 class="display" style="margin:0 0 4px; display:inline;">Zdroje dat <span class="collapsible-arrow" aria-hidden="true">▾</span></h3></summary>
-      <div class="callout">
+    <div class="callout" style="margin-top:36px;">
+        <h3 class="display" style="margin:0 0 var(--space-3);">Zdroje dat</h3>
         Seznam obsahuje usnesení rady a zastupitelstva od 12. 4. 2021, kdy začíná archiv
         <a href="https://mesto-pecky.usneseni.cz/verejne/" target="_blank" rel="noopener">mesto-pecky.usneseni.cz</a>.
         Texty jsou převzaté beze změn. Data jsou společná se sekcí <a href="/jednani/">Jednání</a>;
         odkaz u čísla usnesení vede na jeho detail na usneseni.cz, odkaz u jednání na program a ostatní usnesení téhož dne.
         Štítek výsledku (Schváleno, Uloženo, Revokováno…) je odvozený z úvodního slovesa textu usnesení.
         Nepřijaté návrhy jsou ze záznamů hlasování v zápisech (výsledek „Návrh nebyl přijat“). Zdroj u nich neuvádí znění návrhu, proto karta ukazuje název bodu programu, předkladatele a hlasování. Návrhy stažené před hlasováním tu nejsou.
-        Usnesení výborů a komisí jsou jen v sekci Jednání, protože na usneseni.cz nejsou.
         <span class="stamp">přiznaná mezera</span>
-      </div>
-    </details>
+    </div>
 
-    <p class="lede" style="margin:18px 0 0;">Související: <a href="/jednani/">Jednání</a> · <a href="/usneseni/ukoly.html">Úkoly z usnesení</a></p>
+    <p class="lede" style="margin:18px 0 0;">Související: <a href="/usneseni/ukoly.html">Úkoly z usnesení</a> · <a href="/jednani/absence.html">Docházka zastupitelů</a></p>
   </section>
 
 <script>
@@ -68,14 +205,20 @@
   let U_FILTERED = [];
   const U_DAVKA = 20;         // kolik jednání se vykreslí najednou
   let U_SHOWN = U_DAVKA;      // kolik jednání je právě vykresleno (při hledání všechna)
-  let U_SKRYT_NEDUL = true;   // skrýt nedůležité (schválení programu, ověřovatelů, volba volební komise)
-  let U_SKRYT_NEPR = true;    // skrýt nepřijaté návrhy
-  const uSkryt = r => (U_SKRYT_NEDUL && uNedulezite(r)) || (U_SKRYT_NEPR && r._nepr);
+  let U_SKRYT = true;         // skrýt nedůležité (schválení programu, ověřovatelů, volba volební komise) a nepřijaté
+  const uSkryt = r => U_SKRYT && (uNedulezite(r) || !!r._nepr);
   // nedůležitá = jen tyto procedurální body (seznam je i v tooltipu zaškrtávátka)
   const U_NEDULEZITA_RE = /^\s*(schválení\s+(programu|ověřovatel)|volba\s+volební\s+komise)/i;
   const uNedulezite = r => U_NEDULEZITA_RE.test(r.item || '');
+  let U_OBDOBI = [];       // volební období a termíny voleb, jednani/volebni-obdobi.json
+  // oddělovač nového volebního období: mezi ustavujícím zasedáním a posledním jednáním před ním (stejně jako v Jednání)
+  const uVolby = (novejsi, starsi) => jVolbyMezi(U_OBDOBI, novejsi, starsi)
+    .map(v => `<div class="u-volby">${jVolbyOdkazHtml(v)}</div>`).join('');
   let U_TERM = {};         // číslo usnesení -> {z: zodpovídá, t: termín, i: ihned, u: ukončeno}, usneseni/terminy.json
   let U_VOTES = {};        // číslo usnesení ZM -> jména podle hlasování, usneseni/hlasovani.json
+  const U_BY_ID = {};      // všechny karty (i nepřijaté návrhy) podle id velkými písmeny
+  let U_OTEVRENA = null;   // usnesení otevřené v okně, zapisuje se do hashe
+  let U_VYBRANA = null;    // vybraná karta ve výpisu (žlutý rámeček); výchozí je první
   const U_BY_NUMBER = {};  // číslo usnesení (velkými písmeny) -> usnesení
 
   // bod programu, ze kterého usnesení vzešlo (stejné fuzzy párování podle názvu jako v Jednání)
@@ -84,9 +227,18 @@
     (m.agenda || []).forEach(a => { const sc = jTextSim(a.t, item); if (sc > score) { score = sc; best = a; } });
     return best && score >= 0.5 ? best.n : null;
   }
-  function uMeetingHref(r){
-    const m = r._m, bod = r._bod != null ? '-bod-' + encodeURIComponent(r._bod) : '';
-    return `/jednani/#${U_TYPE_HASH[m.type]}-${m.date}${bod}`;
+  // bod programu pro odkaz: u nepřijatého návrhu číslo ze záznamu, jinak spárované podle názvu. Má-li jednání
+  // víc bodů se stejně dobře odpovídajícím názvem, číslo se neuvádí a odkaz vede jen na jednání.
+  function uOdkazBod(r){
+    if (r._odkazBod === undefined) r._odkazBod = uSpocitejBod(r);   // volá se při každém vykreslení karty několikrát
+    return r._odkazBod;
+  }
+  function uSpocitejBod(r){
+    if (r._nepr && r.bod != null) return r.bod;
+    if (r._bod == null) return null;
+    const skore = (r._m.agenda || []).map(a => jTextSim(a.t, r.item));
+    const max = Math.max(...skore);
+    return skore.filter(x => x === max).length > 1 ? null : r._bod;
   }
   function uFormatDate(iso){
     const [y, mo, d] = (iso || '').split('-');
@@ -107,13 +259,14 @@
     html = jLinkRefs(jLinkParcely(html)).replace(/\u0001(\d+)\u0001/g, (m, i) => refs[i]);
     // rozhodnutí a částky tučně jako v Jednání (jResTextHtml)
     if (bold) html = html.replace(J_RES_VERB, '<strong>$1</strong>').replace(J_RES_AMOUNT, '<strong>$&</strong>');
-    words.forEach(w => {
-      const esc = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      try { html = html.replace(new RegExp('(' + esc + ')(?![^<]*>)', 'gi'), '<mark>$1</mark>'); } catch (e) {}
-    });
-    return html;
+    return hZvyrazni(html, words);
   }
   // blok „Jak hlasovali“ je sdílený s Jednáním (jVotesBlockHtml v assets/helpers.js); jména jen u zastupitelstva
+  // první odkaz na řádku „Zdroj“: zápis celého jednání na usneseni.cz (jen když ho data mají)
+  function uJednaniSrc(m){
+    const url = m.links && m.links.minutes;
+    return url ? {url, label: `${m.type} ${m.number}/${m.year}`} : null;
+  }
   function uVoteBlock(r, chip, src){
     const v = (r._m.type === 'Zastupitelstvo' || r._nepr) ? U_VOTES[(r.n || '').toUpperCase()] : null;
     return jVotesBlockHtml(r, v, chip, src);
@@ -132,47 +285,115 @@
     if (x.u) part.push(`<span><strong>Ukončeno:</strong> ${uFormatDate(x.u)}</span>`);
     return part.length ? `<div class="u-termin">${part.join('')}</div>` : '';
   }
-  // zápis projednávání bodu (předkladatel + důvodová zpráva z programu jednání) — zatím jen u rozpočtových opatření;
-  // titulek sbalovacího bloku je shrnutí změny rozpočtu (usneseni/rozpocet-shrnuti.json), jinak jen „Projednávání bodu“
+  // „Celý text bodu jednání“: předkladatel a důvodová zpráva k bodu z programu (agenda[].duvodova_zprava).
+  // U rozpočtových opatření se bod bere podle přesného názvu (_agenda), jinak podle čísla bodu (uOdkazBod).
   const U_ZAPIS_RE = /rozpočtov\S*\s+opatřen/i;
   let U_RO_SHRNUTI = {};
-  function uZapis(r, words){
-    const a = r._agenda;
-    if (!a || !a.duvodova_zprava) return '';
-    const kdo = a.predkladatel ? `<div class="meeting-count">Předkládá ${jEscapeHtml(a.predkladatel)}</div>` : '';
-    const sh = U_RO_SHRNUTI[r.n];
-    const titulek = sh ? `<strong>Celkem:</strong> ${jEscapeHtml(sh)}` : 'Projednávání bodu';
-    return `<details class="collapsible u-zapis"><summary><span class="meeting-count">${titulek}<span class="collapsible-arrow" aria-hidden="true">▾</span></span></summary>${kdo}<p>${uLinked(a.duvodova_zprava, words)}</p></details>`;
+  function uAgenda(r){
+    const a = uBodProgramu(r);
+    return a && a.duvodova_zprava ? a : null;
   }
-  // rozbalený detail má stejný vzhled jako text usnesení v Jednání (.agenda-res > .info-toggle-text):
-  // hlavička (číslo usnesení + štítek výsledku), text s tučným rozhodnutím a částkami, hlasování
-  function uCard(r, words){
+  // bod programu k usnesení (pro text bodu i délku projednávání)
+  function uBodProgramu(r){
+    const bod = uOdkazBod(r);
+    return r._agenda || (bod != null && (r._m.agenda || []).find(x => String(x.n) === String(bod))) || null;
+  }
+  // přepínač „Celý text“ (jen když k bodu programu existuje důvodová zpráva)
+  const uBodTlacitko = r => uAgenda(r) ? '<button type="button" class="u-bod-btn" aria-expanded="false"><span class="u-bod-popis">Celý text</span><span aria-hidden="true">▾</span></button>' : '';
+  // spodní řádek karty: vlevo „celý text bodu jednání“ (jen u karty rozbalené hledáním), vpravo délka projednávání a +
+  function uKartaPata(r, open){
+    const a = uBodProgramu(r), delka = a && a.duration_seconds;
+    return `<div class="u-foot">${open ? uBodTlacitko(r) : ''}<span class="u-foot-konec">${delka != null ? `<span class="u-delka" title="${jJeNejdelsiBod(r._m, a) ? 'Nejdéle projednávaný bod jednání' : 'Jak dlouho se bod programu projednával'}">${jJeNejdelsiBod(r._m, a) ? '🔥 ' : ''}${jFormatItemTime(delka)}</span>` : ''}<span class="meeting-toggle" aria-hidden="true">+</span></span></div>`;
+  }
+  const uSlova = () => document.getElementById('usneseni-search').value.trim().split(/\s+/).filter(w => w.length > 1);
+  // předkladatel a důvodová zpráva k bodu
+  function uBodObsah(r){
+    const a = uAgenda(r);
+    return `${a.predkladatel ? `<div class="meeting-count">Předkládá ${jEscapeHtml(a.predkladatel)}</div>` : ''}<p>${uLinked(a.duvodova_zprava, uSlova())}</p>`;
+  }
+  function uBodPrepni(btn){
+    const karta = btn.closest('.u-card'), box = karta.querySelector('.u-bod'), open = box.hidden;
+    if (open && !box.innerHTML) box.innerHTML = uBodObsah(U_BY_ID[karta.id.toUpperCase()]);
+    box.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.lastElementChild.textContent = open ? '▴' : '▾';
+  }
+  // shrnutí změny rozpočtu (usneseni/rozpocet-shrnuti.json)
+  const uCelkem = r => U_RO_SHRNUTI[r.n] ? `<div class="u-text u-celkem"><strong>Celkem:</strong> ${jEscapeHtml(U_RO_SHRNUTI[r.n])}</div>` : '';
+  // detail usnesení (v okně i u karet rozbalených hledáním) má stejný vzhled jako text usnesení v Jednání
+  // (.agenda-res > .info-toggle-text): hlavička (číslo usnesení + štítek výsledku), text s tučným rozhodnutím
+  // a částkami, hlasování
+  function uDetail(r, words){
     const sp = jResSplit(r.text);                      // úvod věty („Rada města schvaluje“) = nadpis, zbytek = text
     const txt = sp.rest ? uLinked(sp.rest, words, true) : '';
-    const item = uLinked(r.item, words);
-    const open = words.length > 0;       // při hledání jsou karty rozbalené, aby byly vidět zvýrazněné shody
+    const jednani = uJednaniSrc(r._m);
     let fallback, body, chip, src = null;
     if (r._nepr) {
       chip = '<span class="tag res-outcome zamitnuto">Nepřijato</span>';
       fallback = r.bod ? `<span class="meeting-count">bod programu č. ${jEscapeHtml(String(r.bod))}</span>` : '';
+      src = {meeting: jednani};
       body = `${txt ? `<div class="u-text">${txt}</div>` : ''}${r.predkladatel ? `<div class="u-text">Předkládá ${jEscapeHtml(r.predkladatel)}</div>` : ''}`;
     } else {
       fallback = `<span class="hit-number">${jEscapeHtml(jResLabel(r.n))}</span>`;
       chip = jOutcomeBadgeHtml(r);
-      body = `${txt ? `<div class="u-text">${txt}</div>` : ''}${uZapis(r, words)}`;
-      src = {url: r.url, label: jResLabel(r.n), share: '/usneseni/insta.html#' + r.n};
+      body = `${txt ? `<div class="u-text">${txt}</div>` : ''}${uCelkem(r)}`;
+      src = {meeting: jednani, url: r.url, label: jResLabel(r.n), share: '/usneseni/insta.html#' + r.n};
     }
     const head = sp.head ? `<span class="res-title">${uLinked(sp.head, words)}</span>` : fallback;
+    return `${uAgenda(r) ? '<div class="u-bod" hidden></div>' : ''}<div class="info-toggle-text">${head ? `<div class="res-block-head">${head}</div>` : ''}${body}${r._nepr ? '' : uTermin(r)}${uVoteBlock(r, chip, src)}</div>`;
+  }
+  function uCard(r, words){
+    const item = uLinked(r.item, words);
+    const open = words.length > 0;       // při hledání jsou karty rozbalené, aby byly vidět zvýrazněné shody
     return `<article class="u-card${r._nepr ? ' u-card--nepr' : ''}${uNedulezite(r) ? ' u-card--nedul' : ''}${open ? ' u-card--open' : ''}" id="${jEscapeHtml(r.n)}">
-      <div class="u-title"><span class="meeting-label u-item">${item || jEscapeHtml(r.n)}</span>${r._nepr ? '<span class="tag res-outcome zamitnuto u-chip">Nepřijato</span>' : ''}<span class="meeting-toggle">${open ? '−' : '+'}</span></div>
-      <div class="u-detail agenda-res"${open ? '' : ' hidden'}><div class="info-toggle-text">${head ? `<div class="res-block-head">${head}</div>` : ''}${body}${r._nepr ? '' : uTermin(r)}${uVoteBlock(r, chip, src)}</div></div>
+      <div class="u-title"><span class="meeting-label u-item">${item || jEscapeHtml(r.n)}</span>${r._nepr ? '<span class="tag res-outcome zamitnuto u-chip">Nepřijato</span>' : ''}${uKartaPata(r, open)}</div>
+      ${open ? `<div class="u-detail agenda-res">${uDetail(r, words)}</div>` : ''}
     </article>`;
   }
 
-  // „usnesení“, když jsou ve výpisu jen přijatá; jinak „rozhodnutí“ (včetně nepřijatých návrhů)
-  function uUnit(){ return 'rozhodnutí'; }
+  // chip s textovým datem vedle data jednání: dnes / včera / předevčírem / před týdnem… (relDatum v common.js)
+  function uStariChip(iso){
+    const bud = relBudouci(iso);
+    const dny = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(iso + 'T00:00:00')) / 86400000);
+    const txt = dny >= 7 && dny < 14 ? 'před týdnem' : (bud || relDatum(iso));
+    return txt ? ` <span class="tag ${dny < 0 ? 'probiha fut-chip' : 'rel-chip'}">${jEscapeHtml(txt)}</span>` : '';
+  }
+
+  // štítek s odkazem na záznam zasedání zastupitelstva (stejná adresa jako „Video“ v Jednání)
+  function uVideoChip(m){
+    const url = m.type === 'Zastupitelstvo' && m.links && (m.links.youtube || m.links.livestream);
+    return url ? ` <a class="tag u-video" href="${jEscapeHtml(url)}" target="_blank" rel="noopener" title="Záznam zasedání zastupitelstva"><img src="/img/favicons/youtube-com.png" alt="">Video</a>` : '';
+  }
+
+  // nadpis nad kartami: co je vypsáno. Má-li jednání něco, co filtr skrývá, stojí v závorce odkaz, který filtr přepne.
+  function uPocet(m, list){
+    const nazev = U_SKRYT ? 'Důležitá usnesení' : 'Všechna usnesení';
+    const prepinac = U_ALL.some(r => r.date === list[0].date && r._m.type === m.type && (uNedulezite(r) || r._nepr));
+    if (!prepinac) return nazev;
+    const popis = `${U_SKRYT ? 'Zobrazit' : 'Skrýt'} nedůležité a nepřijaté (ve všech jednáních)`;
+    return `${nazev} <span class="u-pocet-volba">(<button type="button" class="u-zobrazeno" title="${popis}">${U_SKRYT ? 'zobrazit vše' : 'jen důležitá'}</button>)</span>`;
+  }
+  // přepnutí filtru z nadpisu jednání: sloupec karet zůstane na stejném místě okna, i když před ním přibudou nebo
+  // ubudou karty; byl-li už odrolovaný za levý okraj (nadpis drží sticky), ukážou se karty jednání od začátku
+  function uPrepniZNadpisu(klic){
+    const pruh = document.getElementById('usneseni-results');
+    const najdi = () => pruh.querySelector(`.u-group[data-jednani="${klic}"] .u-zobrazeno`);
+    const sloupec = () => najdi().closest('.u-col').getBoundingClientRect().left;
+    const okraj = pruh.getBoundingClientRect().left + parseFloat(getComputedStyle(pruh).paddingLeft);
+    const cil = Math.max(sloupec(), okraj);
+    U_SKRYT = !U_SKRYT;
+    document.getElementById('usneseni-skryt').checked = U_SKRYT;
+    uApply(true);
+    if (!najdi()) { U_SHOWN = 1e6; uApply(true); }
+    const el = najdi();
+    if (el) {
+      pruh.scrollLeft += sloupec() - cil;
+      el.focus({preventScroll: true});
+    }
+    uWriteHash();
+  }
   function uRender(){
-    const rawWords = document.getElementById('usneseni-search').value.trim().split(/\s+/).filter(w => w.length > 1);
+    const rawWords = uSlova();
     // seskupení podle jednání (orgán + datum); skupiny od nejnovějšího, uvnitř podle bodu programu;
     const groups = new Map();
     U_FILTERED.forEach(r => {
@@ -184,40 +405,50 @@
     const all = [...groups.values()];
     const vse = rawWords.length > 0 || U_SHOWN >= all.length;
     const zbyva = vse ? 0 : all.length - U_SHOWN;
-    document.getElementById('usneseni-results').innerHTML = (vse ? all : all.slice(0, U_SHOWN)).map(list => {
+    const uPata = m => {
+      const klic = `${U_TYPE_HASH[m.type]}-${m.date}`;
+      return `<p class="u-pata"><a href="/jednani/#${klic}" title="Program a další informace o jednání">Všechny body jednání</a><a class="meeting-share" href="/jednani/insta.html#${klic}" title="Obrázek jednání pro sociální sítě" aria-label="Sdílet jednání jako obrázek">${J_SHARE_ICON}</a></p>`;
+    };
+    document.getElementById('usneseni-results').innerHTML = (vse ? all : all.slice(0, U_SHOWN)).map((list, i, vykreslene) => {
       list.sort((a, b) => bodNum(a) - bodNum(b) || (a.n || '').localeCompare(b.n || '', 'cs', {numeric: true}));
       const m = list[0]._m;
       const name = `${m.type === 'Rada' ? 'Rada města' : 'Zastupitelstvo města'} ${m.number}/${m.year}`;
-      return `<h3 class="display u-year" data-ym="${list[0].date.slice(0, 7)}"><a href="/jednani/#${U_TYPE_HASH[m.type]}-${m.date}" title="Program a další informace o jednání">${uFormatDate(list[0].date)} | ${jEscapeHtml(name)}</a> <span class="u-count">(${list.length} ${uUnit()})</span></h3><div class="u-list">${list.map(r => uCard(r, rawWords)).join('')}</div>`;
+      const avatary = jAttendanceAvatarsHtml(m);   // přítomní, za oddělovačem zeslabení nepřítomní (stejně jako v Jednání)
+      const volby = uVolby(i ? vykreslene[i - 1][0].date : null, list[0].date);
+      return volby + `<section class="u-group u-group--${m.type === 'Rada' ? 'rada' : 'zm'}" data-jednani="${U_TYPE_HASH[m.type]}-${list[0].date}"><div class="u-hlava-radek"><h2 class="display u-year"><span class="u-head"><a href="/jednani/#${U_TYPE_HASH[m.type]}-${m.date}" title="Program a další informace o jednání">${jEscapeHtml(name)}</a></span> <span class="u-count">${uStariChip(list[0].date)}<span class="tag u-datum">${uFormatDate(list[0].date)}</span>${jUstavujiciHtml(U_OBDOBI, m)}${uVideoChip(m)}</span>${avatary ? `<span class="people-avatars meeting-row-avatars">${avatary}</span>` : ''}</h2><div class="u-sipky"><button type="button" data-smer="-1" title="Předchozí usnesení (šipka vlevo)" aria-label="Předchozí usnesení">‹</button><button type="button" data-smer="1" title="Další usnesení (šipka vpravo)" aria-label="Další usnesení">›</button></div></div><div class="u-list"><div class="u-col"><h4 class="u-pocet">${uPocet(m, list)}</h4><div class="u-cards">${list.map(r => uCard(r, rawWords)).join('')}</div></div></div>${uPata(m)}</section>`;
     }).join('') + (zbyva ? `<p class="u-more"><button type="button" id="usneseni-more">Zobrazit starší (zbývá ${zbyva} jednání)</button></p>` : '');
+    uOznacVybranou();
   }
 
   function uApply(keep){
     if (!U_ALL) return;
-    if (!keep) U_SHOWN = U_DAVKA;
+    if (!keep) { U_SHOWN = U_DAVKA; U_VYBRANA = null; }
     const statusEl = document.getElementById('usneseni-status');
-    const words = jNorm(document.getElementById('usneseni-search').value).split(/\s+/).filter(w => w.length > 1);
+    const hledac = hHledac(document.getElementById('usneseni-search').value, 2);
     U_FILTERED = U_ALL.filter(r =>
       !uSkryt(r) &&
-      words.every(w => r._norm.includes(w)));
+      hledac.test(r._norm));
     const n = U_FILTERED.length;
     statusEl.hidden = n > 0;
     statusEl.textContent = 'Nic nenalezeno';
-    const celkem = U_ALL.filter(r => !uSkryt(r)).length;
-    document.getElementById('usneseni-search').placeholder = `Prohledat ${celkem} ${uUnit()}`;
+    const pruh = document.getElementById('usneseni-results');
+    const posun = keep ? pruh.scrollLeft : 0;
     uRender();
+    pruh.scrollLeft = posun;
   }
 
   async function uLoad(){
     const statusEl = document.getElementById('usneseni-status');
     try {
-      const [res, parcelRes, votesRes, shrnRes, neprRes, termRes] = await Promise.all([
+      const [res, parcelRes, votesRes, shrnRes, neprRes, termRes, peopleRes, obdobiRes] = await Promise.all([
         fetch('/jednani/pecky-jednani.json'),
         fetch('/jednani/parcely-odkazy.json').catch(() => null),
         fetch('/usneseni/hlasovani.json').catch(() => null),
         fetch('/usneseni/rozpocet-shrnuti.json').catch(() => null),
         fetch('/usneseni/neprijata.json').catch(() => null),
         fetch('/usneseni/terminy.json').catch(() => null),
+        fetch('/lide/people.json').catch(() => null),
+        fetch('/jednani/volebni-obdobi.json').catch(() => null),
         jLoadRefs()
       ]);
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -232,6 +463,12 @@
       }
       if (shrnRes && shrnRes.ok) {
         try { U_RO_SHRNUTI = (await shrnRes.json()).shrnuti || {}; } catch (e) { U_RO_SHRNUTI = {}; }
+      }
+      if (obdobiRes && obdobiRes.ok) {
+        try { U_OBDOBI = (await obdobiRes.json()).obdobi || []; } catch (e) { U_OBDOBI = []; }
+      }
+      if (peopleRes && peopleRes.ok) {
+        try { jSetPeople((await peopleRes.json()).people || []); } catch (e) { /* bez fotek jen iniciály */ }
       }
       const data = await res.json();
       const byNumber = {};
@@ -274,88 +511,313 @@
         });
       });
       all.sort((a, b) => b.date.localeCompare(a.date) || b.n.localeCompare(a.n, 'cs', {numeric: true}));
+      all.forEach(r => { U_BY_ID[r.n.toUpperCase()] = r; });
       U_ALL = all;
       const q = new URLSearchParams(location.search).get('q');
       if (q) document.getElementById('usneseni-search').value = q;
-      const h = decodeURIComponent(location.hash.slice(1));
-      const hf = uParseHash(h);
-      if (hf) uUseHash(hf);
+      const pozice = history.state && history.state.uPozice;   // číst před vykreslením, zápis hashe stav maže
+      const st = uParseHash();
+      if (st) uUseHash(st);
       else uApply();
-      if (U_BY_NUMBER[h.toUpperCase()]) uGoto(U_BY_NUMBER[h.toUpperCase()].n, false);
+      if (pozice) uObnovPozici(pozice);
     } catch (e) {
       statusEl.textContent = 'Usnesení se nepodařilo načíst (' + e.message + '). Zkuste stránku obnovit.';
     }
   }
 
-  // přechod na kartu usnesení: zruší filtry, aby karta byla ve výpisu, a zvýrazní ji
-  function uOpen(el, open){
-    el.classList.toggle('u-card--open', open);
-    el.querySelector('.u-detail').hidden = !open;
-    el.querySelector('.u-title .meeting-toggle').textContent = open ? '−' : '+';
+  // Návrat tlačítkem zpět (i „Zavřít“ na obrázku pro sociální sítě): před odchodem odkazem z pruhu se do historie
+  // uloží, kam byl posunutý a kolik jednání bylo vykreslených; po novém načtení stránky se to obnoví
+  ['usneseni-results', 'u-popup'].forEach(id => document.getElementById(id).addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.dataset.uref) return;
+    history.replaceState(Object.assign({}, history.state, {uPozice: {x: document.getElementById('usneseni-results').scrollLeft, jednani: U_SHOWN, karta: U_VYBRANA}}), '');
+  }));
+  function uObnovPozici(p){
+    if (p.jednani > U_SHOWN) { U_SHOWN = p.jednani; uApply(true); }
+    const karta = p.karta && document.getElementById(p.karta);
+    if (karta) uVyber(karta);
+    document.getElementById('usneseni-results').scrollLeft = p.x;
   }
+  document.getElementById('usneseni-results').addEventListener('click', e => {
+    const b = e.target.closest('.u-bod-btn');
+    if (b) uBodPrepni(b);
+  });
+  document.getElementById('usneseni-results').addEventListener('click', e => {
+    const b = e.target.closest('.u-zobrazeno');
+    if (b) uPrepniZNadpisu(b.closest('.u-group').dataset.jednani);
+  });
   document.getElementById('usneseni-results').addEventListener('click', e => {
     if (!e.target.closest('#usneseni-more')) return;
     U_SHOWN += U_DAVKA;
     uApply(true);
+    uWriteHash();
   });
   document.getElementById('usneseni-results').addEventListener('click', e => {
     const t = e.target.closest('.u-title');
-    if (!t || e.target.closest('a')) return;
-    uOpen(t.parentElement, !t.parentElement.classList.contains('u-card--open'));
+    if (!t || e.target.closest('a, .u-bod-btn')) return;
+    uOtevri(t.parentElement.id, 'push');
   });
-  function uGoto(n, push){
+  // ===== Okno s detailem usnesení =====
+  // Číslo otevřeného usnesení je v hashi. Otevření kliknutím přidá krok do historie prohlížeče, takže tlačítko
+  // (i gesto) Zpět okno zavře. `zapis`: 'push' = nový krok historie, 'replace' = přepsat současný, jinak neměnit
+  let U_ZAVIRAM = false;   // okno zavřel web krokem zpět; následná změna hashe nemá výpis překreslovat
+  function uOtevri(id, zapis){
+    const r = U_BY_ID[id.toUpperCase()];
+    if (!r) return;
+    const popup = document.getElementById('u-popup'), telo = document.getElementById('u-popup-telo');
+    U_OTEVRENA = r.n;
+    const karta = document.getElementById(r.n);
+    if (karta) uVyber(karta);
+    const m = r._m, klic = `${U_TYPE_HASH[m.type]}-${m.date}`;
+    document.getElementById('u-popup-jednani').innerHTML = `<a href="/jednani/#${klic}" title="Program a další informace o jednání">${m.type === 'Rada' ? 'Rada města' : 'Zastupitelstvo města'} ${jEscapeHtml(`${m.number}/${m.year}`)}</a> · ${uFormatDate(r.date)}`;
+    document.getElementById('u-popup-nadpis').innerHTML = uLinked(r.item, uSlova()) || jEscapeHtml(r.n);
+    telo.innerHTML = uDetail(r, uSlova());
+    telo.classList.toggle('u-detail--zm', m.type === 'Zastupitelstvo');
+    const bod = telo.querySelector('.u-bod');
+    if (bod) { bod.innerHTML = uBodObsah(r); bod.hidden = false; }
+    if (!popup.open) { popup.showModal(); document.documentElement.style.overflow = 'hidden'; }
+    popup.querySelector('.u-popup-obsah').scrollTop = 0;
+    if (zapis === 'push') { history.pushState(null, ''); uWriteHash(); history.replaceState({uPopup: true}, ''); }
+    else if (zapis === 'replace') { const stav = history.state; uWriteHash(); history.replaceState(stav, ''); }
+  }
+  // schová okno; karta, na které se skončilo, zůstane vybraná (po šipkách může být mimo záběr, pak se k ní posune)
+  function uSkryjPopup(){
+    const id = U_OTEVRENA, popup = document.getElementById('u-popup');
+    U_OTEVRENA = null;
+    if (popup.open) popup.close();
+    document.documentElement.style.overflow = '';
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    const pruh = document.getElementById('usneseni-results');
+    const k = el.getBoundingClientRect(), p = pruh.getBoundingClientRect();
+    if (k.left < p.left || k.right > p.right) uZarovnej(el, 'instant');
+  }
+  function uZavri(){
+    const zpet = !!(history.state && history.state.uPopup);
+    uSkryjPopup();
+    if (zpet) { U_ZAVIRAM = true; history.back(); }
+    else uWriteHash();
+  }
+  document.querySelector('#u-popup .u-popup-zavrit').addEventListener('click', uZavri);
+  document.getElementById('u-popup').addEventListener('cancel', e => { e.preventDefault(); uZavri(); });   // Escape
+  // prohlížeč umí dialog zavřít i sám (opakovaný Escape): stav se dorovná
+  document.getElementById('u-popup').addEventListener('close', () => { if (U_OTEVRENA && !document.getElementById('u-popup').open) uZavri(); });
+  // ===== Vybraná karta =====
+  const uKarty = () => [...document.querySelectorAll('#usneseni-results .u-card')];
+  // žlutý rámeček na vybrané kartě (není-li ve výpisu, vybere se první) a stav šipek ve všech blocích
+  function uOznacVybranou(){
+    const pruh = document.getElementById('usneseni-results'), karty = uKarty();
+    let el = karty.find(c => c.id === U_VYBRANA) || karty[0] || null;
+    U_VYBRANA = el ? el.id : null;
+    karty.forEach(c => { c.classList.toggle('u-card--vybrana', c === el); if (c === el) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    pruh.querySelectorAll('.u-col[style]').forEach(c => c.removeAttribute('style'));
+    const i = karty.indexOf(el);
+    pruh.classList.toggle('u-pruh--posunuty', i > 0);
+    const dalsi = i < karty.length - 1 || !!document.getElementById('usneseni-more');
+    pruh.querySelectorAll('.u-sipky button').forEach(b => { b.disabled = b.dataset.smer === '-1' ? i <= 0 : !dalsi; });
+    if (!el) return;
+    // u karet na konci bloku by za kartou nezbylo místo na záhlaví a to by ujelo doleva: blok se o ně prodlouží
+    const sloupec = el.closest('.u-col'), blok = el.closest('.u-group');
+    const sirka = blok.querySelector('h2.u-year').offsetWidth + blok.querySelector('.u-sipky').offsetWidth + 12;
+    const chybi = sirka - (sloupec.getBoundingClientRect().right - el.getBoundingClientRect().left);
+    if (i > 0 && chybi > 0) sloupec.style.paddingRight = Math.ceil(chybi) + 'px';
+  }
+  // posune pruh tak, že levý okraj karty je pod nadpisem stránky
+  function uZarovnej(el, chovani){
+    const pruh = document.getElementById('usneseni-results');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) chovani = 'instant';
+    pruh.scrollTo({left: pruh.scrollLeft + el.getBoundingClientRect().left - uSloupecX(pruh), behavior: chovani});
+  }
+  // vybere kartu; s `posun` ('smooth' | 'instant') k ní posune i pruh
+  function uVyber(el, posun){
+    const pruh = document.getElementById('usneseni-results');
+    const pred = el.getBoundingClientRect().left;
+    U_VYBRANA = el.id;
+    uOznacVybranou();
+    pruh.scrollLeft += el.getBoundingClientRect().left - pred;   // změna šířky předchozího bloku nesmí obsahem trhnout
+    if (posun) uZarovnej(el, posun);
+  }
+  // o jednu kartu vpřed nebo zpět, i přes hranici jednání; za poslední vykreslenou se načtou starší jednání.
+  // Při otevřeném okně se v něm ukáže sousední usnesení.
+  function uSipka(smer){
+    const id = U_OTEVRENA || U_VYBRANA;
+    let karty = uKarty(), i = karty.findIndex(c => c.id === id);
+    if (i < 0) return !!U_OTEVRENA;   // usnesení otevřené odkazem, které ve výpisu není
+    if (smer > 0 && i === karty.length - 1 && document.getElementById('usneseni-more')) {
+      const pruh = document.getElementById('usneseni-results'), x = pruh.scrollLeft;
+      U_SHOWN += U_DAVKA;
+      uApply(true);
+      pruh.scrollLeft = x;
+      karty = uKarty(); i = karty.findIndex(c => c.id === id);
+    }
+    const dalsi = karty[i + smer];
+    if (!dalsi) return true;
+    if (U_OTEVRENA) { uVyber(dalsi, 'instant'); uOtevri(dalsi.id, 'replace'); return true; }
+    uVyber(dalsi, 'smooth');
+    // začátek karty nesmí zůstat schovaný nad oknem (po delší kartě) ani pod ním
+    const horni = parseFloat(getComputedStyle(dalsi).scrollMarginTop) || 0, y = dalsi.getBoundingClientRect().top;
+    if (y < horni || y > innerHeight - 80) window.scrollBy(0, y - horni);
+    return true;
+  }
+  // šipky v záhlaví bloku; myší nepřebírají fokus, ať Enter potom otevře vybranou kartu
+  document.getElementById('usneseni-results').addEventListener('mousedown', e => { if (e.target.closest('.u-sipky button')) e.preventDefault(); });
+  document.getElementById('usneseni-results').addEventListener('click', e => {
+    const b = e.target.closest('.u-sipky button');
+    if (b) uSipka(Number(b.dataset.smer));
+  });
+  // po ručním posunu pruhu: zmizela-li vybraná karta celá ze záběru, vybere se první karta od levého okraje
+  let U_POSUN_TIMER = null;
+  document.getElementById('usneseni-results').addEventListener('scroll', () => {
+    clearTimeout(U_POSUN_TIMER);
+    U_POSUN_TIMER = setTimeout(() => {
+      const pruh = document.getElementById('usneseni-results');
+      const el = U_VYBRANA && document.getElementById(U_VYBRANA);
+      if (!el || U_OTEVRENA) return;
+      const k = el.getBoundingClientRect(), p = pruh.getBoundingClientRect();
+      if (k.right > p.left && k.left < p.right) return;
+      const x = uSloupecX(pruh), nova = uKarty().find(c => c.getBoundingClientRect().left >= x - 1);
+      if (nova) uVyber(nova);
+    }, 150);
+  }, {passive: true});
+  // ← → vybírají kartu (v okně přepínají usnesení), Enter otevře vybranou
+  document.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      if (uSipka(e.key === 'ArrowRight' ? 1 : -1)) e.preventDefault();
+    } else if (e.key === 'Enter' && !e.repeat && !U_OTEVRENA && U_VYBRANA) {
+      // na odkazu nebo tlačítku dělá Enter to, co obvykle
+      if (e.target.closest && e.target.closest('a, button, summary, [role="button"], dialog')) return;
+      e.preventDefault();
+      uOtevri(U_VYBRANA, 'push');
+    }
+  });
+  // vzdálenost sloupce s textem od okraje okna (bez svislého posuvníku)
+  function uBleed(){
+    const pruh = document.getElementById('usneseni-results');
+    const x = pruh.parentElement.getBoundingClientRect();
+    const levy = x.left + parseFloat(getComputedStyle(pruh.parentElement).paddingLeft);
+    pruh.style.setProperty('--u-bleed', Math.max(0, levy) + 'px');
+  }
+  window.addEventListener('resize', uBleed);
+  uBleed();
+  // přechod na usnesení z adresy: zruší filtry, aby karta byla ve výpisu, posune na ni a otevře ji
+  function uGoto(n){
     if (!U_ALL) return;
     document.getElementById('usneseni-search').value = '';
-    const cil = U_BY_NUMBER[n.toUpperCase()];
-    uSetFilters(!(cil && uNedulezite(cil)), !(cil && cil._nepr), true);
+    const cil = U_BY_ID[n.toUpperCase()];
+    uSetFilters(!(cil && (uNedulezite(cil) || cil._nepr)), true);
     if (cil && !document.getElementById(n)) { U_SHOWN = 1e6; uApply(true); }
     const el = document.getElementById(n);
     if (!el) return;
-    if (push) history.pushState(null, '', '#' + n);
-    uOpen(el, true);
-    el.scrollIntoView({block: 'start'});
-    el.classList.add('u-flash');
-    setTimeout(() => el.classList.remove('u-flash'), 2500);
+    uUkaz(el);
+    uWriteHash();
   }
-  document.getElementById('usneseni-results').addEventListener('click', e => {
+  // posune výpis na kartu a otevře její detail
+  function uUkaz(el){
+    uVyber(el, 'instant');
+    el.scrollIntoView({block: 'start', inline: 'nearest', behavior: 'instant'});
+    uOtevri(el.id);
+  }
+  // odkaz na jiné usnesení v textu: otevře ho v okně, výpis se nemění
+  ['usneseni-results', 'u-popup'].forEach(id => document.getElementById(id).addEventListener('click', e => {
     const a = e.target.closest('a[data-uref]');
     if (!a) return;
     e.preventDefault();
-    uGoto(a.dataset.uref, true);
-  });
+    uOtevri(a.dataset.uref, U_OTEVRENA ? 'replace' : 'push');
+  }));
   window.addEventListener('hashchange', () => {
-    const h = decodeURIComponent(location.hash.slice(1));
     if (!U_ALL) return;
-    if (!h || uParseHash(h)) uUseHash(uParseHash(h));
-    else if (U_BY_NUMBER[h.toUpperCase()]) uGoto(U_BY_NUMBER[h.toUpperCase()].n, false);
+    const st = uParseHash(), zaviram = U_ZAVIRAM;
+    U_ZAVIRAM = false;
+    // krok zpět a vpřed v historii, který mění jen otevřené usnesení: výpis zůstane, jak je
+    const stejnyVypis = (st ? st.text : '').trim() === document.getElementById('usneseni-search').value.trim() && (st ? st.skryt : true) === U_SKRYT;
+    if (st && st.karta && document.getElementById(st.karta) && (st.jenKarta || stejnyVypis)) { uOtevri(st.karta); return; }
+    if ((zaviram || U_OTEVRENA) && !(st && st.karta) && stejnyVypis) { if (U_OTEVRENA) uSkryjPopup(); return; }
+    if (U_OTEVRENA) uSkryjPopup();
+    uUseHash(st);
   });
 
   let uTimer = null;
-  document.getElementById('usneseni-search').addEventListener('input', () => { clearTimeout(uTimer); uTimer = setTimeout(uApply, 150); });
-  // volby se pamatují v hashi: #nedulezite (= nedůležitá zobrazena), #neprijata (= nepřijatá zobrazena),
-  // lze spojit (#nedulezite,neprijata); bez hashe jsou obojí skrytá; hash #UR-… je odkaz na usnesení
-  function uParseHash(h){
-    const parts = (h || '').split(',').filter(Boolean);
-    if (!parts.length || !parts.every(x => x === 'nedulezite' || x === 'neprijata' || /^\d{4}-\d{2}$/.test(x))) return null;   // starý tvar #RRRR-MM se ignoruje
-    return [!parts.includes('nedulezite'), !parts.includes('neprijata')];
+  document.getElementById('usneseni-search').addEventListener('input', () => {
+    clearTimeout(uTimer);
+    uTimer = setTimeout(() => { uApply(); uWriteHash(); }, 150);
+  });
+  // Hash v URL drží stav výpisu, aby šel poslat odkazem; části spojuje &:
+  //   #dotace      hledaný text (mezery jako +)
+  //   #vse         vypnuté skrývání (platí i starší #nedulezite a #neprijata)
+  //   #UR-…        usnesení otevřené v okně; samotná = odkaz na usnesení, filtry se jí přizpůsobí
+  const U_HASH_JEDNANI = /^(rada|zastupitelstvo)-\d{4}-\d{2}-\d{2}$/;
+  const U_HASH_VOLBY = /^(vse|nedulezite|neprijata|\d{4}-\d{2})$/;   // \d{4}-\d{2} = starý tvar #RRRR-MM, ignoruje se
+  // část hashe, která je číslem karty; hledaný text má lomítko zakódované jako %2F, takže se od čísla liší
+  const uKarta = cast => !/%2F/i.test(cast) && U_BY_ID[hHashDekod(cast).toUpperCase()];
+  function uParseHash(){    // {text, skryt, karta, jenKarta} | null = prázdný hash
+    const raw = location.hash.slice(1);
+    if (!raw) return null;
+    let text = '', skryt = true, karta = null, jednani = null;
+    const casti = raw.split('&').filter(Boolean);
+    casti.forEach(cast => {
+      const volby = cast.split(',');
+      if (uKarta(cast)) karta = uKarta(cast).n;
+      else if (U_HASH_JEDNANI.test(cast)) jednani = cast;
+      else if (volby.every(x => U_HASH_VOLBY.test(x))) {
+        if (volby.some(x => !/^\d/.test(x))) skryt = false;
+      } else text = hHashDekod(cast);
+    });
+    return {text, skryt, karta, jednani, jenKarta: !!karta && casti.length === 1};
   }
-  function uUseHash(hf){     // použije výsledek uParseHash (nebo výchozí stav)
-    const [nedul, nepr] = hf || [true, true];
-    uSetFilters(nedul, nepr, true);
+  // odkaz na jedno jednání (#rada-RRRR-MM-DD): posune pruh na jeho blok; je-li celý skrytý
+  // filtrem (jen nedůležitá usnesení), skrývání se vypne
+  function uUkazJednani(klic){
+    const pruh = document.getElementById('usneseni-results');
+    const najdi = () => pruh.querySelector(`.u-group[data-jednani="${klic}"]`);
+    if (!najdi()) { U_SHOWN = 1e6; uApply(true); }
+    if (!najdi()) { U_SKRYT = false; document.getElementById('usneseni-skryt').checked = false; U_SHOWN = 1e6; uApply(true); }
+    const el = najdi();
+    if (el) {
+      uVyber(el.querySelector('.u-card'));
+      pruh.scrollBy({left: el.getBoundingClientRect().left - uSloupecX(pruh), behavior: 'instant'});
+    }
+  }
+  function uUseHash(st){     // použije výsledek uParseHash (nebo výchozí stav)
+    if (st && st.jenKarta) { uGoto(st.karta); return; }
+    document.getElementById('usneseni-search').value = st ? st.text : '';
+    uSetFilters(st ? st.skryt : true, true);
+    if (st && st.jednani) uUkazJednani(st.jednani);
+    if (!st || !st.karta) return;
+    if (!document.getElementById(st.karta)) { U_SHOWN = 1e6; uApply(true); }
+    const el = document.getElementById(st.karta);
+    if (el) uUkaz(el);
+    else uGoto(st.karta);    // karta se do uloženého filtru nevejde
+  }
+  // levý okraj sloupce s textem (pod ním začíná nadpis stránky i přilepený nadpis jednání)
+  function uSloupecX(pruh){
+    return pruh.getBoundingClientRect().left + parseFloat(getComputedStyle(pruh).paddingLeft);
   }
   function uWriteHash(){
-    const h = [U_SKRYT_NEDUL ? '' : 'nedulezite', U_SKRYT_NEPR ? '' : 'neprijata'].filter(Boolean).join(',');
-    history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
+    let text = hHashKod(document.getElementById('usneseni-search').value);
+    // hledané slovo, které vypadá jako volba filtru (např. „vse“), se od ní odliší zakódováním prvního znaku
+    if (U_HASH_VOLBY.test(text)) text = '%' + text.charCodeAt(0).toString(16) + text.slice(1);
+    const hash = [text, U_SKRYT ? '' : 'vse', U_OTEVRENA || ''].filter(Boolean).join('&');
+    const qs = new URLSearchParams(location.search);
+    qs.delete('q');   // starší ?q= nahradí hash
+    const zbytek = qs.toString();
+    hHashNastav(hash, zbytek ? '?' + zbytek : '');
   }
-  function uSetFilters(nedul, nepr, bezHashe){
-    U_SKRYT_NEDUL = nedul;
-    U_SKRYT_NEPR = nepr;
-    document.getElementById('usneseni-nedul').checked = nedul;
-    document.getElementById('usneseni-nepr').checked = nepr;
+  function uSetFilters(skryt, bezHashe){
+    U_SKRYT = skryt;
+    document.getElementById('usneseni-skryt').checked = skryt;
     uApply();
     if (!bezHashe) uWriteHash();
   }
-  document.getElementById('usneseni-nedul').addEventListener('change', e => uSetFilters(e.target.checked, U_SKRYT_NEPR));
-  document.getElementById('usneseni-nepr').addEventListener('change', e => uSetFilters(U_SKRYT_NEDUL, e.target.checked));
+  // vysvětlení filtru: klepnutí otevře a zavře, klik jinam a Escape zavřou
+  function uHelp(open){
+    document.getElementById('usneseni-help').classList.toggle('u-help--open', open);
+    document.getElementById('usneseni-help-btn').setAttribute('aria-expanded', String(open));
+  }
+  document.getElementById('usneseni-help-btn').addEventListener('click', e => uHelp(e.currentTarget.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', e => { if (!e.target.closest('#usneseni-help, #usneseni-help-btn')) uHelp(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { uHelp(false); if (document.activeElement.id === 'usneseni-help-btn') document.activeElement.blur(); } });
+  document.getElementById('usneseni-skryt').addEventListener('change', e => uSetFilters(e.target.checked));
   uLoad();
 </script>
