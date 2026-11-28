@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-11-26",
+  "updated": "2026-11-28",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -27210,6 +27210,30 @@
     }
    ],
    "added": "2026-09-21"
+  },
+  {
+   "id": "akce-2026-12-02-pietni-vzpominka-na-stepana",
+   "title": "Pietní vzpomínka na Štěpána Hovorku",
+   "date": "2026-12-02",
+   "date_end": null,
+   "time": "16:00",
+   "category": "akce",
+   "place": "Hřbitov v Pečkách",
+   "organizer": "mesto-pecky",
+   "organizer_name": null,
+   "description": "Pietní setkání k uctění památky Štěpána Hovorky (1898–1949), účastníka protinacistického a protikomunistického odboje.",
+   "note": null,
+   "evidence": [
+    {
+     "source": "facebook-mestopecky",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1883871386497193",
+     "label": "Pozvánka na pietní vzpomínku na Štěpána Hovorku (Facebook Města Pečky)",
+     "published": "2026-11-27",
+     "retrieved": "2026-11-28"
+    }
+   ],
+   "added": "2026-11-28"
   },
   {
    "id": "kurz-2026-12-02-nemcina-b1",
