@@ -197,10 +197,13 @@ programu, i těch bez karty) (`agenda[].duration_seconds`; formát `jFormatItemT
 k jednomu bodu má stejnou délku bodu).
 Box se rozbaluje a sbaluje plynule (`uBodAnimuj()`, 280 ms; při omezení pohybu a po načtení z adresy hned) a nemá
 levý rámeček ani odsazení.
-Přepínač ukáže nad sebou (`.u-bod` je mimo `.info-toggle-text`) předkladatele a důvodovou zprávu k bodu (`agenda[].duvodova_zprava` v
-`jednani/pecky-jednani.json`). Předkladatel (`uPredkladatel()`) stojí před textem: avatar 40 px z `lide/people.json` (bez fotky
-iniciály, `jAvatarHtml()`), vedle něj „Předkládá:“ a na novém řádku jméno. U nepřijatého návrhu s předkladatelem
-je tento blok přímo v kartě nad textem a v celém textu bodu se neopakuje.
+Přepínač ukáže nad sebou (`.u-bod` je mimo `.info-toggle-text`) důvodovou zprávu k bodu (`agenda[].duvodova_zprava` v
+`jednani/pecky-jednani.json`).
+**Předkládá:** v kartě je vždy viditelný pod nadpisem (`uPredkladatel()` v `.u-title`): avatar 40 px z
+`lide/people.json` (bez fotky iniciály, `jAvatarHtml()`), vedle něj „Předkládá:“ a na novém řádku jméno. Jméno
+vybírá `uKdoPredklada()`: u nepřijatého návrhu `predkladatel` ze záznamu o něm, jinak `predkladatel` bodu programu
+(`uBodProgramu()`, i bez důvodové zprávy). Karta bez dohledatelného předkladatele blok nemá. V celém textu bodu se
+předkladatel neopakuje.
 Přepínač je jen u karet, kde zpráva je a bod jde určit (u rozpočtových opatření podle
 přesného názvu, jinak podle čísla bodu z `uOdkazBod()`: spárování podle názvu, při více stejně dobrých bodech
 se neurčí). Text se vykreslí až při otevření přepínače a hledání ho neprohledává.

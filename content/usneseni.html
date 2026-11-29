@@ -126,7 +126,7 @@
       #usneseni-results .u-bod-popis{text-decoration:underline; text-underline-offset:3px;}
       #usneseni-results .u-bod{margin:0 var(--u-px) var(--space-5); overflow:hidden;}
       #usneseni-results .u-bod[hidden]{display:none;}
-      #usneseni-results .u-pred{display:flex; align-items:center; gap:var(--space-4); margin:0 0 var(--space-3); font-size:var(--fs-6); line-height:1.35; color:var(--ink-soft);}
+      #usneseni-results .u-pred{display:flex; align-items:center; gap:var(--space-4); margin:var(--space-2) 0 0; font-size:var(--fs-6); font-weight:var(--fw-regular); line-height:1.35; color:var(--ink-soft);}
       #usneseni-results .u-pred strong{color:var(--ink); font-weight:var(--fw-semibold);}
       #usneseni-results .u-pred .people-avatars{flex:none;}
       #usneseni-results .u-pred :is(.av-img, .av-init){width:40px; height:40px;}
@@ -238,7 +238,7 @@
     if (x.u) part.push(`<span><strong>Ukončeno:</strong> ${uFormatDate(x.u)}</span>`);
     return part.length ? `<div class="u-termin">${part.join('')}</div>` : '';
   }
-  // „Celý text bodu jednání“: předkladatel a důvodová zpráva k bodu z programu (agenda[].duvodova_zprava).
+  // „Celý text bodu jednání“: důvodová zpráva k bodu z programu (agenda[].duvodova_zprava).
   // U rozpočtových opatření se bod bere podle přesného názvu (_agenda), jinak podle čísla bodu (uOdkazBod).
   const U_ZAPIS_RE = /rozpočtov\S*\s+opatřen/i;
   let U_RO_SHRNUTI = {};
@@ -261,12 +261,13 @@
   const uSlova = () => document.getElementById('usneseni-search').value.trim().split(/\s+/).filter(w => w.length > 1);
   // předkladatel: avatar (bez fotky iniciály), vedle „Předkládá:“ a pod tím jméno
   const uPredkladatel = jmeno => jmeno ? `<div class="u-pred"><span class="people-avatars" aria-hidden="true">${jAvatarHtml(jmeno, '', jmeno)}</span><span>Předkládá:<br><strong>${jEscapeHtml(jmeno)}</strong></span></div>` : '';
-  // předkladatel a důvodová zpráva k bodu
-  function uBodObsah(r){
-    const a = uAgenda(r);
-    // nepřijatý návrh má předkladatele už v kartě nad textem
-    return `${r._nepr && r.predkladatel ? '' : uPredkladatel(a.predkladatel)}<p>${uLinked(a.duvodova_zprava, uSlova())}</p>`;
+  // předkladatel stojí v kartě pod nadpisem: u nepřijatého návrhu ze záznamu o něm, jinak z bodu programu
+  function uKdoPredklada(r){
+    const a = uBodProgramu(r);
+    return (r._nepr && r.predkladatel) || (a && a.predkladatel) || null;
   }
+  // důvodová zpráva k bodu
+  const uBodObsah = r => `<p>${uLinked(uAgenda(r).duvodova_zprava, uSlova())}</p>`;
   function uBodNastav(karta, open, animovat){
     const box = karta && karta.querySelector('.u-bod'), btn = karta && karta.querySelector('.u-bod-btn');
     if (!box || !btn) return;
@@ -314,7 +315,7 @@
       chip = '<span class="tag res-outcome zamitnuto">Nepřijato</span>';
       fallback = r.bod ? `<span class="meeting-count">bod programu č. ${jEscapeHtml(String(r.bod))}</span>` : '';
       src = {meeting: jednani};
-      body = `${uPredkladatel(r.predkladatel)}${txt ? `<div class="u-text">${txt}</div>` : ''}`;
+      body = txt ? `<div class="u-text">${txt}</div>` : '';
     } else {
       fallback = `<span class="hit-number">${jEscapeHtml(jResLabel(r.n))}</span>`;
       chip = jOutcomeBadgeHtml(r);
@@ -327,7 +328,7 @@
   function uCard(r, words){
     const item = uLinked(r.item, words);
     return `<article class="u-card${r._nepr ? ' u-card--nepr' : ''}${uNedulezite(r) ? ' u-card--nedul' : ''}" id="${jEscapeHtml(r.n)}">
-      <div class="u-title"><span class="meeting-label u-item">${item || jEscapeHtml(r.n)}</span>${r._nepr ? '<span class="tag res-outcome zamitnuto u-chip">Nepřijato</span>' : ''}</div>
+      <div class="u-title"><span class="meeting-label u-item">${item || jEscapeHtml(r.n)}</span>${r._nepr ? '<span class="tag res-outcome zamitnuto u-chip">Nepřijato</span>' : ''}${uPredkladatel(uKdoPredklada(r))}</div>
       <div class="u-detail agenda-res">${uDetail(r, words)}</div>
     </article>`;
   }

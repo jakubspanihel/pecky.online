@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+29. listopadu 2026 (Usnesení: předkladatel vždy pod nadpisem, na žádost uživatele). `content/usneseni.html`: „Předkládá:“ s fotkou nebo iniciálami stojí v kartě pod nadpisem i bez otevření „Celého textu“, v němž se už neopakuje; ukazuje se i u bodů bez důvodové zprávy. `usneseni/README.md` a „Stav sekcí“ v `README.md` upraveny.
+
 29. listopadu 2026 (Usnesení: detail rovnou v kartách, na žádost uživatele). `content/usneseni.html`: okno s detailem usnesení je zrušené, každá karta v pruhu má vypsaný celý detail a je dvakrát širší. Aktivní karta se zapisuje do adresy, otevřený celý text bodu jako `cely-text`. Před textem stojí předkládající s avatarem nebo iniciálami, přepínač „Celý text“ s časem projednávání je pod rozbalovacím boxem, box se rozbaluje plynule a nemá levý rámeček. Odkaz na jiné usnesení posune výpis na jeho kartu. Popis upraven v `usneseni/README.md`.
 
 29. listopadu 2026 (Jednání: oprava výpisu hlasování). `content/jednani.html`: u jednání komisí, výborů a školské rady se v detailu jednání i ve výsledcích hledání vypisovalo „null“ místo počtu, který zápis neuvádí (např. „pro 8 · proti 0 · zdržel se null“). Chybějící počet se teď nevypíše a nula se nedopočítává; neuvádí-li zápis žádný počet, zůstává text „hlasování zápis neuvádí“. Týkalo se záznamů v `skolska-rada.json` a `komise.json`; `vybory.json` má u každého usnesení buď všechny tři počty, nebo žádný. Data se neměnila. `jednani/index.html` přegenerován buildem.
