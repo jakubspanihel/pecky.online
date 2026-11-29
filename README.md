@@ -58,7 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Kalendář](kalendar/README.md) | týdně | 28. 11. 2026 | 28. 11. 2026 | Nová akce: pietní vzpomínka na Štěpána Hovorku (2. 12. 2026, 16:00, hřbitov v Pečkách) |
+| [Kalendář](kalendar/README.md) | týdně | 29. 11. 2026 | 29. 11. 2026 | Nová akce: Rozsvícení vánočního stromku (29. 11. 2026, 17:00; plakát Adventního setkání v Pečeckých novinách 11/2026, str. 12) |
 | [Domů](domu/README.md) | odvozená | — | 28. 11. 2026 | Nahoře jsou Dnes, Pečecké noviny a Nově na webu; pod nimi pás „Poslední jednání“ s 10 kartami rady a zastupitelstva, zakončený odkazy na všechna jednání, přijatá usnesení, docházku zastupitelů a video z posledního zastupitelstva; bloky Výbory a komise a Spolky z města jsou na konci stránky |
 | [Na oběd](naobed/README.md) | denně | 29. 11. 2026 | 28. 11. 2026 | U Marka: nové menu na 28. 11. 2026; školní jídelna: jídelníček od 30. 11. do 4. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 28. 11. 2026 | 28. 11. 2026 | Karty jednání mají záhlaví jako na Domů; rozbalené jednání už nevypisuje nejdůležitější témata |
