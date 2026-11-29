@@ -60,7 +60,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 |---|---|---|---|---|
 | [Kalendář](kalendar/README.md) | týdně | 28. 11. 2026 | 28. 11. 2026 | Nová akce: pietní vzpomínka na Štěpána Hovorku (2. 12. 2026, 16:00, hřbitov v Pečkách) |
 | [Domů](domu/README.md) | odvozená | — | 28. 11. 2026 | Nahoře jsou Dnes, Pečecké noviny a Nově na webu; pod nimi pás „Poslední jednání“ s 10 kartami rady a zastupitelstva, zakončený odkazy na všechna jednání, přijatá usnesení, docházku zastupitelů a video z posledního zastupitelstva; bloky Výbory a komise a Spolky z města jsou na konci stránky |
-| [Na oběd](naobed/README.md) | denně | 28. 11. 2026 | 28. 11. 2026 | U Marka: nové menu na 28. 11. 2026; školní jídelna: jídelníček od 30. 11. do 4. 12. 2026 |
+| [Na oběd](naobed/README.md) | denně | 29. 11. 2026 | 28. 11. 2026 | U Marka: nové menu na 28. 11. 2026; školní jídelna: jídelníček od 30. 11. do 4. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 28. 11. 2026 | 28. 11. 2026 | Karty jednání mají záhlaví jako na Domů; rozbalené jednání už nevypisuje nejdůležitější témata |
 | [Prostory](prostory/README.md) | odvozená | 27. 11. 2026 | 27. 11. 2026 | Část ochozu vodárenské věže: na programu rady 43/2026 (30. 11. 2026) je dodatek č. 23 s Vantage Towers |
 | [Tělocvična](telocvicna/README.md) | týdně | 27. 11. 2026 | 27. 11. 2026 | Cena díla po Dodatku č. 2 (180,1 mil. Kč bez DPH) doplněna do úvodu stránky a do tabulky vývoje cen |
