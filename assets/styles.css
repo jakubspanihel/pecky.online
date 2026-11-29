@@ -1295,16 +1295,15 @@
   .res-dot--bez-stavu{background:var(--line);}
   .res-block-head{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); margin-bottom:var(--space-2);}
   .res-block-head .res-outcome,.res-votes .res-outcome{margin-right:0;}
-  .res-block-head .res-outcome,.res-votes .res-outcome{color:#fff; border:1px solid transparent; border-style:solid;}
-  .res-block-head .res-outcome.hotovo,.res-votes .res-outcome.hotovo{background:var(--field);}
-  .res-block-head .res-outcome.probiha,.res-votes .res-outcome.probiha{background:var(--gold);}
-  .res-block-head .res-outcome.zamitnuto,.res-block-head .res-outcome.revokovano,.res-votes .res-outcome.zamitnuto,.res-votes .res-outcome.revokovano{background:var(--burgundy);}
+  .res-block-head .res-outcome{color:#fff; border:1px solid transparent; border-style:solid;}
+  .res-block-head .res-outcome.hotovo{background:var(--field);}
+  .res-block-head .res-outcome.probiha{background:var(--gold);}
+  .res-block-head .res-outcome.zamitnuto,.res-block-head .res-outcome.revokovano{background:var(--burgundy);}
   .res-votes-src{display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); margin-top:var(--space-3); color:var(--ink-soft);}
   .res-votes-src a{display:inline-flex; align-items:center; gap:4px;}
   .res-votes-src a svg{width:13px; height:13px; flex:none;}
   .res-votes-src .res-share{color:var(--cyan-deep);}
   .res-votes-src .res-share svg{width:20px; height:20px;}
-  .res-block-head .res-title{font-size:var(--fs-12); font-weight:var(--fw-semibold); color:var(--ink); line-height:1.25;}
   .agenda-meta{display:contents;}
   @media (max-width:767px){
     .agenda-item-main{display:grid; grid-template-columns:28px minmax(0,1fr) auto; column-gap:7px; align-items:baseline;}
@@ -1316,6 +1315,8 @@
   .res-orphan-item{font-weight:var(--fw-semibold); font-size:var(--fs-10); margin-bottom:var(--space-2);}
   .agenda-res-list{margin:5px 0 0 24px; display:flex; flex-direction:column; gap:var(--space-1);}
   @media (max-width:767px){ .agenda-res-list{margin-left:26px;} }
+  /* na telefonu detail usnesení bez odsazení, ať se bloky Zodpovídá a Termín vejdou do polovin */
+  @media (max-width:560px){ .agenda-res-list{margin-left:0;} }
   .agenda-res{font-size:var(--fs-6); display:flex; align-items:center; gap:var(--space-3); color:var(--ink-soft); white-space:nowrap; flex-wrap:wrap;}
   .agenda-res .hit-number{white-space:nowrap;}
   .info-icon{display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; border-radius:var(--radius-round); border:1px solid var(--cyan-deep); background:none; color:var(--cyan-deep); font-family:var(--font-mono); font-style:italic; font-size:10px; font-weight:var(--fw-bold); line-height:1; padding:0; cursor:pointer; flex-shrink:0;}
@@ -1324,9 +1325,34 @@
   .res-votes-title{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); font-size:var(--fs-6); text-transform:uppercase; letter-spacing:.04em; margin-bottom:var(--space-1);}
   .res-votes-title .tag{margin:0;}
   .res-votes-row{margin:2px 0; line-height:1.5;}
+  /* ===== Detail usnesení: společné pro Jednání i Usnesení (HTML skládá assets/helpers.js) ===== */
+  .agenda-res :is(.res-termin, .res-votes){font-size:var(--fs-6);}
+  .res-text{margin:0 0 var(--space-3); white-space:pre-line;}
+  .res-uvod, .agenda-res .info-toggle-text strong.res-uvod{padding:0 var(--space-1); border-radius:var(--radius-xs); background:var(--yellow); color:var(--ink); font-weight:var(--fw-bold); -webkit-box-decoration-break:clone; box-decoration-break:clone;}
+  .res-osoba{display:flex; align-items:center; gap:var(--space-4); margin:0; font-size:var(--fs-6); font-weight:var(--fw-regular); line-height:1.35; color:var(--ink-soft); white-space:normal;}
+  .res-osoba strong, .agenda-res .info-toggle-text .res-osoba strong{color:var(--ink); font-weight:var(--fw-semibold);}
+  .res-osoba .people-avatars{flex:none;}
+  .res-osoba .people-avatars :is(.av-img, .av-init){width:40px; height:40px; margin:0;}
+  .res-osoba .people-avatars .av-init{font-size:var(--fs-6);}
+  .res-termin{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:start; gap:var(--space-3); margin:0; padding-top:var(--space-3); border-top:1px dotted var(--line); line-height:1.35; white-space:normal; overflow-wrap:anywhere; color:var(--ink-soft);}
+  .res-termin strong{color:var(--ink); font-weight:var(--fw-bold);}
+  .res-termin .fut-chip{margin:0 0 0 var(--space-1);}
+  .res-termin .tag{display:inline-block; white-space:nowrap;}
+  .res-ukonceno{display:block; white-space:nowrap;}
+  /* na úzké kartě menší mezery a drobnější „Ukončeno“, ať se vejde na jeden řádek do poloviny šířky */
+  @media (max-width:560px){ .res-termin{gap:var(--space-2);} .res-termin .res-osoba{gap:var(--space-3);} .res-ukonceno{font-size:var(--fs-4);} }
+  /* štítek výsledku pod výpisem hlasů jako razítko: lehce nakloněný, uvnitř bílý rámeček a kolem něj
+     druhý v barvě pozadí štítku (obrys stínem, aby neposouval okolí) */
+  .res-votes .res-votes-title{gap:var(--space-5); margin:var(--space-6) 0 var(--space-4); padding:0 var(--space-2);}
+  .res-votes .res-votes-title .tag{--razitko:var(--ink-soft); display:inline-block; padding:var(--space-4) var(--space-7); font-size:var(--fs-11); font-weight:var(--fw-bold); color:var(--razitko); background:var(--white); border:4px solid var(--razitko); transform:rotate(-4deg);}
+  .res-votes .res-votes-title .tag.hotovo{--razitko:var(--field);}
+  .res-votes .res-votes-title .tag.probiha{--razitko:var(--gold);}
+  .res-votes .res-votes-title .tag:is(.zamitnuto, .revokovano){--razitko:var(--burgundy);}
   .info-toggle-text{flex-basis:100%; width:100%; font-size:var(--fs-6); color:var(--ink-soft); white-space:pre-line; margin:var(--space-1) 0 2px; padding:7px 9px; background:rgba(0,0,0,0.03); border-left:2px solid var(--line);}
   .agenda-res .info-toggle-text{border-left:0; font-size:var(--fs-10);}
   /* důvodová zpráva bodu: bez okraje, text zarovnaný s názvem bodu (číslo 2em + mezera 7px) */
+  .agenda-item > .agenda-pred{margin:var(--space-3) 0 var(--space-2) 33px;}
+  @media (max-width:767px){ .agenda-item > .agenda-pred{margin-left:35px;} }
   .agenda-item > .info-toggle-text{width:auto; border-left:0; background:none; padding:0; margin-left:33px; font-size:var(--fs-10);}
   @media (max-width:767px){ .agenda-item > .info-toggle-text{margin-left:35px;} }
   .agenda-res .info-toggle-text strong{font-weight:var(--fw-bold); color:var(--ink);}

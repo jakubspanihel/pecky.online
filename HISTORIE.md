@@ -4,6 +4,22 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+29. listopadu 2026 (odkazy na parcely ve výčtech). Web i skript berou jako parcelu i další čísla s lomítkem navazující čárkou nebo „a“ („parc. 355 a 342/37“); v textu jmenujícím víc katastrů se čísla z výčtu vynechávají. `jednani/parcely-odkazy.json`: 170 → 211 čísel, žádný dřívější odkaz nezmizel ani se nezměnil (`jednani/parcely-pozemky.json` doplněno o dohledaná ID). Odkazy na parcely jsou nově i v textu usnesení v Jednání. Upraveno `assets/helpers.js`, `jednani/scripts/update-pozemky.py`, `scripts/build.py`, `jednani/automation-katastr-parcely.md` a „Stav sekcí“. Starší jednání (`parcely-starsi.json`) se neměnila.
+
+29. listopadu 2026 (zvýraznění úvodu usnesení u dalších sloves). Pravidlo pro úvod věty (`J_RES_VERB` v `assets/helpers.js`) rozpoznává i „svěřuje“, „předkládá“, „uděluje“, „povoluje“, „stanoví“, „mění“, „projednala“ a další tvary a překlepy z podkladů. Nově je zvýrazněných 64 usnesení, dřívější úvody se nezměnily; 13 textů, které orgánem a slovesem nezačínají, zůstává bez zvýraznění. Popis v `jednani/README.md` a „Stav sekcí“.
+
+29. listopadu 2026 (přichycený nadpis na Usnesení). Řádek „Poslední usnesení“ se šipkami se při posunu stránky lepí pod lištu hledání a drží, dokud pokračuje výpis (`content/usneseni.html`, popis v `usneseni/README.md` a „Stav sekcí“).
+
+29. listopadu 2026 (nadpis „Poslední usnesení“ a silnější štítek). Na stránce Usnesení je nad výpisem nadpis „Poslední usnesení“ a na konci jeho řádku jedna dvojice šipek místo šipek v každém bloku jednání (`content/usneseni.html`). Rámeček štítku výsledku v Jednání i na Usnesení má 4 px místo 2 px a štítek u termínu se už neláme na dva řádky (`assets/styles.css`). Popis v `usneseni/README.md` a „Stav sekcí“.
+
+29. listopadu 2026 (vzhled štítku výsledku hlasování). Štítek pod hlasy v Jednání i na Usnesení má bílé pozadí, tučný barevný text 16 px a jeden 2px rámeček v barvě textu místo barevné plochy s dvojitým rámečkem; náklon zůstal. Upraveno `assets/styles.css`, popis v `CLAUDE.md`, `usneseni/README.md`, `jednani/README.md` a „Stav sekcí“.
+
+29. listopadu 2026 (Jednání: stejný detail usnesení jako na Usnesení, na žádost uživatele). Společný vzhled je nově jen v `assets/helpers.js` a `assets/styles.css`, z `content/usneseni.html` se tam přesunul. `content/jednani.html`: usnesení má úvod věty na žlutém pozadí, bloky Zodpovídá (s fotkou nebo iniciálami) a Termín s datem ukončení (z `usneseni/terminy.json`), štítek výsledku pod hlasy jako razítko; nad textem bodu je „Předkládá:“ s fotkou nebo iniciálami, rozbalit jde i bod, který má jen předkladatele. Na telefonu je detail usnesení bez odsazení. Pravidlo o společném vzhledu zapsáno do `CLAUDE.md`; `jednani/README.md`, `usneseni/README.md` a „Stav sekcí“ upraveny.
+
+29. listopadu 2026 (Usnesení: štítek výsledku pod hlasy, na žádost uživatele). Štítek „Schváleno“, „Doporučeno“ apod. stojí až za řádky Pro / Proti / Zdrželi se, má větší okraje, je nakloněný o 4° proti směru hodinových ručiček a má dva 2px rámečky (bílý a v barvě pozadí štítku). `assets/helpers.js` (volba `chipDole` u `jVotesBlockHtml()`), `content/usneseni.html`; stránka Jednání se nemění. `usneseni/README.md` a „Stav sekcí“ v `README.md` upraveny.
+
+29. listopadu 2026 (Usnesení: bez mezinadpisu nad kartami, na žádost uživatele). `content/usneseni.html`: odstraněný řádek „Důležitá usnesení (zobrazit vše)“ i jeho podoba „Všechna usnesení (jen důležitá)“ včetně přepínače; filtr zůstává jen ve volbě nahoře. `usneseni/README.md` upraven.
+
 29. listopadu 2026 (Usnesení: Zodpovídá a Termín ve dvou blocích, na žádost uživatele). `content/usneseni.html`: dva bloky po polovině šířky; „Zodpovídá:“ vypadá jako „Předkládá:“ (avatar před textem), „Ukončeno:“ je na jednom řádku pod datem termínu; před délkou projednávání stojí „Jednalo se:“. `usneseni/README.md` a „Stav sekcí“ v `README.md` upraveny.
 
 29. listopadu 2026 (Usnesení: Zodpovídá, Termín a Ukončeno ve třech blocích, na žádost uživatele). `content/usneseni.html`: místo řádku textu tři sloupce po třetině šířky s popiskem nad hodnotou, jméno a datumy tučně, u jména fotka nebo iniciály, vodorovné linky nad bloky i pod nimi. `usneseni/README.md` a „Stav sekcí“ v `README.md` upraveny.

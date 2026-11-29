@@ -96,7 +96,15 @@ Skript `update-pozemky.py` (spouštět z kořene repa) v jednom běhu:
    vlastního kontextu, sesbírá katastry napříč všemi výskyty daného
    čísla a dohledá/zapíše do `parcely-odkazy.json` jen čísla, kde se
    katastr shoduje; kolidující nebo neurčitelná čísla vynechá (nahlásí
-   na stderr, viz sekce výše).
+   na stderr, viz sekce výše). Za zmínku se bere číslo hned za „parc“
+   a další čísla s lomítkem, která na něj navazují čárkou nebo „a“
+   („parc. 355 a 342/37“; ne zlomek před „podíl“). Jmenuje-li text víc
+   katastrů, čísla z výčtu se nepodlinkují, pokud nejsou jinde uvedená
+   hned za „parc“: `detect_katastr()` by jim přiřadil jen první katastr.
+   Pravidlo výčtu je shodné v `PARC_LIST_RE` (skript), `J_PARC_RE`
+   (`jLinkParcely()` v `assets/helpers.js`; Jednání i Usnesení, i v textu
+   usnesení) a `_odkaz_parcely()` v `scripts/build.py`. Starší jednání
+   (`--starsi`) výčty nerozpoznávají.
 
 Katastrální území mimo pevný seznam v `KAT_CODES` (aktuálně Pečky,
 Velké Chvalovice, Dobřichov, Plaňany, Blinka, Tatce, Radim u Kolína)

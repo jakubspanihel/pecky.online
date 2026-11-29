@@ -511,8 +511,8 @@ výše jsou chronologický záznam úprav, tohle je stav, který platí:
 U všech usnesení Zastupitelstva (2021–2026) je v `pecky-jednani.json` pole
 `vote_names` — `{"pro": […], "proti": […], "zdrzel": […], "nehlasoval": […]}` se jmény tak, jak je uvádí
 zápis. Web je zobrazí v rozbaleném bodu programu pod textem usnesení jako blok hlasování
-(`jVotesBlockHtml()` v `assets/helpers.js`, sdílí ho Usnesení: štítek výsledku, řádky Pro / Proti /
-Zdrželi se, na konci odkaz na zdroj; prázdná skupina je „nikdo“). Rada pole nemá: usneseni.cz u ní uvádí jen počty hlasů, takže blok má
+(`jVotesBlockHtml()` v `assets/helpers.js`, sdílí ho Usnesení: řádky Pro / Proti /
+Zdrželi se, pod nimi štítek výsledku, na konci odkaz na zdroj; prázdná skupina je „nikdo“). Rada pole nemá: usneseni.cz u ní uvádí jen počty hlasů, takže blok má
 stejný vzhled, ale řádky jen s počty.
 
 Zdroj: velký archiv (`archive/*zastupitelstvo*.json`, `vote.pro/proti/zdrzel_se.names`) a `nehlasoval` z hlasování
@@ -639,11 +639,23 @@ najednou. Zdrojová funkce: `jRenderAgendaList`/click handler v
 
 ## Vzhled textu usnesení v rozbaleném bodu (od 5. 11. 2026)
 
-Blok s textem usnesení (`.agenda-res .info-toggle-text`) nemá levý okraj. Stejně tak důvodová zpráva bodu (`.agenda-item > .info-toggle-text`): bez okraje a pozadí, písmo `--fs-10` (15 px) a text začíná ve stejném místě jako název bodu (levý odstup 33 px, na mobilu 35 px). Blok s usnesením (`.agenda-res-list`, levý odstup 24 px + padding 9 px, na mobilu 26 px) začíná textem ve stejném místě. Rozhodnutí na začátku
-(„Rada města schvaluje“, „Zastupitelstvo města ukládá“, „bere na vědomí“ …) a peněžní částky
-(`150 000 Kč`, `2.000,-`) jsou tučně. Tučné se přidává až při vykreslení (`jResTextHtml()`
-v `content/jednani.html`, regulární výrazy `J_RES_VERB` a `J_RES_AMOUNT`) — text v datech zůstává
+Blok s textem usnesení (`.agenda-res .info-toggle-text`) nemá levý okraj. Stejně tak důvodová zpráva bodu (`.agenda-item > .info-toggle-text`): bez okraje a pozadí, písmo `--fs-10` (15 px) a text začíná ve stejném místě jako název bodu (levý odstup 33 px, na mobilu 35 px). Blok s usnesením (`.agenda-res-list`, levý odstup 24 px + padding 9 px, do šířky 560 px bez odstupu) začíná textem ve stejném místě. Rozhodnutí na začátku
+(„Rada města schvaluje“, „Zastupitelstvo města ukládá“, „bere na vědomí“ …) je tučně na žlutém pozadí jako začátek
+odstavce, peněžní částky (`150 000 Kč`, `2.000,-`) jsou tučně. Tučné se přidává až při vykreslení (`jResTextHtml()`
+v `assets/helpers.js`, regulární výrazy `J_RES_VERB` a `J_RES_AMOUNT`) — text v datech zůstává
 doslovný. Nové sloveso, které se netučí, patří do `J_RES_VERB`. Platí i pro zamítnuté návrhy.
+Pravidlo počítá i s překlepy v podkladech („R ada“, „Rada měst“, „pověřuju“) a se spojením „po projednání“.
+Bez zvýraznění zůstávají jen texty, které orgánem a slovesem nezačínají („Na základě…“, „Zastupitelstvo
+města v souladu s…“, číslované body); po rozšíření pravidla ověřit, že se dřívější úvody nezměnily.
+
+**Detail usnesení je společný se stránkou Usnesení** (`assets/helpers.js` + `assets/styles.css` → „Detail
+usnesení“; pravidlo v `CLAUDE.md`): odstavec (`jResOdstavecHtml()`), pod ním bloky „Zodpovídá“ (s avatarem)
+a „Termín“ s řádkem „Ukončeno“ z `usneseni/terminy.json` (`jTerminHtml()`; bez záznamu chybí, stejně
+u zamítnutých návrhů), hlasy a pod nimi štítek výsledku jako razítko (bílé pozadí, barevný tučný text a rámeček, náklon −4°).
+
+**Předkládá:** nad textem rozbaleného bodu je blok s avatarem (`jOsobaHtml()`, `.agenda-pred`) z
+`agenda[].predkladatel`. Rozbalit proto jde i bod, který má jen předkladatele. Jednání bez programu a nepřiřazená
+usnesení blok nemají.
 
 ## Barva hlavičky jednání (od 5. 11. 2026)
 

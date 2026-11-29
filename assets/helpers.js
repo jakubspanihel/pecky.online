@@ -454,18 +454,18 @@ let PARCEL_URLS = {};  // číslo parcely -> URL, jednani/parcely-odkazy.json
 // do jednani/parcely-odkazy.json (katastr-přesné dohledání přes vdp.cuzk.gov.cz;
 // číslo, u kterého skript zjistil kolizi mezi víc katastry nebo katastr vůbec neurčil,
 // se do mapy nepřidává, takže tu zůstane nepodlinkované — bezpečnější, než odkázat na
-// špatnou parcelu). Prolinkuje jen číslo, které následuje hned za výskytem „parc“
-// (pokrývá „č. parc. 1680“, „č.parc.1595“, „parc. 348/3“…); druhé a další číslo ve výčtu
-// odděleném čárkou beze slova „parc“ se neprolinkuje (bezpečnější než hádat, které
-// navazující číslo do výčtu ještě patří).
+// špatnou parcelu). Prolinkuje číslo hned za „parc“ („č. parc. 1680“, „č.parc.1595“, „parc. 348/3“) a další
+// čísla výčtu, která na něj navazují čárkou nebo „a“ a mají lomítko („parc. 355 a 342/37“). Číslo bez
+// lomítka se ve výčtu nebere (může to být číslo popisné nebo částka), stejně tak zlomek před „podíl“.
+// Stejné pravidlo má update-pozemky.py (PARC_LIST_RE) a _odkaz_parcely() v scripts/build.py.
+const J_PARC_RE = /(parc\.?\s*)(\d{1,5}(?:\/\d{1,3})?)((?:\s*(?:,|a(?!\p{L}))\s*(?:č\.\s*)?\d{1,5}\/\d{1,3}(?![\d\/])(?!\s*(?:ideál|id\.|podíl|spoluvlast|z\s+celku)))*)/giu;
 function jLinkParcely(escapedHtml){
   if (!escapedHtml || !PARCEL_URLS || !Object.keys(PARCEL_URLS).length) return escapedHtml;
-  return escapedHtml.replace(/parc\.?\s*(\d{1,5}(?:\/\d{1,3})?)/gi, (whole, num) => {
+  const odkaz = num => {
     const url = PARCEL_URLS[num];
-    if (!url) return whole;
-    const prefix = whole.slice(0, whole.length - num.length);
-    return `${prefix}<a href="${url}" target="_blank" rel="noopener" title="Detail parcely ${num} na Nahlížení do KN (VDP) ↗">${num}</a>`;
-  });
+    return url ? `<a href="${url}" target="_blank" rel="noopener" title="Detail parcely ${num} na Nahlížení do KN (VDP) ↗">${num}</a>` : num;
+  };
+  return escapedHtml.replace(J_PARC_RE, (whole, pred, prvni, dalsi) => pred + odkaz(prvni) + dalsi.replace(/\d{1,5}\/\d{1,3}/g, odkaz));
 }
 
 // podobnost dvou textů 0–1 (shoda, obsažení, jinak bigramy) — párování usnesení s body programu
@@ -487,7 +487,8 @@ function jTextSim(a, b){
 
 // Text usnesení s vytučněným rozhodnutím („Rada města schvaluje“, „ukládá“, …)
 // a peněžními částkami. Jen při vykreslení — text v datech zůstává doslovný.
-const J_RES_VERB = /^(\s*(?:Rada|Zastupitelstvo)(?:\s+města)?(?:\s+Pečky)?\s+(?:ne)?(?:schvaluje|doporučuje|ukládá|revokuje|souhlasí|bere\s+na\s+vědomí|jmenuje|volí|stanovuje|pověřuje|zamítá|odkládá|rozhoduje|žádá|vyhlašuje|určuje|odvolává|ruší|bere|vydává|pověřuje))/;
+// Úvod věty = orgán + sloveso. Počítá i s překlepy v podkladech („R ada“, „Zastupitelstvu města schváluje“).
+const J_RES_VERB = /^(\s*(?:R\s?ada|Z\s?astupitelstv[ou]|RM|ZM)(?:\s+měst[a]?)?(?:\s+Pečky)?(?:\s+po\s+projednání)?\s+(?:se\s+rozhodla|nebude\s+podávat|bude\s+informovat|trvá\s+na|bere\s+na\s+vědomí|(?:ne)?(?:schvaluje|schváluje|souhlásí|vyhlášuje|doporučuje|navrhuje|ukládá|revokuje|souhlasí|jmenuje|volí|stanovuje|stanoví|pověřuje|pověřuju|zamítá|odkládá|rozhoduje|rozhodl[ao]|žádá|vyhlašuje|určuje|odvolává|ruší|bere|vydává|svěřuje|předkládá|uděluje|povoluje|mění|projednal[ao]?|projednává|podmiňuje|podporuje|zmocňuje))(?!\p{L}))/u;
 const J_RES_AMOUNT = /\d{1,3}(?:[ \u00a0.]\d{3})*(?:,\d{1,2})?[ \u00a0]?(?:Kč|,-)|\d+(?:,\d{1,2})?[ \u00a0]?(?:Kč|,-)/g;
 function jResTextHtml(text){
   return jEscapeHtml(text || '')
@@ -591,15 +592,52 @@ function jResSplit(text){
   const t = text || '', m = J_RES_VERB.exec(t);
   return m ? {head: m[1].replace(/\s+/g, ' ').trim(), rest: t.slice(m[0].length).replace(/^[\s:,]+/, '')} : {head: '', rest: t};
 }
-// Hlavička rozbaleného usnesení: nadpis (úvod věty), případně `fallback` (HTML), a pod ním text s tučnými částkami
-function jResBodyHtml(text, fallback){
+// ===== Detail usnesení: společný vzhled pro Jednání i Usnesení =====
+// Odstavec, osoba s rolí, termín a hlasování se mění jen tady a v assets/styles.css („Detail usnesení“),
+// ať obě stránky vypadají stejně.
+
+// Text usnesení jako jeden odstavec: úvod věty („Rada města schvaluje“) tučně na žlutém pozadí a za ním zbytek.
+// Zalomení hned za úvodem se nepřenáší; zůstane jen tam, kde po dvojtečce nebo před výčtem začíná nový řádek.
+// `odkazy(text, jeZbytek)` = vlastní převod na HTML (odkazy, zvýraznění hledaných slov).
+function jResOdstavecHtml(text, odkazy){
+  const prevod = odkazy || ((t, jeZbytek) => jeZbytek ? jLinkParcely(jResTextHtml(t)) : jEscapeHtml(t));
   const sp = jResSplit(text);
-  const title = sp.head ? `<span class="res-title">${jEscapeHtml(sp.head)}</span>` : (fallback || '');
-  return (title ? `<div class="res-block-head">${title}</div>` : '') + (sp.rest ? jResTextHtml(sp.rest) : '');
+  const zbytek = sp.rest ? prevod(sp.rest, true) : '';
+  if (!sp.head) return zbytek ? `<div class="res-text">${zbytek}</div>` : '';
+  const m = J_RES_VERB.exec(text), za = text.slice(m[0].length).match(/^[\s:,]*/)[0];
+  const znak = za.includes(':') ? ':' : za.includes(',') ? ',' : '';
+  const radek = za.includes('\n') && (znak === ':' || /^(\d+[.)]|[a-z]\)|[-–•])\s/i.test(sp.rest));
+  return `<div class="res-text"><strong class="res-uvod">${prevod(sp.head, false)}</strong>${zbytek ? znak + (radek ? '\n' : ' ') + zbytek : ''}</div>`;
+}
+// text rozbaleného usnesení; `fallback` (HTML) je hlavička jen pro text bez rozpoznaného úvodu
+function jResBodyHtml(text, fallback){
+  const hlavicka = !jResSplit(text).head && fallback ? `<div class="res-block-head">${fallback}</div>` : '';
+  return hlavicka + jResOdstavecHtml(text);
+}
+// osoba s rolí: avatar (bez fotky iniciály), vedle „Předkládá:“ / „Zodpovídá:“ a pod tím jméno
+function jOsobaHtml(role, jmeno){
+  return jmeno ? `<div class="res-osoba"><span class="people-avatars" aria-hidden="true">${jAvatarHtml(jmeno, '', jmeno)}</span><span>${role}:<br><strong>${jEscapeHtml(jmeno)}</strong></span></div>` : '';
+}
+// dva bloky po polovině šířky: „Zodpovídá“ s avatarem a „Termín“, pod jehož datem je na jednom řádku „Ukončeno“.
+// `x` = záznam z usneseni/terminy.json: {z: zodpovídá, t: termín, i: ihned, u: ukončeno}
+function jTerminHtml(x){
+  if (!x) return '';
+  const datum = iso => { const [r, m, d] = (iso || '').split('-'); return r ? `${parseInt(d, 10)}. ${parseInt(m, 10)}. ${r}` : ''; };
+  const casti = [];
+  if (x.z) casti.push(jOsobaHtml('Zodpovídá', x.z));
+  const cas = [];
+  if (x.t) {
+    const rel = x.i ? null : relBudouci(x.t);
+    const chip = rel ? ` <span class="tag probiha fut-chip" data-date="${x.t}">${jEscapeHtml(rel)}</span>` : '';
+    cas.push(`<span>Termín:</span><br><strong>${x.i ? 'ihned' : datum(x.t)}</strong>${chip}`);
+  }
+  if (x.u) cas.push(`<span class="res-ukonceno">Ukončeno: <strong>${datum(x.u)}</strong></span>`);
+  if (cas.length) casti.push(`<div>${cas.join('')}</div>`);
+  return casti.length ? `<div class="res-termin">${casti.join('')}</div>` : '';
 }
 
-// Blok hlasování pod rozbaleným usnesením (Jednání i Usnesení): štítek výsledku, pak řádky
-// Pro / Proti / Zdrželi se (/ Nehlasovali) a na konci řádek „Zdroj: …“ s ikonou sdílení.
+// Blok hlasování pod rozbaleným usnesením (Jednání i Usnesení): řádky Pro / Proti / Zdrželi se
+// (/ Nehlasovali), pod nimi štítek výsledku jako razítko a na konci řádek „Zdroj: …“ s ikonou sdílení.
 // `names` = {pro, proti, zdrzel, nehlasoval} s jmény (jen zastupitelstvo); bez jmen (rada) jsou v řádcích
 // jen počty. `chip` = hotové HTML štítku výsledku. `src` = {url, label, share}: detail usnesení na
 // mesto-pecky.usneseni.cz (text odkazu = označení usnesení), `meeting` = {url, label} zápis celého jednání
@@ -615,15 +653,16 @@ function jVotesBlockHtml(r, names, chip, src){
     src.url ? venku(src.url, src.label || 'mesto-pecky.usneseni.cz') : ''
   ].filter(Boolean).join(' · ');
   const zdroj = (odkazy || src.share) ? `<div class="res-votes-src"><span>${odkazy ? 'Zdroj: ' + odkazy : ''}</span>${src.share ? `<a class="res-share" href="${jEscapeHtml(src.share)}" title="Obrázek usnesení pro sociální sítě" aria-label="Sdílet usnesení jako obrázek">${J_SHARE_ICON}</a>` : ''}</div>` : '';
-  if (r.pro == null && !names) return `<div class="res-votes">${title}<div class="res-votes-row">hlasování zápis neuvádí</div>${zdroj}</div>`;
+  const blok = radky => `<div class="res-votes">${radky}${title}${zdroj}</div>`;
+  if (r.pro == null && !names) return blok('<div class="res-votes-row">hlasování zápis neuvádí</div>');
   const rows = [['pro', 'Pro'], ['proti', 'Proti'], ['zdrzel', 'Zdrželi se'], ['nehlasoval', 'Nehlasovali']].map(([k, label]) => {
     if (names) {
       const n = names[k] || [];
       if (k === 'nehlasoval' && !n.length) return '';
       return `<div class="res-votes-row"><strong>${label} (${n.length}):</strong> ${n.length ? n.map(jEscapeHtml).join(', ') : 'nikdo'}</div>`;
     }
-    if (k === 'nehlasoval') return '';
+    if (k === 'nehlasoval' || r[k] == null) return '';   // počet, který zápis neuvádí, se nevypisuje
     return `<div class="res-votes-row"><strong>${label}:</strong> ${r[k]}</div>`;
   }).join('');
-  return `<div class="res-votes">${title}${rows}${zdroj}</div>`;
+  return blok(rows);
 }

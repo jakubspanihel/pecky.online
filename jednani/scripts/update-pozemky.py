@@ -359,30 +359,57 @@ def update_cache(rows, cache):
 #    Velké Chvalovice) → číslo se do mapy vůbec nepřidá (raději nepodlinkovat, než odkázat špatně).
 GENERAL_LINKS_JSON = ROOT / 'jednani' / 'parcely-odkazy.json'
 GENERAL_PARC_RE = re.compile(r'parc\.?\s*(\d{1,5}(?:/\d{1,3})?)', re.I)
+# výčet za prvním číslem: další čísla s lomítkem navazující čárkou nebo „a“ („parc. 355 a 342/37“);
+# stejné pravidlo jako J_PARC_RE v assets/helpers.js
+PARC_LIST_RE = re.compile(r'parc\.?\s*\d{1,5}(?:/\d{1,3})?((?:\s*(?:,|a(?![^\W\d_]))\s*(?:č\.\s*)?\d{1,5}/\d{1,3}(?![\d/])'
+                          r'(?!\s*(?:ideál|id\.|podíl|spoluvlast|z\s+celku)))+)', re.I)
+
+
+def list_nums(text):
+    return {n for tail in PARC_LIST_RE.findall(text) for n in re.findall(r'\d{1,5}/\d{1,3}', tail)}
+
+
+def jmenovane_katastry(text):
+    """Všechny katastry jmenované v textu. detect_katastr() vrací jen první, což u výčtů ze dvou
+    katastrů nestačí."""
+    nalez = set()
+    for k in KATASTR_RE.findall(text):
+        k = k.strip()
+        if k == 'V':
+            continue    # zkratka „k.ú. V.Ch.“, doplní se níž
+        nalez.add(next((n for n in KAT_CODES if k.startswith(n)), 'Pečky' if k.startswith('Peč') else k))
+    if 'V.Ch' in text:
+        nalez.add('Velké Chvalovice')
+    nalez.update(name for stem, name in KATASTR_STEM_FALLBACK if stem in text)
+    return nalez
 
 
 def scan_general_mentions(data):
     """Vrátí dict {parcelové číslo: set(katastr nebo '' pokud nezjištěno)} ze všech
-    usnesení (item+text) a bodů programu (t) v celém datasetu."""
+    usnesení (item+text) a bodů programu (t) v celém datasetu. Číslo z výčtu (ne hned za „parc“)
+    v textu, který jmenuje víc katastrů, se nepodlinkuje vůbec: nejde poznat, do kterého patří."""
     mentions = {}
+    prvni, nejiste = set(), set()
+
+    def pridej(texty):
+        za_parc = {n for t in texty for n in GENERAL_PARC_RE.findall(t)}
+        z_vyctu = {n for t in texty for n in list_nums(t)} - za_parc
+        prvni.update(za_parc)
+        if len(jmenovane_katastry(' '.join(texty))) > 1:
+            nejiste.update(z_vyctu)
+            z_vyctu = set()
+        if za_parc or z_vyctu:
+            kat = detect_katastr(*texty)
+            for num in za_parc | z_vyctu:
+                mentions.setdefault(num, set()).add(kat)
+
     for m in data['meetings']:
         for r in m['resolutions']:
-            item = r.get('item', '') or ''
-            text = re.sub(r'\s+', ' ', r.get('text', '') or '')
-            nums = set(GENERAL_PARC_RE.findall(item)) | set(GENERAL_PARC_RE.findall(text))
-            if not nums:
-                continue
-            kat = detect_katastr(item, text)
-            for num in nums:
-                mentions.setdefault(num, set()).add(kat)
+            pridej((r.get('item', '') or '', re.sub(r'\s+', ' ', r.get('text', '') or '')))
         for a in m['agenda']:
-            t = a.get('t', '') or ''
-            nums = set(GENERAL_PARC_RE.findall(t))
-            if not nums:
-                continue
-            kat = detect_katastr(t)
-            for num in nums:
-                mentions.setdefault(num, set()).add(kat)
+            pridej((a.get('t', '') or '',))
+    for num in nejiste - prvni:
+        mentions.pop(num, None)
     return mentions
 
 

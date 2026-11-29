@@ -1211,14 +1211,18 @@ def _odkaz_parcely(html):
     zůstane textem), odkaz nese jen číslo parcely."""
     mapa = json.loads(read('jednani/parcely-odkazy.json')).get('parcely') or {}
 
-    def _nahrad(m):
-        url = mapa.get(m.group(1))
+    def _odkaz(num):
+        url = mapa.get(num)
         if not url:
-            return m.group(0)
-        pred = m.group(0)[:-len(m.group(1))]
-        return (f'{pred}<a href="{url}" target="_blank" rel="noopener" '
-                f'title="Detail parcely {m.group(1)} na Nahlížení do KN (VDP) ↗">{m.group(1)}</a>')
-    return re.sub(r'parc\.\s*(?:č\.\s*)?(\d{1,5}(?:/\d{1,3})?)', _nahrad, html, flags=re.I)
+            return num
+        return (f'<a href="{url}" target="_blank" rel="noopener" '
+                f'title="Detail parcely {num} na Nahlížení do KN (VDP) ↗">{num}</a>')
+
+    def _nahrad(m):
+        dalsi = re.sub(r'\d{1,5}/\d{1,3}', lambda x: _odkaz(x.group(0)), m.group(3))
+        return m.group(1) + _odkaz(m.group(2)) + dalsi
+    return re.sub(r'(parc\.\s*(?:č\.\s*)?)(\d{1,5}(?:/\d{1,3})?)((?:\s*(?:,|a(?![^\W\d_]))\s*(?:č\.\s*)?\d{1,5}/\d{1,3}(?![\d/])'
+                  r'(?!\s*(?:ideál|id\.|podíl|spoluvlast|z\s+celku)))*)', _nahrad, html, flags=re.I)
 
 
 def _zaznam_chipy(m, obdobi):

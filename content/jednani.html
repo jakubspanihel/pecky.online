@@ -102,6 +102,7 @@
   let JEDNANI_DB = null;
   let JEDNANI_LOADING = null;
   let PARCEL_STARSI = {};   // {id jednání: {číslo: URL}} — jednani/parcely-starsi.json (katastr určený u každé zmínky)
+  let J_TERMINY = {};       // číslo usnesení -> {z: zodpovídá, t: termín, i: ihned, u: ukončeno}, usneseni/terminy.json
   let TERM_BOUNDARIES = [];  // hranice volebních období, z jednani/volebni-obdobi.json
 
   function jFormatDateZeroPad(iso){
@@ -188,7 +189,7 @@
     if (JEDNANI_LOADING) return JEDNANI_LOADING;
     JEDNANI_LOADING = (async () => {
       try {
-        const [res, parcelRes, peopleRes, termRes, vyboryRes, komiseRes, srRes, starsiRes, novinyRes, parcStarsiRes, affRes] = await Promise.all([
+        const [res, parcelRes, peopleRes, termRes, vyboryRes, komiseRes, srRes, starsiRes, novinyRes, parcStarsiRes, affRes, terminyRes] = await Promise.all([
           fetch('/jednani/pecky-jednani.json'),
           fetch('/jednani/parcely-odkazy.json').catch(() => null),
           fetch('/lide/people.json').catch(() => null),
@@ -200,6 +201,7 @@
           fetch('/jednani/noviny-jednani.json').catch(() => null),
           fetch('/jednani/parcely-starsi.json').catch(() => null),
           fetch('/lide/affiliations.json').catch(() => null),
+          fetch('/usneseni/terminy.json').catch(() => null),
           jLoadRefs()
         ]);
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -215,6 +217,9 @@
             jSetPeople(people);
             J_PEOPLE = new Map(people.map(p => [p.id, p]));
           } catch (e) { /* bez fotek se použijí iniciálové avatary, jako dřív */ }
+        }
+        if (terminyRes && terminyRes.ok) {
+          try { J_TERMINY = (await terminyRes.json()).terminy || {}; } catch (e) { J_TERMINY = {}; }
         }
         if (affRes && affRes.ok) {
           try { J_AFF = (await affRes.json()).affiliations || []; } catch (e) { J_AFF = []; }
@@ -436,10 +441,11 @@
   // + štítek se stavem, pak text; stav ukazuje i kroužek za názvem bodu
   // bez detail-stránky usnesení (nejnovější jednání ji v datech ještě nemají) odkazuje
   // na seznam usnesení celého jednání na usneseni.cz
-  // vnitřek rozbaleného usnesení: nadpis (úvod věty), text, blok hlasování se zdrojem a ikonou sdílení
+  // vnitřek rozbaleného usnesení: text, Zodpovídá a Termín, blok hlasování se zdrojem a ikonou sdílení
+  // (vzhled společný se stránkou Usnesení, assets/helpers.js)
   function jResDetailHtml(r, m){
     const href = r.url || (m && m.links && m.links.resolutions) || '';
-    return jResBodyHtml(r.text) + jVotesBlockHtml(r, r.vote_names, jOutcomeBadgeHtml(r), {url: href, label: jResLabel(r.n), share: r.n ? '/usneseni/insta.html#' + r.n : ''});
+    return jResBodyHtml(r.text) + jTerminHtml(J_TERMINY[(r.n || '').toUpperCase()]) + jVotesBlockHtml(r, r.vote_names, jOutcomeBadgeHtml(r), {url: href, label: jResLabel(r.n), share: r.n ? '/usneseni/insta.html#' + r.n : ''});
   }
   function jRenderResItem(r, m){
     if (!r.text) return '';
@@ -504,7 +510,7 @@
         : '<p class="lede" style="margin:8px 0;">Program ani usnesení k tomuto jednání nejsou zveřejněné.</p>';
     }
     const items = m.agenda.map(a => {
-      const hasDetail = !!(a.duvodova_zprava || (a._res && a._res.some(r => r.text)) || a.rejected_vote);
+      const hasDetail = !!(a.predkladatel || a.duvodova_zprava || (a._res && a._res.some(r => r.text)) || a.rejected_vote);
       const isLongest = jJeNejdelsiBod(m, a);
       return `
       <li class="agenda-item${hasDetail ? ' agenda-item--expandable' : ''}" data-bod="${jEscapeHtml(String(a.n))}">
@@ -518,6 +524,7 @@
           ${hasDetail ? '<span class="agenda-toggle" aria-hidden="true">▸</span>' : ''}
         </div>
         ${a._vyborLinks ? `<div class="meeting-count" style="margin:2px 0 0 26px;">${jEscapeHtml(a._vyborLinks.label)} ${a._vyborLinks.meetings.map(v => `<a href="#${jSlugForMeeting(v)}">${jFormatDate(v.date)}</a>`).join(', ')}</div>` : ''}
+        ${a.predkladatel ? `<div class="agenda-pred" hidden>${jOsobaHtml('Předkládá', a.predkladatel)}</div>` : ''}
         ${a.duvodova_zprava ? `<div class="info-toggle-text" hidden>${jEscapeHtml(a.duvodova_zprava)}</div>` : ''}
         ${(a._res && a._res.length) || a.rejected_vote ? '<div class="agenda-res-list">' + (a._res || []).map(r => jRenderResItem(r, m)).join('') + (a.rejected_vote ? jRenderRejectedVote(a.rejected_vote) : '') + '</div>' : ''}
       </li>
@@ -955,6 +962,8 @@
     const toggle = li.querySelector('.agenda-toggle');
     const dzText = li.querySelector(':scope > .info-toggle-text');
     if (dzText) dzText.hidden = !show;
+    const pred = li.querySelector(':scope > .agenda-pred');
+    if (pred) pred.hidden = !show;
     li.querySelectorAll('.agenda-res-list .info-toggle-text').forEach(t => { t.hidden = !show; });
     if (toggle) toggle.textContent = show ? '▾' : '▸';
     li.classList.toggle('agenda-item--expanded', show);

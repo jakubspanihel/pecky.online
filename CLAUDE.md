@@ -127,6 +127,16 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   `<span class="tag probiha fut-chip" data-date="YYYY-MM-DD">plánováno</span>`,
   text dopočítá `relBudouci()` v `assets/common.js` (v JS rendererech volat
   přímo). Ne holé „plánováno“.
+- **Detail usnesení vypadá v Jednání i na Usnesení stejně**, i při dalších
+  úpravách: odstavec s úvodem věty na žlutém pozadí, „Předkládá:“ a
+  „Zodpovídá:“ s avatarem, bloky Zodpovídá | Termín (pod datem „Ukončeno“),
+  hlasy a pod nimi nakloněný štítek výsledku (bílé pozadí, tučný
+  barevný text a rámeček v barvě textu). HTML se
+  skládá jen v `assets/helpers.js` (`jResOdstavecHtml()`, `jOsobaHtml()`,
+  `jTerminHtml()`, `jVotesBlockHtml()`) a styly jsou jen v `assets/styles.css`
+  („Detail usnesení“). Vzhled neměnit CSS ani kódem v `content/jednani.html`
+  nebo `content/usneseni.html`; úpravu vzhledu žádanou pro jednu z těch
+  stránek udělat ve sdílených souborech a zkontrolovat obě.
 - **Bannery (výrazný blok s CTA)** stavět na sdíleném `.banner` v `assets/styles.css`
   (vzor: banner Kalendáře `.kal-banner` a banner příštího zasedání na Domů,
   `_dash_zastupitelstvo()` v `scripts/build.py`): bordó přechod, vnitřní padding

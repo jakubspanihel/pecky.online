@@ -13,10 +13,8 @@ Výpis je seskupený podle jednání: každý blok má nadpis „Rada města / Z
 (odkaz na jednání), pod ním chip textového data (`uStariChip()`: dnes, včera, předevčírem, před N dny,
 před týdnem, před 2 týdny, před měsícem…), datum v černém chipu se světlým textem a další štítky a vedle nich avatary účasti, na mobilu pod datem (přítomní, za oddělovačem
 zeslabení nepřítomní; společný kód s Jednáním `jAttendanceAvatarsHtml()` v `assets/helpers.js`, fotky
-z `lide/people.json`; na mobilu se řada zalomí); uvnitř bloku jsou karty podle čísla bodu programu s nadpisem
-„Důležitá usnesení (zobrazit vše)“, po vypnutí filtru „Všechna usnesení (jen důležitá)“ (`uPocet()`). Text
-v závorce je odkaz (netučný podtržený), který přepíná „Skrýt nedůležité a nepřijaté“ pro celý výpis a drží
-jednání na místě (`uPrepniZNadpisu()`). Nemá-li jednání nic, co filtr skrývá, zůstane jen nadpis bez závorky.
+z `lide/people.json`; na mobilu se řada zalomí); uvnitř bloku jsou karty podle čísla bodu programu, bez mezinadpisu. Nedůležité a nepřijaté skrývá a zobrazuje
+jen volba „Skrýt nedůležité a nepřijaté“ nahoře.
 Nadpis jednání je `h2`. Nejdůležitější témata jednání se na Usnesení nevypisují (zůstávají v detailu jednání
 v sekci Jednání).
 
@@ -60,8 +58,10 @@ text usnesení, termín a hlasování. Karty se nerozbalují ani neotevírají v
 
 ### Vybraná karta, šipky a klávesy
 Právě jedna karta ve výpisu je vybraná a má žlutý rámeček 3 px (`u-card--vybrana`, `uVyber()`); ve výchozím
-stavu, po novém hledání a po změně zaškrtávátka je to první karta. V pravém horním rohu každého bloku jednání
-jsou kulatá tlačítka ‹ › (`.u-sipky`; u širokého bloku drží na pravém okraji obsahu). Posouvají výběr o jednu
+stavu, po novém hledání a po změně zaškrtávátka je to první karta. Nad výpisem je nadpis „Poslední usnesení“
+(`.u-nadpis`; bez výsledků se skryje) a na konci jeho řádku jedna dvojice kulatých tlačítek ‹ › (`.u-sipky`),
+v blocích jednání šipky nejsou. Řádek se při posunu stránky lepí pod lištu hledání a drží, dokud
+pokračuje výpis (obal `.u-vypis`). Šipky posouvají výběr o jednu
 kartu zpět nebo vpřed, i přes hranici jednání, a pruh k vybrané kartě tak, že její levý okraj je pod nadpisem
 stránky (`uZarovnej()`; plynule, při omezení pohybu hned). Za poslední vykreslenou kartou se načtou starší
 jednání. Totéž dělají klávesy ← a → (`uSipka()`). V textovém poli a se
@@ -136,18 +136,21 @@ aspoň 4 znaky („dotace“ → „dotac“ najde „dotaci“, „dotacím“)
 a „smlouva“ / „smluv“. Slova s číslicemi a kratší slova se hledají jako přesná část textu. Nejde o plnou českou
 gramatiku: kratší kmen může najít i příbuzná slova („město“ → „městský“) a některé tvary chybí („dům“ / „domu“).
 Zvýrazní se celé nalezené slovo.
-Detail usnesení v kartě má stejný vzhled jako text usnesení v Jednání (`.agenda-res > .info-toggle-text`,
-`.res-block-head`, tučné rozhodnutí a částky přes `jResTextHtml()` z `assets/helpers.js`). Šedý blok nemá kolem
+Detail usnesení v kartě má stejný vzhled jako text usnesení v Jednání (`.agenda-res > .info-toggle-text`). Odstavec,
+předkládající, bloky Zodpovídá a Termín i hlasování skládají funkce v `assets/helpers.js` a styly jsou
+v `assets/styles.css` („Detail usnesení“); obě stránky se mění jen tam (pravidlo v `CLAUDE.md`). Šedý blok nemá kolem
 sebe okraje: u karty doléhá na její boky a spodek. Blok „Zdroje dat“ pod výpisem je vždy rozbalený a má nadpis uvnitř.
 
 ## Jmenovité hlasování (zastupitelstvo)
-Text usnesení je jeden odstavec (`uOdstavec()`): úvod věty („Rada města schvaluje“, rozpoznává ho `jResSplit()` v
-`assets/helpers.js`) je tučně na žlutém pozadí (`.u-uvod`) a zbytek textu navazuje na stejném řádku, se zachovanou
+Text usnesení je jeden odstavec (`jResOdstavecHtml()`, tady přes `uOdstavec()` s odkazy a zvýrazněním): úvod věty („Rada města schvaluje“, rozpoznává ho `jResSplit()` v
+`assets/helpers.js`) je tučně na žlutém pozadí (`.res-uvod`) a zbytek textu navazuje na stejném řádku, se zachovanou
 čárkou nebo dvojtečkou. Zalomení řádku za úvodem zůstává jen po dvojtečce a před výčtem. Hlavička nad textem
 (`.res-block-head`) je jen u textu bez rozpoznaného úvodu (číslo usnesení, u nepřijatého návrhu bod programu).
 Detail končí blokem hlasování (`jVotesBlockHtml()` v `assets/helpers.js`,
-stejný jako v Jednání): plnobarevný štítek výsledku, pod ním Pro / Proti / Zdrželi se (případně
-Nehlasovali) a na konci řádek „Zdroj: Usnesení 48-7/26“ (odkaz na detail na usneseni.cz s ikonou odkazu ven)
+stejný jako v Jednání): Pro / Proti / Zdrželi se (případně Nehlasovali), pod nimi štítek výsledku
+jako razítko: bílé pozadí, tučný barevný text 16 px a jeden 4px rámeček v barvě textu, větší vnitřní okraje,
+náklon o 4° proti směru hodinových ručiček,
+a na konci řádek „Zdroj: Usnesení 48-7/26“ (odkaz na detail na usneseni.cz s ikonou odkazu ven)
 s ikonou sdílení vpravo, která otevírá `/usneseni/insta.html#<číslo usnesení>`.
 Řádek „Zdroj“ na této stránce: nejdřív zápis celého jednání na usneseni.cz („Rada 42/2026“, `links.minutes`,
 `uJednaniSrc()`), pak detail usnesení. Nepřijaté návrhy mají jen odkaz na zápis. Když jednání zápis nemá,
@@ -170,8 +173,8 @@ archivu, do té doby u něj karty ukazují větu „Jména hlasujících zatím 
 
 ## Zodpovídá, termín, ukončeno
 Detail přijatého usnesení (rada i zastupitelstvo) má před blokem hlasování bloky „Zodpovídá“ a „Termín“
-z detailu usnesení na usneseni.cz (`uTermin()`, `.u-termin`): vedle sebe, každý na polovině šířky, nad nimi
-i pod nimi vodorovná tečkovaná linka. „Zodpovídá:“ má stejné rozložení jako „Předkládá:“ (`uOsoba()`: avatar 40 px,
+z detailu usnesení na usneseni.cz (`jTerminHtml()`, `.res-termin`): vedle sebe, každý na polovině šířky, nad nimi
+i pod nimi vodorovná tečkovaná linka. „Zodpovídá:“ má stejné rozložení jako „Předkládá:“ (`jOsobaHtml()`: avatar 40 px,
 bez fotky iniciály, vedle popisek a pod ním jméno). V bloku „Termín:“ je pod popiskem datum (nebo „ihned“), u
 budoucího termínu s chipem, a pod datem na jednom řádku „Ukončeno: D. M. RRRR“. Jméno a datumy jsou tučně. Chybí-li
 jeden z bloků, druhý stojí v levé polovině. Do šířky okna 560 px jsou mezery menší a řádek „Ukončeno“ drobnější.
@@ -207,7 +210,7 @@ Box se rozbaluje a sbaluje plynule (`uBodAnimuj()`, 280 ms; při omezení pohybu
 levý rámeček ani odsazení.
 Přepínač ukáže nad sebou (`.u-bod` je mimo `.info-toggle-text`) důvodovou zprávu k bodu (`agenda[].duvodova_zprava` v
 `jednani/pecky-jednani.json`).
-**Předkládá:** v kartě je vždy viditelný pod nadpisem (`uPredkladatel()` v `.u-title`): avatar 40 px z
+**Předkládá:** v kartě je vždy viditelný pod nadpisem (`jOsobaHtml()` v `.u-title`): avatar 40 px z
 `lide/people.json` (bez fotky iniciály, `jAvatarHtml()`), vedle něj „Předkládá:“ a na novém řádku jméno. Jméno
 vybírá `uKdoPredklada()`: u nepřijatého návrhu `predkladatel` ze záznamu o něm, jinak `predkladatel` bodu programu
 (`uBodProgramu()`, i bez důvodové zprávy). Karta bez dohledatelného předkladatele blok nemá. V celém textu bodu se
