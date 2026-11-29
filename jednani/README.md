@@ -917,7 +917,7 @@ v nich není ani mezi nepřítomnými (přítomní + nepřítomní tu dávají 6
 **Pravidlo pro účast:** jinak zápis v datech vždy vede všechny členy
 výboru — přítomné i chybějící (s poznámkou „zápis důvod neuvádí“, když
 chybějícího nezmiňuje). Na tom stojí počty účasti u osob v Lidech
-(`content/lide.html` → `lAttachVyborAttendance`): kdo u jednání není
+(`assets/osoba.js` → `lAttachVyborAttendance`): kdo u jednání není
 uveden vůbec, tehdy ve výboru nebyl a jednání se mu nezapočítá.
 
 ### Kontrola nových zápisů výborů (týdně, skill `DoPecek-vybory-check`)

@@ -1013,9 +1013,9 @@
   .chip-clear{font-family:var(--font-mono); font-size:var(--fs-4); padding:5px var(--space-1); border:none; background:none; color:var(--cyan-deep); cursor:pointer; text-decoration:underline;}
   .chip-clear:hover{color:var(--cyan-deep);}
   .person-card .until{display:inline-block; margin-top:var(--space-3);}
-  .person-card[data-person]{cursor:pointer; transition:border-color .15s, box-shadow .15s;}
-  .person-card[data-person]:hover{box-shadow:0 2px 0 rgba(42,36,32,0.10);}
-  .person-card[data-person]:focus-visible{outline:2px solid var(--cyan-deep); outline-offset:2px;}
+  a.person-card{display:block; color:inherit; text-decoration:none; transition:border-color .15s, box-shadow .15s;}
+  a.person-card:hover{box-shadow:0 2px 0 rgba(42,36,32,0.10);}
+  a.person-card:focus-visible{outline:2px solid var(--cyan-deep); outline-offset:2px;}
 
   .person-detail{grid-column:1 / -1; border:1px solid var(--ink); background:var(--white); padding:var(--space-8) var(--space-9) var(--space-7);}
   .person-detail .detail-head{display:flex; align-items:baseline; justify-content:space-between; gap:var(--space-5); flex-wrap:wrap;}
@@ -1023,8 +1023,36 @@
   .person-detail .detail-bio{font-size:var(--fs-8); color:var(--ink-soft); line-height:1.6; margin:var(--space-3) 0 0; max-width:640px;}
   .person-detail .occ-label{font-family:var(--font-mono); font-size:var(--fs-2); text-transform:uppercase; letter-spacing:0.06em; color:var(--burgundy); margin-right:7px;}
   .person-detail .occ-note{font-family:var(--font-mono); font-size:var(--fs-3); color:var(--ink-soft); white-space:nowrap;}
+  .person-detail .detail-occ{position:relative;}
+  .occ-end{white-space:nowrap;}
+  .help-tip-btn{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; padding:0; vertical-align:middle; border:1px solid var(--ink-soft); border-radius:var(--radius-pill); background:none; color:var(--ink-soft); font-family:var(--font-mono); font-size:var(--fs-3); line-height:1; cursor:help;}
+  .help-tip-btn:hover, .help-tip-btn[aria-expanded="true"]{border-color:var(--cyan-deep); color:var(--cyan-deep);}
+  .help-tip-text{display:none; position:absolute; z-index:20; left:0; top:100%; width:max-content; max-width:min(380px, 100%); box-sizing:border-box; padding:var(--space-5) var(--space-6); background:var(--white); border:1px solid var(--line); border-radius:var(--radius-sm); box-shadow:0 4px 14px rgba(42,36,32,0.16); font-family:var(--font-body); font-size:var(--fs-5); line-height:1.5; color:var(--ink); text-transform:none; letter-spacing:0; white-space:normal;}
+  .help-tip-src{display:block; margin-top:var(--space-3); color:var(--ink-soft);}
+  .help-tip-btn[aria-expanded="true"] + .help-tip-text, .help-tip-btn:focus-visible + .help-tip-text{display:block;}
+  @media (hover:hover){.help-tip:hover .help-tip-text{display:block;}}
+  .person-detail .detail-lead{font-size:var(--fs-11); color:var(--ink);}
+  .person-detail .detail-contacts{display:flex; flex-wrap:wrap; gap:var(--space-3); margin-top:var(--space-5);}
+  .person-detail .contact-btn{display:inline-flex; align-items:center; gap:var(--space-3); min-height:var(--ctl-h); max-width:100%; box-sizing:border-box; padding:var(--space-2) var(--space-6); border:1px solid var(--cyan-deep); border-radius:var(--radius-pill); background:var(--white); color:var(--cyan-deep); font-size:var(--fs-7); line-height:1.3; text-decoration:none; overflow-wrap:anywhere;}
+  .person-detail .contact-btn:hover{background:var(--cyan-deep); color:var(--white);}
+  .person-detail .contact-btn:focus-visible{outline:2px solid var(--cyan-deep); outline-offset:2px;}
+  .person-detail .contact-btn svg{flex-shrink:0;}
   .detail-close{font-family:var(--font-mono); font-size:var(--fs-3); text-transform:uppercase; letter-spacing:0.03em; padding:var(--space-1) 9px; border:1px solid var(--line); background:none; color:var(--ink-soft); cursor:pointer; border-radius:var(--radius-xs);}
   .detail-close:hover{border-color:var(--cyan-deep); color:var(--cyan-deep);}
+  .person-detail .detail-name a{color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px;}
+  .person-detail .detail-name a:hover{color:var(--cyan-deep);}
+  /* samostatná stránka osoby (/lide/<id>.html) */
+  body:has(#panel-osoba){padding-top:0; background:var(--material-deep);}
+  body:has(#panel-osoba) main{max-width:760px; padding-top:72px;}
+  a.overlay-close:has(~ #panel-osoba){text-decoration:none;}
+  .person-detail.person-detail--page{border:0; background:none; padding:0;}
+  @media (min-width:601px){.person-detail--page .detail-bio{padding-left:calc(96px + var(--space-5)); max-width:none;}}
+  .person-detail .detail-head--page{justify-content:flex-start; align-items:center; flex-wrap:nowrap;}
+  .detail-head--page > div{min-width:0;}
+  .detail-head--page .avatar, .detail-head--page .avatar-fallback{margin:0; flex-shrink:0;}
+  .detail-head--page .detail-title{font-size:var(--fs-title-mobile); line-height:1.2; margin:0; font-weight:var(--fw-semibold);}
+  @media (min-width:601px){.detail-head--page .detail-title{font-size:var(--fs-title);}}
+  .detail-head--page .detail-roles{font-family:var(--font-mono); font-size:var(--fs-3); color:var(--burgundy); text-transform:uppercase; letter-spacing:0.03em; line-height:1.4; margin:var(--space-1) 0 0;}
   .detail-meta{font-size:var(--fs-4); color:var(--ink-soft); margin:var(--space-6) 0 0; padding-top:var(--space-4); border-top:1px dashed var(--line); line-height:1.6;}
   .detail-meta a{font-size:var(--fs-4);}
 

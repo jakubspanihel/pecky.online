@@ -1,0 +1,15 @@
+  <!-- stranka-osoby: generováno z content/osoba.html, needitovat -->
+  <!-- celoobrazovkové „vyskakovací okno“ bez hlavičky a patičky; chování „Zavřít“ je v assets/common.js -->
+  <a class="overlay-close" href="/lide/" aria-label="Zavřít a vrátit se zpět">Zavřít</a>
+  <section class="panel active" id="panel-osoba">
+    <div id="osoba-detail">
+      <h2 class="display">{{OSOBA_JMENO}}</h2>
+      <h3 class="search-status" aria-live="polite"><span class="spinner" aria-hidden="true"></span>Načítám vizitku…</h3>
+    </div>
+  </section>
+
+<script src="/assets/osoba.js"></script>
+<script>
+  osobaStranka('{{OSOBA_ID}}');
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('a.overlay-close').click(); });
+</script>

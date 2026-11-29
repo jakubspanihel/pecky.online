@@ -161,11 +161,17 @@ function pcRange(a){
 }
 // Telefon může nést víc čísel (kancelář a služební mobil), oddělovač „ · ".
 // Každé dostane vlastní odkaz tel:, v href bez mezer.
+const pcPhones = phone => (phone || '').split('·').map(x => x.trim()).filter(Boolean);
+const pcTelHref = num => `tel:${jEscapeHtml(num.replace(/[^\d+]/g, ''))}`;
 function pcPhoneLinks(phone){
-  return (phone || '').split('·').map(x => x.trim()).filter(Boolean)
-    .map(num => `<a href="tel:${jEscapeHtml(num.replace(/[^\d+]/g, ''))}">${jEscapeHtml(num)}</a>`)
+  return pcPhones(phone)
+    .map(num => `<a href="${pcTelHref(num)}">${jEscapeHtml(num)}</a>`)
     .join(' · ');
 }
+// ikonky na tlačítkách kontaktů ve vizitce
+const PC_ICO_SVG = path => `<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+const PC_ICO_MAIL = PC_ICO_SVG('<rect x="1.75" y="3" width="12.5" height="10" rx="1.5"/><path d="M2.5 4.5 8 9l5.5-4.5"/>');
+const PC_ICO_TEL = PC_ICO_SVG('<path d="M3.5 2h2.6l1.2 3.2-1.7 1.2a8.5 8.5 0 0 0 4 4l1.2-1.7L14 9.9v2.6a1.5 1.5 0 0 1-1.5 1.5C6.7 14 2 9.3 2 3.5A1.5 1.5 0 0 1 3.5 2z"/>');
 // Zdroje osob, vazeb a organizací jsou v datech jen id z lide/sources.json
 // (SPEC §3.8). Číselník se načte jednou přes pcLoadSources() — stránka ho
 // přidá do svého Promise.all s people/affiliations/organizations.
@@ -296,9 +302,37 @@ function pcAvatarHtml(p, opts){
   return `<div class="avatar-fallback${cls}" style="width:${size}px; height:${size}px; background:${jEscapeHtml(color)};${ring}" aria-hidden="true">${jInitials(pcFullName(p))}</div>`;
 }
 
+// Nápověda „?“ (.help-tip): na počítači se ukáže po najetí nebo zaostření (CSS),
+// klepnutím se otevře a zavře i na mobilu. Klik jinam nebo Esc ji zavře.
+function jCloseHelpTips(keep){
+  let closed = false;
+  document.querySelectorAll('.help-tip-btn[aria-expanded="true"]').forEach(b => {
+    if (b !== keep) { b.setAttribute('aria-expanded', 'false'); closed = true; }
+  });
+  return closed;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest ? e.target : null;
+  if (t && t.closest('.help-tip-text')) return;
+  const btn = t && t.closest('.help-tip-btn');
+  jCloseHelpTips(btn);
+  if (btn) btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+});
+// registruje se dřív než Esc stránky osoby — otevřená nápověda se zavře jako první
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const focused = document.activeElement && document.activeElement.closest('.help-tip');
+  const closed = jCloseHelpTips();
+  if (focused) document.activeElement.blur();
+  if (closed || focused) e.stopImmediatePropagation();
+});
+
 // plná vizitka osoby — stejná karta jako v detailu sekce Lidé.
 // opts:
 //   id            - DOM id kořenového elementu (výchozí `person-detail-<id>`)
+//   page          - samostatná stránka osoby: jméno jako nadpis, bez „zavřít"
+//   subtitle      - (jen page) řádek pod jménem
+//   avatar        - (jen page) HTML avataru vedle jména
 //   closeAttr     - data-atribut na tlačítku „zavřít", který si přečte volající JS
 //   orgHrefPrefix - prefix před `#lide/uskupeni/<id>` v odkazu na uskupení;
 //                   mimo stránku /lide/ musí vést celou cestou (jWithBase('/lide/'))
@@ -329,18 +363,28 @@ function pcDetailHtml(p, opts){
 
   // Povolání je sebedeklarace z volebních podkladů, ne ověřený současný stav —
   // proto pole s ročníkem u každé položky (lide/SPEC.md §3.6c).
+  const occSources = [...new Set((p.occupations || []).map(o => o.source).filter(Boolean))];
+  const occTipId = `occ-tip-${opts.id || p.id}`;
   const occupation = (p.occupations || []).length
-    ? `<p class="detail-bio"><span class="occ-label">Povolání</span> ` +
-      p.occupations.map(o =>
-        `${jEscapeHtml(o.value)} <span class="occ-note">(${jEscapeHtml(String(o.year))})</span>`
+    ? `<p class="detail-bio detail-occ"><span class="occ-label">Povolání</span> ` +
+      p.occupations.map((o, i) =>
+        `${jEscapeHtml(o.value)} ` +
+        (i === p.occupations.length - 1 ? '<span class="occ-end">' : '') +
+        `<span class="occ-note">(${jEscapeHtml(String(o.year))})</span>`
       ).join(' · ') +
-      ` <span class="occ-note">— podle volebních podkladů daného roku</span></p>`
+      ` <span class="help-tip"><button type="button" class="help-tip-btn" aria-label="Odkud je údaj o povolání" aria-expanded="false" aria-describedby="${jEscapeHtml(occTipId)}">?</button>` +
+      `<span class="help-tip-text" role="tooltip" id="${jEscapeHtml(occTipId)}">` +
+      `Povolání si kandidát vyplňuje sám pro kandidátní listinu do komunálních voleb. Rok v závorce říká, ze kterých voleb údaj je. ` +
+      `Údaj je opsaný, jak ho kandidát uvedl. Neověřuje se a od voleb se mohl změnit.` +
+      (occSources.length ? `<span class="help-tip-src">Zdroje: ${occSources.map(jEscapeHtml).join('; ')}.</span>` : '') +
+      `</span></span></span></p>`
     : '';
 
   const contacts = [
-    p.email ? `<a href="mailto:${jEscapeHtml(p.email)}">${jEscapeHtml(p.email)}</a>` : '',
-    pcPhoneLinks(p.phone)
-  ].filter(Boolean).join(' · ');
+    p.email ? `<a class="contact-btn" href="mailto:${jEscapeHtml(p.email)}">${PC_ICO_MAIL}${jEscapeHtml(p.email)}</a>` : '',
+    ...pcPhones(p.phone).map(num =>
+      `<a class="contact-btn" href="${pcTelHref(num)}">${PC_ICO_TEL}${jEscapeHtml(num)}</a>`)
+  ].filter(Boolean).join('');
 
   // zdroj osoby, který už je uvedený u některé události v timeline, se nezopakuje
   // (porovnává se podle odkazu, ne podle id — různá id mohou vést na stejnou adresu)
@@ -361,18 +405,29 @@ function pcDetailHtml(p, opts){
       ).join(' · ')}</p>`
     : '';
 
-  return `
-      <div class="person-detail" id="${jEscapeHtml(opts.id || ('person-detail-' + p.id))}">
-        <div class="detail-head">
-          <span class="detail-name">${pcDisplayNameHtml(p)}${
-            (p.former_last_names || []).length
-              ? ` <span class="occ-note">dříve ${jEscapeHtml(p.former_last_names.join(', '))}</span>`
-              : ''}</span>
+  const former = (p.former_last_names || []).length
+    ? ` <span class="occ-note">dříve ${jEscapeHtml(p.former_last_names.join(', '))}</span>`
+    : '';
+  // na samostatné stránce je jméno nadpisem; jinde odkazuje na tu stránku
+  const head = opts.page
+    ? `<div class="detail-head detail-head--page">
+          ${opts.avatar || ''}
+          <div>
+            <h2 class="detail-title display">${pcDisplayNameHtml(p)}${former}</h2>
+            ${opts.subtitle ? `<p class="detail-roles">${jEscapeHtml(opts.subtitle)}</p>` : ''}
+          </div>
+        </div>`
+    : `<div class="detail-head">
+          <span class="detail-name"><a href="${jWithBase('/lide/' + encodeURIComponent(p.id) + '.html')}">${pcDisplayNameHtml(p)}</a>${former}</span>
           <button type="button" class="detail-close" ${closeAttr}>zavřít ✕</button>
-        </div>
-        ${p.bio ? `<p class="detail-bio">${jLinkRefs(jEscapeHtml(p.bio))}</p>` : ''}
+        </div>`;
+
+  return `
+      <div class="person-detail${opts.page ? ' person-detail--page' : ''}" id="${jEscapeHtml(opts.id || ('person-detail-' + p.id))}">
+        ${head}
+        ${p.bio ? `<p class="detail-bio detail-lead">${jLinkRefs(jEscapeHtml(p.bio))}</p>` : ''}
         ${occupation}
-        ${contacts ? `<p class="detail-bio">${contacts}</p>` : ''}
+        ${contacts ? `<p class="detail-bio detail-contacts">${contacts}</p>` : ''}
         <ul class="timeline">${items || '<li class="tl-item tl-item--past">Žádná doložená vazba.</li>'}</ul>
         ${meta ? `<p class="detail-meta">${meta}</p>` : ''}
         ${photosHtml}

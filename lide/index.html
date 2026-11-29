@@ -109,6 +109,15 @@
   // ===== Lidé: adresář zastupitelstva a rady z lide/ =====
   // Data: people.json + organizations.json + affiliations.json (viz lide/SPEC.md).
   // Kartičky se generují, v HTML se neudržují ručně.
+  // Detail osoby má vlastní stránku /lide/<id>.html. Dřívější adresy
+  // #lide/osoba/{id} se na ni přesměrují (část za # server nevidí, proto skriptem).
+  function lPresmerovatOsobu(){
+    const m = /^#lide\/osoba\/([a-z0-9-]+)(?:\?.*)?$/.exec(window.location.hash);
+    if (m) window.location.replace(jWithBase('/lide/' + m[1] + '.html'));
+    return !!m;
+  }
+  lPresmerovatOsobu();
+
   let LIDE_DB = null;
   let LIDE_LOADING = null;
 
@@ -160,7 +169,7 @@
   const lPhoneLinks = pcPhoneLinks;
   const lSourceLinks = pcSourceLinks;
 
-  const L_STATE = {q: '', orgs: new Set(), roles: new Set(), organs: new Set(), scope: 'current', open: '', orgView: '', all: false, term: '', cand: '', everyone: false};
+  const L_STATE = {q: '', orgs: new Set(), roles: new Set(), organs: new Set(), scope: 'current', orgView: '', all: false, term: '', cand: '', everyone: false};
 
   // dřívější volební období zastupitelstva (mandát patří do období, v jehož mezích začal;
   // dnešní období je výchozí pohled, proto tu není)
@@ -205,12 +214,6 @@
   function lJoin(people, orgs, affs){
     const orgById = {};
     orgs.forEach((o, i) => { o._order = i; orgById[o.id] = o; });
-
-    // Když se dvě karty ukážou být jedna osoba (změna příjmení), záznamy se
-    // sloučí, ale staré id se drží jako alias — SPEC §3.1 říká, že id je po
-    // zveřejnění neměnné, takže dřívější odkaz nesmí skončit na „nenalezeno".
-    const aliasMap = {};
-    people.forEach(p => (p.aliases || []).forEach(a => { aliasMap[a] = p.id; }));
 
     const byPerson = {};
     affs.forEach(a => {
@@ -290,12 +293,6 @@
           : (list ? list.role : ''))));
       p._displayRole0 = p._displayRole;
 
-      // timeline pro detail (pcBuildTimeline, assets/helpers.js): aktuální vazby
-      // nahoru, uvnitř podle váhy funkce a pak od nejnovější. Váha musí být před
-      // datem — starosta i mandát začaly týmž dnem a čistě chronologické řazení
-      // by nahoru vytáhlo náhodně to, co je v poli první
-      p._timeline = pcBuildTimeline(p.id, affs, orgById);
-
       // předpočítaný text pro fulltext (bez diakritiky, malými písmeny)
       p._haystack = jNorm([
         lFullName(p), p.bio, (p.former_last_names || []).join(' '),
@@ -307,11 +304,11 @@
       ].join(' '));
     });
 
-    return {people: people, orgs: orgs, affs: affs, orgById: orgById, aliasMap: aliasMap};
+    return {people: people, orgs: orgs, affs: affs, orgById: orgById};
   }
 
   /* ---------- routing přes hash ---------- */
-  // #lide · #lide/osoba/{id} · #lide/uskupeni/{id} · #lide?q=…&org=…&role=…&scope=all
+  // #lide · #lide/uskupeni/{id} · #lide?q=…&org=…&role=…&scope=all
 
   function lParseHash(){
     const raw = window.location.hash.replace(/^#/, '');
@@ -329,7 +326,6 @@
   function lBuildHash(){
     let path = 'lide';
     if (L_STATE.orgView) path += '/uskupeni/' + encodeURIComponent(L_STATE.orgView);
-    else if (L_STATE.open) path += '/osoba/' + encodeURIComponent(L_STATE.open);
 
     const q = new URLSearchParams();
     if (L_STATE.q.trim()) q.set('q', L_STATE.q.trim());
@@ -346,7 +342,7 @@
     return '#' + path + (s ? '?' + s : '');
   }
 
-  // push = nová položka v historii (otevření detailu, vstup na uskupení),
+  // push = nová položka v historii (vstup na uskupení, vymazání filtrů),
   // jinak jen replaceState — psaní do hledání by jinak zaplevelilo tlačítko Zpět
   function lSyncHash(push){
     const h = lBuildHash();
@@ -354,17 +350,6 @@
     if (push) window.location.hash = h;
     else if (window.history && window.history.replaceState) window.history.replaceState(null, '', h);
     else window.location.hash = h;
-  }
-
-  // Otevřená karta (odkaz zvenku, Zpět/Vpřed) se má dostat do zorného pole.
-  // Když už je celá vidět (klik uvnitř panelu), se stránkou se nehýbe.
-  function lScrollToOpen(){
-    if (!L_STATE.open) return;
-    const el = document.querySelector('[data-person="' + (window.CSS && CSS.escape ? CSS.escape(L_STATE.open) : L_STATE.open) + '"]');
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    if (r.top >= 80 && r.bottom <= window.innerHeight) return;
-    el.scrollIntoView({block: 'center', behavior: 'smooth'});
   }
 
   function lApplyRoute(){
@@ -384,23 +369,16 @@
     L_STATE.term = L_TERMS.some(x => x[0] === r.query.get('term')) ? r.query.get('term') : '';
     L_STATE.scope = r.query.get('scope') === 'all' ? 'all' : 'current';
     L_STATE.orgView = r.kind === 'uskupeni' ? r.id : '';
-    L_STATE.open = r.kind === 'osoba' ? r.id : '';
     // pohled na uskupení je zároveň filtr na to uskupení
     L_STATE.orgs = L_STATE.orgView
       ? new Set([L_STATE.orgView])
       : new Set((r.query.get('org') || '').split(',').filter(Boolean));
-
-    // starý odkaz na sloučenou osobu tiše přesměrovat na její dnešní id
-    const alias = LIDE_DB && LIDE_DB.aliasMap ? LIDE_DB.aliasMap[L_STATE.open] : null;
-    if (alias) L_STATE.open = alias;
 
     const input = document.getElementById('lide-search');
     if (input && input.value !== L_STATE.q) input.value = L_STATE.q;
 
     lSyncChips();
     lRenderResults();
-    if (alias) lSyncHash(false);
-    lScrollToOpen();
   }
 
   /* ---------- filtrování ---------- */
@@ -423,9 +401,6 @@
   function lListed(p){
     return !!(p._mandate || p._exec || p._office || p._lastRole);
   }
-  // Odkaz na konkrétní osobu (#lide/osoba/{id}) ji ukáže i mimo výchozí
-  // pohled (bývalí, členové komisí, redakce…) — bez toho by karta neexistovala
-  // a nebylo by kam scrollovat ani co rozbalit.
   // za které uskupení člověk v daném období zasedal: zvolená kandidátka (2026),
   // pole list_org u mandátu (2014, 2018; prázdné = uskupení bez záznamu), jinak
   // poslední kandidátka před začátkem období
@@ -445,7 +420,6 @@
     const term = lTerm();
     if (term) return p._affs.some(a => a.role_type === 'zastupitel' && a.from >= term[2] && a.from < term[3]) && lTermText(p);
     if (!lListed(p)) return false;
-    if (L_STATE.open === p.id) return true;
     if (!lInScope(p)) return false;
     if (lDefaultView() && !(p._mandate || p._exec)) return false;
     // pozor: ne podle p._party (to je jen první kandidátka v pořadí), ale podle
@@ -498,12 +472,10 @@
   function lPersonCard(p){
     const org = p._party;
     const cls = org && org.css_class ? ' ' + org.css_class : '';
-    const open = L_STATE.open === p.id;
     const avatar = pcAvatarHtml(p, {ring: org ? lOrgColor(org) : null});
     const until = p._until ? `<span class="tag until">do ${jEscapeHtml(lFormatDate(p._until))}</span>` : '';
     return `
-        <div class="person-card${cls}" data-person="${jEscapeHtml(p.id)}" role="button" tabindex="0"
-             aria-expanded="${open}" aria-controls="lide-detail-${jEscapeHtml(p.id)}">
+        <a class="person-card${cls}" href="${jWithBase('/lide/' + encodeURIComponent(p.id) + '.html')}">
           <div class="pc-row">
             ${avatar}
             <div class="pc-info">
@@ -512,13 +484,7 @@
             </div>
           </div>
           ${until}
-        </div>${open ? lPersonDetail(p) : ''}`;
-  }
-
-  // vykreslení karty je od 19. 9. 2026 sdílené s Jednání → Absence,
-  // viz pcDetailHtml v assets/helpers.js
-  function lPersonDetail(p){
-    return pcDetailHtml(p, {id: `lide-detail-${p.id}`, closeAttr: 'data-lide-close'});
+        </a>`;
   }
 
   function lOrgHead(o){
@@ -596,10 +562,6 @@
 
     // neznámé id v hashi nemá tiše zmizet
     let notice = '';
-    if (L_STATE.open && !db.people.some(p => p.id === L_STATE.open)) {
-      notice = `<div class="callout" style="border-left-color:var(--burgundy); background:rgba(189,37,63,0.06);">Osobu <code>${jEscapeHtml(L_STATE.open)}</code> se nepodařilo najít.</div>`;
-      L_STATE.open = '';
-    }
     if (L_STATE.orgView && !db.orgById[L_STATE.orgView]) {
       notice = `<div class="callout" style="border-left-color:var(--burgundy); background:rgba(189,37,63,0.06);">Uskupení <code>${jEscapeHtml(L_STATE.orgView)}</code> se nepodařilo najít.</div>`;
       L_STATE.orgView = '';
@@ -861,9 +823,6 @@
       const t = e.target;
       if (!t || typeof t.closest !== 'function') return;
 
-      const close = t.closest('[data-lide-close]');
-      if (close) { L_STATE.open = ''; lSyncHash(true); return; }
-
       if (t.closest('#lide-clear') || t.closest('[data-lide-clear]')) {
         L_STATE.q = ''; L_STATE.orgs.clear(); L_STATE.roles.clear(); L_STATE.organs.clear(); L_STATE.orgView = ''; L_STATE.all = false; L_STATE.term = ''; L_STATE.cand = ''; L_STATE.everyone = false; L_STATE.everyone = false;
         input.value = '';
@@ -871,11 +830,6 @@
         lSyncChips(); lRenderResults(); lSyncHash(true);
         return;
       }
-
-      // odkaz na uskupení v detailu (pcDetailHtml) je obyčejné `<a href="#lide/uskupeni/…">`
-      // bez zvláštního zachycení — klik jen změní hash, hashchange listener
-      // (dole u loadLide()) zavolá lApplyRoute() a ten už L_STATE.orgView/orgs
-      // i zavření detailu odvodí sám z nového hashe
 
       const ft = t.closest('#lide-filter-toggle');
       if (ft) { lSetFilterOpen(ft.getAttribute('aria-expanded') !== 'true'); return; }
@@ -898,120 +852,12 @@
         return;
       }
 
-
-      const card = t.closest('[data-person]');
-      if (card) {
-        L_STATE.open = (L_STATE.open === card.dataset.person) ? '' : card.dataset.person;
-        lSyncHash(true);
-      }
     });
 
-    // kartička je role="button" — musí jít otevřít i klávesnicí
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') lSetFilterOpen(false);
-      if (e.key === 'Escape' && L_STATE.open) { L_STATE.open = ''; lSyncHash(true); return; }
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const t = e.target;
-      if (!t || typeof t.closest !== 'function') return;
-      const card = t.closest('[data-person]');
-      if (!card) return;
-      e.preventDefault();
-      L_STATE.open = (L_STATE.open === card.dataset.person) ? '' : card.dataset.person;
-      lSyncHash(true);
     });
   })();
-
-  // U vazby „člen/předseda finančního|kontrolního výboru“ a člena komise RM
-  // (sportovní, kulturní, stavebně-dopravní, pracovní skupina pro oslavy) spočítá
-  // účast na zveřejněných zápisech v období vazby. Jména v zápisech jsou
-  // normalizovaná podle Lidí (viz jednani/README.md), párují se přes jNameKey.
-  // Výbory vedou v zápisech všechny členy; komise jen ty, které zápis jmenuje
-  // — kdo v zápisu není, se do počtu nezapočítá (viz jednani/README.md → komise.json).
-  const L_ATTENDANCE_ROLES = [
-    {re: /finančního výboru/i, type: 'Finanční výbor', komise: false},
-    {re: /kontrolního výboru/i, type: 'Kontrolní výbor', komise: false},
-    {re: /Komise sportovní/i, type: 'Sportovní komise', komise: true},
-    {re: /Sbor\w* pro občanské záležitosti/i, type: 'Sbor pro občanské záležitosti', komise: true},
-    {re: /školské rady ZŠ Pečky/i, type: 'Školská rada', komise: true, org: 'zs-pecky'},
-    {re: /Kulturní komise|Komise pro kulturu a vzdělávání/i, type: 'Kulturní komise', komise: true},
-    {re: /Komise stavebně-dopravní|Komise pro životní prostředí/i, type: 'Stavebně-dopravní komise', komise: true},
-    {re: /Pracovní skupin\w* pro oslavy/i, type: 'Pracovní skupina pro oslavy 100 let', komise: true}
-  ];
-  function lAttachVyborAttendance(db, meetings){
-    const people = db.people || db;
-    (Array.isArray(people) ? people : []).forEach(p => {
-      const key = jNameKey([p.first_name, p.last_name].filter(Boolean).join(' '));
-      // _timeline drží kopie vazeb (pcBuildTimeline), ne tytéž objekty
-      [...(p._affs || []), ...(p._timeline || [])].forEach(a => {
-        const hit = L_ATTENDANCE_ROLES.find(r => r.re.test(a.role || ''));
-        if (!hit || a.organization_id !== (hit.org || 'mesto-pecky')) return;
-        const type = hit.type;
-        const from = a.from ? String(a.from).padEnd(10, a.from.length === 4 ? '-01-01' : '') : '0000';
-        const to = a.to ? String(a.to).padEnd(10, a.to.length === 4 ? '-12-31' : '') : '9999';
-        const ms = meetings.filter(m => (m.bodies || [m.type]).includes(type) && m.date >= from && m.date <= to);
-        if (!ms.length) return;
-        let present = 0, excused = 0, other = 0, unknown = 0, skipped = 0;
-        ms.forEach(m => {
-          const at = m.attendance || {};
-          if (at.present == null) { unknown++; return; }
-          if ((at.present_names || []).some(n => jNameKey(n) === key)) { present++; return; }
-          const ab = (at.absent_names || []).find(x => jNameKey(x.name) === key);
-          // zápisy ve vybory.json vždy vedou všechny členy (přítomné i chybějící);
-          // kdo není zmíněný vůbec, tehdy ve výboru nebyl — typicky vazba
-          // s rokem místo přesného data („2019“), jednání se nezapočítá
-          if (!ab) { skipped++; return; }
-          if (/^omluven/.test(ab.note || '')) excused++;
-          else other++;
-        });
-        const known = ms.length - unknown - skipped;
-        if (hit.komise && known + unknown === 0) return;
-        const hash = hit.komise ? 'komise' : type === 'Finanční výbor' ? 'financni-vybor' : 'kontrolni-vybor';
-        const parts = [`${pcGendered(p, 'přítomen', 'přítomna')} na ${present} z ${known}`];
-        if (excused) parts.push(`${pcGendered(p, 'omluven', 'omluvena')} ${excused}×`);
-        if (other) parts.push(`jinak ${pcGendered(p, 'nepřítomen', 'nepřítomna')} ${other}×`);
-        a._extraHtml = `<p class="tl-note">Zveřejněná jednání ${hit.komise ? 'komise' : 'výboru'} v tomto období${hit.komise ? ' (jen ta, kde je zápis jmenuje)' : ''}: ${jEscapeHtml(parts.join(', '))}` +
-          (unknown ? ` (u ${unknown} zápis účast neuvádí)` : '') +
-          ` · <a href="/jednani/#${hash}">zápisy v sekci Jednání</a></p>`;
-      });
-    });
-  }
-
-  // Docházka na jednáních Rady a Zastupitelstva (jednani/absence.json, počítá ji
-  // jednani/scripts/absence.py). Vazba radní/starosta/místostarosta → blok „Rada“,
-  // vazba zastupitel → blok „Zastupitelstvo“ ve volebním období, které se s vazbou
-  // překrývá. Bloky 2018–2022 pokrývají jen zveřejněné zápisy (blok.od).
-  const L_OBDOBI_HRANICE = {'2018': ['2018-11-14', '2022-10-20'], '2022': ['2022-10-20', '2026-11-04'], '2026': ['2026-11-04', '9999-12-31']};
-  function lAttachJednaniAttendance(db, absence){
-    const people = db.people || db;
-    const isoDen = (d, konec) => !d ? (konec ? '9999-12-31' : '0000-01-01')
-      : (/^\d{4}$/.test(d) ? d + (konec ? '-12-31' : '-01-01') : String(d));
-    const datumCz = iso => { const [y, m, d] = iso.split('-'); return `${+d}. ${+m}. ${y}`; };
-    (Array.isArray(people) ? people : []).forEach(p => {
-      const key = jNameKey([p.first_name, p.last_name].filter(Boolean).join(' '));
-      [...(p._affs || []), ...(p._timeline || [])].forEach(a => {
-        if (a.organization_id !== 'mesto-pecky') return;
-        const organ = a.role_type === 'zastupitel' ? 'Zastupitelstvo'
-          : ['rada', 'starosta', 'mistostarosta'].includes(a.role_type) ? 'Rada' : '';
-        if (!organ) return;
-        const from = isoDen(a.from, false), to = isoDen(a.to, true);
-        const lines = [];
-        (absence.obdobi || []).filter(b => b.organ === organ).forEach(b => {
-          const h = L_OBDOBI_HRANICE[String(b.obdobi).slice(0, 4)];
-          if (!h || !(from < h[1] && to > h[0])) return;
-          const r = (b.radky || []).find(x => jNameKey(x.jmeno) === key);
-          if (!r || !r.mandat) return;
-          const pritomen = r.mandat - r.nebyl;
-          const parts = [`${pcGendered(p, 'přítomen', 'přítomna')} na ${pritomen} z ${r.mandat} jednání (${Math.round(100 - r.podil)} %)`];
-          if (r.omluven) parts.push(`${pcGendered(p, 'omluven', 'omluvena')} při zahájení ${r.omluven}×`);
-          if (r.nepritomen) parts.push(`bez omluvy ${r.nepritomen}×`);
-          if (r.dorazil) parts.push(`${pcGendered(p, 'dorazil', 'dorazila')} později ${r.dorazil}×`);
-          lines.push(`Zveřejněná jednání ${organ === 'Rada' ? 'Rady města' : 'Zastupitelstva'} ${jEscapeHtml(b.obdobi)} (od ${datumCz(r.mandat_od || b.od)}): ${jEscapeHtml(parts.join(', '))}`);
-        });
-        if (!lines.length) return;
-        a._extraHtml = (a._extraHtml || '') + lines.map(l => `<p class="tl-note">${l} · <a href="/jednani/absence.html">tabulka docházky</a></p>`).join('');
-      });
-    });
-  }
 
   async function loadLide(){
     if (LIDE_DB) { lApplyRoute(); return LIDE_DB; }
@@ -1026,21 +872,6 @@
         const [peopleDoc, orgsDoc, affsDoc] = await Promise.all(res.map(r => r.json()));
 
         LIDE_DB = lJoin(peopleDoc.people || [], orgsDoc.organizations || [], affsDoc.affiliations || []);
-        // účast na jednáních výborů ZM (jednani/vybory.json) — nepovinné,
-        // bez souboru se detail osoby vykreslí jako dřív
-        try {
-          const [vr, kr, sr] = await Promise.all([fetch('/jednani/vybory.json'), fetch('/jednani/komise.json').catch(() => null), fetch('/jednani/skolska-rada.json').catch(() => null)]);
-          const zapisy = [];
-          if (vr.ok) zapisy.push(...((await vr.json()).meetings || []));
-          if (kr && kr.ok) zapisy.push(...((await kr.json()).meetings || []));
-          if (sr && sr.ok) zapisy.push(...((await sr.json()).meetings || []));
-          if (zapisy.length) lAttachVyborAttendance(LIDE_DB, zapisy);
-        } catch (e) { /* bez účasti na výborech */ }
-        // docházka na jednáních Rady a Zastupitelstva (jednani/absence.json) — nepovinná
-        try {
-          const ar = await fetch('/jednani/absence.json');
-          if (ar.ok) lAttachJednaniAttendance(LIDE_DB, await ar.json());
-        } catch (e) { /* bez docházky na RM/ZM */ }
         LIDE_DB._updated = (peopleDoc.meta || {}).updated || '';
 
         lBuildChips();
@@ -1073,10 +904,10 @@
   }
 
   loadLide();
-  // reaguje na Zpět/Vpřed a ruční změnu hashe (např. přechod z #lide/osoba/x
+  // reaguje na Zpět/Vpřed a ruční změnu hashe (např. přechod z #lide/uskupeni/x
   // zpátky na holé #lide) - dřív to zajišťoval sdílený hashchange listener
   // v applyPanel(), teď je Lidé svoje vlastní stránka, takže si ho drží sama
-  window.addEventListener('hashchange', () => { loadLide(); });
+  window.addEventListener('hashchange', () => { if (!lPresmerovatOsobu()) loadLide(); });
 </script>
 
 </main>

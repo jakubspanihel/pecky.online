@@ -384,8 +384,9 @@ je to pole seřazené od nejnovějšího, každá položka nese ročník i zdroj
 ```
 
 Detail osoby vypíše všechny ročníky („starosta města (2026) · podnikatel
-(2022) — podle volebních podkladů daného roku"), aby čtenář viděl, odkud
-údaj je a jak je starý. Validátor hlásí položku bez ročníku, dva stejné
+(2022)") a za nimi ikonku „?“ s vysvětlivkou (údaj vyplňuje kandidát sám,
+rok označuje volby, neověřuje se; vypíše i zdroje z pole `source`), aby čtenář
+viděl, odkud údaj je a jak je starý. Validátor hlásí položku bez ročníku, dva stejné
 ročníky i špatné řazení.
 
 **Hodnota se opisuje doslova**, včetně poznámek, které do kolonky kandidát
@@ -564,6 +565,9 @@ název, `former_names`, výsledky z `note`, a seznam rozdělený „aktuálně" 
 „dříve". U organizace s `ico` odkaz na Hlídač státu.
 
 ### 5.6 URL a odkazovatelnost
+
+> Detail osoby má dnes vlastní stránku `/lide/<id>.html`; `#lide/osoba/{id}` na ni
+> jen přesměruje. Platný popis je v `README.md` → „Stránka osoby a odkazovatelné adresy“.
 
 Hash je zdroj pravdy, konzistentně se zbytkem webu:
 

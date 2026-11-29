@@ -771,7 +771,7 @@ def _volby_hlasy_karty(rok='2026', zdroj=None, vsichni=False):
         jm = n[:0] + (pred_txt if '<' in pred_txt else esc(jmeno_txt))
         jm = jm.strip()
         if p:
-            jm = f'<a href="/lide/#lide/osoba/{esc(p["id"])}">{jm}</a>'
+            jm = f'<a href="/lide/{esc(p["id"])}.html">{jm}</a>'
         if poradi:
             jm += f' <span class="vote-poradi">{poradi}. na kandidátce</span>'
         if za.strip():
@@ -811,7 +811,7 @@ def _avatar_html(cele, pid, foto, absent=False, title=None):
         w = cele.split(',')[0].split()
         vn = f'<span class="banner-av-init" aria-hidden="true">{esc(w[0][0] + w[-1][0])}</span>'
     cls = ' banner-av--absent' if absent else ''
-    tag, attr = (('a', f' href="/lide/#lide/osoba/{esc(pid)}"') if pid else ('span', ''))
+    tag, attr = (('a', f' href="/lide/{esc(pid)}.html"') if pid else ('span', ''))
     return f'<{tag} class="banner-av{cls}"{attr} title="{esc(title)}" aria-label="{esc(title)}">{vn}</{tag}>'
 
 
@@ -1811,7 +1811,7 @@ def render_volby_zastupitele(current_slug):
         i = pos(pid)
         funkce = order[i][1] if i < len(order) else ''
         chip = f'<span class="tag vz-funkce">{esc(funkce)}</span>' if funkce else ''
-        items.append(f'<a class="av-link" href="/lide/#lide/osoba/{pid}">{inner}{chip}</a>')
+        items.append(f'<a class="av-link" href="/lide/{pid}.html">{inner}{chip}</a>')
     return ('<div class="volby-zastupitele" aria-label="Zvolení zastupitelé">\n  '
             + '\n  '.join(items) + '\n</div>')
 
@@ -1957,6 +1957,98 @@ def build_all(stav_rows=None):
     return written, extra_written, extra_indexed
 
 
+OSOBA_ZNACKA = '<!-- stranka-osoby:'
+
+
+def _osoba_popis(p, vazby):
+    """(zobrazené jméno, meta description) — u censor_surname jen iniciála."""
+    if p.get('censor_surname'):
+        ini = (p.get('last_name') or '').strip()[:1]
+        jmeno = ' '.join(x for x in (p.get('first_name'), ini + '.' if ini else '') if x)
+    else:
+        jmeno = ' '.join(x for x in (p.get('title_before'), p.get('first_name'),
+                                     p.get('last_name'), p.get('title_after')) if x)
+    role = []
+    for a in vazby:
+        if a.get('current') and a['role_type'] != 'kandidatka':
+            r = re.sub(r'\s*\((?:ne)?uvolněný\)\s*$', '', a['role'], flags=re.I).strip()
+            if r and r not in role:
+                role.append(r)
+    if role:
+        popis = f'{jmeno}: {", ".join(role[:3])}. Přehled funkcí a zdrojů na DoPeček.cz.'
+    else:
+        popis = f'{jmeno}: přehled funkcí a kandidatur v Pečkách se zdroji na DoPeček.cz.'
+    return jmeno, popis
+
+
+def build_osoby(stav_rows):
+    """Samostatná stránka každé osoby: /lide/<id>.html ze šablony content/osoba.html.
+    Stará id po sloučení záznamů (aliases) dostanou přesměrovací stránku.
+    Indexují se (a jdou do sitemapy) jen osoby s funkcí a bez censor_surname."""
+    people = json.loads(read('lide/people.json'))['people']
+    vazby = {}
+    for a in json.loads(read('lide/affiliations.json'))['affiliations']:
+        vazby.setdefault(a['person_id'], []).append(a)
+    zmena = lastmod_map(stav_rows).get('/lide/')
+
+    zaklad = (read('templates/page.html')
+              .replace('{{NAV}}', '')    # bez hlavičky a patičky, jako vyskakovací okno
+              .replace('{{CONTENT}}', read('content/osoba.html'))
+              .replace('{{FOOTER}}', '')
+              .replace('{{SITE_DOMAIN}}', SITE_DOMAIN)
+              .replace('{{GA_MEASUREMENT_ID}}', GA_MEASUREMENT_ID)
+              .replace('{{SITE_BASE_PATH}}', SITE_BASE_PATH))
+
+    written, indexed, soubory = [], [], set()
+    for p in people:
+        pid = p['id']
+        for i in [pid] + p.get('aliases', []):
+            if not re.fullmatch(r'[a-z0-9-]+', i) or i == 'index':
+                raise SystemExit(f'CHYBA: id osoby „{i}“ nejde použít jako název stránky.')
+        path = f'/lide/{pid}.html'
+        jmeno, popis = _osoba_popis(p, vazby.get(pid, []))
+        verejna = (not p.get('censor_surname')
+                   and any(a['role_type'] != 'kandidatka' for a in vazby.get(pid, [])))
+        head = '<script src="/assets/helpers.js"></script>'
+        if not verejna:
+            head = '<meta name="robots" content="noindex">\n' + head
+        html = zaklad
+        if verejna and p.get('photos'):
+            foto = '/' + p['photos'][0]['url'].lstrip('/')
+            html = re.sub(r'<meta property="og:image:(?:width|height)"[^>]*>\n', '', html)
+            html = html.replace('/img/og-image.png', esc(foto)).replace('summary_large_image', 'summary')
+        html = (html.replace('{{TITLE}}', esc(f'{jmeno} — Do Peček . cz'))
+                .replace('{{DESCRIPTION}}', esc(popis))
+                .replace('{{PATH}}', path)
+                .replace('{{HEAD_SCRIPTS}}', head)
+                .replace('{{OSOBA_JMENO}}', esc(jmeno))
+                .replace('{{OSOBA_ID}}', pid))
+        out = ROOT / path.lstrip('/')
+        out.write_text(apply_base_path(nbsp_html(html)), encoding='utf-8')
+        soubory.add(out)
+        written.append((f'osoba:{pid}', out, path))
+        if verejna and zmena:
+            indexed.append((pid, out, path, zmena['iso']))
+
+        for alias in p.get('aliases', []):
+            cil = SITE_BASE_PATH + path
+            stub = ROOT / 'lide' / f'{alias}.html'
+            stub.write_text(
+                f'<!DOCTYPE html>\n{OSOBA_ZNACKA} přesměrování starého id -->\n<html lang="cs"><head><meta charset="UTF-8">\n'
+                f'<title>Přesměrování — Do Peček . cz</title>\n<meta name="robots" content="noindex">\n'
+                f'<link rel="canonical" href="{SITE_DOMAIN}{path}">\n'
+                f'<meta http-equiv="refresh" content="0; url={cil}">\n'
+                f'<script>location.replace(\'{cil}\');</script>\n'
+                f'</head><body><p><a href="{cil}">Pokračovat na vizitku</a></p></body></html>\n', encoding='utf-8')
+            soubory.add(stub)
+
+    # stránky osob, které z dat zmizely (poznají se podle značky generátoru)
+    for f in (ROOT / 'lide').glob('*.html'):
+        if f not in soubory and f.name != 'index.html' and OSOBA_ZNACKA in f.read_text(encoding='utf-8'):
+            f.unlink()
+    return written, indexed
+
+
 def build_sitemap(written, stav_rows, extra_indexed=None):
     """Vygeneruje sitemapu s datem poslední obsahové změny sekce.
 
@@ -2060,16 +2152,18 @@ if __name__ == '__main__':
     build_peckybot_tools()
     stav_rows = parse_stav_sekci()
     written, extra_written, extra_indexed = build_all(stav_rows)
-    build_sitemap(written, stav_rows, extra_indexed)
+    osoby, osoby_indexed = build_osoby(stav_rows)
+    build_sitemap(written, stav_rows, extra_indexed + osoby_indexed)
     indexed_slugs = {slug for slug, *_ in extra_indexed}
     hidden_count = len([e for e in extra_written if e[0] not in indexed_slugs])
     print(f'Vygenerováno {len(written)} stránek '
           f'(+ {len(extra_written)} podstránek z EXTRA_PAGES, '
           f'z toho {hidden_count} neprolinkovaných) '
+          f'+ {len(osoby)} stránek osob ({len(osoby_indexed)} v sitemapě) '
           f'+ sitemap.xml + robots.txt.')
     if '--no-check' not in sys.argv:
         print('Validace (tag balance + JS syntax):')
-        ok = validate(written + extra_written)
+        ok = validate(written + extra_written + osoby[:1])
         if not ok:
             print('NĚKTERÉ STRÁNKY MAJÍ CHYBU — viz výš.')
             sys.exit(1)

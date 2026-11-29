@@ -23,6 +23,7 @@ Dokumentace neuvádí jinak. Tabulka je řazená podle URL:
 | Dnes v Pečkách | `/kalendar/insta.html` | |
 | Svoz odpadů | `/kalendar/svoz.html` | |
 | Lidé | `/lide/` | `lide/README.md` (+ `SPEC.md`; `people.json`/`organizations.json`/`affiliations.json`, kontrola `node lide/validate.mjs`) |
+| Detail osoby | `/lide/<id>.html` | `lide/README.md` → „Stránka osoby a odkazovatelné adresy“ (šablona `content/osoba.html`, skript `assets/osoba.js`; generuje build) |
 | Na oběd | `/naobed/` | `naobed/README.md` (skill `DoPecek-obedy`) |
 | Pečecké noviny | `/noviny/` | `noviny/README.md` |
 | Pečecké noviny pro sociální sítě | `/noviny/insta.html` | `noviny/README.md` → „Obrázek pro sociální sítě“ |

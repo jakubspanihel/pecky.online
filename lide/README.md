@@ -397,33 +397,51 @@ stejně jako Jednání a Pečecké noviny. Lokálně `python3 scripts/serve.py`
 (ne `python3 -m http.server` — ten neodpovídá subcestě `/pecky.online/`,
 na které web běží na GitHub Pages).
 
-### Odkazovatelné adresy
+### Stránka osoby a odkazovatelné adresy
 
-Panel má vlastní routing v hashi, takže na konkrétního člověka i uskupení
-jde poslat odkaz:
+Každá osoba z `people.json` má samostatnou stránku:
 
 ```
-#lide/osoba/paluskam               detail starosty
+/lide/paluskam.html                detail starosty (na webu odkazovat takhle)
 #lide/uskupeni/nasepecky           uskupení a jeho lidé
 #lide?org=ods&role=rada            radní za ODS
 #lide?q=svejnohova&scope=all       hledání včetně bývalých členů
 ```
 
+- **Generuje je build** (`build_osoby()` v `scripts/build.py`) ze šablony
+  `content/osoba.html`; soubory `lide/<id>.html` needitovat. Nová osoba má
+  stránku až po `python3 scripts/build.py` a nové soubory patří do commitu.
+  Stránky osob odstraněných z dat build smaže (pozná je podle značky v obsahu).
+  Build syntakticky kontroluje jen jednu z nich, liší se jen daty.
+- **Vypadá jako vyskakovací okno:** bez hlavičky a patičky, na šedém pozadí,
+  obsah není v kartě. „Zavřít“ (i klávesa Esc) udělá krok zpět, když se přišlo
+  z webu; po otevření odjinud, v nové kartě nebo z adresy vede na `/lide/`
+  (sdílené chování `a.overlay-close` v `assets/common.js`).
+- **V HTML stránky** je titulek, popis a náhled pro sdílení (u veřejné osoby
+  s fotkou její fotka). Samotnou vizitku kreslí `assets/osoba.js` z JSON dat,
+  včetně účasti na jednáních. Na GitHub Pages funguje adresa i bez `.html`,
+  lokální `serve.py` příponu potřebuje.
+- **Vyhledávače:** do sitemapy jdou jen osoby s aspoň jednou jinou vazbou než
+  kandidátkou a bez `censor_surname`; ostatní mají `noindex`. U
+  `censor_surname` je v titulku a popisu jen iniciála příjmení (příjmení ale
+  zůstává v adrese a v datech).
+- **Zpětná kompatibilita:** `#lide/osoba/{id}` (i s `?…`) přesměruje skript
+  v `content/lide.html` (`lPresmerovatOsobu`); neznámé id skončí na 404.
+  Starší `/#lide/osoba/…` jde přes Domů na `/lide/`. Stará id v `aliases` mají
+  vlastní přesměrovací stránku. Stránka nezávisí na hashi — nerušit ani
+  přesměrování.
+
 Adresy stojí na `id` z JSON — proto se `id` po zveřejnění nemění.
 
 ### Vizitka osoby je sdílená komponenta (od 19. 9. 2026)
 
-Vykreslení detailu osoby (`lPersonDetail` v `content/lide.html`) i avatar
-kartičky delegují na `pcDetailHtml`/`pcAvatarHtml`/`pcBuildTimeline`
-v `assets/helpers.js` — čistě formátovací a vykreslovací funkce bez závislosti
-na routingu nebo filtrech téhle sekce. Vznikly proto, aby stejnou vizitku šlo
-znovu použít i mimo Lidé: první uplatnění je jméno v tabulce Jednání →
-Absence (`/jednani/absence.html`, viz `jednani/README.md` →
-„Avatar a vizitka osoby u jména"), kde se klikem na jméno rozbalí přesně
-tahle karta. `content/lide.html` si drží krátké aliasy (`lFullName`,
-`lRoleLabel` apod.) na `pc*` funkce, ať se nemusí přepisovat zbytek souboru —
-při úpravě formátování (datum, telefon, timeline) měnit vždy `pc*` verzi
-v `assets/helpers.js`, ne kopírovat logiku zpátky sem.
+Detail osoby kreslí `pcDetailHtml` v `assets/helpers.js` (s `pcAvatarHtml`
+a `pcBuildTimeline`) — na stránce osoby (`page: true`, volá `assets/osoba.js`)
+i rozbalený u jména na Docházce a Odpracovaných hodinách, kde jméno ve vizitce
+odkazuje na stránku osoby (viz `jednani/README.md` → „Avatar a vizitka osoby
+u jména"). Kartička v přehledu Lidé je obyčejný odkaz na stránku osoby.
+`content/lide.html` si drží krátké aliasy (`lFullName`, `lRoleLabel` apod.) na
+`pc*` funkce. Formátování (datum, telefon, timeline) měnit v `assets/helpers.js`.
 
 ### Tři entity, ne jedna kartička
 
@@ -533,7 +551,7 @@ výpis na pecky.cz).
   `rada`, `starosta` a `mistostarosta` v `mesto-pecky` ukazuje detail osoby
   účast na zveřejněných jednáních v překrývajícím se volebním období (2018–2022
   jen od prvního zveřejněného zápisu). Počítá se za běhu z `jednani/absence.json`
-  (`lAttachJednaniAttendance` v `content/lide.html`), do `affiliations.json` se
+  (`lAttachJednaniAttendance` v `assets/osoba.js`), do `affiliations.json` se
   nic nezapisuje; po novém jednání stačí přepočítat `absence.py`.
 - Členství předsedů se jako zvláštní vazba „člen" nezapisuje — předseda
   je členem výboru automaticky.
@@ -541,7 +559,7 @@ výpis na pecky.cz).
   ukazuje detail osoby, na kolika zveřejněných jednáních výboru v období
   vazby byl člověk přítomen / omluven / jinak nepřítomen. Počítá se za
   běhu z `jednani/vybory.json` (`lAttachVyborAttendance` v
-  `content/lide.html`), do `affiliations.json` se nic nezapisuje. Vazba
+  `assets/osoba.js`), do `affiliations.json` se nic nezapisuje. Vazba
   si výsledek nese v `_extraHtml`, který sdílená vizitka (`pcDetailHtml`
   v `assets/helpers.js`) vykreslí pod poznámku.
 - Všichni kromě Šárky Jedličkové jsou (nebo byli) zastupitelé, takže
@@ -658,8 +676,8 @@ sportovní RM) na pokyn autora webu, že jde o jednu osobu — zároveň i ta
 takže bez `former_last_names`, jen `aliases: ["sladkaj2"]`.
 
 Alias je tam proto, že SPEC §3.1 označuje `id` za neměnné — starý odkaz
-`#lide/osoba/minarikovai` se nesmí rozbít. Router ho tiše přesměruje na
-platné `id` a přepíše URL na kanonickou. Validátor hlídá, že se alias nekryje
+`#lide/osoba/minarikovai` se nesmí rozbít. Build proto pro alias vytvoří
+`lide/minarikovai.html`, která přesměruje na stránku platného `id`. Validátor hlídá, že se alias nekryje
 s existujícím `id` (to by znamenalo nedotažené sloučení) ani s jiným aliasem.
 
 ### Jak přidat osobu
@@ -681,7 +699,7 @@ s existujícím `id` (to by znamenalo nedotažené sloučení) ani s jiným alia
 5. Spustit validátor.
 
 **`id` se po zveřejnění nikdy nemění** — bude na něj odkazovat URL
-(`#lide/osoba/paluskam`) i všechny vazby.
+(`/lide/paluskam.html`) i všechny vazby.
 
 ### Jak ukončit funkci
 
