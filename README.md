@@ -58,12 +58,12 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Kalendář](kalendar/README.md) | týdně | 29. 11. 2026 | 29. 11. 2026 | Doplněny akce: zápis do 1. tříd ZŠ Pečky 27. a 28. 1. 2027 |
+| [Kalendář](kalendar/README.md) | týdně | 29. 11. 2026 | 29. 11. 2026 | Nové akce: Rozsvícení vánočního stromku (29. 11. 2026, 17:00) a zápis do 1. tříd ZŠ Pečky 27. a 28. 1. 2027 |
 | [Usnesení](usneseni/README.md) | odvozená | 28. 11. 2026 | 29. 11. 2026 | Celý detail usnesení je vypsaný rovnou v kartách; adresa stránky ukazuje vybranou kartu a otevřený celý text, u kterého je i předkládající s fotkou nebo iniciálami |
+| [Jednání](jednani/README.md) | týdně | 28. 11. 2026 | 29. 11. 2026 | U hlasování komisí, výborů a školské rady se vypisují jen počty, které uvádí zápis; místo chybějícího počtu už není „null“ |
 | [O webu](o-webu/README.md) | týdně | 28. 11. 2026 | 28. 11. 2026 | Sociální sítě: nové počty sledujících a data posledních příspěvků, zhlédnutí záznamů zastupitelstva (34 záznamů, 10 103); Úřední deska: 3 nové dokumenty (zápis do 1. tříd 2027/2028, povolení stavby ve Velkých Chvalovicích, dražební vyhláška) |
 | [Domů](domu/README.md) | odvozená | — | 28. 11. 2026 | Nahoře jsou Dnes, Pečecké noviny a Nově na webu; pod nimi pás „Poslední jednání“ s 10 kartami rady a zastupitelstva, zakončený odkazy na všechna jednání, přijatá usnesení, docházku zastupitelů a video z posledního zastupitelstva; bloky Výbory a komise a Spolky z města jsou na konci stránky |
 | [Na oběd](naobed/README.md) | denně | 29. 11. 2026 | 28. 11. 2026 | U Marka: nové menu na 28. 11. 2026; školní jídelna: jídelníček od 30. 11. do 4. 12. 2026 |
-| [Jednání](jednani/README.md) | týdně | 28. 11. 2026 | 28. 11. 2026 | Nový zápis školské rady z 10. 11. 2026: přijata Výroční zpráva za školní rok 2025/2026, na začátek prosince je plánováno otevřené fórum k novému školnímu řádu |
 | [Prostory](prostory/README.md) | odvozená | 28. 11. 2026 | 27. 11. 2026 | Část ochozu vodárenské věže: na programu rady 43/2026 (30. 11. 2026) je dodatek č. 23 s Vantage Towers |
 | [Tělocvična](telocvicna/README.md) | týdně | 28. 11. 2026 | 27. 11. 2026 | Cena díla po Dodatku č. 2 (180,1 mil. Kč bez DPH) doplněna do úvodu stránky a do tabulky vývoje cen |
 | [Obchvat](obchvat/README.md) | na vyžádání | 24. 11. 2026 | 24. 11. 2026 | nový blok „Výkup pozemků“ (vlastnictví 106 parcel pod trasou z katastru, doložené kroky výkupu), banner „Kde projekt stojí“ pod mapou, bloky o územním plánu a zástavbě na konci stránky, časová osa od nejnovějších; kontrola zdrojů po RM 2. 3. 2026: k severnímu obchvatu nic nového (časová osa i „Aktuální fáze“ beze změny); do oddílu o staré silnici II/329 doplněn přechod u Hellichovy (RM 29. 6., ZM 16. 9. 2026) a oprava u OC Billa (uzavírka 2.–15. 11. 2026) |

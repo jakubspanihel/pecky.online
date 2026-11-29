@@ -550,13 +550,20 @@
     const body = guestsHtml + arrivedHtml + leftHtml + venueHtml + timeHtml;
     return body ? `<div style="margin:0 0 12px;">${body}</div>` : '';
   }
+  // počty hlasů komisí, výborů a školské rady: vypíšou se jen ty, které zápis uvádí
+  // (null = neuvedeno, nulu nedopočítávat)
+  function jVoteCounts(r){
+    return [['pro', 'pro'], ['proti', 'proti'], ['zdrzel', 'zdržel se']]
+      .filter(([k]) => r[k] != null).map(([k, l]) => `${l} ${r[k]}`).join(' · ');
+  }
   function jVoteLine(r){
-    if (r.pro == null) return '<span class="meeting-count" style="color:var(--ink-soft);">hlasování zápis neuvádí</span>';
+    const counts = jVoteCounts(r);
+    if (!counts) return '<span class="meeting-count" style="color:var(--ink-soft);">hlasování zápis neuvádí</span>';
     const vn = r.vote_names || {};
     const t = k => vn[k] && vn[k].length ? vn[k].join(', ') : '';
     const title = [['pro', 'pro'], ['proti', 'proti'], ['zdrzel', 'zdržel se']]
       .filter(([k]) => t(k)).map(([k, l]) => `${l}: ${t(k)}`).join(' · ');
-    return `<span class="meeting-count"${title ? ` title="${jEscapeHtml(title)}"` : ''}>pro ${r.pro} · proti ${r.proti} · zdržel se ${r.zdrzel}</span>`;
+    return `<span class="meeting-count"${title ? ` title="${jEscapeHtml(title)}"` : ''}>${counts}</span>`;
   }
   // věcné shrnutí jednání komise z textu zápisu (komise často nehlasují,
   // a bez shrnutí by u jednání bez usnesení nebylo vidět nic než program)
@@ -831,7 +838,7 @@
     }
     if (h.kind === 'res') {
       const r = h.r;
-      const hasVote = r.pro !== null && r.pro !== undefined;
+      const counts = jVoteCounts(r);
       return `<div class="hit-card">
         <div class="hit-meta">
           ${typeTag}
@@ -843,7 +850,7 @@
         <div class="hit-text">${jHighlightLinked(r.text, rawQuery)}</div>
         <div class="hit-footer">
           ${jResInfoIcon(r)}<span class="hit-number">${jEscapeHtml(r.n || '')}</span>
-          ${hasVote ? `<span>pro ${r.pro} · proti ${r.proti} · zdržel se ${r.zdrzel}</span>` : ''}
+          ${counts ? `<span>${counts}</span>` : ''}
           ${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">detail usnesení ↗</a>` : ''}
           ${m.links.minutes ? `<a href="${m.links.minutes}" target="_blank" rel="noopener">zápis jednání ↗</a>` : ''}
           ${m.links.youtube ? `<a href="${m.links.youtube}" target="_blank" rel="noopener">▶ video ↗</a>` : ''}
