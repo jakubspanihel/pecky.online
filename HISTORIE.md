@@ -4,6 +4,12 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+29. listopadu 2026 (Usnesení: Zodpovídá a Termín ve dvou blocích, na žádost uživatele). `content/usneseni.html`: dva bloky po polovině šířky; „Zodpovídá:“ vypadá jako „Předkládá:“ (avatar před textem), „Ukončeno:“ je na jednom řádku pod datem termínu; před délkou projednávání stojí „Jednalo se:“. `usneseni/README.md` a „Stav sekcí“ v `README.md` upraveny.
+
+29. listopadu 2026 (Usnesení: Zodpovídá, Termín a Ukončeno ve třech blocích, na žádost uživatele). `content/usneseni.html`: místo řádku textu tři sloupce po třetině šířky s popiskem nad hodnotou, jméno a datumy tučně, u jména fotka nebo iniciály, vodorovné linky nad bloky i pod nimi. `usneseni/README.md` a „Stav sekcí“ v `README.md` upraveny.
+
+29. listopadu 2026 (Usnesení: úvod věty v odstavci, na žádost uživatele). `content/usneseni.html`: „Rada města schvaluje“ a podobné úvody už nejsou samostatný nadpis, ale začátek odstavce usnesení, tučně na žlutém pozadí; vrátila se i čárka za úvodem, kterou nadpis vypouštěl. Stránka Jednání a obrázek pro sociální sítě se nemění. `usneseni/README.md` a „Stav sekcí“ v `README.md` upraveny.
+
 29. listopadu 2026 (Usnesení: předkladatel vždy pod nadpisem, na žádost uživatele). `content/usneseni.html`: „Předkládá:“ s fotkou nebo iniciálami stojí v kartě pod nadpisem i bez otevření „Celého textu“, v němž se už neopakuje; ukazuje se i u bodů bez důvodové zprávy. `usneseni/README.md` a „Stav sekcí“ v `README.md` upraveny.
 
 29. listopadu 2026 (Usnesení: detail rovnou v kartách, na žádost uživatele). `content/usneseni.html`: okno s detailem usnesení je zrušené, každá karta v pruhu má vypsaný celý detail a je dvakrát širší. Aktivní karta se zapisuje do adresy, otevřený celý text bodu jako `cely-text`. Před textem stojí předkládající s avatarem nebo iniciálami, přepínač „Celý text“ s časem projednávání je pod rozbalovacím boxem, box se rozbaluje plynule a nemá levý rámeček. Odkaz na jiné usnesení posune výpis na jeho kartu. Popis upraven v `usneseni/README.md`.

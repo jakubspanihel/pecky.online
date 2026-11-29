@@ -119,8 +119,15 @@
       /* termín a hlasování (vč. řádku „Zdroj“) menším písmem než text usnesení */
       #usneseni-results .u-detail :is(.u-termin, .res-votes){font-size:var(--fs-6);}
       #usneseni-results .u-detail .res-block-head .hit-number{font-family:var(--font-mono);}
-      #usneseni-results .u-termin{display:flex; flex-wrap:wrap; gap:2px var(--space-4); margin:0 0 var(--space-3); line-height:1.5;}
+      #usneseni-results .u-termin{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:start; gap:var(--space-3); margin:0; padding-top:var(--space-3); border-top:1px dotted var(--line); line-height:1.35; white-space:normal; overflow-wrap:anywhere; color:var(--ink-soft);}
+      #usneseni-results .u-termin strong{color:var(--ink); font-weight:var(--fw-bold);}
+      #usneseni-results .u-termin .u-pred{margin:0;}
+      #usneseni-results .u-termin .fut-chip{margin:0 0 0 var(--space-1);}
+      #usneseni-results .u-ukonceno{display:block; white-space:nowrap;}
+      /* na úzké kartě menší mezery a drobnější „Ukončeno“, ať se vejde na jeden řádek do poloviny šířky */
+      @media (max-width:560px){ #usneseni-results .u-termin{gap:var(--space-2);} #usneseni-results .u-termin .u-pred{gap:var(--space-3);} #usneseni-results .u-ukonceno{font-size:var(--fs-4);} }
   #usneseni-results .u-text{margin:0 0 var(--space-3); white-space:pre-line;}
+      #usneseni-results .u-uvod{padding:0 var(--space-1); border-radius:var(--radius-xs); background:var(--yellow); color:var(--ink); font-weight:var(--fw-bold); -webkit-box-decoration-break:clone; box-decoration-break:clone;}
       /* „celý text bodu jednání“: přepínač ve vzhledu odkazu ve spodním řádku, text se otevře nad nadpisem usnesení */
       #usneseni-results .u-bod-btn{display:inline-flex; align-items:center; gap:var(--space-2); margin:0; padding:0; border:0; background:none; color:var(--cyan-deep); font-family:var(--font-body); font-size:var(--fs-6); text-decoration:none; cursor:pointer;}
       #usneseni-results .u-bod-popis{text-decoration:underline; text-underline-offset:3px;}
@@ -224,18 +231,21 @@
     const v = (r._m.type === 'Zastupitelstvo' || r._nepr) ? U_VOTES[(r.n || '').toUpperCase()] : null;
     return jVotesBlockHtml(r, v, chip, src);
   }
-  // řádek „Zodpovídá / Termín / Ukončeno“ z detailu usnesení na usneseni.cz; u budoucího termínu chip s relativním údajem
+  // dva bloky po polovině šířky z detailu usnesení na usneseni.cz: „Zodpovídá“ s avatarem (stejně jako „Předkládá“)
+  // a „Termín“, pod jehož datem je na jednom řádku „Ukončeno“; u budoucího termínu chip s relativním údajem
   function uTermin(r){
     const x = U_TERM[(r.n || '').toUpperCase()];
     if (!x) return '';
     const part = [];
-    if (x.z) part.push(`<span><strong>Zodpovídá:</strong> ${jEscapeHtml(x.z)}</span>`);
+    if (x.z) part.push(uOsoba('Zodpovídá', x.z));
+    const cas = [];
     if (x.t) {
       const rel = x.i ? null : relBudouci(x.t);
       const chip = rel ? ` <span class="tag probiha fut-chip" data-date="${x.t}">${jEscapeHtml(rel)}</span>` : '';
-      part.push(`<span><strong>Termín:</strong> ${x.i ? 'ihned' : uFormatDate(x.t)}${chip}</span>`);
+      cas.push(`<span>Termín:</span><br><strong>${x.i ? 'ihned' : uFormatDate(x.t)}</strong>${chip}`);
     }
-    if (x.u) part.push(`<span><strong>Ukončeno:</strong> ${uFormatDate(x.u)}</span>`);
+    if (x.u) cas.push(`<span class="u-ukonceno">Ukončeno: <strong>${uFormatDate(x.u)}</strong></span>`);
+    if (cas.length) part.push(`<div>${cas.join('')}</div>`);
     return part.length ? `<div class="u-termin">${part.join('')}</div>` : '';
   }
   // „Celý text bodu jednání“: důvodová zpráva k bodu z programu (agenda[].duvodova_zprava).
@@ -256,11 +266,12 @@
   // řádek pod rozbaleným celým textem, nad textem usnesení: vlevo „celý text bodu jednání“, vpravo délka projednávání
   function uKartaPata(r){
     const a = uBodProgramu(r), delka = a && a.duration_seconds;
-    return `<div class="u-foot">${uBodTlacitko(r)}${delka != null ? `<span class="u-delka" title="${jJeNejdelsiBod(r._m, a) ? 'Nejdéle projednávaný bod jednání' : 'Jak dlouho se bod programu projednával'}">${jJeNejdelsiBod(r._m, a) ? '🔥 ' : ''}${jFormatItemTime(delka)}</span>` : ''}</div>`;
+    return `<div class="u-foot">${uBodTlacitko(r)}${delka != null ? `<span class="u-delka" title="${jJeNejdelsiBod(r._m, a) ? 'Nejdéle projednávaný bod jednání' : 'Jak dlouho se bod programu projednával'}">Jednalo se: ${jJeNejdelsiBod(r._m, a) ? '🔥 ' : ''}${jFormatItemTime(delka)}</span>` : ''}</div>`;
   }
   const uSlova = () => document.getElementById('usneseni-search').value.trim().split(/\s+/).filter(w => w.length > 1);
-  // předkladatel: avatar (bez fotky iniciály), vedle „Předkládá:“ a pod tím jméno
-  const uPredkladatel = jmeno => jmeno ? `<div class="u-pred"><span class="people-avatars" aria-hidden="true">${jAvatarHtml(jmeno, '', jmeno)}</span><span>Předkládá:<br><strong>${jEscapeHtml(jmeno)}</strong></span></div>` : '';
+  // osoba s rolí: avatar (bez fotky iniciály), vedle „Předkládá:“ / „Zodpovídá:“ a pod tím jméno
+  const uOsoba = (role, jmeno) => `<div class="u-pred"><span class="people-avatars" aria-hidden="true">${jAvatarHtml(jmeno, '', jmeno)}</span><span>${role}:<br><strong>${jEscapeHtml(jmeno)}</strong></span></div>`;
+  const uPredkladatel = jmeno => jmeno ? uOsoba('Předkládá', jmeno) : '';
   // předkladatel stojí v kartě pod nadpisem: u nepřijatého návrhu ze záznamu o něm, jinak z bodu programu
   function uKdoPredklada(r){
     const a = uBodProgramu(r);
@@ -303,26 +314,34 @@
   }
   // shrnutí změny rozpočtu (usneseni/rozpocet-shrnuti.json)
   const uCelkem = r => U_RO_SHRNUTI[r.n] ? `<div class="u-text u-celkem"><strong>Celkem:</strong> ${jEscapeHtml(U_RO_SHRNUTI[r.n])}</div>` : '';
-  // detail usnesení v kartě má stejný vzhled jako text usnesení v Jednání
-  // (.agenda-res > .info-toggle-text): hlavička (číslo usnesení + štítek výsledku), text s tučným rozhodnutím
-  // a částkami, hlasování
+  // text usnesení jako jeden odstavec: úvod věty („Rada města schvaluje“) tučně na žlutém pozadí a za ním zbytek.
+  // Zalomení hned za úvodem se nepřenáší; zůstane jen tam, kde po dvojtečce nebo před výčtem začíná nový řádek.
+  function uOdstavec(r, sp, words){
+    const txt = sp.rest ? uLinked(sp.rest, words, true) : '';
+    if (!sp.head) return txt ? `<div class="u-text">${txt}</div>` : '';
+    const m = J_RES_VERB.exec(r.text), za = r.text.slice(m[0].length).match(/^[\s:,]*/)[0];
+    const znak = za.includes(':') ? ':' : za.includes(',') ? ',' : '';
+    const radek = za.includes('\n') && (znak === ':' || /^(\d+[.)]|[a-z]\)|[-–•])\s/i.test(sp.rest));
+    return `<div class="u-text"><strong class="u-uvod">${uLinked(sp.head, words)}</strong>${txt ? znak + (radek ? '\n' : ' ') + txt : ''}</div>`;
+  }
+  // detail usnesení v kartě (.agenda-res > .info-toggle-text): text s tučným rozhodnutím a částkami, hlasování;
+  // hlavička jen u textu bez rozpoznaného úvodu (číslo usnesení, u nepřijatého návrhu bod programu)
   function uDetail(r, words){
     const sp = jResSplit(r.text);                      // úvod věty („Rada města schvaluje“) = nadpis, zbytek = text
-    const txt = sp.rest ? uLinked(sp.rest, words, true) : '';
     const jednani = uJednaniSrc(r._m);
     let fallback, body, chip, src = null;
     if (r._nepr) {
       chip = '<span class="tag res-outcome zamitnuto">Nepřijato</span>';
       fallback = r.bod ? `<span class="meeting-count">bod programu č. ${jEscapeHtml(String(r.bod))}</span>` : '';
       src = {meeting: jednani};
-      body = txt ? `<div class="u-text">${txt}</div>` : '';
+      body = uOdstavec(r, sp, words);
     } else {
       fallback = `<span class="hit-number">${jEscapeHtml(jResLabel(r.n))}</span>`;
       chip = jOutcomeBadgeHtml(r);
-      body = `${txt ? `<div class="u-text">${txt}</div>` : ''}${uCelkem(r)}`;
+      body = `${uOdstavec(r, sp, words)}${uCelkem(r)}`;
       src = {meeting: jednani, url: r.url, label: jResLabel(r.n), share: '/usneseni/insta.html#' + r.n};
     }
-    const head = sp.head ? `<span class="res-title">${uLinked(sp.head, words)}</span>` : fallback;
+    const head = sp.head ? '' : fallback;
     return `${uAgenda(r) ? '<div class="u-bod" hidden></div>' : ''}${uKartaPata(r)}<div class="info-toggle-text">${head ? `<div class="res-block-head">${head}</div>` : ''}${body}${r._nepr ? '' : uTermin(r)}${uVoteBlock(r, chip, src)}</div>`;
   }
   function uCard(r, words){

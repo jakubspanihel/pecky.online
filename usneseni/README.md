@@ -141,8 +141,11 @@ Detail usnesení v kartě má stejný vzhled jako text usnesení v Jednání (`.
 sebe okraje: u karty doléhá na její boky a spodek. Blok „Zdroje dat“ pod výpisem je vždy rozbalený a má nadpis uvnitř.
 
 ## Jmenovité hlasování (zastupitelstvo)
-Detail začíná nadpisem = úvodem věty usnesení („Rada města schvaluje“, `jResSplit()` v
-`assets/helpers.js`), pod ním je zbytek textu. Končí blokem hlasování (`jVotesBlockHtml()` v `assets/helpers.js`,
+Text usnesení je jeden odstavec (`uOdstavec()`): úvod věty („Rada města schvaluje“, rozpoznává ho `jResSplit()` v
+`assets/helpers.js`) je tučně na žlutém pozadí (`.u-uvod`) a zbytek textu navazuje na stejném řádku, se zachovanou
+čárkou nebo dvojtečkou. Zalomení řádku za úvodem zůstává jen po dvojtečce a před výčtem. Hlavička nad textem
+(`.res-block-head`) je jen u textu bez rozpoznaného úvodu (číslo usnesení, u nepřijatého návrhu bod programu).
+Detail končí blokem hlasování (`jVotesBlockHtml()` v `assets/helpers.js`,
 stejný jako v Jednání): plnobarevný štítek výsledku, pod ním Pro / Proti / Zdrželi se (případně
 Nehlasovali) a na konci řádek „Zdroj: Usnesení 48-7/26“ (odkaz na detail na usneseni.cz s ikonou odkazu ven)
 s ikonou sdílení vpravo, která otevírá `/usneseni/insta.html#<číslo usnesení>`.
@@ -166,8 +169,13 @@ archivu, do té doby u něj karty ukazují větu „Jména hlasujících zatím 
 (nebo jména doplnit do `hlasovani-rucne.json`).
 
 ## Zodpovídá, termín, ukončeno
-Detail přijatého usnesení (rada i zastupitelstvo) má před blokem hlasování řádek „Zodpovídá · Termín · Ukončeno“
-z detailu usnesení na usneseni.cz; stejný řádek (bez „Ukončeno“) je i na kartě v `/usneseni/insta.html`.
+Detail přijatého usnesení (rada i zastupitelstvo) má před blokem hlasování bloky „Zodpovídá“ a „Termín“
+z detailu usnesení na usneseni.cz (`uTermin()`, `.u-termin`): vedle sebe, každý na polovině šířky, nad nimi
+i pod nimi vodorovná tečkovaná linka. „Zodpovídá:“ má stejné rozložení jako „Předkládá:“ (`uOsoba()`: avatar 40 px,
+bez fotky iniciály, vedle popisek a pod ním jméno). V bloku „Termín:“ je pod popiskem datum (nebo „ihned“), u
+budoucího termínu s chipem, a pod datem na jednom řádku „Ukončeno: D. M. RRRR“. Jméno a datumy jsou tučně. Chybí-li
+jeden z bloků, druhý stojí v levé polovině. Do šířky okna 560 px jsou mezery menší a řádek „Ukončeno“ drobnější.
+Řádek „Zodpovídá · Termín“ je i na kartě v `/usneseni/insta.html` (tam beze změny).
 Data jsou v `usneseni/terminy.json` (klíč = číslo usnesení; `z` zodpovídá, `t` termín ISO, `i` = 1 u termínu „IHNED“ —
 zobrazí se „ihned“, `u` datum ukončení). Generuje je `usneseni/update-hlasovani.py` ze dvou zdrojů; přednost mají
 údaje stažené z usneseni.cz v `usneseni/terminy-stazene.json` (`s` = datum stažení), pak archiv `jednani/archive/`
@@ -191,8 +199,8 @@ pak otevřené podle termínu, nakonec ukončené od nejnovějšího. Filtr: hle
 termínů (krok 5c v `jednani/automation-kontrola-usneseni-cz.md`), build není potřeba.
 
 ## Celý text bodu jednání a délka projednávání
-Řádek nad textem usnesení (`uKartaPata()`; otevřený celý text bodu stojí nad ním): vlevo přepínač „Celý text“, vpravo délka projednávání bodu („4min“,
-u nejdéle projednávaného bodu jednání „🔥 34min“ jako v Jednání, `jJeNejdelsiBod()`; počítá se ze všech bodů
+Řádek nad textem usnesení (`uKartaPata()`; otevřený celý text bodu stojí nad ním): vlevo přepínač „Celý text“, vpravo délka projednávání bodu („Jednalo se: 4min“,
+u nejdéle projednávaného bodu jednání „Jednalo se: 🔥 34min“ jako v Jednání, `jJeNejdelsiBod()`; počítá se ze všech bodů
 programu, i těch bez karty) (`agenda[].duration_seconds`; formát `jFormatItemTime()` jako v Jednání; víc usnesení
 k jednomu bodu má stejnou délku bodu).
 Box se rozbaluje a sbaluje plynule (`uBodAnimuj()`, 280 ms; při omezení pohybu a po načtení z adresy hned) a nemá
