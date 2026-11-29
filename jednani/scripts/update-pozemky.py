@@ -601,6 +601,10 @@ def check_tag_balance():
 STARSI_JSONS = [ROOT / 'jednani' / 'starsi-jednani.json', ROOT / 'jednani' / 'noviny-jednani.json']
 STARSI_LINKS_JSON = ROOT / 'jednani' / 'parcely-starsi.json'
 STARSI_PARC_RE = re.compile(r'parc\.?\s*(?:č\.?\s*)?(\d{1,5}(?:/\d{1,3})?)', re.I)
+# výčet za prvním číslem, jako PARC_LIST_RE, navíc s „parc. č.“; skupina 1 = zbytek výčtu
+STARSI_LIST_RE = re.compile(r'parc\.?\s*(?:č\.?\s*)?\d{1,5}(?:/\d{1,3})?((?:\s*(?:,|a(?![^\W\d_]))\s*(?:č\.\s*)?\d{1,5}/\d{1,3}(?![\d/])'
+                            r'(?!\s*(?:ideál|id\.|podíl|spoluvlast|z\s+celku)))*)', re.I)
+STARSI_PRED_VYCTEM = 200    # kolik znaků před zmínkou se u výčtu prohledá na druhý katastr
 STARSI_ITEM_END_RE = re.compile(r'\n\s*(?:[a-zA-Z]|\d{1,2})\)\s|\n\s*\d{1,2}\.\s+[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]')
 STARSI_WINDOW = 400
 STARSI_MISSING_JSON = ROOT / 'jednani' / 'parcely-neexistuje.json'   # "katastr|číslo", které RUIAN v katastru nenašlo
@@ -628,13 +632,27 @@ def doc_katastry(text):
 
 
 def scan_starsi_mentions():
-    """{id jednání: {číslo: set(katastr)}} — katastr z bodu, ve kterém zmínka stojí ('' = nezjištěn)."""
+    """{id jednání: {číslo: set(katastr)}} — katastr z bodu, ve kterém zmínka stojí ('' = nezjištěn).
+    Číslo z výčtu, u kterého je v okolí jmenováno víc katastrů, se bere jen tehdy, když v témž
+    dokumentu stojí i hned za „parc“."""
     out = {}
     for path in STARSI_JSONS:
         if not path.exists():
             continue
         for m in json.loads(path.read_text(encoding='utf-8'))['meetings']:
             text = m.get('text') or ''
+            za_parc = {x.group(1) for x in STARSI_PARC_RE.finditer(text)}
+            nejiste = set()
+            for x in STARSI_LIST_RE.finditer(text):
+                z_vyctu = set(re.findall(r'\d{1,5}/\d{1,3}', x.group(1)))
+                if not z_vyctu:
+                    continue
+                okoli = text[max(0, x.start() - STARSI_PRED_VYCTEM):max(x.end(), x.start() + STARSI_WINDOW)]
+                konec = STARSI_ITEM_END_RE.search(text[x.start():x.start() + STARSI_WINDOW], 1)
+                if konec:
+                    okoli = text[max(0, x.start() - STARSI_PRED_VYCTEM):max(x.end(), x.start() + konec.start())]
+                if len(jmenovane_katastry(re.sub(r'\s+', ' ', okoli))) > 1:
+                    nejiste |= z_vyctu - za_parc
             for x in STARSI_PARC_RE.finditer(text):
                 rest = text[x.start():x.start() + STARSI_WINDOW]
                 end = STARSI_ITEM_END_RE.search(rest, 1)
@@ -642,6 +660,21 @@ def scan_starsi_mentions():
                     rest = rest[:end.start()]
                 kat = detect_katastr(re.sub(r'\s+', ' ', rest))
                 out.setdefault(m['id'], {}).setdefault(x.group(1), set()).add(kat)
+            # katastry ze zmínek hned za „parc“; zmínka ve výčtu je smí jen zpochybnit jiným katastrem
+            z_hlavni = {n: set(k) for n, k in out.get(m['id'], {}).items()}
+            for x in STARSI_LIST_RE.finditer(text):
+                cisla = [n for n in re.findall(r'\d{1,5}/\d{1,3}', x.group(1)) if n not in nejiste]
+                if not cisla:
+                    continue
+                rest = text[x.start():max(x.end(), x.start() + STARSI_WINDOW)]
+                end = STARSI_ITEM_END_RE.search(rest, len(x.group(0)))
+                if end:
+                    rest = rest[:end.start()]
+                kat = detect_katastr(re.sub(r'\s+', ' ', rest))
+                for num in cisla:
+                    if num in z_hlavni and not (kat and any(z_hlavni[num])):
+                        continue
+                    out.setdefault(m['id'], {}).setdefault(num, set()).add(kat)
     return out
 
 
@@ -675,7 +708,9 @@ def infer_katastr(mid, num, cache, missing, stats):
         # mimo Pečky stačí existence parcely jen s názvem katastru poblíž zmínky (±600 znaků)
         text = re.sub(r'\s+', ' ', STARSI_TEXTS.get(mid, ''))
         stems = [st for st, nm in KATASTR_STEM_FALLBACK if nm == found[0]] + [found[0].split()[0]]
-        near = any(re.search(r'parc\.?\s*(?:č\.?\s*)?' + re.escape(num) + r'(?!\d)', text[max(0, m.start() - 600):m.end() + 600])
+        zminka = (r'parc\.?\s*(?:č\.?\s*)?(?:\d{1,5}(?:/\d{1,3})?\s*(?:,|a)\s*(?:č\.\s*)?)*'    # i uvnitř výčtu
+                  + re.escape(num) + r'(?!\d)')
+        near = any(re.search(zminka, text[max(0, m.start() - 600):m.end() + 600])
                    for m in re.finditer(r'|'.join(re.escape(x) for x in stems), text))
         if not near:
             return None

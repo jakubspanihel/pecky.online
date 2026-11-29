@@ -58,7 +58,8 @@ dokumentu (`infer_katastr()`): kandidáti jsou Pečky a katastry z `KAT_CODES`, 
 existovat právě v jednom z nich (a mimo Pečky musí být název katastru do 600 znaků od zmínky). Dokument, který jmenuje jiný
 neznámý katastr, se u takových zmínek vynechá; katastr odvozený z kontextu je v `parcely-starsi.json` → `inferred_katastr`,
 parcely, které RUIAN v katastru nenašlo, v `parcely-neexistuje.json` (aby se neověřovaly znovu). Nepodlinkuje se zmínka
-s katastrem mimo `KAT_CODES`, číslo se dvěma různými katastry v jednom dokumentu a parcela, kterou RUIAN nenajde
+s katastrem mimo `KAT_CODES`, číslo z výčtu, v jehož okolí (200 znaků před zmínkou až konec bodu) jsou dva katastry
+(pokud v dokumentu nestojí i hned za „parc“), číslo se dvěma různými katastry v jednom dokumentu a parcela, kterou RUIAN nenajde
 (rozdělená/sloučená; hledá se znovu při dalším běhu). Frontend: `jLinkParcelyStarsi()` v `content/jednani.html`; v rozbaleném
 řádku i ve výsledcích hledání se text navíc projde `jLinkRefs()` (zmínky ZM/RM, usnesení, noviny). Po každém přidání
 starších jednání (`as4u-archiv.py`, `starsi-jednani.py`, `noviny-jednani.py`) spustit `update-pozemky.py --starsi`.
@@ -104,7 +105,8 @@ Skript `update-pozemky.py` (spouštět z kořene repa) v jednom běhu:
    Pravidlo výčtu je shodné v `PARC_LIST_RE` (skript), `J_PARC_RE`
    (`jLinkParcely()` v `assets/helpers.js`; Jednání i Usnesení, i v textu
    usnesení) a `_odkaz_parcely()` v `scripts/build.py`. Starší jednání
-   (`--starsi`) výčty nerozpoznávají.
+   mají stejné pravidlo ve `STARSI_LIST_RE` a `jLinkParcelyStarsi()`
+   (navíc s „parc. č.“), viz sekce „Starší jednání“.
 
 Katastrální území mimo pevný seznam v `KAT_CODES` (aktuálně Pečky,
 Velké Chvalovice, Dobřichov, Plaňany, Blinka, Tatce, Radim u Kolína)

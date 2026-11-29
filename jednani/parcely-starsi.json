@@ -1,13 +1,13 @@
 {
  "_comment": "Odkazy na parcely ve starších jednáních (jednani/starsi-jednani.json, noviny-jednani.json): {id jednání: {číslo parcely: URL detailu na vdp.cuzk.gov.cz}}. Katastr se určuje u každé zmínky z jejího bodu; nejednoznačné zmínky se vynechávají. Generuje jednani/scripts/update-pozemky.py (--starsi), čte ho jLinkParcelyStarsi() v content/jednani.html.",
  "stats": {
-  "mentions": 995,
-  "linked": 836,
-  "inferred": 182,
-  "no_kat": 50,
+  "mentions": 1200,
+  "linked": 1014,
+  "inferred": 249,
+  "no_kat": 56,
   "kat_unknown": 9,
-  "conflict": 20,
-  "no_ruian": 80
+  "conflict": 22,
+  "no_ruian": 99
  },
  "inferred_katastr": {
   "rada-2005-06-27": {
@@ -50,7 +50,8 @@
    "869/1": "Pečky"
   },
   "rada-2009-03-30": {
-   "1460/10": "Pečky"
+   "1460/10": "Pečky",
+   "1460/11": "Pečky"
   },
   "rada-2009-04-20": {
    "1715": "Pečky"
@@ -82,7 +83,10 @@
    "1468/138": "Pečky"
   },
   "rada-2010-05-03": {
-   "1465/1": "Pečky"
+   "1465/1": "Pečky",
+   "1465/2": "Pečky",
+   "1465/3": "Pečky",
+   "1465/4": "Pečky"
   },
   "rada-2010-05-31": {
    "1674/2": "Pečky"
@@ -94,19 +98,28 @@
    "172": "Pečky"
   },
   "rada-2011-03-28": {
-   "2024/1": "Pečky"
+   "2024/1": "Pečky",
+   "2024/4": "Pečky",
+   "2024/5": "Pečky"
   },
   "rada-2011-04-11": {
    "831/2": "Pečky"
   },
   "rada-2011-04-26": {
-   "2024/1": "Pečky"
+   "2024/1": "Pečky",
+   "2024/4": "Pečky",
+   "2024/5": "Pečky"
   },
   "rada-2011-05-23": {
-   "2333/1": "Pečky"
+   "2333/1": "Pečky",
+   "2334/6": "Pečky"
   },
   "rada-2011-06-06": {
    "2238/29": "Pečky"
+  },
+  "rada-2011-07-11": {
+   "367/1": "Velké Chvalovice",
+   "521/1": "Pečky"
   },
   "rada-2011-08-29": {
    "831/2": "Pečky"
@@ -128,6 +141,8 @@
   },
   "rada-2012-01-23": {
    "1655/1": "Pečky",
+   "1655/2": "Pečky",
+   "1656/1": "Pečky",
    "2265/154": "Pečky"
   },
   "rada-2012-09-10": {
@@ -162,16 +177,21 @@
    "536/3": "Pečky"
   },
   "rada-2014-06-23": {
+   "1447/7": "Pečky",
    "1449/118": "Pečky",
+   "1449/119": "Pečky",
+   "1449/195": "Pečky",
    "1449/60": "Pečky"
   },
   "rada-2015-03-02": {
-   "2264/1": "Pečky"
+   "2264/1": "Pečky",
+   "2264/3": "Pečky"
   },
   "rada-2015-03-16": {
    "2264/1": "Pečky"
   },
   "rada-2015-03-30": {
+   "2264/1": "Pečky",
    "2264/3": "Pečky"
   },
   "rada-2015-06-22": {
@@ -187,7 +207,8 @@
    "519/2": "Pečky"
   },
   "rada-2016-01-18": {
-   "514/1": "Pečky"
+   "514/1": "Pečky",
+   "519/2": "Pečky"
   },
   "rada-2016-02-01": {
    "828": "Pečky"
@@ -205,13 +226,18 @@
   "rada-2016-12-05": {
    "514/1": "Pečky",
    "514/42": "Pečky",
+   "519/2": "Pečky",
    "519/4": "Pečky"
   },
   "rada-2017-02-06": {
    "1680": "Pečky"
   },
+  "rada-2017-02-20": {
+   "85/5": "Velké Chvalovice"
+  },
   "rada-2017-05-29": {
-   "554/36": "Pečky"
+   "554/36": "Pečky",
+   "554/37": "Pečky"
   },
   "rada-2017-06-12": {
    "1449/119": "Pečky",
@@ -223,13 +249,16 @@
   },
   "rada-2017-09-25": {
    "1467/1": "Pečky",
+   "1467/3": "Pečky",
    "499": "Pečky",
    "554/36": "Pečky"
   },
   "rada-2017-12-04": {
-   "1467/1": "Pečky"
+   "1467/1": "Pečky",
+   "1467/3": "Pečky"
   },
   "rada-2017-12-18": {
+   "1465/1": "Pečky",
    "1531": "Pečky"
   },
   "rada-2018-03-05": {
@@ -237,6 +266,7 @@
   },
   "rada-2018-03-19": {
    "632": "Pečky",
+   "672/8": "Pečky",
    "672/9": "Pečky"
   },
   "rada-2018-05-02": {
@@ -250,17 +280,24 @@
    "107/44": "Velké Chvalovice"
   },
   "rada-2018-11-05": {
-   "1467/1": "Pečky"
+   "1467/1": "Pečky",
+   "1467/3": "Pečky"
   },
   "rada-2018-12-03": {
    "1467/1": "Pečky",
+   "1467/3": "Pečky",
    "1927/1": "Pečky"
   },
   "rada-2019-02-18": {
    "1680": "Pečky"
   },
   "rada-2019-04-29": {
-   "2007/2": "Pečky"
+   "2007/10": "Pečky",
+   "2007/13": "Pečky",
+   "2007/16": "Pečky",
+   "2007/2": "Pečky",
+   "2007/4": "Pečky",
+   "2007/6": "Pečky"
   },
   "rada-2019-05-27": {
    "1980/1": "Pečky",
@@ -286,7 +323,9 @@
    "359/212": "Velké Chvalovice"
   },
   "rada-2019-12-09": {
-   "1467/1": "Pečky"
+   "1467/1": "Pečky",
+   "1467/3": "Pečky",
+   "1927/1": "Pečky"
   },
   "rada-2020-01-06": {
    "2178/17": "Pečky"
@@ -310,7 +349,9 @@
    "575": "Pečky"
   },
   "rada-2020-09-14": {
-   "2327/29": "Pečky"
+   "2327/29": "Pečky",
+   "2327/30": "Pečky",
+   "2327/31": "Pečky"
   },
   "rada-2020-09-21": {
    "700/1": "Pečky"
@@ -321,6 +362,7 @@
   },
   "rada-2020-12-14": {
    "1467/1": "Pečky",
+   "1467/3": "Pečky",
    "1927/1": "Pečky"
   },
   "rada-2021-01-25": {
@@ -328,14 +370,40 @@
    "832/19": "Pečky"
   },
   "rada-2021-02-22": {
-   "2007/15": "Pečky"
+   "2007/15": "Pečky",
+   "2007/16": "Pečky",
+   "2007/17": "Pečky"
   },
   "rada-2021-03-22": {
+   "1451/1": "Pečky",
+   "1454/1": "Pečky",
+   "1454/2": "Pečky",
+   "1454/3": "Pečky",
+   "1455/1": "Pečky",
+   "1455/2": "Pečky",
+   "1462/1": "Pečky",
+   "1462/2": "Pečky",
+   "1462/3": "Pečky",
+   "1468/10": "Pečky",
+   "1468/11": "Pečky",
+   "1468/14": "Pečky",
+   "1468/17": "Pečky",
    "1468/2": "Pečky",
+   "1468/20": "Pečky",
+   "1468/22": "Pečky",
+   "1468/23": "Pečky",
+   "1468/26": "Pečky",
+   "1468/27": "Pečky",
+   "1468/3": "Pečky",
+   "1468/4": "Pečky",
    "2305/2": "Pečky",
+   "2307/10": "Pečky",
+   "2307/12": "Pečky",
+   "2307/6": "Pečky",
    "2307/9": "Pečky"
   },
   "zastupitelstvo-2005-05-23": {
+   "1461/6": "Pečky",
    "1465/1": "Pečky"
   },
   "zastupitelstvo-2009-03-11": {
@@ -350,7 +418,8 @@
    "1859": "Pečky"
   },
   "zastupitelstvo-2014-06-04": {
-   "357/48": "Velké Chvalovice"
+   "357/48": "Velké Chvalovice",
+   "357/55": "Velké Chvalovice"
   },
   "zastupitelstvo-2015-11-18": {
    "1460/7": "Pečky"
@@ -358,7 +427,8 @@
   "zastupitelstvo-2016-03-02": {
    "2264/1": "Pečky",
    "2264/45": "Pečky",
-   "514/1": "Pečky"
+   "514/1": "Pečky",
+   "519/2": "Pečky"
   },
   "zastupitelstvo-2016-06-15": {
    "2226/19": "Pečky",
@@ -367,6 +437,7 @@
   "zastupitelstvo-2016-12-14": {
    "514/1": "Pečky",
    "514/42": "Pečky",
+   "519/2": "Pečky",
    "519/4": "Pečky"
   },
   "zastupitelstvo-2017-11-08": {
@@ -414,7 +485,11 @@
    "1994": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604300204"
   },
   "rada-2006-01-23": {
-   "1655/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603899204"
+   "1655/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603899204",
+   "1655/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603900204",
+   "1656/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603901204",
+   "1656/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603902204",
+   "1658/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603906204"
   },
   "rada-2006-02-06": {
    "306/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1841627204"
@@ -456,6 +531,7 @@
    "832/59": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933242204"
   },
   "rada-2008-07-07": {
+   "2265/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604650204",
    "2265/7": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604652204"
   },
   "rada-2008-08-11": {
@@ -487,7 +563,8 @@
    "869/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933253204"
   },
   "rada-2009-03-30": {
-   "1460/10": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933304204"
+   "1460/10": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933304204",
+   "1460/11": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933305204"
   },
   "rada-2009-04-20": {
    "1715": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603973204"
@@ -534,15 +611,22 @@
   },
   "rada-2010-03-22": {
    "1468/133": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2205797204",
+   "1468/170": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2264190204",
+   "1468/18": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933381204",
+   "1470/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1662622204",
    "2285/9": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604698204",
-   "547/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602575204"
+   "547/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602575204",
+   "700/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602739204"
   },
   "rada-2010-04-19": {
    "196/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/34411791010",
    "497/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602484204"
   },
   "rada-2010-05-03": {
-   "1465/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933345204"
+   "1465/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933345204",
+   "1465/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933346204",
+   "1465/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933347204",
+   "1465/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933348204"
   },
   "rada-2010-05-24": {
    "1680": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603936204",
@@ -567,7 +651,8 @@
    "481/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2321715204"
   },
   "rada-2010-12-13": {
-   "20/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889064204"
+   "20/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889064204",
+   "358/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889316204"
   },
   "rada-2011-02-28": {
    "1646": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603889204"
@@ -579,6 +664,8 @@
   },
   "rada-2011-03-28": {
    "2024/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604345204",
+   "2024/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933597204",
+   "2024/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933598204",
    "248/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602222204",
    "29": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1601999204",
    "47/8": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889082204",
@@ -589,7 +676,9 @@
    "831/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933200204"
   },
   "rada-2011-04-26": {
-   "2024/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604345204"
+   "2024/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604345204",
+   "2024/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933597204",
+   "2024/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933598204"
   },
   "rada-2011-05-09": {
    "210/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2433921204",
@@ -599,12 +688,14 @@
    "1468/170": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2264190204",
    "2273/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604678204",
    "2333/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604751204",
+   "2334/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2238963204",
    "828": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602868204"
   },
   "rada-2011-06-06": {
    "214": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602186204",
    "2238/29": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933736204",
    "2272/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934184204",
+   "2272/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934185204",
    "2273/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604678204",
    "481/25": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2472258204"
   },
@@ -614,14 +705,20 @@
   "rada-2011-07-11": {
    "1600": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603842204",
    "238": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1605990204",
-   "411/7": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1678220204"
+   "367/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889546204",
+   "411/7": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1678220204",
+   "521/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602537204"
   },
   "rada-2011-08-08": {
    "1748/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604008204",
    "20/17": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2457444204",
+   "2284/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934276204",
+   "2284/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934277204",
    "357/53": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2457442204",
    "357/54": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2457443204",
    "537": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602564204",
+   "541/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933154204",
+   "831/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933200204",
    "831/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933201204",
    "845/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1673452204"
   },
@@ -631,6 +728,9 @@
   "rada-2011-09-12": {
    "1450/7": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933281204",
    "1468/18": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933381204",
+   "1702/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933413204",
+   "1702/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933415204",
+   "1702/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933416204",
    "1702/7": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933417204",
    "1705/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2133610204",
    "2273/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604678204",
@@ -663,10 +763,14 @@
   },
   "rada-2012-01-09": {
    "1655/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603899204",
+   "1655/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603900204",
+   "1656/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603901204",
    "1680": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603936204"
   },
   "rada-2012-01-23": {
    "1655/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603899204",
+   "1655/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603900204",
+   "1656/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603901204",
    "2265/154": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2236475204",
    "832/59": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933242204",
    "845/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1673452204"
@@ -708,6 +812,7 @@
   },
   "rada-2012-07-16": {
    "1465/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933348204",
+   "1467/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301367204",
    "1664": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603914204",
    "2265/34": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1841458204"
   },
@@ -722,6 +827,7 @@
    "2157/33": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933609204",
    "70/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602039204",
    "831/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933200204",
+   "876/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2261376204",
    "876/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2261378204",
    "876/7": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2498248204"
   },
@@ -749,7 +855,9 @@
    "238": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1605990204",
    "497/34": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/28263122010",
    "831/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933200204",
-   "845/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1673452204"
+   "831/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933201204",
+   "845/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1673452204",
+   "876/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2261378204"
   },
   "rada-2013-03-04": {
    "1172": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603280204",
@@ -780,10 +888,15 @@
    "1600": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603842204"
   },
   "rada-2013-06-24": {
-   "1451/10": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603686204"
+   "1451/10": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603686204",
+   "1451/11": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603687204",
+   "1451/13": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603689204",
+   "2169/16": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604524204",
+   "2178/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933636204"
   },
   "rada-2013-07-15": {
    "1679": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603935204",
+   "2264/33": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2236476204",
    "2265/153": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2236472204"
   },
   "rada-2013-08-19": {
@@ -798,6 +911,8 @@
    "1587/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933402204",
    "1705/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2133610204",
    "173/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889191204",
+   "2264/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604636204",
+   "2264/34": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2236477204",
    "2265/153": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2236472204",
    "238": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1605990204"
   },
@@ -831,10 +946,14 @@
    "1680": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603936204"
   },
   "rada-2014-03-03": {
-   "1883": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604151204"
+   "1883": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604151204",
+   "1916/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933418204",
+   "1916/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933419204",
+   "1935/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933440204"
   },
   "rada-2014-03-17": {
    "1702/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933415204",
+   "1702/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933416204",
    "831/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933200204",
    "845/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1673452204"
   },
@@ -856,7 +975,10 @@
    "364/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1504167204"
   },
   "rada-2014-06-23": {
+   "1447/7": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933275204",
    "1449/118": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603624204",
+   "1449/119": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603625204",
+   "1449/195": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2133352204",
    "1449/60": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603573204"
   },
   "rada-2014-08-06": {
@@ -883,10 +1005,14 @@
   },
   "rada-2014-10-06": {
    "171/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889165204",
-   "2022/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933589204"
+   "2022/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933589204",
+   "2022/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933590204",
+   "2022/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933591204"
   },
   "rada-2014-10-20": {
    "2022/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933589204",
+   "2022/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933590204",
+   "2022/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933591204",
    "400/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933082204",
    "52": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602022204",
    "55": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602024204",
@@ -898,6 +1024,13 @@
   },
   "rada-2014-11-24": {
    "364/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1504167204",
+   "367/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1504171204",
+   "380/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1504175204",
+   "380/123": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/31971461010",
+   "380/124": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/31971462010",
+   "380/125": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/31971463010",
+   "381/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1504258204",
+   "521/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1504406204",
    "547/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602576204",
    "554/32": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933173204",
    "554/34": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933175204"
@@ -914,12 +1047,14 @@
    "2022/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604340204"
   },
   "rada-2015-03-02": {
-   "2264/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604636204"
+   "2264/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604636204",
+   "2264/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604638204"
   },
   "rada-2015-03-16": {
    "2264/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604636204"
   },
   "rada-2015-03-30": {
+   "2264/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604636204",
    "2264/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604638204"
   },
   "rada-2015-04-13": {
@@ -927,6 +1062,8 @@
   },
   "rada-2015-05-25": {
    "1011/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933258204",
+   "2264/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604636204",
+   "2264/34": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2236477204",
    "2265/153": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2236472204"
   },
   "rada-2015-06-08": {
@@ -938,6 +1075,8 @@
   },
   "rada-2015-08-24": {
    "20/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889064204",
+   "20/17": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2457444204",
+   "358/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889316204",
    "483/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602467204"
   },
   "rada-2015-09-07": {
@@ -964,7 +1103,10 @@
    "1460/10": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933304204",
    "1460/11": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933305204",
    "1586/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603827204",
+   "2226/11": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1678209204",
+   "2226/22": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1832673204",
    "2264/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604636204",
+   "248/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602222204",
    "248/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2088286204",
    "497/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602484204"
   },
@@ -980,6 +1122,7 @@
   "rada-2016-01-18": {
    "1468/21": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933384204",
    "514/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602507204",
+   "519/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933101204",
    "832/59": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933242204"
   },
   "rada-2016-02-01": {
@@ -1035,7 +1178,8 @@
   },
   "rada-2016-10-24": {
    "24": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1601994204",
-   "831/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933200204"
+   "831/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933200204",
+   "876/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2261378204"
   },
   "rada-2016-11-07": {
    "832/59": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933242204"
@@ -1048,14 +1192,17 @@
   },
   "rada-2016-12-05": {
    "2007/15": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933577204",
+   "2007/16": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933578204",
    "514/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602507204",
    "514/42": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/59956959010",
+   "519/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933101204",
    "519/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/59956960010",
    "554/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602586204",
    "554/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933177204"
   },
   "rada-2016-12-19": {
    "2007/15": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933577204",
+   "2007/16": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933578204",
    "554/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602586204",
    "554/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933177204",
    "700/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602739204"
@@ -1070,6 +1217,7 @@
    "554/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933177204"
   },
   "rada-2017-02-06": {
+   "1171/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933260204",
    "1468/21": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933384204",
    "1680": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603936204",
    "175/10": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/59735102010",
@@ -1080,7 +1228,8 @@
   },
   "rada-2017-02-20": {
    "554/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602586204",
-   "554/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933177204"
+   "554/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933177204",
+   "85/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889089204"
   },
   "rada-2017-03-06": {
    "497/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602484204",
@@ -1103,7 +1252,12 @@
   },
   "rada-2017-05-02": {
    "171/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889168204",
+   "172/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889174204",
+   "175/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889202204",
+   "2226/19": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1832670204",
+   "2226/22": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1832673204",
    "248/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602222204",
+   "248/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2088286204",
    "554/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602586204",
    "554/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933177204",
    "831/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933201204"
@@ -1114,7 +1268,8 @@
   },
   "rada-2017-05-29": {
    "2341": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604764204",
-   "554/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933177204"
+   "554/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933177204",
+   "554/37": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933178204"
   },
   "rada-2017-06-12": {
    "1449/119": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603625204",
@@ -1140,18 +1295,26 @@
   },
   "rada-2017-08-28": {
    "103": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1605829204",
+   "107/70": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889153204",
    "1635": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603878204",
+   "176/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889211204",
+   "320/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1606078204",
+   "368/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889588204",
    "554/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602586204"
   },
   "rada-2017-09-11": {
    "1635": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603878204",
    "519/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933100204",
    "554/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602586204",
-   "831/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933200204"
+   "554/35": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933176204",
+   "831/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933200204",
+   "876/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2261378204"
   },
   "rada-2017-09-25": {
    "107/60": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889143204",
+   "107/68": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889151204",
    "1467/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301367204",
+   "1467/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301369204",
    "1635": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603878204",
    "47/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1605769204",
    "499": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602491204",
@@ -1177,6 +1340,7 @@
   },
   "rada-2017-12-04": {
    "1467/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301367204",
+   "1467/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301369204",
    "151/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889164204",
    "151/7": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/55060925010",
    "1635": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603878204",
@@ -1184,6 +1348,7 @@
   },
   "rada-2017-12-18": {
    "107/70": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889153204",
+   "1465/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933345204",
    "1531": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603772204",
    "1635": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603878204",
    "554/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602586204"
@@ -1213,6 +1378,7 @@
   },
   "rada-2018-03-19": {
    "632": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602667204",
+   "672/8": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933194204",
    "672/9": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933195204"
   },
   "rada-2018-04-03": {
@@ -1257,14 +1423,22 @@
   "rada-2018-10-22": {
    "107/44": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889127204",
    "1970": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604274204",
+   "2272/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934185204",
+   "2273/23": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934193204",
+   "2273/24": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934194204",
+   "2273/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604678204",
+   "2294/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604711204",
+   "2309/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934316204",
    "538/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933149204"
   },
   "rada-2018-11-05": {
-   "1467/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301367204"
+   "1467/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301367204",
+   "1467/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301369204"
   },
   "rada-2018-12-03": {
    "1024": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603129204",
    "1467/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301367204",
+   "1467/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301369204",
    "1927/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604196204",
    "1970": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604274204",
    "554/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933177204",
@@ -1275,7 +1449,10 @@
   "rada-2018-12-17": {
    "107/60": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889143204",
    "107/68": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889151204",
+   "1462/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933333204",
+   "1462/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933334204",
    "1468/21": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933384204",
+   "1468/26": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933389204",
    "1468/27": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933390204",
    "1666": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603916204",
    "482/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602465204"
@@ -1317,7 +1494,12 @@
   },
   "rada-2019-04-29": {
    "1934/11": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/73253449010",
-   "2007/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933564204"
+   "2007/10": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933572204",
+   "2007/13": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933575204",
+   "2007/16": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933578204",
+   "2007/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933564204",
+   "2007/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933566204",
+   "2007/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933568204"
   },
   "rada-2019-05-13": {
    "554/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602586204"
@@ -1381,7 +1563,9 @@
    "2178/16": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933647204",
    "359/212": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2226004204",
    "359/93": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889401204",
-   "368/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889588204"
+   "368/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889588204",
+   "369/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889591204",
+   "370/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889598204"
   },
   "rada-2019-11-11": {
    "210/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2433921204",
@@ -1389,11 +1573,14 @@
   },
   "rada-2019-12-09": {
    "1467/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301367204",
+   "1467/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301369204",
+   "1927/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604196204",
    "466": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2024339208",
    "497/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602484204"
   },
   "rada-2020-01-06": {
    "1467/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301367204",
+   "1467/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301369204",
    "2178/17": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933648204"
   },
   "rada-2020-01-20": {
@@ -1426,6 +1613,7 @@
   "rada-2020-03-02": {
    "1410": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603522204",
    "1467/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301367204",
+   "1467/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301369204",
    "1680": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603936204",
    "1958/14": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933472204",
    "214": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602186204"
@@ -1442,7 +1630,17 @@
    "2262/8": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934135204"
   },
   "rada-2020-05-11": {
-   "574/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933186204"
+   "574/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933186204",
+   "672/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933188204",
+   "672/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933189204",
+   "672/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933190204",
+   "672/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933191204",
+   "672/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933192204",
+   "672/8": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933194204",
+   "672/9": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933195204",
+   "698/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933196204",
+   "698/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933197204",
+   "698/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933198204"
   },
   "rada-2020-05-25": {
    "1056": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603163204",
@@ -1491,7 +1689,9 @@
    "85/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889089204"
   },
   "rada-2020-09-14": {
-   "2327/29": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/71769296010"
+   "2327/29": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/71769296010",
+   "2327/30": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/71769297010",
+   "2327/31": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/71769298010"
   },
   "rada-2020-09-21": {
    "700/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602739204"
@@ -1499,12 +1699,17 @@
   "rada-2020-10-05": {
    "1652": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603896204",
    "359/230": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/78316219010",
+   "536/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933143204",
    "537": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602564204"
   },
   "rada-2020-10-19": {
    "107/44": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889127204",
    "1635": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603878204",
+   "19/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889043204",
+   "19/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889044204",
    "348/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889272204",
+   "359/230": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/78316219010",
+   "359/93": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889401204",
    "993": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603097204"
   },
   "rada-2020-11-02": {
@@ -1514,30 +1719,37 @@
   },
   "rada-2020-11-16": {
    "1467/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301367204",
+   "1467/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301369204",
    "1927/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604196204"
   },
   "rada-2020-11-30": {
    "1833": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604099204",
    "2265/14": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604659204",
    "2271/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604675204",
+   "2271/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934182204",
    "2273/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604678204",
    "359/238": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/78316194010",
    "359/246": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/78316217010"
   },
   "rada-2020-12-14": {
    "1467/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301367204",
+   "1467/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2301369204",
    "1635": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603878204",
    "1927/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604196204",
-   "1935/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933441204"
+   "1935/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933441204",
+   "1948/9": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604238204"
   },
   "rada-2020-12-21": {
    "214": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602186204"
   },
   "rada-2021-01-25": {
    "2007/15": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933577204",
+   "2007/16": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933578204",
+   "2007/17": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933579204",
    "2293/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934281204",
    "341/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889227204",
    "343/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1718195204",
+   "343/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1718196204",
    "554/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933177204",
    "832/19": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933202204"
   },
@@ -1548,21 +1760,49 @@
    "832/19": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933202204"
   },
   "rada-2021-02-22": {
+   "20/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889064204",
    "2007/15": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933577204",
+   "2007/16": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933578204",
+   "2007/17": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933579204",
+   "357/32": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889310204",
    "357/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1910971204"
   },
   "rada-2021-03-08": {
    "2265/180": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/68219212010"
   },
   "rada-2021-03-22": {
+   "1451/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603683204",
+   "1454/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933287204",
+   "1454/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933288204",
+   "1454/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933289204",
+   "1455/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933290204",
+   "1455/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933291204",
+   "1462/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933332204",
+   "1462/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933333204",
+   "1462/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933334204",
+   "1468/10": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933373204",
+   "1468/11": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933374204",
+   "1468/14": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933377204",
+   "1468/17": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933380204",
    "1468/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933365204",
+   "1468/20": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933383204",
    "1468/21": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933384204",
+   "1468/22": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933385204",
+   "1468/23": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933386204",
+   "1468/26": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933389204",
+   "1468/27": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933390204",
+   "1468/3": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933366204",
+   "1468/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933367204",
    "2007/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933564204",
    "2305/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934293204",
+   "2307/10": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934304204",
+   "2307/12": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934306204",
+   "2307/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934300204",
    "2307/9": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1934303204",
    "47/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1605770204"
   },
   "zastupitelstvo-2005-05-23": {
+   "1461/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933325204",
    "1465/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933345204"
   },
   "zastupitelstvo-2007-12-17": {
@@ -1653,7 +1893,9 @@
    "1449/234": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/30433877010"
   },
   "zastupitelstvo-2013-09-11": {
-   "1451/10": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603686204"
+   "1451/10": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603686204",
+   "1451/11": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603687204",
+   "1451/13": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1603689204"
   },
   "zastupitelstvo-2013-12-18": {
    "173/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889191204",
@@ -1665,6 +1907,7 @@
    "357/48": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2218986204",
    "357/53": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2457442204",
    "357/54": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2457443204",
+   "357/55": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/25544797010",
    "364/11": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/41350949010",
    "364/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1504167204"
   },
@@ -1698,7 +1941,8 @@
    "2264/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1604636204",
    "2264/45": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/53646640010",
    "345": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1606105204",
-   "514/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602507204"
+   "514/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602507204",
+   "519/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933101204"
   },
   "zastupitelstvo-2016-05-04": {
    "19/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889043204"
@@ -1710,26 +1954,31 @@
   "zastupitelstvo-2016-12-14": {
    "514/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602507204",
    "514/42": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/59956959010",
+   "519/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933101204",
    "519/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/59956960010"
   },
   "zastupitelstvo-2017-03-01": {
    "1468/21": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933384204",
    "175/10": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/59735102010",
    "175/9": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/59735101010",
-   "83": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1605809204"
+   "83": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1605809204",
+   "85/5": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889089204"
   },
   "zastupitelstvo-2017-04-19": {
    "700/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602739204",
    "700/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/61033049010"
   },
   "zastupitelstvo-2017-06-21": {
-   "171/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889168204"
+   "171/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889168204",
+   "172/4": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889174204",
+   "175/1": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889202204"
   },
   "zastupitelstvo-2017-09-06": {
    "338/6": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/62919804010"
   },
   "zastupitelstvo-2017-11-08": {
    "107/60": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889143204",
+   "107/68": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1889151204",
    "554/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933177204"
   },
   "zastupitelstvo-2017-12-13": {
