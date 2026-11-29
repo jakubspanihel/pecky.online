@@ -1089,7 +1089,7 @@ Běží ve stejném týdenním běhu jako kontrola výborů; zdroj pecky.cz, sta
 i na stránce se vede s komisemi (`group: "komise"`, filtr **Komise**, `type:
 "Školská rada"`, trvalé odkazy `#skolska-rada-{datum}`). Zdroj je web školy —
 [Zápisy a dokumenty ŠR](https://www.zspecky.cz/skola/skolska-rada/zapisy-a-dokumenty-sr/),
-ne pecky.cz. Stav 30. 9. 2026: **34 jednání** (7. 9. 2009 – 28. 8. 2026), 61 usnesení.
+ne pecky.cz. Stav 28. 11. 2026: **35 jednání** (7. 9. 2009 – 10. 11. 2026), 62 usnesení.
 Soubory jsou stažené do `Data/{datum}-skolska-rada/` (zapis.pdf nebo zapis-N.jpg + `zdroj.txt`
 s odkazem na stránku školy; `Data/` je v `.gitignore`).
 

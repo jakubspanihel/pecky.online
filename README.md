@@ -58,19 +58,19 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Kalendář](kalendar/README.md) | týdně | 28. 11. 2026 | 28. 11. 2026 | Nová akce: pietní vzpomínka na Štěpána Hovorku (2. 12. 2026, 16:00, hřbitov v Pečkách) |
+| [Kalendář](kalendar/README.md) | týdně | 29. 11. 2026 | 29. 11. 2026 | Doplněny akce: zápis do 1. tříd ZŠ Pečky 27. a 28. 1. 2027 |
+| [Usnesení](usneseni/README.md) | odvozená | 28. 11. 2026 | 29. 11. 2026 | Celý detail usnesení je vypsaný rovnou v kartách; adresa stránky ukazuje vybranou kartu a otevřený celý text, u kterého je i předkládající s fotkou nebo iniciálami |
+| [O webu](o-webu/README.md) | týdně | 28. 11. 2026 | 28. 11. 2026 | Sociální sítě: nové počty sledujících a data posledních příspěvků, zhlédnutí záznamů zastupitelstva (34 záznamů, 10 103); Úřední deska: 3 nové dokumenty (zápis do 1. tříd 2027/2028, povolení stavby ve Velkých Chvalovicích, dražební vyhláška) |
 | [Domů](domu/README.md) | odvozená | — | 28. 11. 2026 | Nahoře jsou Dnes, Pečecké noviny a Nově na webu; pod nimi pás „Poslední jednání“ s 10 kartami rady a zastupitelstva, zakončený odkazy na všechna jednání, přijatá usnesení, docházku zastupitelů a video z posledního zastupitelstva; bloky Výbory a komise a Spolky z města jsou na konci stránky |
 | [Na oběd](naobed/README.md) | denně | 29. 11. 2026 | 28. 11. 2026 | U Marka: nové menu na 28. 11. 2026; školní jídelna: jídelníček od 30. 11. do 4. 12. 2026 |
-| [Jednání](jednani/README.md) | týdně | 28. 11. 2026 | 28. 11. 2026 | Karty jednání mají záhlaví jako na Domů; rozbalené jednání už nevypisuje nejdůležitější témata |
-| [Prostory](prostory/README.md) | odvozená | 27. 11. 2026 | 27. 11. 2026 | Část ochozu vodárenské věže: na programu rady 43/2026 (30. 11. 2026) je dodatek č. 23 s Vantage Towers |
-| [Tělocvična](telocvicna/README.md) | týdně | 27. 11. 2026 | 27. 11. 2026 | Cena díla po Dodatku č. 2 (180,1 mil. Kč bez DPH) doplněna do úvodu stránky a do tabulky vývoje cen |
-| [Usnesení](usneseni/README.md) | odvozená | 27. 11. 2026 | 26. 11. 2026 | nová usnesení RM 42/2026 s termíny; u 10 dříve otevřených usnesení doplněno datum ukončení |
+| [Jednání](jednani/README.md) | týdně | 28. 11. 2026 | 28. 11. 2026 | Nový zápis školské rady z 10. 11. 2026: přijata Výroční zpráva za školní rok 2025/2026, na začátek prosince je plánováno otevřené fórum k novému školnímu řádu |
+| [Prostory](prostory/README.md) | odvozená | 28. 11. 2026 | 27. 11. 2026 | Část ochozu vodárenské věže: na programu rady 43/2026 (30. 11. 2026) je dodatek č. 23 s Vantage Towers |
+| [Tělocvična](telocvicna/README.md) | týdně | 28. 11. 2026 | 27. 11. 2026 | Cena díla po Dodatku č. 2 (180,1 mil. Kč bez DPH) doplněna do úvodu stránky a do tabulky vývoje cen |
 | [Obchvat](obchvat/README.md) | na vyžádání | 24. 11. 2026 | 24. 11. 2026 | nový blok „Výkup pozemků“ (vlastnictví 106 parcel pod trasou z katastru, doložené kroky výkupu), banner „Kde projekt stojí“ pod mapou, bloky o územním plánu a zástavbě na konci stránky, časová osa od nejnovějších; kontrola zdrojů po RM 2. 3. 2026: k severnímu obchvatu nic nového (časová osa i „Aktuální fáze“ beze změny); do oddílu o staré silnici II/329 doplněn přechod u Hellichovy (RM 29. 6., ZM 16. 9. 2026) a oprava u OC Billa (uzavírka 2.–15. 11. 2026) |
-| [O webu](o-webu/README.md) | týdně | 24. 11. 2026 | 24. 11. 2026 | nový odkaz Pamětní kniha obce Pečky z roku 1888 (eBadatelna Státního oblastního archivu v Praze) |
-| [Smlouvy](smlouvy/README.md) | týdně | 24. 11. 2026 | 24. 11. 2026 | souhrn skupiny přepsán na 189 smluv / 105,7 mil. Kč (Hlídač státu už počítá smlouvu z 12. 11. 2026 — dotace Středočeského kraje na bezplatné stravování, MŠ Mašinka, 72 420 Kč); úřad beze změny (51 smluv / 34,8 mil. Kč) |
-| [Voda](voda/README.md) | na vyžádání | 24. 11. 2026 | 24. 11. 2026 | k výzvě k šetření vodou z 27. 10. 2026 doplněn zdroj: oznámení Pečeckých služeb z 3. 11. 2026 o opravě tří úniků (Dobřichovská, Tř. Jana Švermy, Nymburská × V Kaštánkách); celkem 60 událostí / 73 zdrojů |
+| [Smlouvy](smlouvy/README.md) | týdně | 28. 11. 2026 | 24. 11. 2026 | souhrn skupiny přepsán na 189 smluv / 105,7 mil. Kč (Hlídač státu už počítá smlouvu z 12. 11. 2026 — dotace Středočeského kraje na bezplatné stravování, MŠ Mašinka, 72 420 Kč); úřad beze změny (51 smluv / 34,8 mil. Kč) |
+| [Voda](voda/README.md) | na vyžádání | 28. 11. 2026 | 24. 11. 2026 | k výzvě k šetření vodou z 27. 10. 2026 doplněn zdroj: oznámení Pečeckých služeb z 3. 11. 2026 o opravě tří úniků (Dobřichovská, Tř. Jana Švermy, Nymburská × V Kaštánkách); celkem 60 událostí / 73 zdrojů |
 | [Lidé](lide/README.md) | na vyžádání | 10. 11. 2026 | 10. 11. 2026 | změna složení po ustavujícím ZM 8/2026 (4. 11. 2026): mandát skončil 9 zastupitelům a začal 9 novým, nové vedení města (2. místostarostka Ivana Trčková), rada a oba výbory |
-| [Pečecké noviny](noviny/README.md) | týdně | 24. 11. 2026 | 4. 11. 2026 | nová podstránka Pečecké noviny pro sociální sítě (`/noviny/insta.html`): banner posledního čísla jako obrázek 1:1, 4:5, 3:4; odkaz sdílecí ikonou v bloku Poslední číslo |
+| [Pečecké noviny](noviny/README.md) | týdně | 28. 11. 2026 | 4. 11. 2026 | nová podstránka Pečecké noviny pro sociální sítě (`/noviny/insta.html`): banner posledního čísla jako obrázek 1:1, 4:5, 3:4; odkaz sdílecí ikonou v bloku Poslední číslo |
 | [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 11. 2026 | 3. 11. 2026 | z tabulky uskupení odstraněny odkazy na sociální sítě a počty sledujících, ponechán odkaz na kandidátní listinu |
 | [Dotace od města](dotace/README.md) | na vyžádání | 25. 10. 2026 | 20. 11. 2026 | nová stránka `/dotace/`: sloupcový graf dotací po letech 2016–2026 a příjemcích (77 smluv, 17,94 mil. Kč), investiční akce Sokola 2019 a tabulka dodatků ke smlouvám |
 | [Plán](plan/README.md) | na vyžádání | 25. 10. 2026 | 25. 10. 2026 | projity všechny dokumenty strategického plánu na pecky.cz: nový výklad plnění plánu (Excel 2020: 197 z 339 úkolů 2016–2020 splněno), čísla 697 úkolů / 558,5 mil. Kč po aktualizaci 2020, tabulka dalších položek Akčního plánu 2024–2026 a srovnání částek |
@@ -81,7 +81,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [Volby 2014](volby/2014/README.md) | uzavřené | — | 10. 10. 2026 | nová stránka `/volby/2014/`: výsledky pěti uskupení, tabulka 21 zvolených podle osobních hlasů s funkcemi, tlačítko ročníku v rozcestníku |
 | [Volby 2022](volby/2022/README.md) | uzavřené | — | 10. 10. 2026 | nový blok „Kolik kdo dostal hlasů od voličů?“: tabulka 21 zvolených zastupitelů podle osobních hlasů s pořadím na kandidátce, funkcemi a legendou uskupení; odstraněn blok „Kdo byl zvolen“ |
 | [PečkyBot](peckybot/README.md) | odvozená | 8. 10. 2026 | 8. 10. 2026 | index doplněn o 72 starších jednání z úřední desky (≈ 900 úryvků) a podstránky Noviny, Zhlédnutí, Odpracované hodiny, Nejdelší body; rejstřík 6 020 úryvků |
-| [Zakázky](zakazky/README.md) | týdně | 24. 11. 2026 | 6. 8. 2026 | zkontrolováno, beze změny — 193 výsledků na Hlídači stejně jako 5. 10., žádné nové ID |
+| [Zakázky](zakazky/README.md) | týdně | 28. 11. 2026 | 6. 8. 2026 | zkontrolováno, beze změny — 193 výsledků na Hlídači stejně jako 5. 10., žádné nové ID |
 | [Pokladna](pokladna/README.md) | na vyžádání | 6. 8. 2026 | 6. 8. 2026 | blok Bankovní účty |
 
 Režimy: **týdně** = má zdroj, který kontroluje týdenní rutina (neděle

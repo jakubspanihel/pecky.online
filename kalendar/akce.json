@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -40623,6 +40623,31 @@
    ]
   },
   {
+   "id": "akce-2027-01-27-zapis-do-1-trid",
+   "title": "Zápis do 1. tříd 2027/2028",
+   "date": "2027-01-27",
+   "date_end": null,
+   "time": "12:30",
+   "time_end": "17:00",
+   "category": "akce",
+   "place": "ZŠ Pečky – učebny č. 7 a 9 v přízemí nové budovy školy",
+   "organizer": "zs-pecky",
+   "organizer_name": null,
+   "description": "Pro děti narozené od 1. 9. 2020 do 31. 8. 2021 a děti s loňským odkladem. Registrace v systému ZápisyOnline od 1. 12. 2026 v 8:00 do 26. 1. 2027 ve 12:00. S sebou doklad totožnosti zákonného zástupce a žádost o přijetí (z registrace nebo na místě). Účast dětí je dobrovolná.",
+   "note": "Zápis trvá dva dny s různými hodinami: 27. 1. 2027 od 12:30 do 17:00 a 28. 1. 2027 od 12:30 do 15:00.",
+   "evidence": [
+    {
+     "source": "pecky-cz",
+     "kind": "web",
+     "url": "https://pecky.cz/default/report/504369_zapis-do-1-trid-pro-skolni-rok-2027-2028",
+     "label": "Úřední deska města Pečky: Zápis do 1. tříd pro školní rok 2027 - 2028 (plakát ZŠ Pečky)",
+     "published": "2026-11-24",
+     "retrieved": "2026-11-29"
+    }
+   ],
+   "added": "2026-11-29"
+  },
+  {
    "id": "kurz-2027-01-27-hudebni-nauka-1-rocnik",
    "title": "Hudební nauka — 1. ročník",
    "date": "2027-01-27",
@@ -41267,6 +41292,31 @@
      "text": "doplněn plakát ZŠ Pečky z 24. 11. 2026 jako hlavní doklad: učebny č. 7 a 9 v nové budově, konec zápisu v 15:00, rezervace v ZápisyOnline od 1. 12. 2026 do 26. 1. 2027, okruh dětí"
     }
    ]
+  },
+  {
+   "id": "akce-2027-01-28-zapis-do-1-trid",
+   "title": "Zápis do 1. tříd 2027/2028",
+   "date": "2027-01-28",
+   "date_end": null,
+   "time": "12:30",
+   "time_end": "15:00",
+   "category": "akce",
+   "place": "ZŠ Pečky – učebny č. 7 a 9 v přízemí nové budovy školy",
+   "organizer": "zs-pecky",
+   "organizer_name": null,
+   "description": "Pro děti narozené od 1. 9. 2020 do 31. 8. 2021 a děti s loňským odkladem. Registrace v systému ZápisyOnline od 1. 12. 2026 v 8:00 do 26. 1. 2027 ve 12:00. S sebou doklad totožnosti zákonného zástupce a žádost o přijetí (z registrace nebo na místě). Účast dětí je dobrovolná.",
+   "note": "Zápis trvá dva dny s různými hodinami: 27. 1. 2027 od 12:30 do 17:00 a 28. 1. 2027 od 12:30 do 15:00.",
+   "evidence": [
+    {
+     "source": "pecky-cz",
+     "kind": "web",
+     "url": "https://pecky.cz/default/report/504369_zapis-do-1-trid-pro-skolni-rok-2027-2028",
+     "label": "Úřední deska města Pečky: Zápis do 1. tříd pro školní rok 2027 - 2028 (plakát ZŠ Pečky)",
+     "published": "2026-11-24",
+     "retrieved": "2026-11-29"
+    }
+   ],
+   "added": "2026-11-29"
   },
   {
    "id": "kurz-2027-01-28-keramika-pro-deti-1-1-st-zs",

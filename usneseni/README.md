@@ -52,10 +52,11 @@ je v `assets/helpers.js` a používá ji i Jednání. Odkazy „ZM 6/2026“ v t
 ## Výpis
 Bez postranního stromu: výpis je jeden vodorovně posuvný pruh přes celou šířku okna, od nejnovějšího (vlevo); první blok
 je zarovnaný s textem stránky (`uBleed()`). Bloky jednání stojí vedle sebe,
-oddělené svislou linkou, a v bloku jsou vedle sebe karty široké 256 px (`--u-card-w`). Nadpis bloku při posouvání
-drží u levého okraje, dokud blok nezmizí. Karty mají stejnou výšku (název nejvýš na 5 řádků).
-Výjimka: při hledání se nalezené karty vykreslí rozbalené všechny (dvojnásobná šířka, na mobilu nejvýš šířka
-okna), aby byly vidět zvýrazněné shody; i u nich klik na nadpis otevře okno.
+oddělené svislou linkou, a v bloku jsou vedle sebe karty. Nadpis bloku při posouvání
+drží u levého okraje, dokud blok nezmizí.
+Každá karta má rovnou vypsaný celý detail usnesení (`uDetail()`): nahoře název bodu, pod ním přepínač „Celý text“ s délkou projednávání,
+text usnesení, termín a hlasování. Karty se nerozbalují ani neotevírají v okně. Karta je dvakrát širší než
+`--u-card-w` (512 px, na mobilu nejvýš šířka bloku), výšku má podle obsahu.
 
 ### Vybraná karta, šipky a klávesy
 Právě jedna karta ve výpisu je vybraná a má žlutý rámeček 3 px (`u-card--vybrana`, `uVyber()`); ve výchozím
@@ -63,26 +64,14 @@ stavu, po novém hledání a po změně zaškrtávátka je to první karta. V pr
 jsou kulatá tlačítka ‹ › (`.u-sipky`; u širokého bloku drží na pravém okraji obsahu). Posouvají výběr o jednu
 kartu zpět nebo vpřed, i přes hranici jednání, a pruh k vybrané kartě tak, že její levý okraj je pod nadpisem
 stránky (`uZarovnej()`; plynule, při omezení pohybu hned). Za poslední vykreslenou kartou se načtou starší
-jednání. Totéž dělají klávesy ← a → (`uSipka()`); Enter otevře okno vybrané karty. V textovém poli, se
-Shift, Ctrl, Alt nebo Cmd fungují klávesy jako obvykle, stejně jako Enter na odkazu nebo tlačítku. Kliknutí
-na šipku myší jí nepředá fokus. Klik na kartu ji vybere. Zmizí-li vybraná karta po ručním posunu celá ze
+jednání. Totéž dělají klávesy ← a → (`uSipka()`). V textovém poli a se
+Shift, Ctrl, Alt nebo Cmd fungují klávesy jako obvykle. Kliknutí
+na šipku myší jí nepředá fokus. Klik do karty (mimo odkazy a tlačítka) ji vybere. Zmizí-li vybraná karta po ručním posunu celá ze
 záběru, vybere se první karta od levého okraje. Odkaz na jednání vybere jeho první kartu.
 
-### Okno s detailem usnesení
-Klik na kartu otevře okno přes celou obrazovku (`<dialog id="u-popup">`, `uOtevri()` / `uZavri()`); karta se
-nerozbaluje, jen zůstane vybraná. Vpravo nahoře je velké červené tlačítko „Zavřít“, které při posunu
-obsahu zůstává na místě. Na šířce od 900 px jsou dva sloupce: vlevo
-nadpis okna (jednání s odkazem do Jednání a datem, pod ním název bodu) a pod ním text bodu (`.u-bod`, vidět rovnou,
-bez přepínače a bez vlastního nadpisu), vpravo text usnesení ve vzhledu `.info-toggle-text` (`uDetail()`).
-Na užším okně je jeden sloupec v pořadí nadpis, text bodu, usnesení.
-Bez textu bodu je jen nadpis a pod ním usnesení. Obsah okna má stejnou šířku
-a boční okraje jako obsah stránky (`main`: 1040 px včetně okrajů); při změně `main` v `assets/styles.css` upravit
-i `.u-popup-mrizka`. Blok usnesení v okně vypadá jako karta na
-`/usneseni/insta.html`: rada na bordó a zastupitelstvo na cyan přechodu, zaoblené rohy 16 px, bílý text a odkazy,
-nadpis patkovým písmem, částky žlutě, štítky bílé (styly `#u-popup .info-toggle-text` v `content/usneseni.html`;
-při změně vzhledu karty na insta stránce upravit i je). Okno zavírá i Escape a krok Zpět v prohlížeči (i gesto na telefonu): otevření kliknutím
-přidá krok do historie. Po zavření zůstane karta vybraná; je-li mimo záběr, pruh se k ní posune.
-Šipky ← a → na klávesnici otevřou v okně sousední usnesení a posunou i výběr ve výpisu. Odkaz na jiné usnesení v textu ho otevře ve stejném okně, výpis se nemění.
+### Odkaz na jiné usnesení
+Odkaz na jiné usnesení v textu karty přejde na jeho kartu ve výpisu (`uGoto()`) a přidá krok do historie
+prohlížeče; tlačítko Zpět se vrátí na původní místo (`uUlozPozici()` / `uObnovPozici()`).
 
 Vykresluje se po dávkách 20 jednání (`U_DAVKA` v `content/usneseni.html`),
 další přidává tlačítko „Zobrazit starší“ na konci pruhu (posun pruhu zůstane). Při hledání se vykreslují všechny shody; odkaz na konkrétní usnesení
@@ -121,26 +110,33 @@ stavu zapnuté. Skrývá:
 Hash v URL drží stav výpisu, takže jde poslat odkazem (`uWriteHash()` / `uParseHash()`):
 - `#dotace` — hledaný text, (mezery jako `+`, ostatní zakódované);
 - `#vse` — vypnuté skrývání (starší `#nedulezite` a `#neprijata` znamenají totéž), s hledáním `#dotace&vse`;
-- `#UR-…` / `#UZ-…` / `#NP-…` — usnesení otevřené v okně; zavřením okna se z hashe odstraní. S hledáním nebo
-  `vse` jsou části spojené `&` (`#dotace&vse&UR-353-41/26`) a odkaz obnoví vše. Samotné číslo filtry podle
-  potřeby zruší, posune výpis na kartu a otevře ji (`uGoto()`). Číslo zapsané do hledání má v hashi lomítko jako `%2F`, čímž se od karty liší.
+- `#UR-…` / `#UZ-…` / `#NP-…` — aktivní (vybraná) karta. Zapíše se, jakmile ji čtenář vybere: klikem do karty,
+  šipkami, přepínačem „Celý text“ nebo posunem pruhu, při kterém se výběr přesune jinam (`uAktivuj()`). Karta
+  vybraná sama od sebe po načtení se nezapisuje; nové hledání a změna filtru číslo z hashe odstraní.
+- `#cely-text` — aktivní karta má otevřený celý text bodu (`#UR-365-42/26&cely-text`). Platí jen pro aktivní
+  kartu; otevřený text jiných karet v hashi není.
+
+Části se spojují `&` (`#dotace&vse&UR-353-41/26&cely-text`) a odkaz obnoví vše. Samotné číslo (i s `cely-text`)
+filtry podle potřeby zruší. Po otevření odkazu se výpis i stránka posunou na kartu a ta se vybere (`uGoto()`),
+případně se u ní otevře text (`uRozbalZHashe()`). Číslo zapsané do hledání má v hashi lomítko jako `%2F`, čímž
+se od karty liší.
 
 Odkaz na jedno jednání `#rada-RRRR-MM-DD` / `#zastupitelstvo-RRRR-MM-DD` (používají ho karty na Domů)
 posune pruh na blok toho jednání (`uUkazJednani()`); je-li celý skrytý filtrem, skrývání se vypne.
 
-Hash se přepisuje bez nového záznamu v historii prohlížeče (výjimkou je otevření okna kliknutím); prázdné pole a zapnuté skrývání hash odstraní.
+Hash se přepisuje bez nového záznamu v historii prohlížeče (výjimkou je klik na odkaz na jiné usnesení); prázdné pole a zapnuté skrývání hash odstraní.
 Starší parametr `?q=` se dál načte a při první změně ho nahradí hash. Starý tvar `#RRRR-MM` se ignoruje.
 
 Čipy pro rychlé hledání nejsou. Pole má stálý popisek s příklady `např. "odměny", "obchvat", "tělocvična",
-"dotace"`. Hledají se všechna slova bez ohledu na diakritiku, i ve skloňovaných tvarech; shody se zvýrazní, karty
-se rozbalí a vykreslí se všechny.
+"dotace"`. Hledají se všechna slova bez ohledu na diakritiku, i ve skloňovaných tvarech; shody se zvýrazní
+a vykreslí se všechny.
 
 **Skloňované tvary** (sdílené všemi vyhledávacími poli webu, `assets/hledani.js`): z hledaného slova se odtrhne jedna běžná koncovka, zbýt musí
 aspoň 4 znaky („dotace“ → „dotac“ najde „dotaci“, „dotacím“), řeší se pohyblivé e („pozemek“ / „pozemku“)
 a „smlouva“ / „smluv“. Slova s číslicemi a kratší slova se hledají jako přesná část textu. Nejde o plnou českou
 gramatiku: kratší kmen může najít i příbuzná slova („město“ → „městský“) a některé tvary chybí („dům“ / „domu“).
 Zvýrazní se celé nalezené slovo.
-Detail usnesení (v okně i u karet rozbalených hledáním) má stejný vzhled jako text usnesení v Jednání (`.agenda-res > .info-toggle-text`,
+Detail usnesení v kartě má stejný vzhled jako text usnesení v Jednání (`.agenda-res > .info-toggle-text`,
 `.res-block-head`, tučné rozhodnutí a částky přes `jResTextHtml()` z `assets/helpers.js`). Šedý blok nemá kolem
 sebe okraje: u karty doléhá na její boky a spodek. Blok „Zdroje dat“ pod výpisem je vždy rozbalený a má nadpis uvnitř.
 
@@ -195,14 +191,19 @@ pak otevřené podle termínu, nakonec ukončené od nejnovějšího. Filtr: hle
 termínů (krok 5c v `jednani/automation-kontrola-usneseni-cz.md`), build není potřeba.
 
 ## Celý text bodu jednání a délka projednávání
-Spodní řádek karty (s „+“, `uKartaPata()`): vlevo u karty rozbalené hledáním přepínač „Celý text“ (v okně je text bodu vidět rovnou, v levém sloupci pod nadpisem),
-vpravo před „+“ délka projednávání bodu („4min“, u nejdéle projednávaného bodu jednání „🔥 34min“ jako v
-Jednání, `jJeNejdelsiBod()`; počítá se ze všech bodů programu, i těch bez karty) (`agenda[].duration_seconds`, i u sbalené
-karty; formát `jFormatItemTime()` jako v Jednání; víc usnesení k jednomu bodu má stejnou délku bodu).
-U karet přepínač ukáže nad rámečkem usnesení (`.u-bod` je mimo `.info-toggle-text`) předkladatele a důvodovou zprávu k bodu (`agenda[].duvodova_zprava` v
-`jednani/pecky-jednani.json`). Je jen u karet, kde zpráva je a bod jde určit (u rozpočtových opatření podle
+Řádek nad textem usnesení (`uKartaPata()`; otevřený celý text bodu stojí nad ním): vlevo přepínač „Celý text“, vpravo délka projednávání bodu („4min“,
+u nejdéle projednávaného bodu jednání „🔥 34min“ jako v Jednání, `jJeNejdelsiBod()`; počítá se ze všech bodů
+programu, i těch bez karty) (`agenda[].duration_seconds`; formát `jFormatItemTime()` jako v Jednání; víc usnesení
+k jednomu bodu má stejnou délku bodu).
+Box se rozbaluje a sbaluje plynule (`uBodAnimuj()`, 280 ms; při omezení pohybu a po načtení z adresy hned) a nemá
+levý rámeček ani odsazení.
+Přepínač ukáže nad sebou (`.u-bod` je mimo `.info-toggle-text`) předkladatele a důvodovou zprávu k bodu (`agenda[].duvodova_zprava` v
+`jednani/pecky-jednani.json`). Předkladatel (`uPredkladatel()`) stojí před textem: avatar 40 px z `lide/people.json` (bez fotky
+iniciály, `jAvatarHtml()`), vedle něj „Předkládá:“ a na novém řádku jméno. U nepřijatého návrhu s předkladatelem
+je tento blok přímo v kartě nad textem a v celém textu bodu se neopakuje.
+Přepínač je jen u karet, kde zpráva je a bod jde určit (u rozpočtových opatření podle
 přesného názvu, jinak podle čísla bodu z `uOdkazBod()`: spárování podle názvu, při více stejně dobrých bodech
-se neurčí). Text se vykreslí až při otevření okna nebo přepínače a hledání ho neprohledává.
+se neurčí). Text se vykreslí až při otevření přepínače a hledání ho neprohledává.
 
 U rozpočtových opatření je pod textem usnesení řádek „Celkem: zvýšení výdajů o 380 000 Kč…“ ze souboru
 `usneseni/rozpocet-shrnuti.json` (klíč = číslo usnesení). Shrnutí je sestavené ručně z důvodové zprávy a jen

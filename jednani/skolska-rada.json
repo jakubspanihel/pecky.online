@@ -1,10 +1,10 @@
 {
  "meta": {
-  "updated": "2026-09-30",
+  "updated": "2026-11-28",
   "source": "https://www.zspecky.cz/skola/skolska-rada/zapisy-a-dokumenty-sr/",
-  "note": "Zápisy z jednání školské rady Základní školy Pečky, okr. Kolín (2009–2026), vytěžené ručně ze souborů zveřejněných na webu školy (lokální kopie v jednani/Data/{datum}-skolska-rada/). Struktura záznamu odpovídá komise.json, rozdíly viz jednani/README.md → „Školská rada“. Zápisy z let 2009–2016 jsou nízkokvalitní skeny; k 34 zápisům jsou zde všechna zveřejněná jednání.",
-  "meetings_count": 34,
-  "resolutions_count": 61
+  "note": "Zápisy z jednání školské rady Základní školy Pečky, okr. Kolín (2009–2026), vytěžené ručně ze souborů zveřejněných na webu školy (lokální kopie v jednani/Data/{datum}-skolska-rada/). Struktura záznamu odpovídá komise.json, rozdíly viz jednani/README.md → „Školská rada“. Zápisy z let 2009–2016 jsou nízkokvalitní skeny; k 35 zápisům jsou zde všechna zveřejněná jednání.",
+  "meetings_count": 35,
+  "resolutions_count": 62
  },
  "election_rules": {
   "source": "Volební řád pro volby do školské rady (schválen usnesením RM UR-365-42/25, 10. 11. 2025), web ZŠ Pečky",
@@ -86,6 +86,90 @@
   }
  ],
  "meetings": [
+  {
+   "id": "skolska-rada-2026-11-10",
+   "uuid": null,
+   "type": "Školská rada",
+   "group": "komise",
+   "bodies": [
+    "Školská rada"
+   ],
+   "number": null,
+   "year": 2026,
+   "date": "2026-11-10",
+   "label": "Školská rada (10. 11. 2026)",
+   "time": "17:10",
+   "time_end": "18:10",
+   "duration_seconds": null,
+   "venue": null,
+   "links": {
+    "minutes": "https://www.zspecky.cz/skola/skolska-rada/zapisy-a-dokumenty-sr/zapis-z-jednani-skolske-rady10112026-336.html",
+    "minutes_label": "Zápis (web ZŠ Pečky) ↗",
+    "source_page": "https://www.zspecky.cz/skola/skolska-rada/zapisy-a-dokumenty-sr/"
+   },
+   "attendance": {
+    "present": 7,
+    "total": 9,
+    "present_names": [
+     "Mgr. Marika Píšová",
+     "Ing. Hana Kuprová",
+     "JUDr. Michaela Trčková",
+     "Bc. Pavlína Nepovímová, MPA",
+     "Mgr. Lucie Houdková",
+     "Mgr. Tereza Hrušková",
+     "Jan Zradička"
+    ],
+    "absent_names": [
+     {
+      "name": "Mgr. Blanka Kozáková",
+      "note": "omluvena"
+     },
+     {
+      "name": "Bc. Hana Vinohradníková",
+      "note": "omluvena"
+     }
+    ],
+    "guests": [
+     {
+      "name": "Mgr. Tibor Flašík",
+      "note": "ředitel ZŠ"
+     }
+    ]
+   },
+   "chair": "JUDr. Michaela Trčková",
+   "recorded_by": "JUDr. Michaela Trčková",
+   "agenda": [
+    {
+     "n": 1,
+     "t": "Schválení Výroční zprávy za školní rok 2025/2026"
+    },
+    {
+     "n": 2,
+     "t": "Představení nového školního řádu"
+    }
+   ],
+   "resolutions": [
+    {
+     "n": null,
+     "text": "Výroční zpráva za školní rok 2025/2026 byla přijata.",
+     "pro": 7,
+     "proti": 0,
+     "zdrzel": null,
+     "adopted": true
+    }
+   ],
+   "summary": [
+    "Ředitel uvedl Výroční zprávu za školní rok 2025/2026; probrány byly zejména výsledky srovnávacích testů.",
+    "Finální verze nového školního řádu zatím není připravena. Ředitel představil jeho cíle: například zpřesnění postupu při záškoláctví, vhodnost oblečení, slovní hodnocení výsledků vzdělávání, předčasný odchod žáka z vyučování a podobu a organizaci výuky.",
+    "Na začátek prosince je plánováno otevřené fórum s vedením školy, kde bude mimo jiné představena podoba školního řádu."
+   ],
+   "attachments": [],
+   "extraction": {
+    "method": "pdftotext",
+    "checked": "2026-11-28",
+    "note": "Jednání začalo v 17:10 a skončilo v 18:10."
+   }
+  },
   {
    "id": "skolska-rada-2026-08-28",
    "uuid": null,

@@ -199,6 +199,37 @@ Zdroj mimo sociální sítě, ale čte se ve stejném běhu a stejným Chrome:
    → „Git / GitHub“. Nezměnilo-li se nic v repu, necommituj; záznam do
    `HISTORIE.md` ale změnou je, takže se commituje.
 
+## Bezobslužný běh bez potvrzování
+
+Při naplánovaném běhu nikdo neodklikává povolení. Příkaz, který se nevejde do
+povolených tvarů, zastaví běh na dotazu. Platí i pro kroky z
+`automation-plakat-akce.md` a z `README.md` → „Rezervace sportovní haly“.
+
+- **Žádný jednorázový kód:** nespouštět `python3 -c`, `python3 -I -c`,
+  heredoc ani skript napsaný do scratchpadu. Přehledy dává
+  `scripts/kalendar-prehled.py` (jen čte):
+
+  | K čemu | Příkaz |
+  |---|---|
+  | budoucí akce (bez kurzů) | `python3 scripts/kalendar-prehled.py akce` |
+  | akce v určité dny, celé záznamy | `python3 scripts/kalendar-prehled.py akce --den 2026-11-29 2026-12-02 --detail` |
+  | hledání duplicity | `python3 scripts/kalendar-prehled.py akce --hledat "betlémy" --kurzy` |
+  | účty × stavový soubor, zdroje po lhůtě | `python3 scripts/kalendar-prehled.py ucty` |
+  | rezervace haly v souboru | `python3 scripts/kalendar-prehled.py hala --od 2026-11-23` |
+  | otisky rezervací | `python3 scripts/kalendar-prehled.py hala --od 2026-11-23 --hash` |
+
+- **Otisk rezervace** v prohlížeči se počítá nad stejným řetězcem
+  `MMDD HHMM-HHMM název P|N` (název už bez jmen osob):
+  `const h=s=>{let v=5381;for(const c of s)v=(v*33+c.charCodeAt(0))&0xffffff;return v.toString(36)}`
+- **Tvar volání:** jeden příkaz na volání Bash z kořene repa, přesně
+  `python3 scripts/…`, bez `cd`, předpony `PROMENNA=…`, `;`, `&&` a rour.
+- **Čtení a hledání v souborech** nástroji Read a Grep, úpravy Edit a Write.
+- **Chybí-li ve skriptu potřebný pohled**, použít Read/Grep. Doplnění skriptu
+  jen navrhnout ve výpisu; během bezobslužného běhu ho neupravovat. Do skriptu
+  nikdy nepatří zápis, spouštění programů, síť ani cesta zadaná argumentem.
+- **Commit:** jen `snapshot.py report`, `stage` a `replace` (skill
+  `DoPecek-commit`, část „Bezobslužný běh“), žádný vlastní stagovací skript.
+
 ## Úplnost běhu (povinné)
 
 Běh je **úplný**, když ve stavovém souboru nemá žádný zdroj datum kontroly

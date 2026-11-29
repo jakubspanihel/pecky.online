@@ -257,6 +257,12 @@ jednorázová akce s datem:
 
 ## 5. Porovnat s tím, co už v `akce.json` je
 
+Hledá se přes `python3 scripts/kalendar-prehled.py akce` (`--den`, `--hledat`,
+`--kurzy`, `--detail`), ne jednorázovým `python3 -c`; tvar volání viz
+`automation-nove-akce.md` → „Bezobslužný běh bez potvrzování“. Do `akce.json`
+se zapisuje nástrojem Edit: skript, který soubor celý přepíše, může přeházet
+pořadí záznamů.
+
 Shoda se hledá podle dvojice `date` + název:
 
 - **Stejné datum i název** → záznam už existuje, nový nepřidávej. Je-li

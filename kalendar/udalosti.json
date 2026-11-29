@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_from": "jednani/pecky-jednani.json (302 jednání), jednani/vybory.json + komise.json + skolska-rada.json (132 jednání výborů, komisí a školské rady), kalendar/akce.json (4029 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (186 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (326 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
-  "updated": "2026-11-28"
+  "generated_from": "jednani/pecky-jednani.json (302 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4031 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (186 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (326 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
+  "updated": "2026-11-29"
  },
  "org_sources": {
   "pececke-sluzby": [
@@ -35,6 +35,11 @@
    {
     "name": "Facebook skupina — Hospůdka na hřišti Velké Chvalovice",
     "url": "https://www.facebook.com/groups/302811704063917",
+    "n": 1
+   },
+   {
+    "name": "Facebook — Spolek rodičů ZŠ Pečky",
+    "url": "https://www.facebook.com/spolekrodicupecky",
     "n": 1
    }
   ],
@@ -236,6 +241,11 @@
     "name": "Základní škola Pečky, okres Kolín — web",
     "url": "https://www.zspecky.cz/",
     "n": 14
+   },
+   {
+    "name": "Oficiální web města Pečky",
+    "url": "http://pecky.cz",
+    "n": 2
    }
   ],
   "bk-pecky": [
@@ -37182,6 +37192,23 @@
    "source_ref": "kurz-2026-11-10-filatelisticky-krouzek-pro-deti"
   },
   {
+   "id": "jednani-skolska-rada-2026-11-10",
+   "title": "Školská rada",
+   "date": "2026-11-10",
+   "date_end": null,
+   "time": "17:10",
+   "all_day": false,
+   "category": "vybor",
+   "link": "/jednani/#skolska-rada-2026-11-10",
+   "description": "2 body programu",
+   "place": null,
+   "organizer": "zs-pecky",
+   "organizer_name": "ZŠ Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "skolska-rada-2026-11-10"
+  },
+  {
    "id": "kurz-2026-11-10-zalesak",
    "title": "Zálesák",
    "date": "2026-11-10",
@@ -46150,6 +46177,11 @@
      "pecky-noviny",
      "https://pecky.cz/files/pecky/gallery/18743/6ae89affbd45a_Pecky-noviny-11-2026.pdf#page=12",
      "Pečecké noviny 11/2026, str. 12 — Adventní setkání v Pečkách (inzerce Kulturního střediska)"
+    ],
+    [
+     "facebook-spolek-rodicu-pecky",
+     "https://www.facebook.com/photo.php?fbid=1191429823240969",
+     "Plakát ADVENT 29. 11. 2026, 14–17 h v ZŠ Pečky (Spolek rodičů a přátel ZŠ Pečky, tvořivé dílničky)"
     ]
    ],
    "source_ref": "akce-2026-11-29-adventni-setkani-2026"
@@ -65671,6 +65703,31 @@
    "source_ref": "akce-2027-01-27-zapis-do-1-rocniku"
   },
   {
+   "id": "akce-2027-01-27-zapis-do-1-trid",
+   "title": "Zápis do 1. tříd 2027/2028",
+   "date": "2027-01-27",
+   "date_end": null,
+   "time": "12:30",
+   "time_end": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://pecky.cz/default/report/504369_zapis-do-1-trid-pro-skolni-rok-2027-2028",
+   "description": "Pro děti narozené od 1. 9. 2020 do 31. 8. 2021 a děti s loňským odkladem. Registrace v systému ZápisyOnline od 1. 12. 2026 v 8:00 do 26. 1. 2027 ve 12:00. S sebou doklad totožnosti zákonného zástupce a žádost o přijetí (z registrace nebo na místě). Účast dětí je dobrovolná.",
+   "place": "ZŠ Pečky – učebny č. 7 a 9 v přízemí nové budovy školy",
+   "organizer": "zs-pecky",
+   "organizer_name": "ZŠ Pečky",
+   "image": null,
+   "note": "Zápis trvá dva dny s různými hodinami: 27. 1. 2027 od 12:30 do 17:00 a 28. 1. 2027 od 12:30 do 15:00.",
+   "zdroje": [
+    [
+     "pecky-cz",
+     "https://pecky.cz/default/report/504369_zapis-do-1-trid-pro-skolni-rok-2027-2028",
+     "Úřední deska města Pečky: Zápis do 1. tříd pro školní rok 2027 - 2028 (plakát ZŠ Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-27-zapis-do-1-trid"
+  },
+  {
    "id": "kurz-2027-01-27-hudebni-nauka-1-rocnik",
    "title": "Hudební nauka — 1. ročník",
    "date": "2027-01-27",
@@ -66367,6 +66424,31 @@
     ]
    ],
    "source_ref": "akce-2027-01-28-zapis-do-1-rocniku"
+  },
+  {
+   "id": "akce-2027-01-28-zapis-do-1-trid",
+   "title": "Zápis do 1. tříd 2027/2028",
+   "date": "2027-01-28",
+   "date_end": null,
+   "time": "12:30",
+   "time_end": "15:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://pecky.cz/default/report/504369_zapis-do-1-trid-pro-skolni-rok-2027-2028",
+   "description": "Pro děti narozené od 1. 9. 2020 do 31. 8. 2021 a děti s loňským odkladem. Registrace v systému ZápisyOnline od 1. 12. 2026 v 8:00 do 26. 1. 2027 ve 12:00. S sebou doklad totožnosti zákonného zástupce a žádost o přijetí (z registrace nebo na místě). Účast dětí je dobrovolná.",
+   "place": "ZŠ Pečky – učebny č. 7 a 9 v přízemí nové budovy školy",
+   "organizer": "zs-pecky",
+   "organizer_name": "ZŠ Pečky",
+   "image": null,
+   "note": "Zápis trvá dva dny s různými hodinami: 27. 1. 2027 od 12:30 do 17:00 a 28. 1. 2027 od 12:30 do 15:00.",
+   "zdroje": [
+    [
+     "pecky-cz",
+     "https://pecky.cz/default/report/504369_zapis-do-1-trid-pro-skolni-rok-2027-2028",
+     "Úřední deska města Pečky: Zápis do 1. tříd pro školní rok 2027 - 2028 (plakát ZŠ Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-28-zapis-do-1-trid"
   },
   {
    "id": "kurz-2027-01-28-keramika-pro-deti-1-1-st-zs",
