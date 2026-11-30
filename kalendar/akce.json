@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -32653,6 +32653,30 @@
     }
    ],
    "added": "2026-09-21"
+  },
+  {
+   "id": "akce-2026-12-21-prodej-vanocnich-kapru",
+   "title": "Prodej vánočních kaprů",
+   "date": "2026-12-21",
+   "date_end": "2026-12-23",
+   "time": null,
+   "category": "akce",
+   "place": "Před vinotékou v Pečkách",
+   "organizer": null,
+   "organizer_name": "Vinotéka Pečky",
+   "description": "Prodej před vinotékou 21.–23. 12. 2026, 9:00–17:00. Nabídka podle plakátu: kapr, pstruh, tolstolobik, štika, jeseter, sumec, amur, okoun, candát a úhoř. Ryby na místě očistí, vykuchají a naporcují.",
+   "note": "Prodejce plakát neuvádí; pořadatel je zapsán podle stránky, která plakát zveřejnila. Telefonní čísla z plakátu se do webu nepřebírají. V kalendáři města na pecky.cz akce 30. 11. 2026 není.",
+   "evidence": [
+    {
+     "source": "facebook-vinoteka-pecky",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1735998151871462&set=a.479260140878609",
+     "label": "Plakát Prodej vánočních kaprů (Facebook Vinotéka Pečky)",
+     "published": "2026-11-28",
+     "retrieved": "2026-11-30"
+    }
+   ],
+   "added": "2026-11-30"
   },
   {
    "id": "kurz-2026-12-21-trenink-pameti",
