@@ -679,6 +679,13 @@ sportovní RM) na pokyn autora webu, že jde o jednu osobu — zároveň i ta
 „Ing. Jana Sladká“ z finančního výboru 2018–2022. Příjmení se neměnilo,
 takže bez `former_last_names`, jen `aliases: ["sladkaj2"]`.
 
+Dřívější příjmení z `former_last_names` používá i párování jmen s fotkami
+(avatary na Jednání a Usnesení, Docházka, Odpracované hodiny; `jPeopleByKey()`
+v `assets/helpers.js`) a v buildu karty kandidátů a avatary (`_lide_podle_jmena()`
+v `scripts/build.py`), protože starší zdroje uvádějí tehdejší jméno. Kdo se tak
+jmenuje dnes, má přednost. Docházku slučuje `SLOUCIT` v `jednani/scripts/absence.py`
+— při další změně příjmení doplnit i tam.
+
 Alias je tam proto, že SPEC §3.1 označuje `id` za neměnné — starý odkaz
 `#lide/osoba/minarikovai` se nesmí rozbít. Build proto pro alias vytvoří
 `lide/minarikovai.html`, která přesměruje na stránku platného `id`. Validátor hlídá, že se alias nekryje

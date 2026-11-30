@@ -58,8 +58,9 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Lidé](lide/README.md) | na vyžádání | 30. 11. 2026 | 30. 11. 2026 | doplněni dva předkladatelé z jednání rady (Vladimír Šeda, Petra Kutová) a dřívější funkce Pavla Krejčího ml.; pod dřívějším příjmením se zobrazuje fotka |
+| [Volby 2018](volby/2018/README.md) | uzavřené | — | 30. 11. 2026 | karta kandidátky Ivety Minaříkové (dnes Dvořáková) má fotku a odkaz na profil |
 | [Na oběd](naobed/README.md) | denně | 30. 11. 2026 | 30. 11. 2026 | U Marka: nové menu na 30. 11. 2026 |
-| [Lidé](lide/README.md) | na vyžádání | 10. 11. 2026 | 30. 11. 2026 | ve výpisu jsou nejvýš 3 karty na řádek a pod jménem jen nejdůležitější funkce |
 | [O webu](o-webu/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | Sociální sítě: nové počty sledujících a data posledních příspěvků, dva dvojmo uvedené účty zůstávají jen jednou; Facebook města Pečky: listopad doplněn o 8 příspěvků (stav k 30. 11. 2026) |
 | [Jednání](jednani/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | U zasedání zastupitelstva č. 9/2026 (25. 11. 2026) je odkaz na záznam na YouTube; zhlédnutí záznamů zastupitelstva: 35 záznamů, 10 567 |
 | [Kalendář](kalendar/README.md) | týdně | 30. 11. 2026 | 29. 11. 2026 | Nové akce: Rozsvícení vánočního stromku (29. 11. 2026, 17:00) a zápis do 1. tříd ZŠ Pečky 27. a 28. 1. 2027 |
@@ -74,7 +75,6 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 11. 2026 | 3. 11. 2026 | z tabulky uskupení odstraněny odkazy na sociální sítě a počty sledujících, ponechán odkaz na kandidátní listinu |
 | [Dotace od města](dotace/README.md) | na vyžádání | 25. 10. 2026 | 20. 11. 2026 | nová stránka `/dotace/`: sloupcový graf dotací po letech 2016–2026 a příjemcích (77 smluv, 17,94 mil. Kč), investiční akce Sokola 2019 a tabulka dodatků ke smlouvám |
 | [Plán](plan/README.md) | na vyžádání | 25. 10. 2026 | 25. 10. 2026 | projity všechny dokumenty strategického plánu na pecky.cz: nový výklad plnění plánu (Excel 2020: 197 z 339 úkolů 2016–2020 splněno), čísla 697 úkolů / 558,5 mil. Kč po aktualizaci 2020, tabulka dalších položek Akčního plánu 2024–2026 a srovnání částek |
-| [Volby 2018](volby/2018/README.md) | uzavřené | — | 25. 10. 2026 | oprava tématu Obchvat ve srovnání uskupení: 6 z 6 (dřív 5 z 6) — Sdružení ODS a nezávislých kandidátů má v programu (PN 9/2018, s. 10) bod „aktivnější zapojení do jednání se Středočeským krajem o dokončení obchvatu“ |
 | [Pozemky](pozemky/README.md) | odvozená | 27. 11. 2026 | 18. 10. 2026 | fulltextové vyhledávání v tabulkách Nákup/Prodej (`?q=` v URL, Kopírovat odkaz); doplněno 133 bodů ze starších jednání 2013–3/2021 (nákup 95, prodej 44 unikátních obchodů) |
 | [Pro přespolní](okolo/README.md) | na vyžádání | 17. 10. 2026 | 17. 10. 2026 | nová stránka `/okolo/` (sekundární menu): SVG mapa devíti obcí správního obvodu Peček s názvy a zvýrazněnou obcí Pečky (hranice z OpenStreetMap, generátor `okolo/update-mapa.py`, data `okolo/mapa.json`) |
 | [Volby](volby/README.md) | odvozená | — | 10. 10. 2026 | graf „Volební účast stoupá“ doplněn o sloupec 2026 (53,68 %, 1 964 lidí), upraven text pod grafem a zdroje |

@@ -760,7 +760,7 @@ def _volby_hlasy_karty(rok='2026', zdroj=None, vsichni=False):
         if rok == '2026' and not vsichni:
             za = re.sub(r'<span class="tag">zvolen</span>', '', za)
         w = [x for x in jmeno_txt.split(',')[0].split() if not x.endswith('.')]
-        shoda = [x for x in people if (x['first_name'], re.sub(r'\s+(ml|st)\.$', '', x['last_name'])) == (w[0], ' '.join(w[1:]))]
+        shoda = _lide_podle_jmena(people, w[0], ' '.join(w[1:]))
         p = next((x for x in shoda if strana in x.get('tags', [])), shoda[0] if len(shoda) == 1 else None)
         fotky = (p or {}).get('photos') or []
         foto = next((f['url'] for f in fotky if str(f.get('year')) == rok), (fotky[0]['url'] if fotky else None))
@@ -841,7 +841,7 @@ def _zm_zvoleni_avatary(podle_funkci=False):
         m = re.search(r'\((\d+)\.\)', n)
         jmeno = re.sub(r'\s+', ' ', re.sub(r'<.*?>', '', n[:m.start()] if m else n).replace('\xa0', ' ')).strip()
         w = [x for x in jmeno.split(',')[0].split() if not x.endswith('.')]
-        shoda = [x for x in people if (x['first_name'], re.sub(r'\s+(ml|st)\.$', '', x['last_name'])) == (w[0], ' '.join(w[1:]))]
+        shoda = _lide_podle_jmena(people, w[0], ' '.join(w[1:]))
         p = next((x for x in shoda if strana in x.get('tags', [])), shoda[0] if len(shoda) == 1 else None)
         fotky = (p or {}).get('photos') or []
         foto = next((f['url'] for f in fotky if str(f.get('year')) == '2026'), (fotky[0]['url'] if fotky else None))
@@ -1043,6 +1043,16 @@ def _rel_minule(dny):
     return 'před rokem' if dny < 730 else f'před {max(2, int(dny / 365.25))} lety'
 
 
+def _lide_podle_jmena(people, krestni, prijmeni, norm=lambda s: s):
+    """Osoby se jménem „křestní příjmení“ (bez ml./st.). Nenajde-li se nikdo pod dnešním
+    příjmením, hledá se i dřívější (`former_last_names`), které stojí ve starších zdrojích."""
+    def shoda(x, ln):
+        return (norm(x['first_name']), norm(re.sub(r'\s+(?:ml|st)\.$', '', ln))) == (krestni, prijmeni)
+    lide = list(people)
+    return ([x for x in lide if shoda(x, x['last_name'])]
+            or [x for x in lide if any(shoda(x, ln) for ln in x.get('former_last_names') or [])])
+
+
 def _rada_avatary(m, people, aff, zm=False):
     """Avatary radních u jednání rady: z docházky (přítomní, za oddělovačem
     omluvení/nepřítomní), u jednání bez docházky podle funkcí platných k datu."""
@@ -1070,8 +1080,7 @@ def _rada_avatary(m, people, aff, zm=False):
         klic = (norm(t[-2]), norm(t[-1]))
         # shoda křestní jméno + příjmení (bez ml./st.); při více osobách stejného jména
         # (ml./st., jmenovci) vyhrává ta s funkcí platnou k datu jednání, pak ta s fotkou
-        shoda = [pid for pid, x in people.items()
-                 if (norm(x['first_name']), norm(re.sub(r'\s+(?:ml|st)\.$', '', x['last_name']))) == klic]
+        shoda = [x['id'] for x in _lide_podle_jmena(people.values(), *klic, norm)]
         if not shoda:
             return None
         return min(shoda, key=lambda pid: (pid not in role, not (people[pid].get('photos')), pid))

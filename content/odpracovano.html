@@ -114,10 +114,7 @@
     .then(([peopleDoc, orgsDoc, affsDoc]) => {
       (orgsDoc.organizations || []).forEach(o => { ORG_BY_ID[o.id] = o; });
       AFFS = affsDoc.affiliations || [];
-      (peopleDoc.people || []).forEach(p => {
-        const key = jNameKey([p.first_name, p.last_name].filter(Boolean).join(' '));
-        if (key) PEOPLE[key] = p;
-      });
+      Object.assign(PEOPLE, jPeopleByKey(peopleDoc.people || []));
       decorate();
     })
     .catch(e => console.warn('Odpracováno: adresář lidí se nepodařilo napojit —', e));

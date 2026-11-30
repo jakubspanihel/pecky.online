@@ -377,10 +377,7 @@
           [peopleRes, orgsRes, affsRes].map(r => r.json()));
         (orgsDoc.organizations || []).forEach(o => { ORG_BY_ID[o.id] = o; });
         AFFS = affsDoc.affiliations || [];
-        (peopleDoc.people || []).forEach(p => {
-          const key = jNameKey([p.first_name, p.last_name].filter(Boolean).join(' '));
-          if (key) PEOPLE_BY_KEY[key] = p;
-        });
+        Object.assign(PEOPLE_BY_KEY, jPeopleByKey(peopleDoc.people || []));
       }
     } catch (e) {
       // bez adresáře se zobrazí jen jména jako dřív — avatary a vizitky nejsou kritické

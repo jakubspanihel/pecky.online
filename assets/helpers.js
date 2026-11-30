@@ -37,13 +37,33 @@ function jNameKey(name){
 // ===== Avatary účasti na jednání (sdílí Jednání a Usnesení) =====
 let PEOPLE_PHOTOS = {};  // jNameKey(jméno) -> URL fotky, z lide/people.json
 let PEOPLE_GENDER = {};  // jNameKey(jméno) -> 'm' / 'f', z lide/people.json (skloňování)
+// jNameKey -> osoba; kromě dnešního jména i pod dřívějším příjmením (`former_last_names`), které stojí
+// ve starších zápisech. Dřívější jméno nikdy nepřebije někoho, kdo se tak jmenuje dnes.
+function jPeopleByKey(people){
+  const podle = {};
+  const klic = (p, prijmeni) => jNameKey([p.first_name, prijmeni].filter(Boolean).join(' '));
+  people.forEach(p => { const k = klic(p, p.last_name); if (k) podle[k] = p; });
+  const drive = {};
+  people.forEach(p => (p.former_last_names || []).forEach(ln => {
+    const k = klic(p, ln);
+    if (!podle[k]) drive[k] = p;
+  }));
+  return Object.assign(podle, drive);
+}
 function jSetPeople(people){
-  people.forEach(p => {
-    const key = jNameKey([p.first_name, p.last_name].filter(Boolean).join(' '));
+  // stejné jméno může mít víc osob („ml.“ a „st.“ klíč nerozlišuje) - fotku dá ta, která ji má
+  const zapis = (key, p) => {
     if (p.gender) PEOPLE_GENDER[key] = p.gender;
     // photos je řazené nejnovější první (§3.7 SPEC.md) - vždy ta aktuální
     if (p.photos && p.photos.length) PEOPLE_PHOTOS[key] = p.photos[0].url;
+  };
+  const dnesni = new Set();
+  people.forEach(p => {
+    const key = jNameKey([p.first_name, p.last_name].filter(Boolean).join(' '));
+    dnesni.add(key);
+    zapis(key, p);
   });
+  Object.entries(jPeopleByKey(people)).forEach(([key, p]) => { if (!dnesni.has(key)) zapis(key, p); });
 }
 
 function jAvatarHtml(name, extraClass, title){
