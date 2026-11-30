@@ -175,7 +175,8 @@ function relDatum(iso) {
   if (n < 0) return 'plánováno';          // datum v budoucnu (např. ohlášené jednání)
 
   // detail klesá se stářím: dny -> týdny -> měsíce -> roky (7. pád po "před")
-  if (n < 14) return 'před ' + n + ' dny';
+  if (n <= 7) return 'před ' + n + ' dny';
+  if (n < 14) return 'minulý týden';          // starší než 7 dní (8–13 dní)
   if (n < 28) return 'před ' + Math.floor(n / 7) + ' týdny';
   if (n < 60) return 'před měsícem';
   if (n < 365) return 'před ' + Math.max(2, Math.floor(n / 30.4)) + ' měsíci';
@@ -216,7 +217,8 @@ document.querySelectorAll('.rel-chip[data-date]').forEach(el => {
     // karty akcí (.akce-karta): chip jen pro dnes / zítra / pozítří, dál už ne
     if (el.closest('.akce-karta') && !['dnes', 'zítra', 'pozítří'].includes(t)) { el.hidden = true; return; }
     el.title = el.getAttribute('data-date');
-    el.textContent = t;
+    // karta jednání na Domů: v den konání „dnes, 15:00“
+    el.textContent = t === 'dnes' && el.dataset.cas ? `${t}, ${el.dataset.cas}` : t;
     if (t === 'dnes') el.classList.replace('probiha', 'kal-dnes');
   });
 })();
@@ -392,23 +394,20 @@ document.querySelectorAll('.zaznam-den[data-max-stari]').forEach(el => {
 // ===== Dashboard: pruh „Zastupitelstvo proběhlo“ (pár dní po konání) =====
 // Build vypíše pruh pro ZM v okně [datum + 1 den, datum + DASH_ZM_PO_DNI]; tady se
 // ukáže první, jehož okno zahrnuje dnešek (data-od ≤ dnes ≤ data-do), a doplní se
-// „proběhlo včera / předevčírem / před N dny“.
+// „proběhlo včera / předevčírem / před N dny / minulý týden“ (relDatum).
 (function () {
   const box = document.querySelector('.dash-zmpo');
   if (!box) return;
   const pad = n => String(n).padStart(2, '0');
   const d = new Date();
   const dnes = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-  const zacatek = new Date(d.getFullYear(), d.getMonth(), d.getDate());
   let ukazano = false;
   box.querySelectorAll('li[data-od]').forEach(li => {
     const ok = !ukazano && li.dataset.od <= dnes && dnes <= li.dataset.do;
     li.hidden = !ok;
     if (!ok) return;
     ukazano = true;
-    const p = li.dataset.date.split('-');
-    const dny = Math.round((zacatek - new Date(+p[0], +p[1] - 1, +p[2])) / 86400000);
-    li.querySelector('.zmpo-kdy').textContent = dny === 1 ? 'proběhlo včera' : dny === 2 ? 'proběhlo předevčírem' : 'proběhlo před ' + dny + ' dny';
+    li.querySelector('.zmpo-kdy').textContent = 'proběhlo ' + relDatum(li.dataset.date);
   });
   box.hidden = !ukazano;
 })();

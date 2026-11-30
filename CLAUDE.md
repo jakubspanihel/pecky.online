@@ -128,6 +128,12 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   `<span class="tag probiha fut-chip" data-date="YYYY-MM-DD">plánováno</span>`,
   text dopočítá `relBudouci()` v `assets/common.js` (v JS rendererech volat
   přímo). Ne holé „plánováno“.
+- **Stáří minulého data slovy** („datum textem“): dnes, včera, předevčírem,
+  před 3–7 dny; je-li datum starší než 7 dní (8–13 dní), vždy **„minulý
+  týden“**; dál před 2 týdny, před měsícem, před N měsíci, před rokem… Platí
+  všude. Text se skládá jen přes `relDatum()` v `assets/common.js` (záloha bez
+  JS `_rel_minule()` v `scripts/build.py`, stejná pravidla — měnit obě);
+  vlastní varianty na stránkách nepsat.
 - **Detail usnesení vypadá v Jednání i na Usnesení stejně**, i při dalších
   úpravách: odstavec s úvodem věty na žlutém pozadí, „Předkládá:“ a
   „Zodpovídá:“ s avatarem, bloky Zodpovídá | Termín (pod datem „Ukončeno“),

@@ -10,8 +10,8 @@ bez usnesení. Každé usnesení má číslo (odkaz na detail na usneseni.cz), d
 odkaz na jednání (`/jednani/#rada-RRRR-MM-DD`), název bodu, plný text,
 štítek výsledku a hlasování. Fulltext, skrývání nedůležitých a nepřijatých, řazení od nejnovějšího.
 Výpis je seskupený podle jednání: každý blok má nadpis „Rada města / Zastupitelstvo města N/RRRR“
-(odkaz na jednání), pod ním chip textového data (`uStariChip()`: dnes, včera, předevčírem, před N dny,
-před týdnem, před 2 týdny, před měsícem…), datum v černém chipu se světlým textem a další štítky a vedle nich avatary účasti, na mobilu pod datem (přítomní, za oddělovačem
+(odkaz na jednání), nad ním řádek se stářím a datem jako obyčejný text, bez štítků (`uStariChip()`, text z `relDatum()`: dnes, včera, předevčírem, před N dny,
+minulý týden, před 2 týdny, před měsícem…; za tečkou datum; stáří začíná velkým písmenem a v den konání k němu patří čas: „Dnes, 15:00“), na stejném řádku případně štítky „Ustavující zasedání“ a „Video“; vedle avatary účasti, na mobilu pod názvem (přítomní, za oddělovačem
 zeslabení nepřítomní; společný kód s Jednáním `jAttendanceAvatarsHtml()` v `assets/helpers.js`, fotky
 z `lide/people.json`; na mobilu se řada zalomí); uvnitř bloku jsou karty podle čísla bodu programu, bez mezinadpisu. Nedůležité a nepřijaté skrývá a zobrazuje
 jen volba „Skrýt nedůležité a nepřijaté“ nahoře.

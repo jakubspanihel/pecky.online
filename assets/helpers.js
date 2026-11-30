@@ -37,6 +37,8 @@ function jNameKey(name){
 // ===== Avatary účasti na jednání (sdílí Jednání a Usnesení) =====
 let PEOPLE_PHOTOS = {};  // jNameKey(jméno) -> URL fotky, z lide/people.json
 let PEOPLE_GENDER = {};  // jNameKey(jméno) -> 'm' / 'f', z lide/people.json (skloňování)
+let PEOPLE_IDS = {};     // jNameKey(jméno) -> id osoby (odkaz na /lide/<id>.html)
+let PEOPLE_FUNKCE = {};  // id osoby -> funkce do bubliny odkazu na profil (jSetFunkce)
 // jNameKey -> osoba; kromě dnešního jména i pod dřívějším příjmením (`former_last_names`), které stojí
 // ve starších zápisech. Dřívější jméno nikdy nepřebije někoho, kdo se tak jmenuje dnes.
 function jPeopleByKey(people){
@@ -64,6 +66,34 @@ function jSetPeople(people){
     zapis(key, p);
   });
   Object.entries(jPeopleByKey(people)).forEach(([key, p]) => { if (!dnesni.has(key)) zapis(key, p); });
+  // odkaz na profil: u shodných jmen vyhrává jediný profil s fotkou (stejný jako u avataru), jinak se neodkazuje
+  const podleJmena = {};
+  people.forEach(p => {
+    const key = jNameKey([p.first_name, p.last_name].filter(Boolean).join(' '));
+    (podleJmena[key] = podleJmena[key] || []).push(p);
+  });
+  Object.entries(jPeopleByKey(people)).forEach(([key, p]) => {
+    const shodni = podleJmena[key] || [p];
+    const sFotkou = shodni.filter(x => x.photos && x.photos.length);
+    const vybrany = shodni.length === 1 ? shodni[0] : sFotkou.length === 1 ? sFotkou[0] : null;
+    if (vybrany) PEOPLE_IDS[key] = vybrany.id;
+  });
+}
+
+// hlavní funkce každé osoby z lide/affiliations.json: aktuální (jako na kartě v Lidech, mandát
+// zastupitele má přednost před vedením organizace), jinak poslední skončená s předponou „Dříve:“;
+// bez známého data konce se netvrdí, že skončila, jen že konec není známý
+function jSetFunkce(affs){
+  const vaha = a => a.role_type === 'zastupitel' ? pcTlRank('vedeni-organizace') - 0.5 : pcTlRank(a.role_type);
+  const konec = a => pcDateKey(a.to || a.from);
+  const podle = {};
+  (affs || []).forEach(a => { if (a.role_type !== 'kandidatka') (podle[a.person_id] = podle[a.person_id] || []).push(a); });
+  PEOPLE_FUNKCE = {};
+  Object.entries(podle).forEach(([id, vazby]) => {
+    const aktivni = vazby.filter(pcActive).sort((x, y) => vaha(x) - vaha(y))[0];
+    const a = aktivni || vazby.sort((x, y) => konec(y).localeCompare(konec(x)) || vaha(x) - vaha(y))[0];
+    PEOPLE_FUNKCE[id] = aktivni ? pcRoleLabel(a.role) : a.to ? 'Dříve: ' + a.role : pcRoleLabel(a.role) + ' (konec neznámý)';
+  });
 }
 
 function jAvatarHtml(name, extraClass, title){
@@ -695,9 +725,15 @@ function jResBodyHtml(text, fallback){
   const hlavicka = !jResSplit(text).head && fallback ? `<div class="res-block-head">${fallback}</div>` : '';
   return hlavicka + jResOdstavecHtml(text);
 }
-// osoba s rolí: avatar (bez fotky iniciály), vedle „Předkládá:“ / „Zodpovídá:“ a pod tím jméno
-function jOsobaHtml(role, jmeno){
-  return jmeno ? `<div class="res-osoba"><span class="people-avatars" aria-hidden="true">${jAvatarHtml(jmeno, '', jmeno)}</span><span>${role}:<br><strong>${jEscapeHtml(jmeno)}</strong></span></div>` : '';
+// osoba s rolí: avatar (bez fotky iniciály), vedle „Předkládá:“ / „Zodpovídá:“ a pod tím jméno;
+// `odkaz` = jméno vede na profil v Lidech (jen když ho osoba má)
+function jOsobaHtml(role, jmeno, odkaz){
+  if (!jmeno) return '';
+  const id = odkaz && PEOPLE_IDS[jNameKey(jmeno)];
+  const text = jEscapeHtml(jmeno);
+  const funkce = id && PEOPLE_FUNKCE[id] || 'Profil v sekci Lidé';
+  const kdo = id ? `<a href="${jWithBase('/lide/' + id + '.html')}" title="${jEscapeHtml(funkce)}">${text}</a>` : text;
+  return `<div class="res-osoba"><span class="people-avatars" aria-hidden="true">${jAvatarHtml(jmeno, '', jmeno)}</span><span>${role}:<br><strong>${kdo}</strong></span></div>`;
 }
 // dva bloky po polovině šířky: „Zodpovídá“ s avatarem a „Termín“, pod jehož datem je na jednom řádku „Ukončeno“.
 // `x` = záznam z usneseni/terminy.json: {z: zodpovídá, t: termín, i: ihned, u: ukončeno}

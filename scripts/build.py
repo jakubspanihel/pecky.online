@@ -1032,8 +1032,10 @@ def _rel_minule(dny):
         return 'včera'
     if dny == 2:
         return 'předevčírem'
-    if dny < 14:
+    if dny <= 7:
         return f'před {dny} dny'
+    if dny < 14:
+        return 'minulý týden'
     if dny < 28:
         return f'před {dny // 7} týdny'
     if dny < 60:
@@ -1235,14 +1237,18 @@ def _odkaz_parcely(html):
 
 
 def _zaznam_chipy(m, obdobi):
-    """Řádek chipů v záhlaví karty jednání: stáří (u budoucího „za N dní“; u jednání
+    """Řádek nad názvem v záhlaví karty jednání: stáří (u budoucího „za N dní“; u jednání
     starších než ZAZNAM_STARI_MAX dní chybí), datum,
     a nakonec „Ustavující zasedání“ s nápovědou (stejná značka jako jUstavujiciHtml() v assets/helpers.js)."""
     from datetime import date
     rozdil = (date.fromisoformat(m['date']) - date.today()).days
     out = []
     if rozdil >= 0:
-        out.append(f'<span class="tag probiha fut-chip" data-date="{m["date"]}">{_rel_budouci(rozdil)}</span>')
+        # v den konání je za „Dnes“ čas; text přepočítá common.js (data-cas)
+        cas = esc(m.get('time') or '')
+        text = _rel_budouci(rozdil) + (f', {cas}' if rozdil == 0 and cas else '')
+        data_cas = f' data-cas="{cas}"' if cas else ''
+        out.append(f'<span class="tag probiha fut-chip" data-date="{m["date"]}"{data_cas}>{text}</span>')
     elif -rozdil <= ZAZNAM_STARI_MAX:
         # data-max-stari: stránka bez nového buildu chip po uplynutí lhůty skryje sama
         out.append(f'<span class="tag rel-chip" data-date="{m["date"]}" '
@@ -1397,6 +1403,8 @@ def _dash_shrnuti(druh):
         nota = ''
         pod_carou = ''
         if not zapis and budouci:
+            if m['date'] == dnes:   # jednání v den konání: stejný stav jako u proběhlého
+                upozorneni = '<mark>Zápis zatím není k dispozici</mark>'
             nota = '<h4 class="zaznam-nadpis">Bude se jednat o:</h4>'
             misto = (m.get('venue') or '').split(',')[0].strip()
             kde = ''
@@ -1420,8 +1428,8 @@ def _dash_shrnuti(druh):
         prekryv = f'<a class="zaznam-prekryv" href="{detail}" tabindex="-1" aria-hidden="true"></a>'
         karty.append((m['date'],
             f'<aside class="banner{" banner--slate" if zm else ""} zaznam-karta zaznam-karta--klik">{prekryv}<div class="banner-body">'
-            f'<h3 class="banner-title">{nazev}</h3>'
             + _zaznam_chipy(m, obdobi)
+            + f'<h3 class="banner-title">{nazev}</h3>'
             + upozorneni
             + avatary +
             nota + f'<div class="zaznam-temata">{li}</div>' + pod_carou +
@@ -1488,14 +1496,8 @@ def render_noviny_zastupitelstvo():
 
 
 def _zm_po_kdy(dny):
-    """„proběhlo včera / předevčírem / před N dny“ (dny = kolik dní je po zasedání)."""
-    if dny <= 0:
-        return 'proběhlo dnes'
-    if dny == 1:
-        return 'proběhlo včera'
-    if dny == 2:
-        return 'proběhlo předevčírem'
-    return f'proběhlo před {dny} dny'
+    """„proběhlo včera / předevčírem / před N dny / minulý týden“ (dny = kolik dní je po zasedání)."""
+    return f'proběhlo {_rel_minule(dny)}'
 
 
 def _dash_zm_po(meetings, dnes):

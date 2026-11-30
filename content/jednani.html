@@ -223,7 +223,7 @@
           try { J_TERMINY = (await terminyRes.json()).terminy || {}; } catch (e) { J_TERMINY = {}; }
         }
         if (affRes && affRes.ok) {
-          try { J_AFF = (await affRes.json()).affiliations || []; } catch (e) { J_AFF = []; }
+          try { J_AFF = (await affRes.json()).affiliations || []; jSetFunkce(J_AFF); } catch (e) { J_AFF = []; }
         }
         if (termRes && termRes.ok) {
           try { TERM_BOUNDARIES = (await termRes.json()).obdobi || []; } catch (e) { TERM_BOUNDARIES = []; }
@@ -528,7 +528,7 @@
           ${hasDetail ? '<span class="agenda-toggle" aria-hidden="true">▸</span>' : ''}
         </div>
         ${a._vyborLinks ? `<div class="meeting-count" style="margin:2px 0 0 26px;">${jEscapeHtml(a._vyborLinks.label)} ${a._vyborLinks.meetings.map(v => `<a href="#${jSlugForMeeting(v)}">${jFormatDate(v.date)}</a>`).join(', ')}</div>` : ''}
-        ${a.predkladatel ? `<div class="agenda-pred" hidden>${jOsobaHtml('Předkládá', a.predkladatel)}</div>` : ''}
+        ${a.predkladatel ? `<div class="agenda-pred" hidden>${jOsobaHtml('Předkládá', a.predkladatel, true)}</div>` : ''}
         ${a.duvodova_zprava ? `<div class="info-toggle-text" hidden>${jEscapeHtml(a.duvodova_zprava)}</div>` : ''}
         ${(a._res && a._res.length) || a.rejected_vote ? '<div class="agenda-res-list">' + (a._res || []).map(r => jRenderResItem(r, m)).join('') + (a.rejected_vote ? jRenderRejectedVote(a.rejected_vote) : '') + '</div>' : ''}
       </li>
@@ -628,8 +628,8 @@
 
   const jUstavujiciTag = m => jUstavujiciHtml(TERM_BOUNDARIES, m);
 
-  // záhlaví sbalené karty jednání: stejné jako u karet posledních jednání na Domů
-  // (build.py, _zaznam_chipy): název s číslem, pod ním stáří · den v týdnu a datum
+  // záhlaví sbalené karty jednání: nahoře stáří · den v týdnu a datum (obyčejný text,
+  // žádný chip), pod ním název s číslem
   const J_MESICE = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
   const J_DNY = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
   function jKartaNazev(m){
@@ -642,8 +642,9 @@
     const [y, mo, d] = m.date.split('-').map(Number);
     const now = new Date();
     const stari = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, mo - 1, d)) / 86400000);
-    const rel = stari <= 0 ? `<span class="tag probiha fut-chip">${relBudouci(m.date) || 'plánováno'}</span>`
-      : stari <= 14 ? `<span class="tag rel-chip">${relDatum(m.date)}</span>` : '';
+    let text = stari <= 0 ? relBudouci(m.date) || 'plánováno' : stari <= 14 ? relDatum(m.date) : '';
+    if (stari === 0 && m.time) text += `, ${jEscapeHtml(m.time)}`;   // čas jen v den konání: „Dnes, 15:00“
+    const rel = text ? `<span class="meeting-rel">${text}</span>` : '';
     const den = stari <= 7 ? J_DNY[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()] + ' ' : '';
     return `<span class="meeting-chipy">${rel}<span class="meeting-datum">${den}${d}. ${J_MESICE[mo - 1]} ${y}</span>${jUstavujiciTag(m)}</span>`;
   }
@@ -707,8 +708,8 @@
       <div class="meeting-row${jRowTypeClass(m)}" data-uuid="${jEscapeHtml(m.id)}" data-slug="${slug}">
         <div class="meeting-row-main">
           <span class="meeting-label">
-            <a class="meeting-permalink" href="#${slug}" title="Trvalý odkaz na toto jednání"><span class="meeting-name">${jEscapeHtml(m.doc_title)}</span></a>
             ${jKartaChipy(m)}
+            <a class="meeting-permalink" href="#${slug}" title="Trvalý odkaz na toto jednání"><span class="meeting-name">${jEscapeHtml(m.doc_title)}</span></a>
           </span>
           <span class="meeting-toggle">+</span>
           <span class="meeting-info">
@@ -734,10 +735,10 @@
         ? `<span class="people-avatars meeting-row-avatars">${avatarsHtml}</span>`
         : (jFormatAttendance(m) ? `<span class="meeting-count">${jEscapeHtml(jFormatAttendance(m))}</span>` : '');
       if (m._starsi) return jRenderStarsiRow(m, dividerHtml);
-      const pastNoMinutes = !future && !isToday && !m.links.minutes;
+      const chybiZapis = !future && !m.links.minutes;   // proběhlá i dnešní jednání
       // Po skončení přenosu je záznam na stejné URL jako živé vysílání
       const videoUrl = m.links.youtube || m.links.livestream || '';
-      const noMinutesHtml = pastNoMinutes ? '<span class="no-minutes-warning">Zápis zatím není k dispozici</span>' : '';
+      const noMinutesHtml = chybiZapis ? '<span class="no-minutes-warning">Zápis zatím není k dispozici</span>' : '';
       const livestreamHtml = future && m.type === 'Zastupitelstvo' && m.links.livestream && m.time
         ? `<a class="tag meeting-video" href="${m.links.livestream}" target="_blank" rel="noopener"><img src="/img/favicons/youtube-com.png" alt="" width="13" height="13" loading="lazy">Živé vysílání od ${jEscapeHtml(m.time)}</a>`
         : '';
@@ -751,8 +752,8 @@
       <div class="meeting-row${jRowTypeClass(m)}${future ? ' meeting-row--future' : ''}${isToday ? ' meeting-row--today' : ''}" data-uuid="${m.uuid || m.id}" data-slug="${slug}">
         <div class="meeting-row-main">
           <span class="meeting-label">
-            <a class="meeting-permalink" href="#${slug}" title="Trvalý odkaz na toto jednání"><span class="meeting-name">${jEscapeHtml(jKartaNazev(m))}</span></a>
             ${jKartaChipy(m)}
+            <a class="meeting-permalink" href="#${slug}" title="Trvalý odkaz na toto jednání"><span class="meeting-name">${jEscapeHtml(jKartaNazev(m))}</span></a>
           </span>
           <span class="meeting-toggle">+</span>
           ${upozorneniHtml ? `<span class="meeting-upozorneni">${upozorneniHtml}</span>` : ''}

@@ -179,13 +179,13 @@
       var p = iso.split('-'), jmena = ['Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota'];
       return jmena[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()] + ', ' + (+p[2]) + '.' + (+p[1]) + '.';
     }
-    // hláška místo menu, když dnešní neexistuje: včera / předevčírem / v pátek / před N dní
+    // hláška místo menu, když dnešní neexistuje: včera / předevčírem / v pátek / dál jako všude na webu (relDatum)
     function chybiMenu(iso) {
       var p = iso.split('-'), den = Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5;
       var q = today().split('-'), dnesDen = Date.UTC(+q[0], +q[1] - 1, +q[2]) / 864e5;
       var rozdil = dnesDen - den;
       var vDen = ['v neděli', 'v pondělí', 'v úterý', 've středu', 've čtvrtek', 'v pátek', 'v sobotu'][new Date(den * 864e5).getUTCDay()];
-      var kdy = rozdil === 1 ? 'včera' : rozdil === 2 ? 'předevčírem' : rozdil < 7 ? vDen : 'před ' + rozdil + ' dní';
+      var kdy = rozdil === 1 ? 'včera' : rozdil === 2 ? 'předevčírem' : rozdil < 7 ? vDen : relDatum(iso);
       return '<p class="naobed-missing">Dnešní menu není k dispozici. (poslední menu bylo ' + kdy + ')</p>';
     }
     function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }

@@ -63,19 +63,19 @@
       #usneseni-results h2.u-year .attendance-sep{background:var(--white);}
       #usneseni-results h2.u-year{display:grid; grid-template-columns:auto auto; justify-content:start; column-gap:var(--space-6); position:sticky; left:0; width:max-content; max-width:calc(100vw - 2 * var(--space-5) - 2 * var(--space-6)); margin:0; min-width:0; font-size:var(--fs-title-mobile); line-height:1.2;}
       @media (max-width:767px){ #usneseni-results h2.u-year{font-size:var(--fs-h3);} }
-      /* záhlaví: název, pod ním datum se štítky, pod ním avatary účasti (na telefonu se řada avatarů zalomí) */
+      /* záhlaví: stáří a datum, pod nimi název, vedle avatary účasti (na telefonu se řada avatarů zalomí) */
       #usneseni-results h2.u-year :is(.u-head, .u-count){grid-column:1;}
       #usneseni-results h2.u-year .meeting-row-avatars{grid-column:2; grid-row:1 / span 2; align-self:center; display:flex; align-items:center; flex-wrap:nowrap; min-height:26px;}
       @media (max-width:767px){ #usneseni-results h2.u-year{grid-template-columns:minmax(0,1fr);} #usneseni-results h2.u-year .meeting-row-avatars{grid-column:1; grid-row:auto; margin-top:var(--space-2); flex-wrap:wrap; row-gap:var(--space-1); padding-left:6px;} #usneseni-results h2.u-year .meeting-row-avatars > :first-child{margin-left:-6px;} }
       #usneseni-results h2.u-year .u-count .tag{white-space:nowrap;}
-      #usneseni-results h2.u-year .u-count .tag.u-datum{background:var(--ink); border-color:var(--ink); color:var(--white);}
       #usneseni-results h2.u-year .u-count a.u-video{text-decoration:none; white-space:nowrap;}
       #usneseni-results h2.u-year .u-count a.u-video img{width:12px; height:12px; margin-right:var(--space-2); vertical-align:-2px;}
       #usneseni-results h2.u-year .u-count a.u-video:hover{text-decoration:underline;}
       #usneseni-results h2.u-year .u-head a{display:block; white-space:nowrap; color:inherit; text-decoration:none;}
       #usneseni-results h2.u-year .u-head a:hover{text-decoration:underline;}
       @media (max-width:767px){ #usneseni-results h2.u-year .u-head a{white-space:normal;} }   /* na úzkém displeji se dlouhý název zalomí */
-      #usneseni-results h2.u-year .u-count{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); margin-top:var(--space-2); font-family:var(--font-body); font-weight:400; color:var(--white); font-size:var(--fs-6);}
+      #usneseni-results h2.u-year .u-count{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); margin-bottom:var(--space-2); font-family:var(--font-body); font-weight:400; color:var(--white); font-size:var(--fs-7); line-height:1.5;}
+      #usneseni-results h2.u-year .u-count .meeting-rel{font-weight:var(--fw-bold);}
       /* oddělovač volebního období mezi jednáními: svislá linka s popiskem (obdoba .term-divider ze sekce Jednání);
          popisek drží nahoře, ať zůstane vidět i ve vysokém pruhu s kartami rozbalenými při hledání */
       #usneseni-results .u-volby{flex:0 0 180px; align-self:stretch; display:flex; flex-direction:column; align-items:center; gap:var(--space-5); min-height:300px; text-align:center; color:var(--burgundy); font-family:var(--font-mono); font-size:var(--fs-4); letter-spacing:0.04em; text-transform:uppercase; line-height:1.5;}
@@ -313,17 +313,17 @@
   function uCard(r, words){
     const item = uLinked(r.item, words);
     return `<article class="u-card${r._nepr ? ' u-card--nepr' : ''}${uNedulezite(r) ? ' u-card--nedul' : ''}" id="${jEscapeHtml(r.n)}">
-      <div class="u-title"><span class="meeting-label u-item">${item || jEscapeHtml(r.n)}</span>${r._nepr ? '<span class="tag res-outcome zamitnuto u-chip">Nepřijato</span>' : ''}${jOsobaHtml('Předkládá', uKdoPredklada(r))}</div>
+      <div class="u-title"><span class="meeting-label u-item">${item || jEscapeHtml(r.n)}</span>${r._nepr ? '<span class="tag res-outcome zamitnuto u-chip">Nepřijato</span>' : ''}${jOsobaHtml('Předkládá', uKdoPredklada(r), true)}</div>
       <div class="u-detail agenda-res">${uDetail(r, words)}</div>
     </article>`;
   }
 
-  // chip s textovým datem vedle data jednání: dnes / včera / předevčírem / před týdnem… (relDatum v common.js)
-  function uStariChip(iso){
-    const bud = relBudouci(iso);
+  // stáří před datem jednání jako obyčejný text: dnes / včera / předevčírem / minulý týden… (relDatum v common.js)
+  function uStariChip(iso, cas){
     const dny = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(iso + 'T00:00:00')) / 86400000);
-    const txt = dny >= 7 && dny < 14 ? 'před týdnem' : (bud || relDatum(iso));
-    return txt ? ` <span class="tag ${dny < 0 ? 'probiha fut-chip' : 'rel-chip'}">${jEscapeHtml(txt)}</span>` : '';
+    let txt = relBudouci(iso) || relDatum(iso);
+    if (dny === 0 && cas) txt += `, ${cas}`;   // čas jen v den konání: „Dnes, 15:00“
+    return txt ? `<span class="meeting-rel">${jEscapeHtml(txt)}</span>` : '';
   }
 
   // štítek s odkazem na záznam zasedání zastupitelstva (stejná adresa jako „Video“ v Jednání)
@@ -355,7 +355,7 @@
       const name = `${m.type === 'Rada' ? 'Rada města' : 'Zastupitelstvo města'} ${m.number}/${m.year}`;
       const avatary = jAttendanceAvatarsHtml(m);   // přítomní, za oddělovačem zeslabení nepřítomní (stejně jako v Jednání)
       const volby = uVolby(i ? vykreslene[i - 1][0].date : null, list[0].date);
-      return volby + `<section class="u-group u-group--${m.type === 'Rada' ? 'rada' : 'zm'}" data-jednani="${U_TYPE_HASH[m.type]}-${list[0].date}"><div class="u-hlava-radek"><h2 class="display u-year"><span class="u-head"><a href="/jednani/#${U_TYPE_HASH[m.type]}-${m.date}" title="Program a další informace o jednání">${jEscapeHtml(name)}</a></span> <span class="u-count">${uStariChip(list[0].date)}<span class="tag u-datum">${uFormatDate(list[0].date)}</span>${jUstavujiciHtml(U_OBDOBI, m)}${uVideoChip(m)}</span>${avatary ? `<span class="people-avatars meeting-row-avatars">${avatary}</span>` : ''}</h2></div><div class="u-list"><div class="u-col"><div class="u-cards">${list.map(r => uCard(r, rawWords)).join('')}</div></div></div>${uPata(m)}</section>`;
+      return volby + `<section class="u-group u-group--${m.type === 'Rada' ? 'rada' : 'zm'}" data-jednani="${U_TYPE_HASH[m.type]}-${list[0].date}"><div class="u-hlava-radek"><h2 class="display u-year"><span class="u-count">${uStariChip(list[0].date, m.time)}<span class="meeting-datum">${uFormatDate(list[0].date)}</span>${jUstavujiciHtml(U_OBDOBI, m)}${uVideoChip(m)}</span><span class="u-head"><a href="/jednani/#${U_TYPE_HASH[m.type]}-${m.date}" title="Program a další informace o jednání">${jEscapeHtml(name)}</a></span>${avatary ? `<span class="people-avatars meeting-row-avatars">${avatary}</span>` : ''}</h2></div><div class="u-list"><div class="u-col"><div class="u-cards">${list.map(r => uCard(r, rawWords)).join('')}</div></div></div>${uPata(m)}</section>`;
     }).join('') + (zbyva ? `<p class="u-more"><button type="button" id="usneseni-more">Zobrazit starší (zbývá ${zbyva} jednání)</button></p>` : '');
     U_ROZBALENE.forEach(id => uBodNastav(document.getElementById(id), true));
     uOznacVybranou();
@@ -381,7 +381,7 @@
   async function uLoad(){
     const statusEl = document.getElementById('usneseni-status');
     try {
-      const [res, parcelRes, votesRes, shrnRes, neprRes, termRes, peopleRes, obdobiRes] = await Promise.all([
+      const [res, parcelRes, votesRes, shrnRes, neprRes, termRes, peopleRes, affRes, obdobiRes] = await Promise.all([
         fetch('/jednani/pecky-jednani.json'),
         fetch('/jednani/parcely-odkazy.json').catch(() => null),
         fetch('/usneseni/hlasovani.json').catch(() => null),
@@ -389,6 +389,7 @@
         fetch('/usneseni/neprijata.json').catch(() => null),
         fetch('/usneseni/terminy.json').catch(() => null),
         fetch('/lide/people.json').catch(() => null),
+        fetch('/lide/affiliations.json').catch(() => null),
         fetch('/jednani/volebni-obdobi.json').catch(() => null),
         jLoadRefs()
       ]);
@@ -410,6 +411,9 @@
       }
       if (peopleRes && peopleRes.ok) {
         try { jSetPeople((await peopleRes.json()).people || []); } catch (e) { /* bez fotek jen iniciály */ }
+      }
+      if (affRes && affRes.ok) {
+        try { jSetFunkce((await affRes.json()).affiliations || []); } catch (e) { /* bublina bez funkce */ }
       }
       const data = await res.json();
       const byNumber = {};

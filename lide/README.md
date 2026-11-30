@@ -850,7 +850,8 @@ o konkrétní osobě, použít stejnou funkci, ne psát tvary napevno.
   od jara 2026 neaktualizuje. Konkrétně: Jiří Moravec má na pecky.cz
   `+420 724 125 367`, na as4u.cz `+420 724 885 367` — platí to první.
   „Nina Husová" je na as4u.cz vedená jako „Nina Vlčková"; vypadá to na změnu
-  příjmení, ale doložené to není, takže je v datech jen pod aktuálním jménem.
+  příjmení, ale doložené to není. V datech jsou proto dva profily (`husovan`
+  a `vlckovan`); u Vlčkové to říká `bio`. Slučovat je až po ověření.
 - ~~Uskupení Bc. Ivety Dvořákové a Lenky Třískové je dopočítané~~ —
   uzavřeno 8. 9. 2026. Výsledky voleb 2022 na Poradně pro obce uvádějí
   kandidátku přímo u jména, obě vazby jsou teď doložené.

@@ -813,9 +813,10 @@ Existuje od
 15. 10. 2026 (první: `2026-10-12-rada.md`).
 
 Sekce Jednání témata ani blok „Shrnutí“ nezobrazuje. Záhlaví sbalené karty jednání
-odpovídá kartám posledních jednání na Domů (`jKartaNazev()`, `jKartaChipy()`
-v `content/jednani.html`): název s číslem, stáří · datum, upozornění na chybějící
-zápis a video; avatary jsou od tabletu vpravo na stejném řádku (na mobilu pod
+skládají `jKartaNazev()` a `jKartaChipy()` v `content/jednani.html`: nahoře
+stáří · datum (stáří začíná velkým písmenem; v den konání k němu patří čas z `time`, pokud ho jednání má: „Dnes, 15:00“), pod ním název s číslem (stejně jako karty na Domů a bloky na Usnesení), pak upozornění na chybějící
+zápis a video (stav „Zápis zatím není k dispozici“ mají proběhlá i dnešní jednání bez zápisu, budoucí ne). Stáří i datum jsou obyčejný text, a to i u dnešního a budoucího
+jednání (výjimka z pravidla o chipu u budoucího data, na žádost uživatele); avatary jsou od tabletu vpravo na stejném řádku (na mobilu pod
 textem). Místo konání se v záhlaví neuvádí. U rady a zastupitelstva bez zápisu jsou avatary podle
 funkcí platných k datu jednání (`jRoleAvatarsHtml()`), nejde o docházku.
 
