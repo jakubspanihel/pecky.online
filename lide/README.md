@@ -440,6 +440,10 @@ a `pcBuildTimeline`) — na stránce osoby (`page: true`, volá `assets/osoba.js
 i rozbalený u jména na Docházce a Odpracovaných hodinách, kde jméno ve vizitce
 odkazuje na stránku osoby (viz `jednani/README.md` → „Avatar a vizitka osoby
 u jména"). Kartička v přehledu Lidé je obyčejný odkaz na stránku osoby.
+Výpis má nejvýš 3 karty na řádek (`.card-grid--lide`, do 820 px dvě, do
+560 px jedna) a pod jménem jedinou, nejdůležitější funkci (`lMainRoleLabel`
+v `content/lide.html`): pořadí jako v časové ose, jen mandát zastupitele má
+přednost před vedením organizace nebo spolku. Všechny funkce jsou na stránce osoby.
 `content/lide.html` si drží krátké aliasy (`lFullName`, `lRoleLabel` apod.) na
 `pc*` funkce. Formátování (datum, telefon, timeline) měnit v `assets/helpers.js`.
 

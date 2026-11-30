@@ -442,24 +442,18 @@
 
   /* ---------- vykreslení ---------- */
 
-  // Všechny aktuální role osoby, ne jen ta jedna nejvýznamnější (_displayRole).
-  // Kdo je zastupitel i člen dvou komisí zároveň, má na kartičce vidět
-  // všechny tři, ne aby zbylé dvě zůstaly schované až v detailu. Řazeno
-  // stejnou váhou jako timeline (L_TL_RANK) — nejvýznamnější první. Bez
-  // jediné aktivní role (bývalí, viz „byvali" skupina) padá zpět na
-  // _displayRole, který u nich ukazuje jejich poslední funkci.
-  function lActiveRolesLabel(p){
-    const active = p._affs.filter(a => lActive(a));
-    if (!active.length) return lRoleLabel(p._displayRole);
-    const seen = new Set();
-    const labels = [];
-    active
-      .sort((a, b) => L_TL_RANK(a.role_type) - L_TL_RANK(b.role_type))
-      .forEach(a => {
-        const label = lRoleLabel(a.role);
-        if (label && !seen.has(label)) { seen.add(label); labels.push(label); }
-      });
-    return labels.join(', ');
+  // Na kartičce je pod jménem jen jedna, nejdůležitější funkce; všechny
+  // ostatní ukazuje stránka osoby. Pořadí je jako v časové ose (L_TL_RANK)
+  // s jednou výjimkou: mandát zastupitele má přednost před vedením
+  // organizace nebo spolku (u zastupitele nemá stát jen „Organizátor…“).
+  // Při shodě rozhoduje pořadí vazeb v datech. Bez jediné aktivní role
+  // (bývalí, viz „byvali" skupina) padá zpět na _displayRole, který u nich
+  // ukazuje jejich poslední funkci.
+  const lCardRank = t => t === 'zastupitel' ? L_TL_RANK('vedeni-organizace') - 0.5 : L_TL_RANK(t);
+  function lMainRoleLabel(p){
+    const main = p._affs.filter(a => lActive(a))
+      .sort((a, b) => lCardRank(a.role_type) - lCardRank(b.role_type))[0];
+    return lRoleLabel(main ? main.role : p._displayRole);
   }
 
   // Barva organizace: CSS proměnná --org-<id> (assets/org-colors.css generuje
@@ -480,7 +474,7 @@
             ${avatar}
             <div class="pc-info">
               <div class="name">${pcDisplayNameHtml(p)}</div>
-              <div class="role">${jEscapeHtml(lActiveRolesLabel(p))}</div>
+              <div class="role">${jEscapeHtml(lMainRoleLabel(p))}</div>
             </div>
           </div>
           ${until}
@@ -511,7 +505,7 @@
       <div class="people-group">
         <h3 class="display">${jEscapeHtml(title)} (${people.length})</h3>
         ${note ? `<p class="lede" style="margin-bottom:16px;">${note}</p>` : ''}
-        <div class="card-grid">${people.map(lPersonCard).join('')}</div>
+        <div class="card-grid card-grid--lide">${people.map(lPersonCard).join('')}</div>
       </div>`;
   }
 

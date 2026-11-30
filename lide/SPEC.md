@@ -637,7 +637,7 @@ Detaily implementace:
 
 - barva kartičky z `organization.css_class`, barva iniciálového avataru
   z `organization.color` — paleta se už nikde nepíše ručně,
-- na kartičce se ukazuje funkce v radě, a když žádná není, mandát; přívlastek
+- na kartičce se ukazuje jen nejdůležitější funkce (viz README.md); přívlastek
   „(uvolněný)" se z popisku ořezává, v datech zůstává,
 - `#lide-status` a `#lide-photo-count` se dopočítávají z dat, aby čísla
   v textu nezastarala,
