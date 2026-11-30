@@ -271,8 +271,12 @@
     if (JEDNANI_LOADING) return JEDNANI_LOADING;
     JEDNANI_LOADING = (async () => {
       try {
-        const [res, parcelRes, peopleRes, termRes, vyboryRes, komiseRes, srRes, starsiRes, novinyRes, parcStarsiRes, affRes, terminyRes] = await Promise.all([
-          fetch('/jednani/pecky-jednani.json'),
+        const peckyReq = fetch('/jednani/pecky-jednani.json').then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        });
+        const [data, parcelRes, peopleRes, termRes, vyboryRes, komiseRes, srRes, starsiRes, novinyRes, parcStarsiRes, affRes, terminyRes] = await Promise.all([
+          peckyReq,
           fetch('/jednani/parcely-odkazy.json').catch(() => null),
           fetch('/lide/people.json').catch(() => null),
           fetch('/jednani/volebni-obdobi.json').catch(() => null),
@@ -284,9 +288,8 @@
           fetch('/jednani/parcely-starsi.json').catch(() => null),
           fetch('/lide/affiliations.json').catch(() => null),
           fetch('/usneseni/terminy.json').catch(() => null),
-          jLoadRefs()
+          jLoadRefs(peckyReq.catch(() => null))
         ]);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
         if (parcelRes && parcelRes.ok) {
           try { PARCEL_URLS = (await parcelRes.json()).parcely || {}; } catch (e) { PARCEL_URLS = {}; }
         }
@@ -309,7 +312,6 @@
         if (termRes && termRes.ok) {
           try { TERM_BOUNDARIES = (await termRes.json()).obdobi || []; } catch (e) { TERM_BOUNDARIES = []; }
         }
-        const data = await res.json();
         // jednání výborů se přimíchají do jednoho chronologického seznamu
         // (nejnovější první, stejně jako pecky-jednani.json); bez souboru
         // stránka funguje dál jen s Radou a ZM
@@ -405,6 +407,10 @@
           // spárovat usnesení s body programu, ze kterých vzešla (fuzzy shoda textu)
           const unmatched = [];
           m.resolutions.forEach(r => {
+            // přesná shoda textu je nejčastější a levná — fuzzy porovnání jen když chybí
+            const item = jTextClean(r.item);
+            const exact = item && m.agenda.find(a => jTextClean(a.t) === item);
+            if (exact) { exact._res.push(r); return; }
             let best = null, bestScore = 0;
             m.agenda.forEach(a => {
               const score = jTextSim(a.t, r.item);
@@ -726,8 +732,9 @@
     return `<span class="meeting-chipy">${rel}<span class="meeting-datum">${den}${d}. ${J_MESICE[mo - 1]} ${y}</span>${jUstavujiciTag(m)}</span>`;
   }
 
-  function jRenderStarsiRow(m, dividerHtml){
-    const slug = jSlugForMeeting(m);
+  // Obsah detailu se skládá až při rozbalení řádku (jFillDetail) — sbalený seznam
+  // všech jednání tak zůstává malý a vykreslí se rychle
+  function jStarsiDetailHtml(m){
     const notes = [];
     if (m._noviny) {
       notes.push('Strojový přepis stránky Pečeckých novin' + (m.ocr ? ' (sken, text vznikl rozpoznáním — OCR)' : '') + ': může obsahovat chyby v písmenech a vsuvky z okolních článků. Závazná je tištěná strana (odkaz níže).');
@@ -737,6 +744,48 @@
       if (!m.file) notes.push('Na úřední desce je u tohoto dokumentu jen záznam bez přiloženého souboru.');
       if (m._arch) notes.push('Dokument pochází z archivu zápisů na starém webu města, ne z úřední desky.');
     }
+    return `
+          ${notes.length ? `<p class="lede lede-sm" style="margin:6px 0 10px; color:var(--ink-soft);">${jEscapeHtml(notes.join(' '))}</p>` : ''}
+          ${m.text ? `<div class="starsi-text">${jLinkedText(m.text, m.id)}</div>` : ''}
+          <div class="meeting-links">
+            <a class="toggle-details" href="${jEscapeHtml(m.links.minutes)}" target="_blank" rel="noopener" style="margin:0;">${m._noviny ? jEscapeHtml(m.source) + ' (PDF)' : (m.doc_kind === 'zápis' ? 'Zápis' : 'Usnesení') + (m._arch ? ' v archivu města' : ' na úřední desce')} ↗</a>
+          </div>`;
+  }
+
+  function jDetailHtml(m){
+    if (m._starsi) return jStarsiDetailHtml(m);
+    const future = jIsFutureMeeting(m.date);
+    const isToday = jIsTodayMeeting(m.date);
+    const vybor = jIsVybor(m);
+    const slug = jSlugForMeeting(m);
+    const detailTopHtml = vybor ? jRenderVyborGuests(m)
+      : m.type === 'Rada'
+      ? (m.resolutions.length ? `<p class="lede lede-sm" style="margin:2px 0 12px; font-family:var(--font-mono); color:var(--ink-soft);">Přijato ${m.resolutions.length} usnesení</p>` : '')
+      : '';
+    return `
+          ${m.video_note ? `<p class="lede lede-sm" style="margin:6px 0 10px; color:var(--burgundy);">⚠ ${jEscapeHtml(m.video_note)}</p>` : ''}
+          ${detailTopHtml}
+          ${jRenderAgendaList(m)}
+          ${jIsKomise(m) ? jRenderKomiseSummary(m) : ''}
+          ${vybor ? jRenderVyborResolutions(m) : ''}
+          <div class="meeting-links">
+            ${(future || isToday) && m.links.invitation ? `<a href="${m.links.invitation}" target="_blank" rel="noopener" title="Zdrojový web někdy odkaz z cizí stránky blokuje a otevře jen úvodní stránku archivu — zkuste prosím znovu, případně vyhledejte jednání přímo na usneseni.cz.">Pozvánka PDF ↗</a>` : ''}
+            ${m.links.minutes ? `<a href="${m.links.minutes}" target="_blank" rel="noopener">${m.links.minutes_label || (vybor ? 'Zápis (PDF, pecky.cz) ↗' : 'Zápis ↗')}</a>` : ''}
+            ${(m.links.minutes_more || []).map(x => `<a href="${x.url}" target="_blank" rel="noopener">${jEscapeHtml(x.label)} (PDF) ↗</a>`).join('')}
+            ${m.links.resolutions ? `<a href="${m.links.resolutions}" target="_blank" rel="noopener">Všechna přijatá usnesení ↗</a>` : ''}
+            ${(m.type === 'Rada' || m.type === 'Zastupitelstvo') ? `<a class="meeting-share" href="/jednani/insta.html#${slug}" title="Obrázek jednání pro sociální sítě" aria-label="Sdílet jednání jako obrázek"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></a>` : ''}
+          </div>`;
+  }
+
+  function jFillDetail(row){
+    const detail = row.querySelector('.meeting-row-detail');
+    if (detail.firstElementChild) return;
+    const m = JEDNANI_DB.meetings.find(x => (x.uuid || x.id) === row.dataset.uuid);
+    if (m) detail.innerHTML = jDetailHtml(m);
+  }
+
+  function jRenderStarsiRow(m, dividerHtml){
+    const slug = jSlugForMeeting(m);
     return `
       ${dividerHtml}
       <div class="meeting-row${jRowTypeClass(m)}" data-uuid="${jEscapeHtml(m.id)}" data-slug="${slug}">
@@ -753,13 +802,7 @@
               : '<span class="tag" title="Dokument vyvěšený na úřední desce města">z úřední desky</span>'}
           </span>
         </div>
-        <div class="meeting-row-detail" hidden>
-          ${notes.length ? `<p class="lede lede-sm" style="margin:6px 0 10px; color:var(--ink-soft);">${jEscapeHtml(notes.join(' '))}</p>` : ''}
-          ${m.text ? `<div class="starsi-text">${jLinkedText(m.text, m.id)}</div>` : ''}
-          <div class="meeting-links">
-            <a class="toggle-details" href="${jEscapeHtml(m.links.minutes)}" target="_blank" rel="noopener" style="margin:0;">${m._noviny ? jEscapeHtml(m.source) + ' (PDF)' : (m.doc_kind === 'zápis' ? 'Zápis' : 'Usnesení') + (m._arch ? ' v archivu města' : ' na úřední desce')} ↗</a>
-          </div>
-        </div>
+        <div class="meeting-row-detail" hidden></div>
       </div>`;
   }
   function jRenderMeetingList(meetings, predchozi){   // predchozi = nejstarší jednání bloku nad tímto (jiný rok)
@@ -786,10 +829,6 @@
         ? `<a class="tag meeting-video" href="${videoUrl}" target="_blank" rel="noopener"><img src="/img/favicons/youtube-com.png" alt="" width="13" height="13" loading="lazy">Video</a>`
         : '';
       const upozorneniHtml = noMinutesHtml + livestreamHtml + videoHtml;
-      const detailTopHtml = vybor ? jRenderVyborGuests(m)
-        : m.type === 'Rada'
-        ? (m.resolutions.length ? `<p class="lede lede-sm" style="margin:2px 0 12px; font-family:var(--font-mono); color:var(--ink-soft);">Přijato ${m.resolutions.length} usnesení</p>` : '')
-        : '';
       const slug = jSlugForMeeting(m);
       return `
       ${dividerHtml}
@@ -804,20 +843,7 @@
           ${attendanceHtml ? `<span class="meeting-info">${attendanceHtml}</span>` : ''}
           ${m.duration_seconds != null ? `<span class="meeting-duration meeting-duration--own">schůze trvala: ${jFormatDuration(m.duration_seconds)}</span>` : ''}
         </div>
-        <div class="meeting-row-detail" hidden>
-          ${m.video_note ? `<p class="lede lede-sm" style="margin:6px 0 10px; color:var(--burgundy);">⚠ ${jEscapeHtml(m.video_note)}</p>` : ''}
-          ${detailTopHtml}
-          ${jRenderAgendaList(m)}
-          ${jIsKomise(m) ? jRenderKomiseSummary(m) : ''}
-          ${vybor ? jRenderVyborResolutions(m) : ''}
-          <div class="meeting-links">
-            ${(future || isToday) && m.links.invitation ? `<a href="${m.links.invitation}" target="_blank" rel="noopener" title="Zdrojový web někdy odkaz z cizí stránky blokuje a otevře jen úvodní stránku archivu — zkuste prosím znovu, případně vyhledejte jednání přímo na usneseni.cz.">Pozvánka PDF ↗</a>` : ''}
-            ${m.links.minutes ? `<a href="${m.links.minutes}" target="_blank" rel="noopener">${m.links.minutes_label || (vybor ? 'Zápis (PDF, pecky.cz) ↗' : 'Zápis ↗')}</a>` : ''}
-            ${(m.links.minutes_more || []).map(x => `<a href="${x.url}" target="_blank" rel="noopener">${jEscapeHtml(x.label)} (PDF) ↗</a>`).join('')}
-            ${m.links.resolutions ? `<a href="${m.links.resolutions}" target="_blank" rel="noopener">Všechna přijatá usnesení ↗</a>` : ''}
-            ${(m.type === 'Rada' || m.type === 'Zastupitelstvo') ? `<a class="meeting-share" href="/jednani/insta.html#${slug}" title="Obrázek jednání pro sociální sítě" aria-label="Sdílet jednání jako obrázek"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></a>` : ''}
-          </div>
-        </div>
+        <div class="meeting-row-detail" hidden></div>
       </div>
     `;
     }).join('');
@@ -839,6 +865,7 @@
     const toggle = row.querySelector('.meeting-toggle');
     const isHidden = detail.hasAttribute('hidden');
     if (isHidden) {
+      jFillDetail(row);
       document.querySelectorAll('#jednani-results .meeting-row--expanded').forEach(r => {
         if (r !== row) jCollapseRow(r);
       });
@@ -881,6 +908,7 @@
     jRunSearch();
     const row = document.querySelector('#jednani-results .meeting-row[' + attr + '="' + value + '"]');
     if (!row) return;
+    jFillDetail(row);
     const detail = row.querySelector('.meeting-row-detail');
     const toggle = row.querySelector('.meeting-toggle');
     detail.removeAttribute('hidden');

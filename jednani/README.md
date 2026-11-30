@@ -94,6 +94,16 @@ z toho přenáší jen snímek archivu, a to rovnou do `jednani/`
 zachycuje odkazy i na usnesení jiných jednání (revokace apod.).
 `names` u hlasování: jmenovitě u zastupitelstva, `null` u rady (web uvádí jen počty).
 
+## Rychlost načítání stránky
+
+- Seznam jednání vykresluje jen záhlaví řádků. Obsah detailu skládá
+  `jDetailHtml()` / `jStarsiDetailHtml()` až při rozbalení (`jFillDetail(row)`).
+  Kód, který čte nebo upravuje obsah `.meeting-row-detail`, musí nejdřív
+  zavolat `jFillDetail`.
+- Usnesení se k bodům programu párují nejdřív přesnou shodou textu
+  (`jTextClean`), podobnost `jTextSim` se počítá jen u zbytku.
+- `pecky-jednani.json` se stahuje jednou; stránka ho předá do `jLoadRefs()`.
+
 ## Časové značky videa (`agenda[].video_ts`, `video_url`)
 
 Od jednání ZM 2/2025 (2. 4. 2025) přikládá Město Pečky k YouTube záznamu

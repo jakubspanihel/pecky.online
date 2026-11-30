@@ -216,11 +216,12 @@ function pcLoadSources(){
 // pcLoadSources); co se nenajde, zůstane prostým textem.
 const J_REFS = {meet: {}, dates: {}, issues: {}};   // meet['ZM 6/2026'] = ISO; dates['RM 2022-11-14'] = true
 let J_REFS_LOADING = null;
-function jLoadRefs(){
+// jednani = nepovinný Promise s už načítaným pecky-jednani.json (stránka Jednání), ať se nestahuje dvakrát
+function jLoadRefs(jednani){
   if (!J_REFS_LOADING) {
     const pre = {Zastupitelstvo: 'ZM', Rada: 'RM'};
     J_REFS_LOADING = Promise.all([
-      fetch('/jednani/pecky-jednani.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      jednani || fetch('/jednani/pecky-jednani.json').then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('/noviny/issues.json').then(r => r.ok ? r.json() : null).catch(() => null)
     ]).then(([jed, nov]) => {
       ((jed && jed.meetings) || []).forEach(m => {
@@ -544,9 +545,14 @@ function jLinkParcely(escapedHtml){
 }
 
 // podobnost dvou textů 0–1 (shoda, obsažení, jinak bigramy) — párování usnesení s body programu
+const J_CLEAN_CACHE = new Map();
+function jTextClean(s){
+  let c = J_CLEAN_CACHE.get(s);
+  if (c === undefined) J_CLEAN_CACHE.set(s, c = jNorm(s || '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim());
+  return c;
+}
 function jTextSim(a, b){
-  const clean = s => jNorm(s || '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  const na = clean(a), nb = clean(b);
+  const na = jTextClean(a), nb = jTextClean(b);
   if (!na || !nb) return 0;
   if (na === nb) return 1;
   if (na.includes(nb) || nb.includes(na)) return 0.9;
