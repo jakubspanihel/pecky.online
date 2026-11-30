@@ -58,9 +58,9 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Na oběd](naobed/README.md) | denně | 30. 11. 2026 | 30. 11. 2026 | Siňorita: nové menu na 30. 11. 2026 |
 | [Lidé](lide/README.md) | na vyžádání | 30. 11. 2026 | 30. 11. 2026 | doplněni dva předkladatelé z jednání rady (Vladimír Šeda, Petra Kutová) a dřívější funkce Pavla Krejčího ml.; pod dřívějším příjmením se zobrazuje fotka |
 | [Volby 2018](volby/2018/README.md) | uzavřené | — | 30. 11. 2026 | karta kandidátky Ivety Minaříkové (dnes Dvořáková) má fotku a odkaz na profil |
-| [Na oběd](naobed/README.md) | denně | 30. 11. 2026 | 30. 11. 2026 | U Marka: nové menu na 30. 11. 2026 |
 | [O webu](o-webu/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | Sociální sítě: nové počty sledujících a data posledních příspěvků, dva dvojmo uvedené účty zůstávají jen jednou; Facebook města Pečky: listopad doplněn o 8 příspěvků (stav k 30. 11. 2026) |
 | [Jednání](jednani/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | U zasedání zastupitelstva č. 9/2026 (25. 11. 2026) je odkaz na záznam na YouTube; zhlédnutí záznamů zastupitelstva: 35 záznamů, 10 567 |
 | [Kalendář](kalendar/README.md) | týdně | 30. 11. 2026 | 29. 11. 2026 | Nové akce: Rozsvícení vánočního stromku (29. 11. 2026, 17:00) a zápis do 1. tříd ZŠ Pečky 27. a 28. 1. 2027 |
