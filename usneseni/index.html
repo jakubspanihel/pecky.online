@@ -39,6 +39,7 @@
   }
 </script>
 <script src="/assets/hledani.js"></script>
+<script src="/assets/datum.js"></script>
 <script src="/assets/helpers.js"></script>
 </head>
 <body>
@@ -402,7 +403,7 @@
     </article>`;
   }
 
-  // stáří před datem jednání jako obyčejný text: dnes / včera / předevčírem / minulý týden… (relDatum v common.js)
+  // stáří před datem jednání jako obyčejný text: dnes / včera / předevčírem / minulý týden… (relDatum v assets/datum.js)
   function uStariChip(iso, cas){
     const dny = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(iso + 'T00:00:00')) / 86400000);
     let txt = relBudouci(iso) || relDatum(iso);
@@ -551,6 +552,7 @@
       if (pozice) uObnovPozici(pozice);
     } catch (e) {
       statusEl.textContent = 'Usnesení se nepodařilo načíst (' + e.message + '). Zkuste stránku obnovit.';
+      statusEl.hidden = false;   // vykreslování mohlo řádek se stavem mezitím skrýt
     }
   }
 

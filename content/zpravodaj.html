@@ -1020,6 +1020,7 @@
         return data;
       } catch (e) {
         statusEl.textContent = 'Archiv se nepodařilo načíst (' + e.message + '). Zkuste stránku obnovit.';
+        statusEl.hidden = false;   // vykreslování mohlo řádek se stavem mezitím skrýt
         throw e;
       }
     })();

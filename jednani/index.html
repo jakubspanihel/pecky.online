@@ -39,6 +39,7 @@
   }
 </script>
 <script src="/assets/hledani.js"></script>
+<script src="/assets/datum.js"></script>
 <script src="/assets/helpers.js"></script>
 </head>
 <body>
@@ -447,6 +448,7 @@
         return data;
       } catch (e) {
         statusEl.textContent = 'Archiv se nepodařilo načíst (' + e.message + '). Zkuste stránku obnovit.';
+        statusEl.hidden = false;   // vykreslování mohlo řádek se stavem mezitím skrýt
         throw e;
       }
     })();

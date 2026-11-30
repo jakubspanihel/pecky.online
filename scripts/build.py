@@ -1025,7 +1025,7 @@ def _dash_zastupitelstvo(dnes):
 
 def _rel_minule(dny):
     """Záloha textu chipu minulého data bez JS; stejná logika jako relDatum()
-    v assets/common.js (ten ji v prohlížeči přepočítá)."""
+    v assets/datum.js (common.js ji v prohlížeči přepočítá)."""
     if dny <= 0:
         return 'dnes'
     if dny == 1:
@@ -1147,7 +1147,7 @@ ZAZNAM_DEN_MAX = 7
 
 
 def _rel_budouci(n):
-    """Počet dní do jednání -> text chipu (shodně s relBudouci() v assets/common.js)."""
+    """Počet dní do jednání -> text chipu (shodně s relBudouci() v assets/datum.js)."""
     if n <= 0:
         return 'dnes'
     if n == 1:

@@ -62,7 +62,9 @@ Dokumentace neuvádí jinak. Tabulka je řazená podle URL:
   (`color`/`color_bg`); build z nich generuje `assets/org-colors.css`
   (`--org-<id>`, aliasy `--party-*`) — ten needitovat, hex jinde nepsat
 - sdílený JS (nav, subtaby, tabulky) → `assets/common.js`; pomocné
-  funkce sdílené mezi Jednáním/Novinami/Lidmi → `assets/helpers.js`;
+  funkce sdílené mezi Jednáním/Novinami/Lidmi → `assets/helpers.js`; texty
+  o stáří data → `assets/datum.js` (jde do hlavičky; funkce, které potřebuje
+  skript v obsahu, nepatří do `common.js`, ten se načítá až na konci stránky);
   JS specifický pro jednu sekci žije přímo v `content/<sekce>.html`
 - každé fulltextové vyhledávání (i v nové sekci) stavět na
   `assets/hledani.js` (načítá se na všech stránkách): `hHledac(dotaz, min)`
@@ -126,12 +128,12 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
 - **Budoucí datum v tabulkách a výpisech** má vedle sebe vždy chip s relativním
   údajem (dnes / zítra / pozítří / za 3 dny / za 2 týdny): v HTML
   `<span class="tag probiha fut-chip" data-date="YYYY-MM-DD">plánováno</span>`,
-  text dopočítá `relBudouci()` v `assets/common.js` (v JS rendererech volat
+  text dopočítá `relBudouci()` v `assets/datum.js` (v JS rendererech volat
   přímo). Ne holé „plánováno“.
 - **Stáří minulého data slovy** („datum textem“): dnes, včera, předevčírem,
   před 3–7 dny; je-li datum starší než 7 dní (8–13 dní), vždy **„minulý
   týden“**; dál před 2 týdny, před měsícem, před N měsíci, před rokem… Platí
-  všude. Text se skládá jen přes `relDatum()` v `assets/common.js` (záloha bez
+  všude. Text se skládá jen přes `relDatum()` v `assets/datum.js` (záloha bez
   JS `_rel_minule()` v `scripts/build.py`, stejná pravidla — měnit obě);
   vlastní varianty na stránkách nepsat.
 - **Detail usnesení vypadá v Jednání i na Usnesení stejně**, i při dalších
