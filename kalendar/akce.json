@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -32519,6 +32519,14 @@
      "label": "Plakát Mozkový jogging (Facebook Komunitní centrum Dobřichov Pramínek)",
      "published": "2026-09-02",
      "retrieved": "2026-10-27"
+    },
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
     }
    ],
    "added": "2026-10-27"
@@ -99581,6 +99589,427 @@
    "added": "2026-11-10"
   },
   {
+   "id": "akce-2026-12-01-svadlenka",
+   "title": "Švadlenka",
+   "date": "2026-12-01",
+   "date_end": null,
+   "time": "15:30",
+   "category": "akce",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": null,
+   "note": null,
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "kurz-2026-12-02-joga",
+   "title": "Jóga",
+   "date": "2026-12-02",
+   "time": "17:30",
+   "category": "kurz",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Blok 17:30–18:30. Pro dospělé.",
+   "note": "Prosincový plakát uvádí pravidelný čas (neděle a středa) bez výčtu dat; termíny jsou dopočtené do vánočních prázdnin.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "kurz-2026-12-06-joga",
+   "title": "Jóga",
+   "date": "2026-12-06",
+   "time": "17:30",
+   "category": "kurz",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Blok 17:30–18:30. Pro dospělé.",
+   "note": "Prosincový plakát uvádí pravidelný čas (neděle a středa) bez výčtu dat; termíny jsou dopočtené do vánočních prázdnin.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "kurz-2026-12-09-joga",
+   "title": "Jóga",
+   "date": "2026-12-09",
+   "time": "17:30",
+   "category": "kurz",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Blok 17:30–18:30. Pro dospělé.",
+   "note": "Prosincový plakát uvádí pravidelný čas (neděle a středa) bez výčtu dat; termíny jsou dopočtené do vánočních prázdnin.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "kurz-2026-12-13-joga",
+   "title": "Jóga",
+   "date": "2026-12-13",
+   "time": "17:30",
+   "category": "kurz",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Blok 17:30–18:30. Pro dospělé.",
+   "note": "Prosincový plakát uvádí pravidelný čas (neděle a středa) bez výčtu dat; termíny jsou dopočtené do vánočních prázdnin.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "kurz-2026-12-16-joga",
+   "title": "Jóga",
+   "date": "2026-12-16",
+   "time": "17:30",
+   "category": "kurz",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Blok 17:30–18:30. Pro dospělé.",
+   "note": "Prosincový plakát uvádí pravidelný čas (neděle a středa) bez výčtu dat; termíny jsou dopočtené do vánočních prázdnin.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "kurz-2026-12-20-joga",
+   "title": "Jóga",
+   "date": "2026-12-20",
+   "time": "17:30",
+   "category": "kurz",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Blok 17:30–18:30. Pro dospělé.",
+   "note": "Prosincový plakát uvádí pravidelný čas (neděle a středa) bez výčtu dat; termíny jsou dopočtené do vánočních prázdnin.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "kurz-2026-12-03-hrave-muzicirovani-pro-deti",
+   "title": "Hravé muzicírování pro děti",
+   "date": "2026-12-03",
+   "time": "16:30",
+   "category": "kurz",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Blok 16:30–17:15. Pro děti od 3 let.",
+   "note": "Prosincový plakát uvádí pravidelný čas (čtvrtek) bez výčtu dat; termíny jsou dopočtené do vánočních prázdnin.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "kurz-2026-12-10-hrave-muzicirovani-pro-deti",
+   "title": "Hravé muzicírování pro děti",
+   "date": "2026-12-10",
+   "time": "16:30",
+   "category": "kurz",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Blok 16:30–17:15. Pro děti od 3 let.",
+   "note": "Prosincový plakát uvádí pravidelný čas (čtvrtek) bez výčtu dat; termíny jsou dopočtené do vánočních prázdnin.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "kurz-2026-12-17-hrave-muzicirovani-pro-deti",
+   "title": "Hravé muzicírování pro děti",
+   "date": "2026-12-17",
+   "time": "16:30",
+   "category": "kurz",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Blok 16:30–17:15. Pro děti od 3 let.",
+   "note": "Prosincový plakát uvádí pravidelný čas (čtvrtek) bez výčtu dat; termíny jsou dopočtené do vánočních prázdnin.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "kurz-2026-12-08-filatelisticky-krouzek-pro-deti",
+   "title": "Filatelistický kroužek pro děti",
+   "date": "2026-12-08",
+   "time": "17:00",
+   "category": "kurz",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Blok 17:00–18:00.",
+   "note": "Prosincový plakát uvádí jen „Filatelista“; název je podle listopadových termínů.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "kurz-2026-12-10-ukulele",
+   "title": "Ukulele",
+   "date": "2026-12-10",
+   "time": "17:30",
+   "category": "kurz",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Blok 17:30–18:30.",
+   "note": null,
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "akce-2026-12-13-komunitni-kavarna-otevrena",
+   "title": "Komunitní kavárna otevřena",
+   "date": "2026-12-13",
+   "date_end": null,
+   "time": "14:00",
+   "category": "akce",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Posezení v komunitní kavárně Klárka v Pramínku na svátek sv. Lucie. Blok 14:00–17:00.",
+   "note": null,
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "akce-2026-12-14-mozek-jako-appka-pro-deti",
+   "title": "Mozek jako appka pro děti",
+   "date": "2026-12-14",
+   "date_end": null,
+   "time": "15:00",
+   "category": "akce",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": null,
+   "note": null,
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "akce-2026-12-17-adventni-zpivani-a-muzicirovani",
+   "title": "Adventní zpívání a muzicírování pro všechny",
+   "date": "2026-12-17",
+   "date_end": null,
+   "time": "17:30",
+   "category": "akce",
+   "place": "Komunitní centrum Pramínek, Dobřichov 24",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Pro dospělé, seniory i rodiny s dětmi. Jednoduché hudební aktivity s lektorkou Míšou: hra na tělo a na nástroje Orffova instrumentáře, aktivní poslech.",
+   "note": null,
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "akce-2026-12-20-betlemske-svetlo-v-dobrichove",
+   "title": "Betlémské světlo v Dobřichově",
+   "date": "2026-12-20",
+   "date_end": null,
+   "time": "13:00",
+   "category": "akce",
+   "place": "Fara a kostel v Dobřichově",
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Tradiční setkání u kostela v Dobřichově, 13:00–17:00: jarmark, dílničky, vystoupení a Betlémské světlo přivezené skauty.",
+   "note": "Plakát pořadatele výslovně neuvádí; akce je v prosincovém programu Komunitního centra Pramínek.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "akce-2027-01-03-trikralovy-koncert",
+   "title": "Tříkrálový koncert",
+   "date": "2027-01-03",
+   "date_end": null,
+   "time": null,
+   "category": "akce",
+   "place": null,
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Koncert k Tříkrálové sbírce.",
+   "note": "Plakát neuvádí čas, místo ani výslovně pořadatele; koncert je v prosincovém programu Komunitního centra Pramínek.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "id": "akce-2027-01-09-trikralova-sbirka-koledovani",
+   "title": "Tříkrálová sbírka – koledování",
+   "date": "2027-01-09",
+   "date_end": "2027-01-10",
+   "time": null,
+   "category": "akce",
+   "place": null,
+   "organizer": "maminky-sobe",
+   "organizer_name": null,
+   "description": "Tříkrálové koledování. Dobrovolníci se mohou hlásit v Komunitním centru Pramínek.",
+   "note": "Podle plakátu budou v Dobřichově koledovat Zálesáci už 5. 1. 2027. Plakát neuvádí čas ani místa koledování.",
+   "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
+    }
+   ],
+   "added": "2026-12-01"
+  },
+  {
    "id": "akce-2026-12-04-vertep-praminek",
    "title": "Loutkové divadelní představení Vertěp aneb Vánoční příběh trochu jinak",
    "date": "2026-12-04",
@@ -99600,6 +100029,14 @@
      "label": "Plakát Vertěp aneb Vánoční příběh trochu jinak (Instagram Komunitní centrum Dobřichov Pramínek)",
      "published": "2026-11-21",
      "retrieved": "2026-11-23"
+    },
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "label": "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-11-30",
+     "retrieved": "2026-12-01"
     }
    ],
    "added": "2026-11-23"
