@@ -9,7 +9,7 @@ obsahují datum ve více tvarech (5. 10. 2026, 5. října 2026, pondělí) a př
 import json
 import re
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,6 +24,10 @@ MESICE_2P = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'červ
              'září', 'října', 'listopadu', 'prosince']
 MESICE_1P = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen',
              'září', 'říjen', 'listopad', 'prosinec']
+
+
+SHRNUTI_OD = '2025-01-01'  # starší shrnutí jednání nejsou ve fulltextu (zůstávají v cti_dokument)
+KALENDAR_ZPET_DNI = 7  # události starší než týden bot „zapomene“
 
 
 def _load(rel):
@@ -191,8 +195,14 @@ def _vzorec_serie(evs):
     return ', '.join(out)
 
 
+def kalendar_od():
+    """První den, od kterého bot kalendářní události ještě zná (dnes − 7 dní)."""
+    return (date.today() - timedelta(days=KALENDAR_ZPET_DNI)).isoformat()
+
+
 def chunks_kalendar():
-    data = _load('kalendar/udalosti.json')['events']
+    od = kalendar_od()
+    data = [e for e in _load('kalendar/udalosti.json')['events'] if (e.get('date_end') or e['date']) >= od]
     org = _org_names()
     out = []
     meet_ids = set()
@@ -650,6 +660,8 @@ def chunks_shrnuti():
                 kde = 'Zastupitelstvo města' if m['type'] == 'Zastupitelstvo' else 'Rada města'
             meetings.append((m['date'], jid, f"{kde} {m.get('label', '')}".strip()))
     for datum, jid, nazev in sorted(meetings):
+        if datum < SHRNUTI_OD:
+            continue
         s = shrnuti_jednani(jid)
         if not s:
             continue

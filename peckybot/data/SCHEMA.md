@@ -11,7 +11,7 @@ deterministicky. Příklad čtení: `https://pecky.online/peckybot/data/osoby.js
   (`jmeno`, `funkce`, `uskupeni`). Rada (současná a dřívější), současné zastupitelstvo, výbory,
   komise, školská rada a `starostove` (členové mají navíc `od`, `do`; `do: null` = dosud;
   starší záznamy mají jen rok).
-- **kalendar.json** — `udalosti[]` od 2025-01-01 (akce, svoz, volby a plánovaná jednání bez záznamu
+- **kalendar.json** — `udalosti[]` ze 7 posledních dní a z budoucnosti (akce, svoz, volby a plánovaná jednání bez záznamu
   v `jednani.json`): `datum`, `datum_do` (nebo `null`), `cas`, `nazev`, `misto`, `poradatel`, `typ`, `url`.
   `serie[]`: pravidelné kurzy (`nazev`, `popis`, `od`, `do`), bez jednotlivých termínů.
 - **jednani.json** — `jednani[]`: všechna jednání (zastupitelstvo, rada, komise, výbory, školská rada,

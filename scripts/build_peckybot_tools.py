@@ -25,11 +25,10 @@ from build_peckybot_index import (  # noqa: E402
     FUNKCNI, ROLE_TAGY, _d_from, _d_to, _full_name, _lide_data, _party, clean_phone, clip,
     cz_date, meeting_ref,
 )
-from peckybot_sources import SVOZ_LOKALITY, SVOZ_PRAVIDLO, _load, _org_names, _vzorec_serie, shrnuti_jednani  # noqa: E402
+from peckybot_sources import SVOZ_LOKALITY, kalendar_od, SVOZ_PRAVIDLO, _load, _org_names, _vzorec_serie, shrnuti_jednani  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / 'peckybot' / 'data'
-KALENDAR_OD = '2025-01-01'
 MAX_BODY = 160
 MAX_BYTES = 500_000
 
@@ -178,14 +177,13 @@ def build_slozeni():
 # ---------------------------------------------------------------- kalendář
 
 def build_kalendar():
-    events = _load('kalendar/udalosti.json')['events']
+    od = kalendar_od()
+    events = [e for e in _load('kalendar/udalosti.json')['events'] if (e.get('date_end') or e['date']) >= od]
     org = _org_names()
     # jednání, která už jsou v jednani.json, se v kalendáři neopakují
     mtg = {(m['typ'], m['datum']) for m in build_jednani()['jednani']}
     ud, kurzy = [], defaultdict(list)
     for e in sorted(events, key=lambda x: (x['date'], x.get('time') or '', x['id'])):
-        if e['date'] < KALENDAR_OD:
-            continue
         cat = e['category']
         porad = e.get('organizer_name') or org.get(e.get('organizer')) or ''
         if cat == 'kurz':

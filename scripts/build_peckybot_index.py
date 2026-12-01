@@ -628,12 +628,19 @@ def write_if_changed(path, obj):
     return True
 
 
+ARCHIV_DO_ROKU = 2022
+
+
 def is_archiv(chunk):
     """Jediné místo, kde se rozhoduje, co patří do archivního rejstříku (peckybot/archiv/):
     starší jednání z úřední desky (2013 – duben 2021, před usneseni.cz). Jejich úryvky mají
     titulek „Rada (d. m. rrrr) — …“ / „Zastupitelstvo (d. m. rrrr) — …“ (chunks_starsi_jednani).
     Worker archiv načítá líně, jen když na něj dotaz míří (viz search.ts, wantsArchive)."""
-    return chunk['t'].startswith(('Rada (', 'Zastupitelstvo ('))
+    if chunk['t'].startswith(('Rada (', 'Zastupitelstvo (')):
+        return True
+    # zápisy z usneseni.cz (RM/ZM) do roku ARCHIV_DO_ROKU včetně: starší jednání se hledají jen v archivu
+    m = re.match(r'/jednani/#(?:rada|zastupitelstvo)-(\d{4})-', chunk['u'])
+    return bool(m) and int(m.group(1)) <= ARCHIV_DO_ROKU and not chunk['t'].startswith('Shrnutí')
 
 
 def write_index(chunks, out, shard_dir, celkem):

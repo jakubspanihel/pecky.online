@@ -31,7 +31,7 @@ odpověď {answer, sources}
 | `worker/` | kód Cloudflare Workeru + testy, postup nasazení v `worker/README.md` |
 
 ### Hlavní index a archiv
-Build (`scripts/build_peckybot_index.py`) zapisuje dva rejstříky se stejným formátem a vlastním otiskem `h`: hlavní (`index.json`, ≈ 2,2 MB, ≈ 6 400 úryvků) a archivní (`archiv/index.json`, ≈ 0,9 MB, ≈ 2 100 úryvků). Co patří do archivu, určuje jediná funkce `is_archiv()` (titulky „Rada (“ / „Zastupitelstvo (“ = zápisy z úřední desky před usneseni.cz). Id úryvků jsou lokální v každém rejstříku; zásah nese `src: "main"|"archiv"`.
+Build (`scripts/build_peckybot_index.py`) zapisuje dva rejstříky se stejným formátem a vlastním otiskem `h`: hlavní (`index.json`, ≈ 1,6 MB, ≈ 4 700 úryvků) a archivní (`archiv/index.json`, ≈ 1,3 MB, ≈ 3 500 úryvků). Co patří do archivu, určuje jediná funkce `is_archiv()` (titulky „Rada (“ / „Zastupitelstvo (“ = zápisy z úřední desky před usneseni.cz, a RM/ZM z usneseni.cz do roku `ARCHIV_DO_ROKU` = 2022). Shrnutí jednání před 2025 (`SHRNUTI_OD`) ve fulltextu nejsou; kalendářní události starší než 7 dní (`KALENDAR_ZPET_DNI`) bot nezná, takže build musí běžet aspoň denně. Id úryvků jsou lokální v každém rejstříku; zásah nese `src: "main"|"archiv"`.
 Worker hledá vždy v hlavním rejstříku; archiv stahuje a prohledává (`searchAll()` v `worker/src/search.ts`, sdílí ho eval) jen když (a) dotaz zmiňuje rok 2013–2021 nebo slova dříve/historie/archiv/tehdy/v minulosti/před lety/starší, nebo (b) hlavní výsledky jsou slabé (`isWeak`) či s nejlepším skóre pod 4. Archivní skóre se násobí 0,85, aby při shodě vyhrál novější úryvek. Nástroj `hledej_text` s typem „archiv“ hledá jen v archivu.
 
 ### Co je v indexu
