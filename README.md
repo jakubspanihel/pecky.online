@@ -58,12 +58,12 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Na oběd](naobed/README.md) | denně | 1. 12. 2026 | 1. 12. 2026 | U Marka a Siňorita: nové menu na 1. 12. 2026 |
 | [Lidé](lide/README.md) | na vyžádání | 30. 11. 2026 | 30. 11. 2026 | nový profil Niny Vlčkové (referentka odboru investic a rozvoje) s poznámkou, že možná jde o Ninu Husovou, což není ověřené |
 | [Domů](domu/README.md) | odvozená | — | 30. 11. 2026 | v kartách posledních jednání je datum nad názvem, stáří i datum jsou obyčejný text; u dnešního jednání je i čas, stav zápisu a „minulý týden“ |
 | [Jednání](jednani/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | v záhlaví karty jednání je datum nad názvem, stáří i datum jsou obyčejný text; u dnešního jednání je i čas, stav zápisu a „minulý týden“ |
 | [Usnesení](usneseni/README.md) | odvozená | 28. 11. 2026 | 30. 11. 2026 | v záhlaví jednání je datum nad názvem, stáří i datum jsou obyčejný text; u dnešního jednání je i čas; u data starého 8–13 dní „minulý týden“ |
 | [Kalendář](kalendar/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | Nová akce: prodej vánočních kaprů před vinotékou (21.–23. 12. 2026, 9:00–17:00) |
-| [Na oběd](naobed/README.md) | denně | 30. 11. 2026 | 30. 11. 2026 | Siňorita: nové menu na 30. 11. 2026 |
 | [Volby 2018](volby/2018/README.md) | uzavřené | — | 30. 11. 2026 | karta kandidátky Ivety Minaříkové (dnes Dvořáková) má fotku a odkaz na profil |
 | [O webu](o-webu/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | Sociální sítě: nové počty sledujících a data posledních příspěvků, dva dvojmo uvedené účty zůstávají jen jednou; Facebook města Pečky: listopad doplněn o 8 příspěvků (stav k 30. 11. 2026) |
 | [Prostory](prostory/README.md) | odvozená | 28. 11. 2026 | 27. 11. 2026 | Část ochozu vodárenské věže: na programu rady 43/2026 (30. 11. 2026) je dodatek č. 23 s Vantage Towers |
