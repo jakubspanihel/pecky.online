@@ -59,7 +59,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [Kalendář](kalendar/README.md) | týdně | 1. 12. 2026 | 1. 12. 2026 | prosincový program komunitního centra Pramínek (18 termínů do ledna 2027) a změny rezervací sportovní haly |
-| [Na oběd](naobed/README.md) | denně | 1. 12. 2026 | 1. 12. 2026 | U Marka a Siňorita: nové menu na 1. 12. 2026 |
+| [Na oběd](naobed/README.md) | denně | 2. 12. 2026 | 2. 12. 2026 | U Marka: nové menu na 2. 12. 2026 |
 | [Lidé](lide/README.md) | na vyžádání | 30. 11. 2026 | 30. 11. 2026 | nový profil Niny Vlčkové (referentka odboru investic a rozvoje) s poznámkou, že možná jde o Ninu Husovou, což není ověřené |
 | [Domů](domu/README.md) | odvozená | — | 30. 11. 2026 | v kartách posledních jednání je datum nad názvem, stáří i datum jsou obyčejný text; u dnešního jednání je i čas, stav zápisu a „minulý týden“ |
 | [Jednání](jednani/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | v záhlaví karty jednání je datum nad názvem, stáří i datum jsou obyčejný text; u dnešního jednání je i čas, stav zápisu a „minulý týden“ |
