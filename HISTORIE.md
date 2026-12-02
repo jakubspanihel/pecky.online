@@ -4,6 +4,58 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+2. prosince 2026 (Jednání — detail karty). `meeting-row-detail` nemá horní odsazení. Soubor: `assets/styles.css`.
+
+2. prosince 2026 (Jednání — ikona na kartě). Sbalená karta jednání už nemá ikonu „+“; rozbalená má v pravém horním rohu křížek v kolečku (klik ji sbalí), přilepený k hornímu okraji při posouvání (je součástí přilepené části karty); po zavření se stránka posune na sbalenou kartu. Soubory: `content/jednani.html`, `assets/styles.css`.
+
+2. prosince 2026 (Jednání — odsazení). Blok „Stručně“ (`jd-temata-blok`) má i spodní odsazení a upozornění „Tento bod nemá žádný zápis…“ větší svislé odsazení. Soubor: `assets/styles.css`.
+
+2. prosince 2026 (Jednání — názvy měsíců a odkazy pod kartou). Názvy měsíců mezi kartami se už nelepí k hornímu okraji (ostatní přilepené prvky se zarovnávají pod menu, `--j-mesic-h` je 0). Řádek odkazů „Zdroj / Všechna přijatá usnesení / Sdílet“ pod detailem jednání má větší svislé odsazení. Soubory: `content/jednani.html`, `assets/styles.css`.
+
+2. prosince 2026 (Jednání — tlačítka bloku multimedia a animace přepisu). Při sbaleném textu jsou tlačítka (i přehrávač Audio) bílá s šedým okrajem. Rozbalení a sbalení textového přepisu se plynule animuje (výška a odsazení, 260 ms; bez animace při nastavení „omezit pohyb“). Soubory: `content/jednani.html` (`jPrepniPrepis`, `jPrepisAnim`), `assets/styles.css`.
+
+2. prosince 2026 (Jednání — blok multimedia: pozadí jen s přepisem). Se sbaleným textem nemá blok Video / Audio / Text pozadí ani padding (tlačítka jsou tmavá přímo na bílé kartě, přehrávač také tmavý); s rozbaleným textem je černý blok a tlačítka v něm jsou zarovnaná doprava. Soubor: `assets/styles.css`.
+
+2. prosince 2026 (Jednání — blok multimedia na začátku bodu). Blok Video / Audio / Text stojí na začátku rozbaleného bodu vpravo (před předkladatelem), šířku určuje obsah; s rozbaleným textovým přepisem má celou šířku a přepis je hned pod ním. Mezery mezi tlačítky jsou menší, na úzké obrazovce je blok přes celou šířku. Soubory: `content/jednani.html` (`jBodInfoHtml`), `assets/styles.css`.
+
+2. prosince 2026 (Jednání — kulatější rohy bloku multimedia). Černý blok Video / Audio / Text má větší zaoblení rohů (24 px místo 14 px), stejné i u rozbaleného přepisu pod ním. Soubor: `assets/styles.css`.
+
+2. prosince 2026 (Jednání — ovládání klávesnicí). Šipky nahoru/dolů nejdřív zavřou otevřený bod (vrátí celý program), teprve potom přepínají na předchozí/další jednání v seznamu (otevřené se sbalí), šipky doleva/doprava přeskakují mezi body otevřeného jednání (doprava bez otevřeného bodu otevře první, doleva na prvním a doprava na posledním bodu vrátí celý program, doleva bez otevřeného bodu jednání zavře, doprava bez otevřeného jednání otevře první kartu viditelnou na obrazovce). Nepůsobí v polích formuláře ani na posuvníku přehrávače. Soubor: `content/jednani.html`.
+
+2. prosince 2026 (Jednání — délka schůze na kartě). Text „schůze trvala: 1h:21min“ změněn na „Jednalo se 1 h : 21 min“. Soubor: `content/jednani.html` (`jFormatDuration`).
+
+2. prosince 2026 (Jednání, Usnesení — vysvětlivka u nejdelšího bodu). Za větou „Jednalo se 🔥 13 min“ je u nejdelšího bodu jednání text „(nejdelší bod jednání)“. Soubor: `assets/helpers.js` (`jJednaloSeText`, sdílený Jednáním i Usnesením).
+
+2. prosince 2026 (Jednání — upozornění pod textovým přepisem). Dlouhý popis strojového přepisu nahrazen větou „⚠️ Experimentální funkce! – přepis i časování obsahují chyby“ (žlutě). Soubor: `content/jednani.html`, `assets/styles.css`.
+
+2. prosince 2026 (Jednání — přehrávač na kartě jednání je sticky). Rozbalený přehrávač z tlačítka Audio na kartě jednání zůstává při posouvání přilepený pod názvem jednání (na úzké obrazovce pod přilepenou hlavičkou Programu; na široké drží celý přilepený sloupec „Stručně“). Na úzké obrazovce je přehrávač vždy úplně nahoře a přilepená hlavička „Program“ (i multimedia) se zastaví pod ním. Hlavička Programu navazuje na přehrávač bez mezery a blok přehrávače má přes celou šířku karty pozadí v barvě karty jednání (bílá karta Programu končí pod ním, neprosvítá obsah bodů). Přehrávač provází celou kartu Programu až po poslední bod (pod kartou je při otevřeném přehrávači rezerva místa). Soubory: `assets/styles.css`, `content/jednani.html` (šířka přehrávače).
+
+2. prosince 2026 (Jednání — rychlost přehrávání a přehrávač v detailu bodu). Přehrávač na kartě jednání má tlačítko rychlosti: želva = 1×, králík = 1,5× (volba platí i pro další otevření). Přehrávač v detailu rozbaleného bodu obsahuje jen ikonu audiovlny a text „Audio“; klik na celý přehrávač střídá pauzu a přehrávání (vlna se při pauze zastaví). Posuvník na kartě má okraje, aby ho bublina nepřekrývala časy. Soubory: `content/jednani.html` (`jAudioOtevri`), `assets/styles.css`.
+
+2. prosince 2026 (Jednání — karta jednání: tlačítka pod sebou a nový přehrávač audia). Tlačítko „Audio“ je v kartě jednání pod tlačítkem „Video na YouTube“ (to má ikonu outlinku). Mini přehrávač, který tlačítko střídá, se plynule rozbalí na celou šířku (min. 200 px) a po zavření smrskne zpět; uvnitř je ▶/pauza, celkový čas, posuvník (klik i tažení myší/prstem, šipky z klávesnice) a zbývající čas; oba časy se za přehrávání průběžně mění. Přehrávač v detailu bodu zůstal beze změny. Soubory: `content/jednani.html` (`jAudioOtevri`, `jAudioZavri`, `jZaznamyHtml`), `assets/styles.css`.
+
+2. prosince 2026 (Jednání — věta o přepisu přesunuta do detailu bodu). Věta o strojovém přepisu už není v záhlaví sbalené karty; je v rozbaleném bodu za „⚠️ Tento bod nemá žádný zápis“ a „strojový přepis textu“ je odkaz, který rozbalí / sbalí blok Text. Změna v `content/jednani.html`.
+
+2. prosince 2026 (Jednání — texty u bodů a upozornění na chybějící zápis). Věta o strojovém přepisu se zobrazuje u každého jednání bez zápisu, k němuž přepis existuje, a mluví o videozáznamu. V rozbaleném bodu Rady a Zastupitelstva (se zápisem) bez usnesení je na místě teček text „Nebylo přijato žádné usnesení“. Změna v `content/jednani.html`.
+
+2. prosince 2026 (Jednání — upozornění „Zápis zatím není k dispozici“). U jednání bez zápisu, které má strojový přepis po bodech i audiozáznam, se věta rozšiřuje o „, ale existuje k němu strojový přepis textu z audiozáznamu.“ Změna v `content/jednani.html`.
+
+2. prosince 2026 (Jednání — datumy v přepisech). `jednani/scripts/opravit-prepisy.py` převádí datumy zapsané bez teček na správný zápis („169 2026“ → „16. 9. 2026“, „k 3112“ → „k 31. 12.“, „148 do 29. 8. 2023“ → „14. 8. do 29. 8. 2023“); nejednoznačné případy rozhoduje podle data jednání, jinak je jen nahlásí. Spuštěno na všech 25 přepisech (65 oprav, 1 nejednoznačný případ „212 2024“ v ZM 2. 4. 2025, 2:40:27, viz „K ověření“ v `.zmeny.md`), začátky bodů se přegenerovaly.
+
+2. prosince 2026 (Jednání — názvy organizací v přepisech). `jednani/scripts/opravit-prepisy.py` opravuje i názvy sdružení a organizací podle `lide/organizations.json` (např. „Lidé pro pičky“ → „Lidé pro Pečky“, „Tečky“ → „Pečky“, „združení“ → „Sdružení“); skloňované tvary a obecně znějící názvy nemění. Do slovníku `prepisy-opravy.json` přibylo „pičky“ → „Pečky“. Spuštěno na všech 25 přepisech (15 oprav názvů), `prepisy-po-bodech.py` znovu bez chyb.
+
+2. prosince 2026 (Jednání — přepis po bodech u všech zastupitelstev s titulky). Nový skript `jednani/scripts/prepisy-zacatky-bodu.py` navrhl začátky bodů pro 23 zastupitelstev (26. 4. 2023 až 7. 10. 2026) a zapsal je do `jednani/prepisy-body.json`; `prepisy-po-bodech.py` z nich vytvořil `jednani/prepisy/body/<id>.json` a `zacatky.json`. U těchto bodů je teď odkaz „Textový přepis“ (u 34 jednání s posunem `audio_offset` i s časem přehrávajícím zvuk). Dva body (ZM 20. 9. 2023 č. 18, ZM 22. 4. 2026 č. 9) přepis nemají, protože nešly zařadit za předchozí bod.
+
+2. prosince 2026 (synchronizace zvuku). Nový skript `jednani/scripts/synchronizuj-audio.py` páruje MP3 s videem YouTube podle zvuku (křížová korelace spektrálního příznaku po 30s oknech, kotvy po 2 minutách) a zjišťuje posun. Zpracováno 34 zastupitelstev s videem (od 5/2022 do 11/2026), u všech vyšel jediný konstantní posun, zapsaný jako `audio_offset` (čas mp3 = čas videa + posun) v `jednani/pecky-jednani.json`: 17 jednání má posun 0 až ±5 s, ostatní −21 až −317 s (MP3 začíná později než video). Sedm nejstarších zastupitelstev (2021 až 3/2022) video nemá, `audio_offset` nemají. `content/jednani.html`: odkazy na zvuk se u bodů a odstavců přepisu, které začínají před začátkem MP3, nezobrazují (u přepisu zůstává odkaz na YouTube). Pomocný `jednani/scripts/prijmi-mp3.py` (příjem MP3 z prohlížeče, v praxi nepoužit).
+
+2. prosince 2026 (Jednání — tlačítko Video v bloku multimedia). Text „Video na YouTube“ zkrácen na „Video“ a za něj přidána ikona odchozího odkazu; titulek při najetí zůstává. Změna v `content/jednani.html`.
+
+2. prosince 2026 (Jednání — doladění bloku multimedia). Větší zaoblení bloku, pořadí Video · Audio · Text, tlačítko Text s rozbalovací šipkou a po rozbalení s červeným kulatým křížkem, přehrávač v bloku opět nahrazuje tlačítko Audio (časové značky v přepisu ho jen ovládají), tlačítko Audio na kartě jednání bez „(mp3)“. Změna v `content/jednani.html`, `assets/styles.css`.
+
+2. prosince 2026 (Jednání — přehrávač audia ovládaný přepisem). Časové značky v textovém přepisu ovládají mini přehrávač v bloku `.multimedia` téhož bodu (tlačítko Audio se už nenahrazuje přehrávačem, ale zůstává vedle něj); při přehrávání se odstavec s aktuálním časem zvýrazní a přepis se na něj posune. Tlačítko Text má na konci při rozbalení křížek, tlačítka mají stejnou výšku jako přehrávač a mezi přepisem a lištou není mezera. Změna v `content/jednani.html`, `assets/styles.css`.
+
+2. prosince 2026 (Jednání — blok multimedia na černém pozadí). Blok `.multimedia` u bodu má černé pozadí a odkazy Audio, Video na YouTube a Text jsou bílá kulatá tlačítka; mini přehrávač mp3 má inverzní barvy (bílé pozadí, tmavý text a tlačítko, průběh světle šedě). Změna v `assets/styles.css`.
+
 2. prosince 2026 (Sportovní hala: rozšíření rozsahu do 31. 3. 2027). Na žádost uživatele `meta.to` v `kalendar/sportovni-hala.json` posunuto z 31. 12. 2026 na 31. 3. 2027; přečteno 14 týdnů (28. 12. – 29. 3.) a zapsáno 138 rezervací (leden–březen 2027, většinou nepotvrzené tréninky; jako akce Taekwon-do 9. 1., soukromá akce 10. 1., turnaj mládeže 17. 1., Volejbal MIX NARUBY 6. 3., Pečecká desítka 13. 3., florbalový turnaj 14. 3.). Jméno soukromé osoby u volejbalu 7. 2. vynecháno. Nové pravidlo: hala se drží vždy 3 měsíce dopředu od dne běhu — zapsáno do skillu `DoPecek-nove-akce-check` a `kalendar/README.md`.
 
 2. prosince 2026 (Nové akce ze sociálních sítí — třetí průchod téhož dne, Sportovní hala). Ve stavovém souboru už nemá žádný zdroj kontrolu po lhůtě. Sportovní hala: přečteno 5 týdnů (30. 11. – 3. 1.) porovnáním otisků; v `kalendar/sportovni-hala.json` se změnila jediná rezervace — AFK Pečky 12. 12. 12:00–15:00 je nově potvrzená (dřív nepotvrzená); `meta.updated` a `evidence.retrieved` nastaveny na 2. 12. Nové rezervace 1. a 3. 1. 2027 (Basket U11/U12/U14/U17, Tenis, Volejbal, Nohejbal) leží za `meta.to` (31. 12. 2026), nezapsány, ke schválení rozšíření rozsahu. Ostatní týdny beze změny.
@@ -12,11 +64,247 @@ je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
 2. prosince 2026 (Nové akce ze sociálních sítí — NEÚPLNÝ běh, první průchod). Projity Události u 6 facebookových účtů (Město Pečky, KS Pečky, knihovna, TJ Sokol, Vzdělávací centrum, skupina Máme rádi Pečky): žádná nadcházející událost. Pečecké služby a Siňorita nemají záložku Události. Aktuality města: obě strany projity, všech 9 položek je už v Kalendáři (Muzikálový koktejl, výstavy a koncerty ZUŠ, Betlémy, jarmark MŠ Mašinka, kurz jógy), beze změny. Příspěvky a fotky, ostatní účty a sportovní hala nebyly projity (text příspěvků na Facebooku se přes čtečku vrací rozbitý, nutné čtení vizuálně) — zůstávají po lhůtě ve `kalendar/nove-akce-stav.json`, příští běh začne od nejstarších. Aktualizován datum Událostí ve stavovém souboru; akce.json beze změny.
 
+2. prosince 2026 (Jednání — odkazy „multimedia“ u bodu). V rozbaleném bodu jsou odkazy Audio, Video na YouTube a Text (s ikonou dokumentu) seskupené v prvku `.multimedia` (v tomto pořadí, bez časů v textu); při rozbaleném textu se lišta lepí pod záhlaví jednání. Délka projednávání je na vlastním řádku nad ní. Změna v `content/jednani.html`, `assets/styles.css`.
+
+2. prosince 2026 (Jednání — výpis bodů bez ikony videa). Na konci řádku bodu v programu jednání je odebrán odkaz na video (ikona YouTube); video zůstává v rozbaleném detailu bodu („Video h:mm:ss“). Změna v `content/jednani.html`.
+
 2. prosince 2026 (Na oběd — denní běh). U Marka: nové menu na 2. 12. 2026 (`naobed/data/u-marka-pecky/2026-12.json`, `naobed/menu.json`). Siňorita (poslední lístek 1. 12.) a Hostinec U Stříkačky (poslední lístek 24. 11.) bez nového menu, označeno jako zkontrolováno. Školní jídelna už měla dnešní jídelníček.
+
+2. prosince 2026 (Jednání — mini přehrávač mp3: čas a postup v pozadí). Ukazatel pozice nahradila délka záznamu (m:ss, od hodiny h:mm:ss) a přehrané se ukazuje jako rostoucí šedé pozadí celého černého bloku; klik do bloku přetáčí. `content/jednani.html`, `assets/styles.css`.
+
+2. prosince 2026 (Jednání — video jen na YouTube). Tlačítko „Video“ se jmenuje „Video na YouTube“ a všechna tlačítka s videem vedou na YouTube. Zrušen vložený přehrávač (`<iframe>`, přepínání karty, zámeček u zakázaných videí) a kód pro zakázaná vložení; starý odkaz `…-video` jednání jen otevře. Soubor `video-vlozeni.json` a skript `video-vlozeni.py` zůstaly v repu, stránka je nečte a krok v kontrole Jednání odpadl. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`, `jednani/automation-kontrola-usneseni-cz.md`.
+
+2. prosince 2026 (Jednání — tlačítka Video a Audio). Chipy „Video“ a „Audio“ se z hlavičky karty přesunuly pod body „Stručně“ a mají podobu kulatých CTA tlačítek jako v bannerech. U jednání bez bloku „Stručně“ zůstávají v záhlaví. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+2. prosince 2026 (Jednání — přepis s přehráváním zvuku). U jednání s ověřeným posunem zvuku (`audio_offset`) mají časy v textovém přepisu bodu místo ikony YouTube plnou ikonu reproduktoru a klik přehraje zvuk v mini přehrávači od tohoto místa do konce bodu; u ostatních jednání zůstává odkaz na YouTube. Úprava v `jPrepisHtml()` (`content/jednani.html`) a `assets/styles.css`.
+
+2. prosince 2026 (Jednání — mini přehrávač mp3, úprava). Přehrávač nahrazuje odkaz „Audio“ na místě a ve stejné velikosti (na kartě 151×40 px jako tlačítko, u bodu jako textový odkaz). Průběh je šedé pozadí černého bloku (bez samostatného ukazatele), pauza je animovaná ikona vlny, za ikonou je délka klipu. Odkaz u bodu hraje jen úsek bodu (`data-t` až `data-t` + délka projednávání) a jeho text je délka klipu („Audio 3:48“); na kartě hraje celé mp3. Opravena chyba, kdy starý přehrávač při přepnutí zavřel nový.
+
+2. prosince 2026 (Jednání — mini přehrávač mp3). Klik na „Audio (mp3)“ na kartě jednání i na „Audio h:mm:ss“ u bodu spustí zvuk přímo na stránce: za odkazem se objeví černý zaoblený blok (play/pause, ukazatel pozice cca 100 px, zavřít). Hraje vždy jen jeden; Ctrl/Cmd/prostřední klik otevře mp3 jako dřív; při chybě načtení nabídne odkaz na otevření mp3 zvlášť. Kód `jAudioOtevri()` v `content/jednani.html`, styly `.audio-mini` v `assets/styles.css`.
+
+2. prosince 2026 (Jednání — mp3 záznamy zastupitelstva). Z `mesto-pecky.usneseni.cz/verejne/?type=zastupitelstvo` doplněn `links.audio` u 41 zasedání (1/2021 až 8/2026; ZM 9/2026 a 3/2026 zvukový záznam na usneseni.cz nemají), všech 41 souborů ověřeno (HTTP 200, audio/mpeg). Odkaz „Audio h:mm:ss“ u bodu se zobrazuje jen u 18 jednání s `audio_offset: 0` v `jednani/pecky-jednani.json`: u nich se délka mp3 a konec titulků videa liší nejvýš o 30 s, takže čas bodu ve videu platí i pro zvuk. U ostatních (např. 11. 9. 2024, 13. 11. 2024, 18. 12. 2024, 2. 4. 2025 se rozdíl blíží 100–300 s) je u bodu bez odkazu; u starších bez titulků nelze posun ověřit.
+
+2. prosince 2026 (Jednání — zvukový záznam). ZM 8/2026: do `jednani/pecky-jednani.json` doplněn odkaz na mp3 (`links.audio`, 77 minut, délka odpovídá videu na YouTube), v `content/jednani.html` u karty jednání chip „Audio (mp3)“ za chipem Video a v rozbaleném bodu odkaz „Audio h:mm:ss“ za Textovým přepisem (mp3 s `#t=<sekundy>`, čas shodný s videem). Chip i odkaz se zobrazí jen u přímého odkazu na mp3, zástupné adresy u starších jednání se ignorují. Styly v `assets/styles.css`.
+
+2. prosince 2026 (Jednání — kontrola usneseni.cz). Nové jednání nepřibylo: Rada 43/2026 (30. 11.) a ZM 9/2026 (25. 11.) mají na webu stále jen Pozvánku. Termíny 29 otevřených usnesení: 3 nově ukončená (UR-350, UR-351, UR-353 z RM 41/2026, ukončeno 30. 11. 2026) → `usneseni/terminy-stazene.json`, `usneseni/terminy.json`. Přepisy záznamů beze změny (0 nových), vložení videí beze změny (35 videí, u 27 zakázáno). Přegenerován Kalendář (`kalendar/udalosti.json`, `.ics`, Google), Docházka, Prostory (23 prostorů, 94 událostí).
+
+2. prosince 2026 (Usnesení + Jednání — šířka textu). Text v šedém bloku usnesení má max. šířku 65 znaků a je zarovnaný na střed bloku (sdílené `.res-telo` v `assets/styles.css`, platí v Jednání i Usnesení).
+
+2. prosince 2026 (Usnesení — rozbalování). Odkaz „Rozbalit“ / „Sbalit“ z detailu karty odstraněn (karta se přepíná klikem), u „Rozbalit vše“ / „Sbalit vše“ nad kartami je ikona expand all / collapse all. `content/usneseni.html`, `usneseni/README.md`.
+
+2. prosince 2026 (Usnesení — hlasování jako řádky s avatary). Zastupitelstvo: řádky „10 pro“, „5 proti“, „5 zdrželi se / nepřítomní“ s avatary na stejném řádku (nepřítomní průhlední), souhrn nad výsledkem zrušen. Rada: jeden řádek „5 pro, 0 proti, 1 se zdržel“ s avatary účasti. Při neshodě údajů poznámka (57 usnesení z 10 jednání). `assets/helpers.js`, `assets/styles.css`, `content/usneseni.html`, `usneseni/README.md`.
+
+2. prosince 2026 (Usnesení — avatary podle hlasování). V kartě usnesení jsou avatary rozdělené na Pro / Proti / Zdrželi se / Nehlasovali / Nepřítomni a na začátku hlasování je řádek počtů („7 pro, 6 proti“). U rady jen při jednomyslném hlasování všech přítomných. `assets/helpers.js`, `assets/styles.css`, `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Jednání — znění hlášky). Hláška u bodu bez důvodové zprávy zní „⚠️ Tento bod nemá žádný zápis“. `content/jednani.html`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — odkaz na video podle přepisu). U bodů, které nemají údaj k videu ze zápisu, ale mají textový přepis (ZM 9/2026), je před odkazem na přepis „Video h:mm:ss“ s časem podle přepisu. Údaj ze zápisu má vždy přednost. `content/jednani.html`, `jednani/scripts/prepisy-po-bodech.py`, `jednani/prepisy/body/zacatky.json`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — ikona u hlášky). Před „Tento bod nemá žádný popis“ je ⚠️. `content/jednani.html`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — hláška o chybějícím popisu). „Tento bod nemá žádný popis“ se ukazuje u každého rozbaleného bodu bez důvodové zprávy, i když má usnesení nebo textový přepis. `content/jednani.html`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — čára nad řádkem bodu). Nad řádkem „Jednalo se …“ v rozbaleném bodu je vodorovná čára. `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — odkaz na video a černý přepis). Chip „Video“ u rozbaleného bodu nahradil textový odkaz „Video h:mm:ss“ s ikonou YouTube a časem začátku bodu. Blok s textovým přepisem má černé pozadí. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — řádky pod rozbaleným bodem). Chip „Video“ se přesunul z řádku s předkladatelem před odkaz „Textový přepis“. Tečky a počet usnesení jsou na samostatném dalším řádku. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — přepis po bodech u ZM 8/2026). Textový přepis mají i všechny body ustavujícího zasedání 4. 11. 2026 (17 bodů); začátky odpovídají pozicím bodů ve videu ze zápisu. Časy v přepisu mají před sebou ikonu YouTube. `jednani/prepisy-body.json`, `jednani/prepisy/body/`, `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — textový přepis u bodů, zkouška na ZM 9/2026). Rozbalený bod má odkaz „Textový přepis“, který ukáže a skryje strojový přepis jen k tomuto bodu, s časy vedoucími na YouTube. Začátky 18 bodů jsou určené podle ohlášení předsedajícího; text po rozloučení je vypuštěn. Body jde rozbalit, i když zápis ještě není. `jednani/prepisy-body.json`, `jednani/scripts/prepisy-po-bodech.py`, `jednani/prepisy/body/`, `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — opravy přepisů v pravidelné kontrole). `youtube-prepisy.py` po stažení spouští `opravit-prepisy.py` na přepisy bez opravené verze. Upraven krok 7b v `jednani/automation-kontrola-usneseni-cz.md`, skill `DoPecek-jednani-check` a `jednani/README.md`.
+
+1. prosince 2026 (Jednání — opravy všech přepisů). `opravit-prepisy.py` spuštěn na všech 25 přepisech. Po kontrole oprav jmen upraven: nemění platné pády a mluvené tvary, zvládá pohybné e (Moravec), podle 1. pádu křestního jména volí 1. pád příjmení a při nesedícím rodu opravu jen navrhne. Na webu se nic nezměnilo.
+
+1. prosince 2026 (Jednání — chybějící body programu). U čtyř jednání rady stránka vypisovala usnesení pod programem jako nepřiřazená (16 usnesení), protože v `jednani/pecky-jednani.json` chyběly body programu. Podle zápisů doplněno 17 bodů: RM 33/2026 body 10–12 (doplněné až na jednání), RM 9/2025 bod 7, RM 12/2021 bod 2 (zápis pro něj nemá vlastní nadpis, proto bez předkladatele a délky) a RM 11/2021 body 2–13; `meta.agenda_items_count` 4309 → 4326. Do `jednani/automation-kontrola-usneseni-cz.md` přibylo porovnání programu se zápisem.
+
+1. prosince 2026 (Usnesení — rozbalit vše). Na konci řádku s nadpisem jednání je „Rozbalit vše“ / „Sbalit vše“. Přepínač v kartě se jmenuje „Rozbalit“ / „Sbalit“. `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Jednání — řádek „Zdroj“ pod jednáním). Odkaz „Zápis“ u rady a zastupitelstva se jmenuje podle jednání („Rada 42/2026“). Šipky „↗“ nahradila ikona odkazu ven z Usnesení a řádek má od kraje karty stejné odsazení jako datum nahoře. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — opravy přepisů). Přidán `jednani/scripts/opravit-prepisy.py` a slovník `jednani/prepisy-opravy.json`: opravují zjevné chyby a zkomolená příjmení podle adresáře osob. Pro ZM 25. 11. 2026 vznikla opravená verze se seznamem změn v `jednani/prepisy/opravene/`; surové přepisy se nemění. Popis v `jednani/README.md`. Na webu se nic nezměnilo.
+
+1. prosince 2026 (Jednání — přepisy v pravidelné kontrole). Do `jednani/automation-kontrola-usneseni-cz.md` přibyl krok 7b a do skillu `DoPecek-jednani-check` odkaz na něj: při každé kontrole se stáhnou chybějící přepisy z YouTube. `youtube-prepisy.py` přeskakuje dnešní a budoucí jednání a 10 starších záznamů bez titulků; upraveno i `jednani/README.md`.
+
+1. prosince 2026 (Jednání — přepisy záznamů zastupitelstva). Z automatických titulků YouTube je staženo 25 přepisů z 35 videí; 10 záznamů titulky nemá. Přidány `jednani/prepisy/` (text a zdrojová data) a `jednani/scripts/youtube-prepisy.py`, postup je v `jednani/README.md`. Na webu se nic nezměnilo.
+
+1. prosince 2026 (Jednání — délka schůze pod „Stručně“). Řádek „schůze trvala: … · přijato N usnesení“ se u rozbaleného jednání přesunul ze záhlaví pod body bloku „Stručně“. U jednání bez tohoto bloku zůstává pod avatary. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — délka schůze vlevo na mobilu). Řádek „schůze trvala: … · přijato N usnesení“ pod avatary rozbaleného jednání je na úzké obrazovce zarovnaný vlevo, stejně jako avatary; od 768 px zůstává vpravo. `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Usnesení — lišta na mobilu a název filtru). Na užším okně je odkaz „Seznam jednání“ v přilepené liště na řádku s filtrem a seznam se otevírá pod ní. Zaškrtávátko se jmenuje „Jen důležité“ (dál zapnuté, skrývá totéž). `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Usnesení — datum a název jednání). Nadpisy jednání mají datum ve tvaru „pondělí, 23. listopadu“, letopočet jen u starších let. Na kartě je před číslem usnesení krátký název jednání („Rada 42“). `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Usnesení — seznam jednání). Vlevo od výpisu přibyl boční panel se seznamem jednání po rocích; zvýrazňuje aktuální jednání a klikem na něj přejde. Na úzkém okně je to sbalovací blok. `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Usnesení — svislý výpis). Zrušený vodorovný posun: jednání i karty jsou pod sebou. Nad kartami každého jednání je přilepený nadpis se stářím a datem; společný nadpis se šipkami a listování klávesami zmizely. `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Usnesení — rámečky karet). Bloky jednání nemají barevné pozadí; každá karta má rámeček v barvě orgánu (rada bordó, zastupitelstvo cyan). `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Usnesení — bez záhlaví bloku). Z barevného bloku jednání zmizel řádek se stářím a datem; údaj je v nadpisu nad výpisem. `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Usnesení — nadpis nad výpisem). Místo „Poslední usnesení“ je v nadpisu stáří slovy a datum jednání vybrané karty; mění se při listování. `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Usnesení — video u bodu). Ze záhlaví bloku jednání zmizely štítky „Video“ a „Ustavující zasedání“. V rozbalené kartě je vpravo od předkladatele chip „Video“ s odkazem na začátek bodu na YouTube; funkce se přesunula do sdíleného kódu. `content/usneseni.html`, `content/jednani.html`, `assets/helpers.js`, `assets/styles.css`, `usneseni/README.md`.
 
 1. prosince 2026 (Nové akce ze sociálních sítí — 18 nových termínů z programu Pramínku, běh úplný s mezerami). Zdroje po lhůtě (29) projity, po běhu žádný nezbývá; Události znovu ověřeny u facebookových stránek a skupin v seznamu, jediná nadcházející je Okřídlená svatba 1. 12., už zapsaná. U účtů s denní kontrolou se četly jen nejnovější příspěvky zobrazené po otevření profilu a první dlaždice fotek, u účtů s třídenní lhůtou (Pramínek, NAŠE PEČKY, AFK, ZŠ, železniční modeláři) nejnovější příspěvky. Instagram, YouTube a účty s týdenní lhůtou byly (mimo Události) ve lhůtě a nečetly se. Nově zapsáno z plakátu „Prosinec v komunitním centru“, který Pramínek zveřejnil 30. 11. v 17:21, 18 záznamů: Švadlenka (1. 12.), jóga (6 termínů 2.–20. 12.), hravé muzicírování (3., 10. a 17. 12.), filatelistický kroužek (8. 12.), ukulele (10. 12.), komunitní kavárna (13. 12.), Mozek jako appka pro děti (14. 12.), adventní zpívání (17. 12.), Betlémské světlo v Dobřichově (20. 12.), Tříkrálový koncert (3. 1. 2027) a tříkrálové koledování (9.–10. 1. 2027). Termíny jógy a muzicírování jsou dopočtené z pravidelného času do vánočních prázdnin. U Betlémského světla, koncertu a koledování je pořadatel převzatý z toho, že jde o program Pramínku. Generátor hlásí možnou duplicitu Mozek jako appka (15:00) a Mozkový jogging (14. 12. 16:00); plakát je uvádí jako dva bloky, zůstaly zvlášť. Doklad plakátu doplněn k Vertěpu a Mozkovému joggingu. K termínům Zálesáků, Hrátek s batolátky a sbírce Krabice od bot se nepřidával. Vynechány: dílničky a bazárek v Cerhenicích (3. 12.) a talk show v kině v Nymburce (4. 12.) jako akce mimo Pečky, sbírka pro stanici Huslík (ZŠ) a vánoční dárky (NAŠE PEČKY) bez data. Změny provozu ani zrušené budoucí akce nenalezeny. Aktuality města (2 strany) a kalendář města (`pecky.cz/default/events`, 8 položek od 1. 12., všechny zapsané): beze změny. Sportovní hala (1.–31. 12., 93 rezervací): nové AFK Pečky 6. 12. 13:00–15:00 (potvrzeno) a 12. 12. 12:00–15:00 (nepotvrzeno), Basket U11 6. 12. nově do 12:45 místo 11:30, nově potvrzeno 14 rezervací mezi 12. a 20. 12. Mezery: obsah záložky Události se nevykreslil u Pečeckých služeb, Siňority a ZŠ Pečky; prázdný výstup vrátily i Wok, U Marka, Hasiči, školní jídelna a profily 100057698946750, 100063838821152, 100064156623836 a 61568955311869. Odkazy mimo sociální sítě (rezervační systém FitPečky, `tsld.cz/adell`) se neprocházely. `kalendar/akce.json`: 18 nových záznamů a 2 doklady; `kalendar/sportovni-hala.json`: změny rezervací; `kalendar/udalosti.json`, `kalendar.ics`, `posledni-pridane.json` přegenerovány a Google Kalendář synchronizován (20 založeno, 15 upraveno); `kalendar/nove-akce-stav.json`: data kontrol a značky fotek; `README.md`: řádek Kalendář.
 
+1. prosince 2026 (Usnesení — bez paty bloku jednání). Pod kartami zrušený odkaz „Všechny body jednání“ a ikona sdílení jednání; upravená věta o odkazech v bloku „Zdroje dat“. `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Usnesení — účast v kartě, bez názvu jednání). Avatary účasti se přesunuly ze záhlaví bloku jednání do karty usnesení pod hlasování, s popiskem „Účast na jednání“. Blok jednání nemá nadpis s názvem, zůstalo stáří, datum a štítky. `content/usneseni.html`, `assets/helpers.js`, `assets/styles.css`, `usneseni/README.md`.
+
+1. prosince 2026 (Usnesení, Jednání — termín „ihned“). U usnesení s termínem „ihned“ se blok „Termín“ včetně řádku „Ukončeno“ nezobrazuje. „Zodpovídá“ zůstává. `assets/helpers.js`, README obou sekcí.
+
+1. prosince 2026 (Usnesení — nadpisy bodů). Název bodu je tučně na všech kartách, i u organizačních (nedůležitých) bodů. `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Usnesení — zdvojené nepřijaté návrhy). Čtyři nepřijaté návrhy rady (21. 9., 19. 10., 2. 11. a 9. 11. 2026) byly ve výpisu dvakrát: z archivu a z dat Jednání. Teď má každý jednu kartu s textem návrhu. `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Jednání — text u zakázaného videa). Z věty u videa, které tady nejde přehrát, vypadlo „jako jeho vlastník“. `content/jednani.html`.
+
+1. prosince 2026 (Usnesení — štítek vždy viditelný). Štítek výsledku je pod šedým blokem vidět i na sbalené kartě. Štítek „Nepřijato“ v hlavičce karty zrušen. `assets/helpers.js`, `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Jednání, Usnesení — štítek a hlasy pod textem). Pod šedým blokem s textem je nově malý štítek výsledku, pak hlasování, „Zodpovídá“ s termínem a zdroj; sbalená karta v Usnesení dál ukazuje jen text. `assets/helpers.js`, `assets/styles.css`, `content/usneseni.html`, README obou sekcí, `CLAUDE.md`.
+
+1. prosince 2026 (Jednání — kontrola komisí a školské rady). `komise-check.py` na pecky.cz ani `skolska-rada-check.py` na webu školy nenašly žádný nový zápis (období 2018–2022 i 2022–2026). Složení komisí se od Lidí liší jen v už zdokumentovaných bodech (Šátková, Vodička, Svatoňková). Obsah beze změny; v `README.md` → „Stav sekcí“ jen nové datum kontroly.
+
+1. prosince 2026 (Usnesení — štítek jen v detailech). Sbalená karta neukazuje štítek výsledku; je vidět po rozbalení. Nepřijatý návrh má nahoře na kartě dál malý štítek „Nepřijato“. `assets/helpers.js`, `content/usneseni.html`, `usneseni/README.md`.
+
 1. prosince 2026 (denní běh Na oběd). U Marka a Siňorita mají nové menu na 1. 12. 2026, přepsané z fotografií na Facebooku (`naobed/data/u-marka-pecky/2026-12.json`, `naobed/data/sinorita-pecky/2026-12.json`, `naobed/menu.json`). U Stříkačky bez nového menu: nejnovější lístek i první příspěvek na profilu jsou z 24. 11., oznámení o dnešním provozu tam není vidět (v `naobed/menu.json` jen datum kontroly). Archiv školní jídelny už dnešek má (přeskočeno). `README.md`: řádek Na oběd.
+
+1. prosince 2026 (Jednání, Usnesení — hlasy nad textem). Hlasování se štítkem výsledku je nově nad šedým blokem s textem usnesení; pod blokem zůstává „Zodpovídá“ s termínem a zdroj. `assets/helpers.js`, `assets/styles.css`, `content/jednani.html`, `content/usneseni.html`, README obou sekcí, `CLAUDE.md`.
+
+1. prosince 2026 (Jednání — chip Video u předkladatele). V rozbaleném bodu je chip „Video“ vpravo na řádku s předkladatelem (dřív za názvem bodu). `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Usnesení, Jednání — malý štítek za hlasy). Pod textem usnesení je nově „Zodpovídá“ s termínem, pak hlasování a za ním malý štítek výsledku místo „razítka“. `assets/helpers.js`, `assets/styles.css`, `content/usneseni.html`, README obou sekcí, `CLAUDE.md`.
+
+1. prosince 2026 (Usnesení, Jednání — pořadí pod textem usnesení). Pod štítkem výsledku je nově hlasování a až pod ním „Zodpovídá“ s termínem. Hlasování bez jmen je na jednom řádku. `assets/helpers.js`, `assets/styles.css`, `content/jednani.html`, `content/usneseni.html`, README obou sekcí, `CLAUDE.md`.
+
+1. prosince 2026 (Usnesení, Jednání — návrat štítku výsledku). Štítek výsledku („razítko“) je zpět v detailu usnesení na obou stránkách, nově nad počty hlasů. Sbalená karta v Usnesení ho má pod šedým textem. Malý štítek „Revokováno“ nahoře na kartě i štítek nad textem zamítnutého návrhu v Jednání nahradilo razítko. `assets/helpers.js`, `assets/styles.css`, `content/jednani.html`, `content/usneseni.html`, README obou sekcí, `CLAUDE.md`.
+
+1. prosince 2026 (Jednání, Usnesení — linky bloku s textem). Šedý blok s textem usnesení má nahoře a dole šedou linku. `assets/styles.css`, `content/usneseni.html`, `jednani/README.md`.
+
+1. prosince 2026 (Usnesení — štítek Revokováno). Revokované usnesení má na kartě malý štítek „Revokováno“. `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Jednání, Usnesení — detail bez razítek). Z detailu usnesení na obou stránkách zmizel štítek výsledku („razítko“); nepřijatý návrh v Jednání má nově nad textem štítek „Nepřijato“. V Jednání sahá šedý blok s textem po okraje karty. `assets/helpers.js`, `assets/styles.css`, `content/jednani.html`, `content/usneseni.html`, README obou sekcí, `CLAUDE.md`.
+
+1. prosince 2026 (Usnesení — detaily karty). Předkladatel je nad nadpisem bodu. Místo „Celý text“ je na konci řádku s číslem „Zobrazit detaily“ / „Skrýt detaily“ a detaily přepíná klik kamkoli do karty. `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Jednání — předkladatel nad názvem). V rozbaleném bodu je blok „Předkládá:“ nad názvem bodu. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Usnesení — sbalená karta; Jednání — vzhled detailu usnesení). Karta ukazuje číslo usnesení, „Celý text“ a text usnesení. Přepínač ukáže i skryje název bodu, předkladatele, celý text, délku projednávání (zarovnanou vlevo) a termín, hlasování a zdroj; karty bez textu usnesení mají tyto údaje vidět vždy. Šedé pozadí má jen text usnesení a čára pod ním je zrušená, v Usnesení i v Jednání. `content/usneseni.html`, `assets/styles.css`, `assets/helpers.js`, `usneseni/README.md`.
+
+1. prosince 2026 (Usnesení — karta). Vybraná karta už nemá žlutý rámeček; výběr dál řídí šipky a adresu. Přepínač „Celý text“ je nad nadpisem bodu, otevřený text a délka projednávání zůstaly na místě. `content/usneseni.html`, `usneseni/README.md`.
+
+1. prosince 2026 (Jednání — odkazy na konkrétní jednání bez filtru). Klik na kartu i kterýkoli jiný odkaz na konkrétní jednání (`/jednani/#rada-RRRR-MM-DD`, i na bod nebo video) otevře detail a filtr nechá na „Vše“ (dřív ho přepnul na typ jednání). Odkazy na filtr (`#rada`, `#zastupitelstvo`…) fungují beze změny. `content/jednani.html`.
+
+1. prosince 2026 (Jednání — blok Stručně). Nadpis „Témata“ v detailu jednání se jmenuje „Stručně“ a na široké obrazovce se levý sloupec při posouvání přilepí. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — přilepené nadpisy). Při posouvání zůstává nahoře název rozbaleného jednání a u rozbaleného bodu i hlavička karty „Program › bod č. X“ se šipkami. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání, Usnesení — délka projednávání). V Jednání je řádek s počtem usnesení zarovnaný vlevo a před délkou je „·“. V Jednání i Usnesení se délka píše „Jednalo se 5 min“. `assets/helpers.js`, `assets/styles.css`, `content/jednani.html`, `content/usneseni.html`, README obou sekcí.
+
+1. prosince 2026 (Jednání — nadpisy po měsících). Nadpisy let s počtem jednání nahradily nadpisy měsíců („Listopad 2025“, u letošního roku bez letopočtu). `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — hledání). Lišta hledání se nelepí a odjede s obsahem; v poli je text „Hledat v zápisech z jednání“ (dřív po načtení počet jednání a rok). `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — údaje rozbaleného bodu). Za tečkami je počet („3 usnesení“), před délkou „Jednalo se: “ a chip „Video“ se přesunul za název bodu. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání, Usnesení — úvod usnesení bez podbarvení). Úvod věty („Rada města schvaluje“ apod.) je jen tučný, žluté pozadí je zrušené. `assets/styles.css`, `CLAUDE.md`, `jednani/README.md`, `usneseni/README.md`.
+
+1. prosince 2026 (Jednání — avatary a šipka v hlavičce programu). Na úzké obrazovce jsou avatary v záhlaví jednání zarovnané zleva; mezi „Program“ a číslem bodu je šipka „›“. `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání, Usnesení — písmo názvu bodu). Název rozbaleného bodu v Jednání je menší (18 px místo 26 px) a stejné patkové polotučné písmo má i název bodu na kartě v Usnesení. `assets/styles.css`, `jednani/README.md`, `usneseni/README.md`.
+
+1. prosince 2026 (Jednání — kratší nadpis programu). Nadpis bílé karty je „Program“ (dřív „Program jednání“). `content/jednani.html`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — hlavička programu). Při rozbaleném bodu je „Program jednání“ odkazem zpět na celý program a za ním je „bod č. X“; tlačítko „celý program“ je zrušené. Pod hlavičkou karty přibyla čára. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+1. prosince 2026 (Jednání — stálý nadpis programu). Po rozbalení bodu zůstává nadpis bílé karty „Program jednání“ (dřív „Bod č. X“); číslo bodu je před jeho názvem. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — bez zápisu se body nerozbalují). U jednání bez zápisu je program prostý seznam, body nejde rozbalit. `content/jednani.html`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — větší název bodu). Název rozbaleného bodu programu má vzhled nadpisu úrovně h2 (patkové písmo, 26 px, polotučné). `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — bez PečkyBot shrnutí). Na žádost odstraněn chip „PečkyBot shrnutí“ i zobrazení článku v detailu jednání; blok Shrnutí dál slouží jen PečkyBotovi. `content/jednani.html`, `assets/styles.css`, `scripts/build.py` (data jen s tématy), `CLAUDE.md`, `jednani/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md`, řádek ve „Stav sekcí“.
+
+30. listopadu 2026 (Jednání — ikona videa a tlačítko). Na konci řádku bodu zůstala z odkazu na video jen ikona YouTube; v tlačítku „celý program“ je křížek vpravo. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — odkazy na výbor jen v detailu). Odkazy na jednání finančního a kontrolního výboru u bodu se zprávou výboru se ukazují jen v rozbaleném bodu, obyčejným písmem. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — kuličky a video). Kuličky usnesení mají mezi sebou 2 px, odkaz na video má ikonu YouTube bez šipky a řádek v rozbaleném bodu je zarovnaný vpravo v pořadí kuličky, délka, video. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — „Zdroj:“ a video na konci řádku). Před odkazy pod detailem jednání je text „Zdroj:“; odkaz na video u bodu programu stojí na konci řádku. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — kuličky před délkou). Barevné kuličky usnesení stojí ve výpisu bodů na konci řádku před délkou projednávání. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — prázdné body a posun na kartu). Rozbalit jde každý bod programu, bez popisu se ukáže „Tento bod nemá žádný popis“. Po rozbalení i sbalení bodu stránka doroluje na začátek karty s programem. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — řádky bodů). Body programu mají zase odsazení a vodorovné čáry, délka stojí bez závorek na konci řádku a text s počtem usnesení u teček je pryč. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — jednotné písmo bodů). Body programu mají stejné netučné písmo; dřív byly procedurální netučné a ostatní tučné. Příznak `routine` v datech zůstává pro výběr témat z pozvánky. `content/jednani.html`, `assets/styles.css`, popis v `jednani/scripts/oznac-rutinni-body.py`.
+
+30. listopadu 2026 (Jednání — pořadí v záhlaví). Na úzké obrazovce stojí v záhlaví karty avatary nad chipy; na široké se nic nemění. `content/jednani.html`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — informační řádek bodu a usnesení vedle sebe). U rozbaleného bodu stojí počet usnesení, chip s videem a délka projednávání v řádku nad usneseními; víc usnesení se posouvá vodorovně. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — zvýraznění bloku bodu). Po najetí myší se zvýrazní celý blok bodu programu s malým vodorovným odsazením, název se nepodtrhává a bod otevírá klik kamkoli do bloku. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — vzhled bodů programu). Název rozbaleného bodu je větší a netučný jako na Usneseních, sbalené body nemají čáry ani odsazení a za tečkami je slovní počet usnesení. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — řádek bodu programu). Délka a odkaz na video stojí v závorkách přímo za názvem, ikona na konci řádku je zrušena, bod otevírá jeho název (podtržení po najetí). Zavírací tlačítko má text „celý program“. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — bez čísla u rozbaleného bodu). Rozbalený bod programu neukazuje číslo (je v nadpisu „Bod č. X“) a jeho obsah začíná u levého okraje. `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — ovládání rozbaleného bodu). Zrušena animace i čáry po sbalených bodech. U rozbaleného bodu je v hlavičce karty „Bod č. X“, šipky na předchozí a další bod a křížek pro zavření. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — animace bodů programu). Rozbalení a sbalení bodu programu klikem je animované (280 ms), při omezeném pohybu v systému bez animace. `content/jednani.html`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — sbalené body jako čáry). Při jednom rozbaleném bodu programu zůstane z každého ostatního jen 2px vodorovná čára. `assets/styles.css`, `content/jednani.html` (komentář), `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — jeden rozbalený bod). V programu jednání jde rozbalit jen jeden bod a ostatní se po tu dobu skryjí; sbalením se vrátí celý program. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — texty). Nadpis nad tématy je nově jen „Témata“; věta u zakázaného videa je na dvou řádcích, první končí smajlíkem. `content/jednani.html`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — zámeček na chipu Video). Chip „Video“ u videa se zakázaným vložením má na konci ikonu zámečku. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — nadpis nad tématy). Nad výpisem témat v detailu jednání je nadpis „Nejdůležitější témata“ ve stylu „Program jednání“, oba na stejné lince. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — zakázaná videa bez přehrávače). U videí se zakázaným vložením se místo přehrávače s chybovou hláškou ukazuje jen vysvětlující věta a tlačítko „Přehrát na YouTube“. `content/jednani.html`, `assets/styles.css`; upraveny `jednani/README.md`, `jednani/automation-kontrola-usneseni-cz.md`, popis v `jednani/scripts/video-vlozeni.py`.
+
+30. listopadu 2026 (Jednání — vysvětlení u zakázaných videí). U 27 videí se zakázaným vložením stojí nad přehrávačem vlevo věta, proč tu video přehrát nejde, a odkaz na YouTube. Nový skript `jednani/scripts/video-vlozeni.py` a seznam `jednani/video-vlozeni.json`; `content/jednani.html`, `assets/styles.css`; upraveny `jednani/README.md` a `jednani/automation-kontrola-usneseni-cz.md`.
+
+30. listopadu 2026 (Jednání — video v kartě). Chip „Video“ nahradí témata a program černým blokem s vloženým přehrávačem YouTube (`youtube-nocookie.com`, bez automatického spuštění), odkaz `#…-video`. Zjištěno: u 27 z 35 videí zastupitelstva vlastník vložení nepovoluje. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`, řádek ve „Stav sekcí“.
+
+30. listopadu 2026 (Jednání — údaje pod avatary). Délka schůze a počet usnesení v rozbalené kartě stojí pod avatary, zarovnané vpravo. `content/jednani.html`, `assets/styles.css`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — počet usnesení u všech typů). Počet usnesení v záhlaví rozbalené karty se ukazuje i u zastupitelstva, výborů, komisí a školské rady; neuvádí-li zápis hlasování, je to „N usnesení v zápisu“. `content/jednani.html`, `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — počet usnesení v záhlaví). Údaj „přijato N usnesení“ u rady se přesunul z karty programu do záhlaví rozbalené karty za „schůze trvala“. `content/jednani.html`, `assets/styles.css`; upraven `jednani/README.md`.
+
+30. listopadu 2026 (Jednání — délka bodu). U bodů programu zmizel text „bod se projednával“; délka stojí na konci prvního řádku u rozbalovací ikony, odkaz na video pod názvem. `content/jednani.html`, `assets/styles.css`; upraven `jednani/README.md` a řádek ve „Stav sekcí“.
+
+30. listopadu 2026 (Jednání — shrnutí v bílé kartě). PečkyBot shrnutí je v bílé kartě přes celou šířku a po dobu jeho zobrazení se skryjí témata i program. `content/jednani.html`, `assets/styles.css` (společná třída `.jd-karta`); upraveny `jednani/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md`, `CLAUDE.md` a řádek ve „Stav sekcí“.
+
+30. listopadu 2026 (Jednání — bez přepínače, stačí chip). Segmented control v detailu jednání zrušen. Chip „PečkyBot shrnutí“ je přepínací: vymění program za shrnutí a zpět (zapnutý je žlutý s křížkem). `content/jednani.html`, `assets/styles.css`; upraveny `jednani/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md`, `CLAUDE.md` a řádek ve „Stav sekcí“.
+
+30. listopadu 2026 (Jednání — video na obrázku pro sítě). Na `/jednani/insta.html` je u jednání se záznamem hned pod posledním bodem bílá pilulka s ikonou YouTube a textem „Video z jednání k dispozici“. `content/jednani-insta.html`, `scripts/build.py` (pole `video` v `jednani/insta.json`).
+
+30. listopadu 2026 (Jednání — chip PečkyBot shrnutí). V záhlaví karty se shrnutím je vedle chipu Video chip s avatarem „PečkyBot shrnutí“; rozbalí jednání na Shrnutí a má trvalý odkaz `#…-shrnuti`. `content/jednani.html`, `assets/styles.css`; upraveny `jednani/README.md` a řádek ve „Stav sekcí“.
+
+30. listopadu 2026 (Jednání — přepínač v pravém sloupci). Témata jsou vidět vždy (na počítači v levém sloupci), přepínač je v pravém sloupci a přepíná jen „Program jednání“ a „Shrnutí“; na mobilu stojí pod tématy. `content/jednani.html` (zrušen `jApplyView()`), `assets/styles.css`; upraveny `jednani/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md`, `CLAUDE.md` a řádek ve „Stav sekcí“.
+
+30. listopadu 2026 (Jednání — karta programu). Seznam bodů v detailu jednání je v bílé kartě s nadpisem „Program jednání“ a uvnitř má původní barvy. `content/jednani.html`, `assets/styles.css` (zrušena bílá varianta barev programu); upraven `jednani/README.md` a řádek ve „Stav sekcí“.
+
+30. listopadu 2026 (Jednání — dva sloupce v detailu). Od šířky 900 px jsou Témata (sloupec 380 px jako na Domů) a Program vedle sebe pod tabem „Témata a program“; na mobilu zůstávají tři taby. Nad článkem je avatar PečkyBota s nadpisem „PečkyBot shrnutí“. `content/jednani.html` (`jApplyView()`), `assets/styles.css`; upraveny `jednani/README.md`, `CLAUDE.md` a řádek ve „Stav sekcí“.
+
+30. listopadu 2026 (Jednání — pozadí rozbalené karty). Rozbalená karta nemá rámeček, hlavička i detail mají jedno pozadí v barvě jednání jako karty na Domů. `assets/styles.css`: bílý text a ovládání v detailu rady a zastupitelstva, text usnesení a starší dokumenty na bílých panelech. Upraveny `jednani/README.md` a řádek ve „Stav sekcí“.
+
+30. listopadu 2026 (Jednání — taby v detailu jednání). Detail jednání má přepínač Témata (první, jako karta na Domů), Program (dosavadní obsah) a Článek PečkyBota (blok „Shrnutí“, jen u jednání se zápisem). `content/jednani.html`: taby a otevření tabu Program z odkazu na bod. `assets/styles.css`: styl `.jd-tabs`, `.jd-temata`, `.jd-clanek`. `scripts/build.py`: nový `_jednani_detail_json()` → `jednani/detail-shrnuti.json`, vykreslení článku vyčleněno do `_clanek_html()`. Doplněny `CLAUDE.md`, `jednani/README.md`, `jednani/INSTRUKCE-shrnuti-schuzky.md` a řádek ve „Stav sekcí“.
+
+30. listopadu 2026 (Pečecké noviny — úprava perexu). V `content/zpravodaj.html` je text „Vydává město Pečky“ nově odkazem na `/noviny/redakce.html`; v `README.md` přepsán řádek sekce ve „Stav sekcí“.
 
 30. listopadu 2026 (Nové akce ze sociálních sítí — třetí běh v 15:52 na žádost uživatele, bez nové akce). Žádný zdroj nebyl po lhůtě. Znovu ověřeny Události všech 44 facebookových účtů (jediná nadcházející je Okřídlená svatba 1. 12., už zapsaná) a odkazy na první fotky u všech 44; vybrané nové nebo podezřelé dlaždice otevřeny vizuálně (u série z Pramínku a u dvou fotek z Chvalovic jen jedna z každé série). Příspěvky se plošně nečetly, jen nejnovější ve skupině Máme rádi Pečky. Instagram a YouTube byly ve lhůtě a nečetly se. Nová akce pro Kalendář žádná. Plakát Muzikálového koktejlu (13. 2. 2027), který kulturní středisko zveřejnilo odpoledne, patří k už zapsané akci. Nezapsány: „Zabijačkové speciality od 12. 12.“ z plakátu Vinotéky Pečky (nabídka od data bez konce, k rozhodnutí uživatele) a nábor AFK Pečky do mladší přípravky ze skupiny Máme rádi Pečky (pravidelné tréninky bez termínu akce). Změny provozu ani zrušené akce nenalezeny. Aktuality města (2 strany) a kalendář města (4 položky od 30. 11.) beze změny. Sportovní hala: od 11:07 přibyla nepotvrzená rezervace AFK Pečky U8 12. 12. 15:00–16:00, ostatní beze změny (95 rezervací od 30. 11. do 31. 12.). Mezery: obsah Událostí se nevykreslil u Pečeckých služeb, Siňority a ZŠ Pečky; prázdný výstup vrátily i Wok, U Marka, Hasiči, školní jídelna a profily 100057698946750, 100063838821152, 100064156623836 a 61568955311869. `kalendar/akce.json`: doklad kulturního střediska k Muzikálovému koktejlu. `kalendar/sportovni-hala.json`: nová rezervace. `kalendar/nove-akce-stav.json`: nové značky fotek, data kontrol fotek a poznámka, že nejnovější fotka může být už na druhém odkazu.
 

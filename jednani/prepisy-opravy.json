@@ -1,0 +1,57 @@
+{
+  "popis": "Ruční slovník pro jednani/scripts/opravit-prepisy.py. Nahrazují se jen celá slova nebo přesné fráze (velikost písmen rozhoduje). 'vsude' platí pro všechny přepisy, 'jednani' jen pro dané datum a odstavec s daným časem.",
+  "vsude": [
+    ["zaájil", "zahájil"],
+    ["pičky", "Pečky"],
+    ["soulladu", "souladu"],
+    ["Masarikovo", "Masarykovo"],
+    ["městská police", "městská policie"],
+    ["Městská police", "Městská policie"],
+    ["Nimburská", "Nymburská"],
+    ["ministerstvnitra", "ministerstvo vnitra"],
+    ["usnesení czc", "usnesení.cz"],
+    ["usnesení.cz, cz", "usnesení.cz"],
+    ["Velkých Valovicích", "Velkých Chvalovicích"],
+    ["Velkých Válovicích", "Velkých Chvalovicích"],
+    ["velkých Valovicích", "Velkých Chvalovicích"],
+    ["Velkých Valovic", "Velkých Chvalovic"],
+    ["velkými Chválovicemi", "Velkými Chvalovicemi"],
+    ["naše pečky a pečky next", "NAŠE PEČKY a Pečky NEXT"],
+    ["v pečkách", "v Pečkách"],
+    ["V pečkách", "V Pečkách"],
+    ["do peček", "do Peček"],
+    ["obyvatele peček", "obyvatele Peček"],
+    ["městská policie pečky", "městská policie Pečky"],
+    ["městské policie pečky", "městské policie Pečky"],
+    ["základní školy pečky", "základní školy Pečky"],
+    ["kostelní lhoty", "Kostelní Lhoty"],
+    ["kostelní lhotu", "Kostelní Lhotu"],
+    ["středočeskí kraj", "Středočeský kraj"],
+    ["do diskue", "do diskuze"]
+  ],
+  "neopravovat": ["Pečecku"],
+  "jednani": {
+    "2026-11-25": [
+      {"cas": "0:00:03", "z": "Petrem Dýrem", "na": "Petrem Dürrem"},
+      {"cas": "0:01:15", "z": "jedle systému", "na": "dle systému"},
+      {"cas": "0:01:15", "z": "Ingen Petr Zedník", "na": "inženýr Petr Zedník"},
+      {"cas": "0:02:31", "z": "Petr Dír", "na": "Petr Dürr"},
+      {"cas": "0:06:56", "z": "statecké statického", "na": "statického"},
+      {"cas": "0:08:20", "z": "Ing.ra íra Pavlase", "na": "inženýra Pavlase"},
+      {"cas": "0:18:33", "z": "inýringa jednání", "na": "inženýring a jednání"},
+      {"cas": "0:27:46", "z": "Leb Duška", "na": "Lebduška"},
+      {"cas": "0:52:00", "z": "inž. íra Martina", "na": "inženýra Martina"},
+      {"cas": "1:32:01", "z": "výborroba", "na": "výroba"},
+      {"cas": "1:42:52", "z": "zahazuj za zahajuji", "na": "zahajuji"},
+      {"cas": "1:47:28", "z": "Ondra Šul", "na": "Ondra Šulc"}
+    ]
+  },
+  "k_overeni": {
+    "2026-11-25": [
+      {"cas": "0:05:32", "text": "ta těřáp", "pozn": "nejspíš „ten jeřáb“"},
+      {"cas": "0:32:04", "text": "ten obchod", "pozn": "ve větě o výkupu pozemků nejspíš „obchvat“ (0:30:21)"},
+      {"cas": "0:52:00", "text": "553/191", "pozn": "číslo zákona o obecní policii vypadá neúplně"},
+      {"cas": "1:23:49", "text": "Dušan Dříha", "pozn": "jinde „Dušan Hříha“; v adresáři osob není"}
+    ]
+  }
+}

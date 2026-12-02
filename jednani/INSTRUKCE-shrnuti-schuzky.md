@@ -340,7 +340,10 @@ i s předkladatelem); limity délky z §4 se na ně nevztahují. Když jsou
 dlouhé, napsat soubor shrnutí. Na obrázku se při nedostatku místa
 zmenšuje písmo a ve formátu 1:1 se mohou vynechat avatary.
 
-- **Sekce Jednání** témata ani shrnutí nezobrazuje.
+- **Sekce Jednání** (detail jednání, všechny typy): blok *Nejdůležitější témata* vedle programu
+  (název i popis, bez čísel usnesení; rada a zastupitelstvo bez souboru i zápisu mají 3 body
+  z pozvánky). Blok *Shrnutí* sekce Jednání nezobrazuje. Data: `jednani/detail-shrnuti.json`
+  (generuje build).
 - **Rada města a zastupitelstvo:** soubory `{datum}-rada.md` a
   `{datum}-zastupitelstvo.md` se zobrazí v kartách **„Rada města N/RRRR“**
   (bordó) a **„Zastupitelstvo města N/RRRR“** (modrá) na Domů (z bloku *Nejdůležitější témata*: tučné názvy a pod nimi popisy,

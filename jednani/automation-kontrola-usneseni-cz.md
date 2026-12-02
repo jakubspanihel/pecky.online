@@ -98,7 +98,8 @@ Postup:
    pole — předkladatel a délka přibudou až ze zápisu).
    Poté spusť `python3 jednani/scripts/oznac-rutinni-body.py` — doplní
    `"routine": true` u procedurálních a rutinních bodů (program, zapisovatelé,
-   kontrola usnesení, diskuse…); web je vykreslí netučně, ostatní tučně.
+   kontrola usnesení, diskuse…); v programu na webu vypadají stejně jako ostatní,
+   příznak slouží k výběru témat z pozvánky.
 5. Stažená PDF se v repu nenechávají; soubory v `~/Downloads` jsou
    jen dočasné (smazat na pokyn uživatele).
 
@@ -130,6 +131,14 @@ Ze `zápis` textu:
   probírá v jiném pořadí, než jsou v programu; nový bod přidaný až během
   jednání usnesením o schválení programu má číslo za posledním původním
   bodem, viz příklad Rada 30/2026 níže).
+  Po zveřejnění zápisu proto `agenda[]` **vždy porovnat se zápisem**:
+  program z Pozvánky neobsahuje body doplněné až na jednání. Chybějící
+  body doplnit. Každé usnesení Rady a ZM musí mít v `agenda[]` bod se
+  stejným (nebo velmi podobným) názvem jako jeho `item`, jinak ho stránka
+  vypíše pod programem jako „nešlo jednoznačně přiřadit“. Zkontrolovat
+  i v náhledu, že se tahle hláška u jednání nezobrazuje, a že v číslování
+  bodů není díra (nadpisy bodů mohou v rozebraném textu zápisu splynout
+  s předchozím bodem).
 - **Délka bodu** (`duration_seconds`): `Projednávání bodu bylo zahájeno
   v HH:MM:SS` / `...ukončeno v HH:MM:SS`, rozdíl v sekundách. Bod bez
   časové značky (odložen/prázdný text) — bez `duration_seconds`, nic
@@ -322,6 +331,9 @@ může mít video zítra.
    bez `links.youtube` a nevymýšlet. Může se objevit až při některém
    příštím běhu, nebo nikdy — v obou případech nic nepředstírat.
 
+**Vložení videa na web se od 2. 12. 2026 nedělá:** stránka Jednání video nepřehrává, tlačítka vedou rovnou
+na YouTube, takže `jednani/scripts/video-vlozeni.py` se v běhu nespouští.
+
 ### Křížová kontrola s úřední deskou (dělat při KAŽDÉM běhu, doplněno 28. 10. 2026)
 
 Informace z usneseni.cz (nové/změněné jednání, datum, čas, místo, program,
@@ -394,6 +406,42 @@ takže mezera vzniká i u starších záznamů.
 Stejně jako krok 6 je i tohle datově řízené — žádná úprava kódu, nové
 `video_ts` se promítnou do tlačítka „▶ video ↗" u bodu agendy
 automaticky.
+
+### 7b. Přepis záznamu zastupitelstva a jeho opravy (dělat při KAŽDÉM běhu)
+
+Po krocích 6 a 7 (nový odkaz na video už je v `pecky-jednani.json`) spustit:
+
+```bash
+python3 jednani/scripts/youtube-prepisy.py
+```
+
+Skript stáhne přepisy, které v `jednani/prepisy/` chybí, tedy i dřív
+nedostupné u novějších záznamů. Pak sám spustí `opravit-prepisy.py` na
+přepisy bez opravené verze (`prepisy/opravene/`). Prohlížeč nepotřebuje.
+Popis souborů je v `jednani/README.md` → „Přepisy záznamů zastupitelstva“.
+
+- **Po opravách** u nového přepisu projít v `….zmeny.md` opravy jmen
+  (rod, pád, správná osoba). Chybnou opravu neupravovat ručně v textu:
+  uvést ji ve výpisu; slovo, které se nemá měnit, patří do
+  `prepisy-opravy.json` → `neopravovat`. Pak smazat opravenou verzi
+  daného data a spustit `opravit-prepisy.py <datum>` znovu.
+- Do slovníku doplňovat jen jisté opravy (opakované do `vsude`, jednorázové
+  do `jednani` s časem odstavce). Nejisté nechat v „K ověření“; kontrola
+  kvůli nim video neprochází. Staré přepisy se po změně slovníku samy
+  nepřegenerují (`opravit-prepisy.py --vse`).
+- **Opravy selžou:** surový přepis zůstane uložený; uvést ve výpisu,
+  příští běh opravy zkusí znovu.
+
+- **Chybí `yt-dlp`** (skript skončí hláškou „yt-dlp nenalezen“): v kontrole
+  nic neinstalovat. Do výpisu uvést, že přepis nebyl stažen a proč; ostatní
+  kroky pokračují.
+- **„bez titulků“** u nového záznamu: YouTube je zatím nemusí mít hotové.
+  Nic nedoplňovat, příští běh to zkusí znovu; uvést ve výpisu.
+- **Chyba nebo omezení počtu požadavků (429):** neopakovat, uvést ve výpisu.
+- Do výpisu běhu vždy napsat, které přepisy přibyly, kolik mají změn
+  a míst k ověření, nebo „přepisy: zkontrolováno, beze změny“.
+- Samotné stažení přepisu není změna obsahu webu (do „Stav sekcí“ se jako
+  změna nezapisuje). Text z přepisu nepřebírat na web bez ověření ve videu.
 
 ### 8. Pozemky a odkazy na parcely — POVINNÉ při každém novém jednání
 
