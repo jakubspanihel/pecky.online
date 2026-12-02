@@ -7,7 +7,7 @@ import { tokenize } from "./search.ts";
 
 export interface ToolContext {
   today: string; // RRRR-MM-DD (Praha)
-  load(file: "osoby" | "slozeni" | "kalendar" | "jednani" | "statistiky" | "svoz"): Promise<any>;
+  load(file: "osoby" | "slozeni" | "jednani" | "statistiky"): Promise<any>;
   /** malý soubor s dokumentem: „jednani/<id>“ nebo „uredni-deska/<rok>“ (data/…json, cache v answer.ts) */
   loadDoc(path: string): Promise<any>;
   searchText(dotaz: string, typ?: string): Promise<{ title: string; url: string; text: string }[]>;
@@ -64,7 +64,6 @@ const clean = <T extends Record<string, unknown>>(o: T): T => {
 
 const TYP_PREFIX: Record<string, RegExp> = {
   "lidé": /^Lidé/,
-  "kalendář": /^Kalendář/,
   "organizace": /^Organizace/,
   "web": /^Web/,
   "jednání": /^(RM|ZM|Rada|Zastupitelstvo) /,
@@ -222,119 +221,6 @@ async function slozeniTool(input: any, ctx: ToolContext) {
     });
   });
   return { organy, ...(organy.length ? {} : { poznamka: "Žádný takový orgán nenalezen." }) };
-}
-
-// ---------- kalendar ----------
-
-const MAX_EVENTS = 25;
-
-export function kalendarQuery(data: any, od: string, doo: string, hledej?: string) {
-  if (doo < od) [od, doo] = [doo, od];
-  const kw = hledej ? words(hledej).map((w) => w.slice(0, 5)) : [];
-  const match = (hay: string) => kw.every((k) => hay.includes(k));
-  const events = ((data.udalosti ?? []) as any[])
-    .filter((e) => e.datum && e.datum <= doo && (e.datum_do || e.datum) >= od)
-    .filter((e) => !kw.length || match(fold(`${e.nazev} ${e.misto ?? ""} ${e.poradatel ?? ""} ${e.typ ?? ""}`)))
-    .sort((a, b) => (a.datum + (a.cas ?? "")).localeCompare(b.datum + (b.cas ?? "")));
-  const serie = ((data.serie ?? []) as any[])
-    .filter((s) => (!s.od || s.od <= doo) && (!s.do || s.do >= od))
-    .filter((s) => !kw.length || match(fold(`${s.nazev} ${s.popis ?? ""}`)))
-    .slice(0, 5);
-  return { od, do: doo, events, serie };
-}
-
-async function kalendarTool(input: any, ctx: ToolContext) {
-  const od = isoOrUndef(input.od, "od");
-  const doo = isoOrUndef(input.do, "do");
-  if (!od || !doo) throw new Error("Chybí parametr od nebo do (RRRR-MM-DD).");
-  const hledej = str(input.hledej, "hledej");
-  const data = await ctx.load("kalendar");
-  const r = kalendarQuery(data, od, doo, hledej);
-  const shown = r.events.slice(0, MAX_EVENTS);
-  return {
-    od: r.od,
-    do: r.do,
-    celkem: r.events.length,
-    ...(r.events.length || r.serie.length ? {} : { poznamka: `Žádné události v rozsahu ${czd(r.od)} – ${czd(r.do)}.` }),
-    ...(r.events.length > shown.length ? { zobrazeno: shown.length } : {}),
-    udalosti: shown.map((e) =>
-      clean({
-        n: ctx.cite(`Kalendář — ${short(e.nazev, 80)} (${czd(e.datum)})`, e.url || "/kalendar/"),
-        datum: e.datum,
-        datum_do: e.datum_do && e.datum_do !== e.datum ? e.datum_do : undefined,
-        cas: e.cas,
-        nazev: short(e.nazev, 120),
-        misto: e.misto ? short(e.misto, 80) : undefined,
-        poradatel: e.poradatel,
-        typ: e.typ,
-      }),
-    ),
-    serie: r.serie.map((s) =>
-      clean({
-        n: ctx.cite(`Kalendář — ${short(s.nazev, 80)}`, "/kalendar/"),
-        nazev: short(s.nazev, 100),
-        popis: s.popis ? short(s.popis, 160) : undefined,
-        od: s.od,
-        do: s.do,
-      }),
-    ),
-  };
-}
-
-// ---------- svoz ----------
-
-const SVOZ_POCET = 3;
-
-export function svozQuery(data: any, today: string, lokalita?: string, druh?: string) {
-  const l = fold(lokalita ?? "");
-  const wanted = (data.lokality as any[]).filter((x) => {
-    if (!l) return true;
-    if (/sidli|sidlist/.test(l)) return x.id === "sidliste";
-    if (/jih|jizn/.test(l)) return x.id === "jih";
-    if (/sever|chvalov/.test(l)) return x.id === "sever";
-    return true;
-  });
-  const d = fold(druh ?? "");
-  const kinds = (x: any) =>
-    (x.druhy as any[]).filter((k) => {
-      if (!d) return true;
-      if (/bio|biood|bioodpad|zahrad|trav/.test(d)) return k.id === "bio";
-      if (/plast|plastic/.test(d)) return k.id === "plast";
-      if (/papir|karton/.test(d)) return k.id === "papir";
-      if (/komun|smes|popelnic|zbytk|cerna/.test(d)) return k.id === "komunal";
-      return true;
-    });
-  return wanted.map((x) => ({
-    lokalita: x.nazev,
-    druhy: kinds(x).map((k) => {
-      const dalsi = (k.terminy as string[]).filter((t) => t >= today);
-      return { druh: k.nazev, pravidlo: k.pravidlo, nejblizsi: dalsi.slice(0, SVOZ_POCET), zbyva_v_roce: dalsi.length };
-    }),
-  }));
-}
-
-async function svozTool(input: any, ctx: ToolContext) {
-  const data = await ctx.load("svoz");
-  const lokalita = str(input.lokalita, "lokalita");
-  const druh = str(input.druh, "druh");
-  const r = svozQuery(data, ctx.today, lokalita, druh);
-  const n = ctx.cite(`Kalendář — svoz odpadu ${data.rok}`, data.url || "/kalendar/svoz.html");
-  return {
-    n,
-    dnes: ctx.today,
-    lokality: r.map((x) => ({
-      lokalita: x.lokalita,
-      druhy: x.druhy.map((k) =>
-        clean({
-          druh: k.druh,
-          pravidlo: k.pravidlo,
-          nejblizsi: k.nejblizsi.map(czd),
-          poznamka: k.zbyva_v_roce ? undefined : `V roce ${data.rok} už další termín není.`,
-        }),
-      ),
-    })),
-    poznamka: "Harmonogram města neuvádí, které ulice patří do které lokality.",
-  };
 }
 
 function czd(iso: string): string {
@@ -653,7 +539,7 @@ export const TOOL_DEFS = [
       type: "object",
       properties: {
         dotaz: { type: "string", description: "Dotaz nebo klíčová slova česky." },
-        typ: { type: "string", enum: ["Lidé", "Kalendář", "Organizace", "Web", "jednání", "komise", "noviny", "archiv"], description: "Volitelně jen tento typ zdroje; „archiv“ = starší jednání z úřední desky 2013–2021." },
+        typ: { type: "string", enum: ["Lidé", "Organizace", "Web", "jednání", "komise", "noviny", "archiv"], description: "Volitelně jen tento typ zdroje; „archiv“ = starší jednání z úřední desky 2013–2021." },
       },
       required: ["dotaz"],
       additionalProperties: false,
@@ -678,34 +564,6 @@ export const TOOL_DEFS = [
       type: "object",
       properties: { organ: { type: "string", description: "Název orgánu, např. „rada“, „finanční výbor“, „starostové“." } },
       required: ["organ"],
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "kalendar",
-    description:
-      "Akce z kalendáře webu v rozmezí dat (včetně vícedenních akcí), seřazené po dnech, a pravidelné série. Nejvýš 25 akcí. Pro „tento víkend / týden / příští týden“ zadej celý rozsah (pondělí–neděle). Data v ISO tvaru RRRR-MM-DD, spočítej je z dnešního data.",
-    input_schema: {
-      type: "object",
-      properties: {
-        od: { type: "string", description: "První den, RRRR-MM-DD." },
-        do: { type: "string", description: "Poslední den včetně, RRRR-MM-DD." },
-        hledej: { type: "string", description: "Volitelně slovo v názvu, místě nebo pořadateli." },
-      },
-      required: ["od", "do"],
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "svoz",
-    description:
-      "Nejbližší termíny svozu odpadu z domácností (komunální, BIO, plast, papír) podle lokality: Pečky sever a Velké Chvalovice, Pečky jih, Pečky sídliště. Vrátí po třech nejbližších termínech od dnešního dne a pravidlo svozu. Bez parametrů vrátí všechny lokality a druhy.",
-    input_schema: {
-      type: "object",
-      properties: {
-        lokalita: { type: "string", description: "„sever“ (vč. Velkých Chvalovic), „jih“ nebo „sídliště“; bez ní všechny tři." },
-        druh: { type: "string", description: "„komunální“, „bio“, „plast“ nebo „papír“; bez něj všechny čtyři." },
-      },
       additionalProperties: false,
     },
   },
@@ -775,8 +633,6 @@ const EXEC: Record<string, Exec> = {
   hledej_text: hledejText,
   osoba: osobaTool,
   slozeni: slozeniTool,
-  kalendar: kalendarTool,
-  svoz: svozTool,
   jednani: jednaniTool,
   cti_dokument: ctiDokumentTool,
   uredni_deska: uredniDeskaTool,

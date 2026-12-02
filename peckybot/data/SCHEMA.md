@@ -11,9 +11,7 @@ deterministicky. Příklad čtení: `https://pecky.online/peckybot/data/osoby.js
   (`jmeno`, `funkce`, `uskupeni`). Rada (současná a dřívější), současné zastupitelstvo, výbory,
   komise, školská rada a `starostove` (členové mají navíc `od`, `do`; `do: null` = dosud;
   starší záznamy mají jen rok).
-- **kalendar.json** — `udalosti[]` od 2025-01-01 (akce, svoz, volby a plánovaná jednání bez záznamu
-  v `jednani.json`): `datum`, `datum_do` (nebo `null`), `cas`, `nazev`, `misto`, `poradatel`, `typ`, `url`.
-  `serie[]`: pravidelné kurzy (`nazev`, `popis`, `od`, `do`), bez jednotlivých termínů.
+
 - **jednani.json** — `jednani[]`: všechna jednání (zastupitelstvo, rada, komise, výbory, školská rada,
   vč. starších z úřední desky): `id` (kotva `/jednani/#id`), `typ` (`zastupitelstvo|rada|komise|vybor|skolska-rada`),
   `organ`, `oznaceni` (např. „ZM 5/2026“), `datum`, `body[]` (názvy bodů ≤ 160 znaků; u starších
@@ -37,7 +35,3 @@ deterministicky. Příklad čtení: `https://pecky.online/peckybot/data/osoby.js
   Jen názvy a data, ne obsah dokumentů.
 - **statistiky.json** — `absence[]` (`organ`, `obdobi`, `clenove[]` s `jmeno`, `mandatu`, `absence_podil`
   v %; jen členové s ≥ 3 mandáty) a `pocty.jednani_podle_typu_a_roku` (`typ` → rok → počet).
-- **svoz.json** — svoz odpadu z domácností pro nástroj `svoz` (z `kalendar/svoz-odpadu.json`, ≈ 6 kB): `rok`, `url`
-  (`/kalendar/svoz.html`), `lokality[]` (`id` `sever|jih|sidliste`, `nazev`, `druhy[]` s `id`
-  `komunal|bio|plast|papir`, `nazev`, `pravidlo`, `terminy[]` ISO data). Nejbližší termíny od dneška počítá
-  nástroj za běhu; harmonogram města neuvádí, které ulice patří do které lokality.

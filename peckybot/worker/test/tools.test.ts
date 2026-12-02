@@ -71,29 +71,6 @@ test("slozeni: výsledek obsahuje členy", async () => {
   assert.equal(r.json.organy[0].aktualni, true);
 });
 
-test("kalendar: rozsah, víkend, vícedenní akce, série", async () => {
-  const r = await run("kalendar", { od: "2026-10-10", do: "2026-10-11" }); // sobota+neděle
-  const names = r.json.udalosti.map((e: any) => e.nazev);
-  assert.deepEqual(names, ["Vícedenní bazar", "Výstava hub", "Pouťový průvod"]); // bazar běží od 3. do 12.
-  assert.equal(r.json.celkem, 3);
-  assert.equal(r.json.udalosti[1].datum_do, "2026-10-11");
-  assert.equal(r.json.serie.length, 1);
-  assert.equal(r.json.serie[0].nazev, "Cvičení pro seniory");
-  const n = await run("kalendar", { od: "2026-10-13", do: "2026-10-19" });
-  assert.equal(n.json.celkem, 0);
-  const h = await run("kalendar", { od: "2026-10-01", do: "2026-10-31", hledej: "knihovna" });
-  assert.deepEqual(h.json.udalosti.map((e: any) => e.nazev), ["Výstava hub", "Přednáška"]);
-  const swapped = await run("kalendar", { od: "2026-10-11", do: "2026-10-10" });
-  assert.equal(swapped.json.celkem, 3);
-});
-
-test("kalendar: max 25 akcí", async () => {
-  const udalosti = Array.from({ length: 40 }, (_, i) => ({ datum: "2026-11-01", nazev: `Akce ${i}`, url: "/kalendar/" }));
-  const r = await run("kalendar", { od: "2026-11-01", do: "2026-11-01" }, mkCtx({ load: async () => ({ udalosti, serie: [] }) }));
-  assert.equal(r.json.udalosti.length, 25);
-  assert.equal(r.json.celkem, 40);
-});
-
 test("pocet_bodu: celkem, jednání, po letech, příklady", async () => {
   const r = await run("pocet_bodu", { klicova_slova: "tělocvična" });
   assert.equal(r.json.pocet_bodu, 5);
@@ -203,7 +180,6 @@ test("hledej_text: předá dotaz a typ", async () => {
 });
 
 test("chyby: neplatné datum, chybějící parametr, výjimka, neznámý nástroj", async () => {
-  assert.equal((await run("kalendar", { od: "zítra", do: "2026-10-11" })).isError, true);
   assert.equal((await run("osoba", {})).isError, true);
   assert.equal((await run("osoba", { jmeno: "x" }, mkCtx({ load: async () => { throw new Error("boom"); } }))).isError, true);
   const u = await run("smaz_vse", {});
@@ -271,7 +247,7 @@ test("smyčka: bez nástrojů = jedno volání, meta", async () => {
   assert.equal(r.meta.retrieved.length, 8);
   assert.equal(r.sources.length, 1);
   assert.equal(spendOf(e), r.meta.costMicro);
-  assert.ok(bodies[0].tools.length === 9);
+  assert.ok(bodies[0].tools.length === 7);
   assert.deepEqual(bodies[0].system[0].cache_control, { type: "ephemeral" });
   assert.equal(bodies[0].tool_choice, undefined);
 });
@@ -327,13 +303,13 @@ test("smyčka: cenový strop zastaví další kola, útrata se přesto zapíše"
 });
 
 test("smyčka: chyba nástroje a neznámý nástroj se vrátí modelu jako is_error", async () => {
-  script = [toolUse("kalendar", { od: "zítra", do: "x" }, "a"), toolUse("neexistuje", {}, "b"), text("Nepodařilo se ověřit.")];
+  script = [toolUse("osoba", {}, "a"), toolUse("neexistuje", {}, "b"), text("Nepodařilo se ověřit.")];
   bodies = [];
   const r = await answer(env(), Q, "2026-10");
   assert.equal(r.answer, "Nepodařilo se ověřit.");
   assert.equal(bodies[1].messages.at(-1).content[0].is_error, true);
   assert.equal(bodies[2].messages.at(-1).content[0].is_error, true);
-  assert.deepEqual(r.meta.tools, ["kalendar", "neexistuje"]);
+  assert.deepEqual(r.meta.tools, ["osoba", "neexistuje"]);
 });
 
 test("smyčka: souběžná volání nástrojů v jednom kole", async () => {
@@ -397,14 +373,8 @@ test("smyčka: čtení dokumentu přidá nejvýš ≈ 0,02 USD (limit výsledku 
   assert.ok((tokens * 2) / 1e6 * 2 < 0.02, `${tokens} tokenů`); // 2 další volání × 2 USD/M
 });
 
-test("kalendar: prázdný rozsah vrátí výslovnou poznámku s rozsahem", async () => {
-  const r = await run("kalendar", { od: "2031-01-01", do: "2031-01-07" }, mkCtx({ load: async () => ({ udalosti: [], serie: [] }) }));
-  assert.equal(r.json.celkem, 0);
-  assert.match(r.json.poznamka, /Žádné události v rozsahu 1\. 1\. 2031 – 7\. 1\. 2031/);
-});
-
-test("prompt: pravidla pro stav, kalendář, soukromí a zastaralé údaje", async () => {
+test("prompt: pravidla pro stav, soukromí a zastaralé údaje", async () => {
   const { systemPrompt } = await import("../src/prompt.ts");
   const p = systemPrompt("15. 10. 2026");
-  for (const re of [/cti_dokument/, /CELÉHO rozsahu/, /„Ano“ jen když/, /Soukromé osoby/, /nejnovější údaj/, /otevírací dobu/]) assert.match(p, re);
+  for (const re of [/cti_dokument/, /Soukromé osoby/, /nejnovější údaj/, /otevírací dobu/]) assert.match(p, re);
 });
