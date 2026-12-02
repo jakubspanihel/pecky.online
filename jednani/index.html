@@ -747,7 +747,8 @@
       const prepis = jMaPrepis(m, a);
       const hasDetail = prepis || !!(m.links && m.links.minutes);
       const ucast = jUcastBoduHtml(a);
-      const bezPopisu = !(a._vyborLinks || a.duvodova_zprava || ucast);
+      const maZapis = !!(m.links && m.links.minutes);
+      const bezPopisu = !(a._vyborLinks || a.duvodova_zprava || ucast) && (maZapis || prepis);
       const isLongest = jJeNejdelsiBod(m, a);
       return `
       <li class="agenda-item${hasDetail ? ' agenda-item--expandable' : ''}" data-bod="${jEscapeHtml(String(a.n))}">
@@ -761,7 +762,7 @@
         ${a._vyborLinks ? `<div class="agenda-vybor" hidden>${jEscapeHtml(a._vyborLinks.label)} ${a._vyborLinks.meetings.map(v => `<a href="#${jSlugForMeeting(v)}">${jFormatDate(v.date)}</a>`).join(', ')}</div>` : ''}
         ${a.duvodova_zprava ? `<div class="info-toggle-text" hidden>${jEscapeHtml(a.duvodova_zprava)}</div>` : ''}
         ${ucast ? `<div class="agenda-ucast" hidden>${ucast}</div>` : ''}
-        ${bezPopisu ? `<p class="agenda-bez-popisu" hidden><span aria-hidden="true">⚠️</span> Zápis k tomuto bodu neuvádí důvodovou zprávu ani diskusi${prepis ? ', ale existuje k němu <a href="#" class="agenda-prepis-odkaz">strojový přepis textu</a> z videozáznamu.' : ''}</p>` : ''}
+        ${bezPopisu ? `<p class="agenda-bez-popisu" hidden><span aria-hidden="true">⚠️</span> ${maZapis ? 'Zápis k tomuto bodu neuvádí důvodovou zprávu ani diskusi' + (prepis ? ', ale existuje k němu <a href="#" class="agenda-prepis-odkaz">strojový přepis textu</a> z videozáznamu.' : '.') : 'Zápis z tohoto jednání není zveřejněný, k bodu existuje <a href="#" class="agenda-prepis-odkaz">strojový přepis textu</a> z videozáznamu.'}</p>` : ''}
         ${jBodInfoHtml(a, m, isLongest, prepis, hasDetail)}
         ${(a._res && a._res.length) || a.rejected_vote ? `<div class="agenda-res-list${(a._res || []).filter(r => r.text).length + (a.rejected_vote ? 1 : 0) > 1 ? ' agenda-res-list--vice' : ''}">` + (a._res || []).map(r => jRenderResItem(r, m)).join('') + (a.rejected_vote ? jRenderRejectedVote(a.rejected_vote) : '') + '</div>' : ''}
       </li>
