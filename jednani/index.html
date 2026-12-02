@@ -111,7 +111,7 @@
       #panel-jednani .list-control{position:static;}
       #panel-jednani{--lc-h:0px;}
       #jednani-results .meeting-list{border-top:0; display:flex; flex-direction:column; gap:12px;}
-      #jednani-results .meeting-row{border:1px solid var(--line); border-radius:var(--radius-xl); background:rgba(255,255,255,0.5); overflow:hidden;}
+      #jednani-results .meeting-row{border:0; border-radius:var(--radius-xl); background:rgba(255,255,255,0.5); box-shadow:var(--shadow-banner); overflow:hidden;}
       #jednani-results .meeting-row--expanded{background:var(--white);}
       #jednani-results .agenda-permalink{color:inherit; text-decoration:none;}
       #jednani-results .agenda-permalink:hover{color:var(--cyan-deep); text-decoration:underline;}
@@ -545,11 +545,14 @@
   // (vzhled společný se stránkou Usnesení, assets/helpers.js)
   function jResDetailHtml(r, m){
     const href = r.url || (m && m.links && m.links.resolutions) || '';
-    return jVotesBlockHtml(r, r.vote_names, jOutcomeBadgeHtml(r), {telo: jResBodyHtml(r.text), termin: jTerminHtml(J_TERMINY[(r.n || '').toUpperCase()]), url: href, label: jResLabel(r.n), share: r.n ? '/usneseni/insta.html#' + r.n : ''});
+    const kratce = jPoctyHlasuKratce(r, r.vote_names);
+    const stav = jOutcomeBadgeHtml(r) + (kratce ? `<span class="res-stav-hlasy">${kratce}</span>` : '');   // štítek výsledku a hlasování jsou v šedém bloku s textem
+    return jVotesBlockHtml(r, r.vote_names, '', {telo: jResBodyHtml(r.text, '', stav), termin: jTerminHtml(J_TERMINY[(r.n || '').toUpperCase()]), url: href, label: jResLabel(r.n), share: r.n ? '/usneseni/insta.html#' + r.n : ''});
   }
   function jRenderResItem(r, m){
     if (!r.text) return '';
-    return `<div class="agenda-res"><div class="info-toggle-text" hidden>${jResDetailHtml(r, m)}</div></div>`;
+    // pod bodem je vidět jen šedý blok s textem; klik na něj zobrazí/skryje hlasování, termín a zdroj (jResToggle)
+    return `<div class="agenda-res agenda-res--toggle"><div class="info-toggle-text" hidden>${jResDetailHtml(r, m).replace('<div class="res-telo">', '<div class="res-telo" tabindex="0" aria-expanded="false" title="Klikněte pro hlasování a další informace">')}</div></div>`;
   }
   // usnesení bez bodu programu (jednání bez programu, nepřiřazená usnesení): název bodu a pod ním stejný,
   // vždy rozbalený blok jako u usnesení pod bodem programu
@@ -651,7 +654,7 @@
   // audio = {url, posun, konec} (jen u jednání s ověřeným posunem zvuku, jinak null): čas u odstavce pak přehraje zvuk v mini
   // přehrávači od tohoto místa do konce bodu, jinak vede na YouTube
   function jPrepisHtml(useky, videoId, audio){
-    return `<p class="agenda-prepis-pozn"><span aria-hidden="true">⚠️</span> Experimentální funkce! – přepis i časování obsahují chyby</p>`
+    return `<p class="agenda-prepis-pozn"><span aria-hidden="true">⚠️</span> Experimentální funkce! – přepis i časování mohou obsahovat chyby.</p>`
       + useky.map(([s, text]) => {
         const sz = audio ? Math.round(s + audio.posun) : 0, dz = audio && audio.konec > sz ? Math.round(audio.konec - sz) : 0;
         const casHtml = audio && sz >= 0 ? `<a class="agenda-prepis-cas agenda-audio-odkaz" href="${jEscapeHtml(audio.url)}#t=${sz}" data-t="${sz}"${dz ? ` data-d="${dz}"` : ''} target="_blank" rel="noopener" title="Přehrát zvuk od tohoto místa">${J_ZVUK_PLNY}${jCasVidea(s)}</a>`
@@ -715,17 +718,20 @@
   function jBodInfoHtml(a, m, isLongest, prepis, video, cast){   // cast 'hlava' = blok multimedia + přepis (stojí na začátku bodu), jinak ostatní řádky
     const tecky = jAgendaDotsHtml(a).trim();
     const n = (a._res || []).length;   // zamítnutý návrh má tečku, ale usnesení to není
-    const pocet = tecky && n ? `<span class="agenda-info-pocet">${n} usnesení</span>` : '';
+    // „přijato 1 usnesení“ / „přijata 2–4 usnesení“ / „přijato 5 usnesení“; zamítnutý návrh usnesení nepřibývá
+    const prijato = n === 1 ? 'přijato' : n >= 2 && n <= 4 ? 'přijata' : 'přijato';
+    const pocet = n ? `<span class="agenda-info-pocet">${prijato} ${n} usnesení</span>`
+      : (tecky || (m.links && m.links.minutes && !jIsVybor(m)) ? '<span class="agenda-info-pocet">Nebylo přijato žádné usnesení</span>' : '');
     const delka = a.duration_seconds != null ? `<span class="agenda-info-delka" title="Délka projednávání bodu${isLongest ? ' (nejdelší na tomto jednání)' : ''}">${jJednaloSeText(a.duration_seconds, isLongest)}</span>` : '';
     const videoOdkaz = video ? jBodVideoOdkazHtml(a, m) : '';
     const odkaz = prepis ? `<button type="button" class="agenda-prepis-tl" aria-expanded="false">${J_TEXT_IKONA}<span class="agenda-prepis-popis">Text</span><span class="agenda-prepis-sipka" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="agenda-prepis-x" aria-hidden="true">${J_AUDIO_IKONY.close}</span></button>` : '';
     const audioOdkaz = jBodAudioOdkazHtml(a, m);
-    const radek = delka ? `<div class="agenda-info" hidden>${delka}</div>` : '';
+    // délka projednávání a počet usnesení na jednom řádku, oddělené tečkou
+    const udaje = [delka, pocet].filter(Boolean);
+    const radek = udaje.length ? `<div class="agenda-info" hidden>${udaje.join('<span class="agenda-info-odd" aria-hidden="true">·</span>')}</div>` : '';
     const multimedia = audioOdkaz || videoOdkaz || odkaz ? `<div class="multimedia" hidden>${videoOdkaz}${audioOdkaz}${odkaz}</div>` : '';
     if (cast === 'hlava') return multimedia + (prepis ? '<div class="agenda-prepis" hidden></div>' : '');
-    return radek
-      + (tecky ? `<div class="agenda-info agenda-info--usneseni" hidden>${tecky}${pocet}</div>`
-        : (m.links && m.links.minutes && !jIsVybor(m) ? '<div class="agenda-info agenda-info--usneseni" hidden><span class="agenda-info-pocet">Nebylo přijato žádné usnesení</span></div>' : ''));
+    return radek;
   }
   function jRenderAgendaList(m){
     if (jIsVybor(m) && (!m.agenda || !m.agenda.length)) {
@@ -740,7 +746,8 @@
       // body jdou rozbalit u jednání se zápisem nebo s přepisem; nemá-li bod popis, detail to řekne (i když má usnesení nebo přepis)
       const prepis = jMaPrepis(m, a);
       const hasDetail = prepis || !!(m.links && m.links.minutes);
-      const bezPopisu = !(a._vyborLinks || a.duvodova_zprava);
+      const ucast = jUcastBoduHtml(a);
+      const bezPopisu = !(a._vyborLinks || a.duvodova_zprava || ucast);
       const isLongest = jJeNejdelsiBod(m, a);
       return `
       <li class="agenda-item${hasDetail ? ' agenda-item--expandable' : ''}" data-bod="${jEscapeHtml(String(a.n))}">
@@ -753,7 +760,8 @@
         </div>
         ${a._vyborLinks ? `<div class="agenda-vybor" hidden>${jEscapeHtml(a._vyborLinks.label)} ${a._vyborLinks.meetings.map(v => `<a href="#${jSlugForMeeting(v)}">${jFormatDate(v.date)}</a>`).join(', ')}</div>` : ''}
         ${a.duvodova_zprava ? `<div class="info-toggle-text" hidden>${jEscapeHtml(a.duvodova_zprava)}</div>` : ''}
-        ${bezPopisu ? `<p class="agenda-bez-popisu" hidden><span aria-hidden="true">⚠️</span> Tento bod nemá žádný zápis${prepis ? ', ale existuje k němu <a href="#" class="agenda-prepis-odkaz">strojový přepis textu</a> z videozáznamu.' : ''}</p>` : ''}
+        ${ucast ? `<div class="agenda-ucast" hidden>${ucast}</div>` : ''}
+        ${bezPopisu ? `<p class="agenda-bez-popisu" hidden><span aria-hidden="true">⚠️</span> Zápis k tomuto bodu neuvádí důvodovou zprávu ani diskusi${prepis ? ', ale existuje k němu <a href="#" class="agenda-prepis-odkaz">strojový přepis textu</a> z videozáznamu.' : ''}</p>` : ''}
         ${jBodInfoHtml(a, m, isLongest, prepis, hasDetail)}
         ${(a._res && a._res.length) || a.rejected_vote ? `<div class="agenda-res-list${(a._res || []).filter(r => r.text).length + (a.rejected_vote ? 1 : 0) > 1 ? ' agenda-res-list--vice' : ''}">` + (a._res || []).map(r => jRenderResItem(r, m)).join('') + (a.rejected_vote ? jRenderRejectedVote(a.rejected_vote) : '') + '</div>' : ''}
       </li>
@@ -848,7 +856,7 @@
     });
     return [...role.keys()].map(id => J_PEOPLE.get(id)).filter(Boolean)
       .sort((a, b) => role.get(a.id) - role.get(b.id) || a.last_name.localeCompare(b.last_name, 'cs') || a.first_name.localeCompare(b.first_name, 'cs'))
-      .map(p => { const n = `${p.first_name} ${p.last_name}`; return jAvatarHtml(n, '', n); }).join('');
+      .map(p => { const n = `${p.first_name} ${p.last_name}`; return jAvatarHtml(n, '', n, true); }).join('');
   }
 
   const jUstavujiciTag = m => jUstavujiciHtml(TERM_BOUNDARIES, m);
@@ -858,9 +866,10 @@
   const J_MESICE = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
   const J_DNY = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
   function jKartaNazev(m){
-    if (!m.number) return `Jednání ${jMeetingTypeGenitive(m.type)}`;
-    const telesa = m.bodies && m.bodies.length > 1 ? ' a ' + m.bodies.filter(b => b !== m.type).map(jMeetingTypeGenitive).join(' a ') : '';
-    if (telesa) return `Jednání ${jMeetingTypeGenitive(m.type)}${telesa} č. ${m.number}`;
+    // výbory, komise a ostatní orgány: jen název orgánu („Finanční výbor“, „Školská rada“), bez slova „Jednání“
+    if (!m.number) return m.type || '';
+    const telesa = m.bodies && m.bodies.length > 1 ? ' a ' + m.bodies.filter(b => b !== m.type).map(b => b.charAt(0).toLowerCase() + b.slice(1)).join(' a ') : '';
+    if (telesa) return `${m.type}${telesa} č. ${m.number}`;
     return `${m.type === 'Rada' ? 'Rada města' : m.type} ${m.number}/${m.year || m.date.slice(0, 4)}`;
   }
   function jKartaChipy(m){
@@ -950,7 +959,8 @@
           ${jRenderAgendaList(m)}
           ${jIsKomise(m) ? jRenderKomiseSummary(m) : ''}
           ${vybor ? jRenderVyborResolutions(m) : ''}
-          </div>`)}
+          </div>
+          <div class="jd-strankovani" role="group" aria-label="Body jednání" hidden></div>`)}
           <div class="meeting-links">
             ${((future || isToday) && m.links.invitation) || m.links.minutes || (m.links.minutes_more || []).length || m.links.resolutions ? J_ZDROJ : ''}
             ${(future || isToday) && m.links.invitation ? `<a href="${m.links.invitation}" target="_blank" rel="noopener" title="Zdrojový web někdy odkaz z cizí stránky blokuje a otevře jen úvodní stránku archivu — zkuste prosím znovu, případně vyhledejte jednání přímo na usneseni.cz.">${jZdrojPopis('Pozvánka PDF')}</a>` : ''}
@@ -1077,7 +1087,7 @@
       const future = jIsFutureMeeting(m.date);
       const isToday = jIsTodayMeeting(m.date);
       const vybor = jIsVybor(m);
-      const avatarsHtml = jAttendanceAvatarsHtml(m)
+      const avatarsHtml = jAttendanceAvatarsHtml(m, true)
         || (!m._starsi && !m.links.minutes && !jFormatAttendance(m) ? jRoleAvatarsHtml(m) : '');
       const attendanceHtml = avatarsHtml
         ? `<span class="people-avatars meeting-row-avatars">${avatarsHtml}</span>`
@@ -1086,7 +1096,7 @@
       const chybiZapis = !future && !m.links.minutes;   // proběhlá i dnešní jednání
       // Po skončení přenosu je záznam na stejné URL jako živé vysílání
       const videoUrl = m.links.youtube || m.links.livestream || '';
-      const noMinutesHtml = chybiZapis ? `<span class="no-minutes-warning">Zápis zatím není k dispozici <span class="zapis-odhad">(trvá to 2–7 dní)</span></span>` : '';
+      const noMinutesHtml = chybiZapis ? `<span class="no-minutes-warning">Zápis zatím není <span class="zapis-odhad">(bývá do týdne)</span></span>` : '';
       const slug = jSlugForMeeting(m);
       // s blokem „Stručně“ jsou délka a počet usnesení pod jeho body (jDetailPanelyHtml), jinak pod avatary
       const souhrnHtml = (J_SHRNUTI[slug] || {}).temata ? '' : jSouhrnHtml(m);
@@ -1112,7 +1122,9 @@
     return `<div class="meeting-list">${rows}</div>`;
   }
 
+  let jAudio = null;   // {el, box, odkaz}: přehrávač, který právě nahrazuje některý odkaz (deklarováno zde, protože sbalení karty ho zavírá)
   function jCollapseRow(row){
+    if (jAudio && row.contains(jAudio.box)) jAudioZavri(true);   // zavřená karta zavře i přehrávač, vrátí se tlačítko Audio
     row.querySelector('.meeting-row-detail').setAttribute('hidden', '');
     row.querySelector('.meeting-toggle').textContent = '';
     row.classList.remove('meeting-row--expanded');
@@ -1357,10 +1369,31 @@
     if (vybor) vybor.hidden = !show;
     const bez = li.querySelector(':scope > .agenda-bez-popisu');
     if (bez) bez.hidden = !show;
+    const ucastBodu = li.querySelector(':scope > .agenda-ucast');
+    if (ucastBodu) ucastBodu.hidden = !show;
     li.querySelectorAll('.agenda-res-list .info-toggle-text').forEach(t => { t.hidden = !show; });
+    if (!show) li.querySelectorAll('.agenda-res--otevreno').forEach(x => jResToggle(x, false));   // po sbalení bodu jsou usnesení zase jen v textu
     li.classList.toggle('agenda-item--expanded', show);
     jHlavaProgramu(list);
   }
+  // usnesení pod bodem: šedý blok s textem (.res-telo) přepíná zbylé informace (hlasování, termín, zdroj)
+  function jResToggle(res, show){
+    if (show === undefined) show = !res.classList.contains('agenda-res--otevreno');
+    res.classList.toggle('agenda-res--otevreno', show);
+    const telo = res.querySelector('.res-telo');
+    if (telo) telo.setAttribute('aria-expanded', show ? 'true' : 'false');
+  }
+  document.addEventListener('click', e => {
+    const telo = e.target.closest && e.target.closest('.agenda-res--toggle .res-telo');
+    if (!telo || e.target.closest('a, button')) return;
+    if (window.getSelection && String(window.getSelection())) return;   // označování textu usnesení nepřepíná
+    jResToggle(telo.closest('.agenda-res'));
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.classList || !e.target.matches('.agenda-res--toggle .res-telo')) return;
+    e.preventDefault();
+    jResToggle(e.target.closest('.agenda-res'));
+  });
   // po rozbalení, sbalení i přechodu na jiný bod doroluje na začátek karty s programem
   function jUkazBod(li){
     (li.closest('.jd-program') || li).scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -1374,6 +1407,7 @@
     if (!karta) return;
     const li = list.querySelector(':scope > .agenda-item--expanded');
     karta.querySelector('.jd-bod-ovladani').hidden = !li;
+    jStrankovani(list, li);
     // bez href je „Program“ obyčejný nadpis
     const odkaz = karta.querySelector('.jd-nadpis-odkaz'), cislo = karta.querySelector('.jd-nadpis-bod');
     cislo.hidden = !li;
@@ -1384,6 +1418,16 @@
     const body = jBodyKProchazeni(list), i = body.indexOf(li);
     karta.querySelector('[data-bod-akce="predchozi"]').disabled = i <= 0;
     karta.querySelector('[data-bod-akce="dalsi"]').disabled = i >= body.length - 1;
+  }
+  // pod kartou Program řada kuliček: která z bodů je rozbalený (jen s otevřeným bodem); klik na kuličku bod otevře
+  function jStrankovani(list, li){
+    const karta = list.closest('.jd-program');
+    const box = karta && karta.nextElementSibling;
+    if (!box || !box.classList.contains('jd-strankovani')) return;
+    box.hidden = !li;
+    if (!li) { box.textContent = ''; return; }
+    const body = jBodyKProchazeni(list);
+    box.innerHTML = body.map(b => `<button type="button" class="jd-kulicka${b === li ? ' jd-kulicka--aktivni' : ''}" data-bod="${jEscapeHtml(b.dataset.bod)}" aria-label="Bod č. ${jEscapeHtml(b.dataset.bod)}"${b === li ? ' aria-current="true"' : ''}></button>`).join('');
   }
   function jHlavaProgramuHtml(){
     const ikona = d => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -1443,6 +1487,17 @@
     history.replaceState(null, '', '#' + row.dataset.slug + (akce === 'zavrit' ? '' : '-bod-' + encodeURIComponent(cil.dataset.bod)));
   });
 
+  document.getElementById('jednani-results').addEventListener('click', (e) => {
+    const k = e.target.closest('.jd-kulicka');
+    if (!k) return;
+    const box = k.parentElement, list = box.previousElementSibling.querySelector('.agenda-list');
+    const cil = jBodyKProchazeni(list).find(b => b.dataset.bod === k.dataset.bod);
+    if (!cil || k.classList.contains('jd-kulicka--aktivni')) return;
+    jSetAgendaItem(cil, true);
+    jUkazBod(cil);
+    history.replaceState(null, '', '#' + k.closest('.meeting-row').dataset.slug + '-bod-' + encodeURIComponent(cil.dataset.bod));
+  });
+
   // klávesnice: ↑/↓ přepne na předchozí/další jednání v seznamu (otevřené sbalí), ←/→ přeskočí na předchozí/další bod
   // otevřeného jednání (↑/↓ s otevřeným bodem nejdřív vrátí celý program; → bez otevřeného bodu otevře první, ← na prvním a → na posledním bodu se vrátí na celý program, ← bez bodu jednání zavře;
   // → bez otevřeného jednání otevře první kartu viditelnou na obrazovce). Mimo pole formulářů, posuvník přehrávače a se stisknutým
@@ -1484,22 +1539,55 @@
     const dalsi = e.key === 'ArrowRight';
     e.preventDefault();
     if (!li && !dalsi) { jToggleRow(otevrene); return; }   // ← na jednání bez otevřeného bodu ho zavře
+    jBodKrok(otevrene, dalsi);
+  });
+
+  // přesun na předchozí/další bod otevřeného jednání (klávesnice, swipe); na prvním bodu směrem zpět a na posledním dopředu
+  // se vrátí celý program
+  function jBodKrok(radek, dalsi){
+    const list = radek.querySelector('.jd-program .agenda-list');
     if (!list) return;
+    const li = list.querySelector(':scope > .agenda-item--expanded');
     const body = jBodyKProchazeni(list);
     if (!body.length) return;
     const idx = li ? body.indexOf(li) : -1;
-    if (li && (dalsi ? idx === body.length - 1 : idx === 0)) {   // ← na prvním a → na posledním bodu: zpět na celý program
+    if (li && (dalsi ? idx === body.length - 1 : idx === 0)) {
       jSetAgendaItem(li, false);
       jUkazBod(li);
-      history.replaceState(null, '', '#' + otevrene.dataset.slug);
+      history.replaceState(null, '', '#' + radek.dataset.slug);
       return;
     }
     const cil = li ? body[idx + (dalsi ? 1 : -1)] : body[0];
     if (!cil) return;
     jSetAgendaItem(cil, true);
     jUkazBod(cil);
-    history.replaceState(null, '', '#' + otevrene.dataset.slug + '-bod-' + encodeURIComponent(cil.dataset.bod));
-  });
+    history.replaceState(null, '', '#' + radek.dataset.slug + '-bod-' + encodeURIComponent(cil.dataset.bod));
+  }
+
+  // dotyk: swipe doleva = další bod, doprava = předchozí (jen s otevřeným bodem; na prvním/posledním bodu zpět na program).
+  // Vodorovné posuvné prvky (přehrávač, posuvník, tabulky) swipe nepřepínají
+  (function(){
+    let z = null;
+    const vyloucit = 'input, textarea, select, audio, video, [role="slider"], .audio-mini, table, .agenda-prepis';
+    const vysledky = document.getElementById('jednani-results');
+    vysledky.addEventListener('touchstart', e => {
+      z = null;
+      const karta = e.target.closest && e.target.closest('.jd-program');
+      if (!karta || e.touches.length !== 1 || e.target.closest(vyloucit)) return;
+      if (!karta.querySelector('.agenda-list > .agenda-item--expanded')) return;
+      const t = e.touches[0];
+      z = {x: t.clientX, y: t.clientY, cas: Date.now(), karta};
+    }, {passive: true});
+    vysledky.addEventListener('touchend', e => {
+      if (!z) return;
+      const t = e.changedTouches[0], dx = t.clientX - z.x, dy = t.clientY - z.y, karta = z.karta, trvani = Date.now() - z.cas;
+      z = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy) || trvani > 800) return;
+      if (window.getSelection && String(window.getSelection())) return;
+      jBodKrok(karta.closest('.meeting-row'), dx < 0);
+    }, {passive: true});
+    vysledky.addEventListener('touchcancel', () => { z = null; }, {passive: true});
+  })();
 
   // Mini přehrávač mp3 (karta jednání i rozbalený bod): černý zaoblený blok nahradí odkaz „Audio“ na stejném místě a ve stejné
   // velikosti. Play / animovaná vlna (hraje; klik pozastaví), délka klipu a zavření; průběh se plní šedým pozadím bloku, klik do
@@ -1512,16 +1600,16 @@
     zelva: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 16a9 8 0 0 1 18 0z"/><circle cx="21.5" cy="12.5" r="2"/><rect x="6" y="16" width="3" height="3" rx="1"/><rect x="15" y="16" width="3" height="3" rx="1"/></svg>',
     kralik: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><ellipse cx="10" cy="15" rx="7" ry="4.5"/><circle cx="18.5" cy="11.5" r="3"/><ellipse cx="17" cy="5" rx="1.3" ry="3.5"/><ellipse cx="20.7" cy="5.5" rx="1.3" ry="3.5"/><circle cx="2.8" cy="14" r="1.6"/></svg>'
   };
-  let jRychlost = 1;   // rychlost přehrávání karty jednání (1× / 1,5×), platí i pro další otevření přehrávače
-  let jAudio = null;   // {el, box, odkaz}: přehrávač, který právě nahrazuje některý odkaz
-  function jAudioZavri(){
+  const jRychlostDalsi = r => r === 1 ? 1.5 : r === 1.5 ? 2 : 1;   // 1× → 1,5× → 2× → 1×
+  let jRychlost = 1;   // rychlost přehrávání karty jednání (1× / 1,5× / 2×), platí i pro další otevření přehrávače
+  function jAudioZavri(hned){   // hned = bez animace (karta se právě sbalila)
     if (!jAudio) return;
     jAudio.el.pause();
     jAudio.el.removeAttribute('src');
     jAudio.el.load();
     const {box, odkaz} = jAudio;
     jAudio = null;
-    if (box.classList.contains('audio-mini--cta') && box.isConnected && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!hned && box.classList.contains('audio-mini--cta') && box.isConnected && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       // karta jednání: přehrávač se plynule smrskne na velikost tlačítka a pak ho vystřídá
       box.classList.add('audio-mini--zavira');
       box.style.width = odkaz.offsetWidth + 'px';
@@ -1553,15 +1641,14 @@
         + `<span class="audio-mini-celkem">${delka ? jCasKratce(delka) : '…'}</span>`
         + `<span class="audio-mini-cas" role="slider" tabindex="0" aria-label="Pozice v záznamu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="audio-mini-draha"></i></span>`
         + `<span class="audio-mini-zbyva">${delka ? '−' + jCasKratce(delka) : '…'}</span>`
-        + `<button type="button" class="audio-mini-rychlost" aria-label="Rychlost přehrávání"></button>`
-        + `<button type="button" class="audio-mini-zavrit" aria-label="Zavřít přehrávač">${J_AUDIO_IKONY.close}</button>`;
+        + `<button type="button" class="audio-mini-rychlost" aria-label="Rychlost přehrávání"></button>`;
     } else {
       // detail bodu: jen vlna a text Audio; klik na celý přehrávač střídá pauzu a přehrávání
       box.classList.add('audio-mini--bod');
       box.setAttribute('role', 'button');
       box.tabIndex = 0;
       box.setAttribute('aria-label', 'Audio – pozastavit');
-      box.innerHTML = `<span class="audio-mini-tl">${J_AUDIO_IKONY.vlna}</span><span class="audio-mini-popis">Audio</span>`;
+      box.innerHTML = `<span class="audio-mini-tl">${J_AUDIO_IKONY.vlna}</span><span class="audio-mini-popis">Audio</span><button type="button" class="audio-mini-rychlost" aria-label="Rychlost přehrávání"></button>`;
     }
     odkaz.after(box);
     odkaz.style.display = 'none';
@@ -1575,7 +1662,7 @@
     jAudio = {el, box, odkaz, start};
     const tl = box.querySelector('.audio-mini-tl'), cas = box.querySelector('.audio-mini-cas') || document.createElement('span');
     const rychl = box.querySelector('.audio-mini-rychlost');
-    const rychlIkona = () => { if (rychl) { rychl.innerHTML = jRychlost === 1 ? J_AUDIO_IKONY.zelva : J_AUDIO_IKONY.kralik; rychl.title = jRychlost === 1 ? 'Rychlost 1× (klik: 1,5×)' : 'Rychlost 1,5× (klik: 1×)'; el.defaultPlaybackRate = el.playbackRate = jRychlost; } };
+    const rychlIkona = () => { if (rychl) { const t = String(jRychlost).replace('.', ',') + '×'; rychl.innerHTML = `<span class="audio-mini-rychlost-kolo" aria-hidden="true">${String(jRychlost).replace('.', ',')}x</span>`; rychl.title = `Rychlost ${t} (klik: ${String(jRychlostDalsi(jRychlost)).replace('.', ',')}×)`; rychl.setAttribute('aria-label', `Rychlost přehrávání ${t}`); el.defaultPlaybackRate = el.playbackRate = jRychlost; } };
     const konec = () => konecPevny || (isFinite(el.duration) ? el.duration : 0);   // konec klipu v mp3 (s)
     const aktivni = () => jAudio && jAudio.el === el;   // starý přehrávač po zavření ještě chvíli hlásí události
     const ikona = () => {
@@ -1644,13 +1731,45 @@
     }
     const prepni = () => { if (el.paused) el.play().catch(() => {}); else el.pause(); };
     if (vMm) {
-      box.addEventListener('click', prepni);
-      box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); prepni(); } });
+      // malý přehrávač: tažení (myš, dotyk, pero) posouvá průběh (šedé pozadí = pozice); prosté kliknutí střídá pauzu a přehrávání
+      let tazeni = null, bylTah = false;
+      const naPoziciMm = e => {
+        const r = box.getBoundingClientRect(), k = konec();
+        if (k > start && r.width) skoc(start + (k - start) * Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)));
+      };
+      box.addEventListener('pointerdown', e => {
+        if (e.button !== 0 || e.target.closest('button')) return;
+        tazeni = {x: e.clientX, tahne: false};
+        bylTah = false;
+      });
+      box.addEventListener('pointermove', e => {
+        if (!tazeni) return;
+        if (!tazeni.tahne) {
+          if (Math.abs(e.clientX - tazeni.x) < 4) return;
+          tazeni.tahne = true;
+          box.classList.add('audio-mini--tahne');
+          box.setPointerCapture(e.pointerId);
+        }
+        naPoziciMm(e);
+      });
+      const konecTahuMm = e => {
+        if (!tazeni) return;
+        bylTah = tazeni.tahne;
+        tazeni = null;
+        box.classList.remove('audio-mini--tahne');
+        if (box.hasPointerCapture(e.pointerId)) box.releasePointerCapture(e.pointerId);
+      };
+      box.addEventListener('pointerup', konecTahuMm);
+      box.addEventListener('pointercancel', konecTahuMm);
+      box.addEventListener('click', e => {
+        if (bylTah) { bylTah = false; return; }   // po tažení klik pauzu nepřepíná
+        prepni();
+      });
+      box.addEventListener('keydown', e => { if (e.target === box && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); prepni(); } });
     } else {
       tl.addEventListener('click', prepni);
-      box.querySelector('.audio-mini-zavrit').addEventListener('click', jAudioZavri);
     }
-    if (rychl) rychl.addEventListener('click', () => { jRychlost = jRychlost === 1 ? 1.5 : 1; rychlIkona(); });
+    if (rychl) rychl.addEventListener('click', e => { e.stopPropagation(); jRychlost = jRychlostDalsi(jRychlost); rychlIkona(); });
     rychlIkona();
     cas.addEventListener('keydown', e => {
       const krok = {ArrowLeft: -10, ArrowRight: 10}[e.key];

@@ -1055,7 +1055,7 @@ def _lide_podle_jmena(people, krestni, prijmeni, norm=lambda s: s):
             or [x for x in lide if any(shoda(x, ln) for ln in x.get('former_last_names') or [])])
 
 
-def _rada_avatary(m, people, aff, zm=False):
+def _rada_avatary(m, people, aff, zm=False, odkazy=True):
     """Avatary radních u jednání rady: z docházky (přítomní, za oddělovačem
     omluvení/nepřítomní), u jednání bez docházky podle funkcí platných k datu."""
     def norm(t):
@@ -1092,7 +1092,7 @@ def _rada_avatary(m, people, aff, zm=False):
         cele = f'{p["first_name"]} {p["last_name"]}' if p else re.sub(r'^(?:(?:Ing|Mgr|Bc|MUDr|JUDr|PhDr)\.\s*)+', '', jmeno.replace('\xa0', ' ')).strip()
         title = cele + (f' ({nota})' if nota else '')
         foto = ((p or {}).get('photos') or [{}])[0].get('url')
-        return _avatar_html(cele, pid, foto, absent, title)
+        return _avatar_html(cele, pid if odkazy else None, foto, absent, title)
 
     att = m.get('attendance') or {}
     if att.get('present_names') or att.get('absent_names'):
@@ -1283,6 +1283,19 @@ def _zaznam_video(m):
             '<img src="/img/favicons/youtube-com.png" alt="" width="13" height="13" loading="lazy">Video</a>')
 
 
+def _zaznam_video_cta(m):
+    """Obrysové kulaté tlačítko „Video na YouTube“ za tlačítkem „Detail jednání“ na kartě jednání
+    (stejné pravidlo jako _zaznam_video: jen zastupitelstvo, links.youtube, jinak links.livestream)."""
+    links = m.get('links') or {}
+    video = m['type'] == 'Zastupitelstvo' and (links.get('youtube') or links.get('livestream'))
+    if not video:
+        return ''
+    return (f'<a class="banner-cta banner-cta--outline zaznam-video-cta" href="{esc(video)}" target="_blank" rel="noopener">'
+            '<img src="/img/favicons/youtube-com.png" alt="" width="18" height="18" loading="lazy">Video na YouTube'
+            '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M9 2.5h4.5V7M13.5 2.5 7 9M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg></a>')
+
+
 def _zaznam_bod(t):
     """Bod karty jednání na Domů: tučný název; popis (část za pomlčkou nebo dvojtečkou, s velkým
     počátečním písmenem) stejně velkým netučným písmem hned za názvem na stejném řádku, oddělený dvojtečkou."""
@@ -1434,7 +1447,7 @@ def _dash_shrnuti(druh):
         pod_carou = ''
         if not zapis and budouci:
             if m['date'] == dnes:   # jednání v den konání: stejný stav jako u proběhlého
-                upozorneni = '<mark>Zápis zatím není k dispozici <span class="zapis-odhad">(trvá to 2–7 dní)</span></mark>'
+                upozorneni = '<mark>Zápis zatím není <span class="zapis-odhad">(bývá do týdne)</span></mark>'
             nota = '<h4 class="zaznam-nadpis">Bude se jednat o:</h4>'
             misto = (m.get('venue') or '').split(',')[0].strip()
             kde = ''
@@ -1444,16 +1457,14 @@ def _dash_shrnuti(druh):
                 kde = f' {MISTO_V[misto]}'
             pod_carou = f'<p class="zaznam-misto">Jednání se koná{kde} a je neveřejné</p>'
         elif not zapis:
-            upozorneni = '<mark>Zápis zatím není k dispozici <span class="zapis-odhad">(trvá to 2–7 dní)</span></mark>'
-        # chip „Video“ stojí za upozorněním; bez upozornění (zápis už je) samotný na stejném místě
-        upozorneni += _zaznam_video(m)
+            upozorneni = '<mark>Zápis zatím není <span class="zapis-odhad">(bývá do týdne)</span></mark>'
         if upozorneni:
             upozorneni = f'<p class="zaznam-upozorneni">{upozorneni}</p>'
         nazev = f'{"Zastupitelstvo" if zm else "Rada města"} {m["number"]}/{m["year"]}'
         # hlavní tlačítko i klik na plochu karty vedou na detail jednání
         detail = f'/jednani/#{kdo}-{m["date"]}'
-        cta = f'<a class="banner-cta banner-cta--outline" href="{detail}">Detail jednání</a>'
-        avatary = _rada_avatary(m, people, aff, zm)
+        cta = f'<a class="banner-cta" href="{detail}">Detail jednání</a>' + _zaznam_video_cta(m)
+        avatary = _rada_avatary(m, people, aff, zm, odkazy=False)   # na kartě na Domů nejsou avatary odkazy
         # odkaz přes celou plochu karty; pro klávesnici a čtečky stačí tlačítko „Detail jednání“
         prekryv = f'<a class="zaznam-prekryv" href="{detail}" tabindex="-1" aria-hidden="true"></a>'
         karty.append((m['date'],
@@ -2187,6 +2198,22 @@ def validate(written):
     return all_ok
 
 
+def check_ucast_bodu():
+    """Rada/zastupitelstvo se zápisem musí mít u bodů údaje ze zápisu (`vyjadrili`, `predsedajici`, ...).
+
+    Doplňuje je `jednani/scripts/doplnit-ucast-bodu.py` hned při zakládání dat nového jednání
+    (jednani/automation-kontrola-usneseni-cz.md, krok 5b.4b). Bez nich by web u bodů bez důvodové
+    zprávy ukazoval jen hlášku o chybějící zprávě."""
+    meetings = json.loads(read('jednani/pecky-jednani.json'))['meetings']
+    chybi = [m['label'].replace('\xa0', ' ') for m in meetings
+             if m.get('type') in ('Rada', 'Zastupitelstvo') and (m.get('links') or {}).get('minutes') and m.get('agenda')
+             and not any(a.get('vyjadrili') or a.get('predsedajici') for a in m['agenda'])]
+    if chybi:
+        print('CHYBA: jednání se zápisem bez údajů ze zápisu u bodů: ' + ', '.join(chybi))
+        print('       spusť: python3 jednani/scripts/doplnit-ucast-bodu.py <datum>-<typ>   (např. 2026-12-07-rada)')
+    return not chybi
+
+
 if __name__ == '__main__':
     build_org_colors()
     build_noviny_issues()
@@ -2204,8 +2231,8 @@ if __name__ == '__main__':
           f'+ {len(osoby)} stránek osob ({len(osoby_indexed)} v sitemapě) '
           f'+ sitemap.xml + robots.txt.')
     if '--no-check' not in sys.argv:
-        print('Validace (tag balance + JS syntax):')
-        ok = validate(written + extra_written + osoby[:1])
+        print('Validace (tag balance + JS syntax + údaje ze zápisu k bodům):')
+        ok = validate(written + extra_written + osoby[:1]) and check_ucast_bodu()
         if not ok:
             print('NĚKTERÉ STRÁNKY MAJÍ CHYBU — viz výš.')
             sys.exit(1)

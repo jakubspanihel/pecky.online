@@ -662,7 +662,7 @@ zveřejněná jednání od minulého zasedání, jinak poslední starší) se uk
 
 **Body jdou rozbalit u jednání se zápisem** (`links.minutes`) **nebo s přepisem po bodech**; jinak (budoucí
 jednání, jen pozvánka) je program prostý seznam bez zvýraznění po najetí a název není odkaz. Se zápisem nebo
-přepisem jde rozbalit každý bod. Nemá-li důvodovou zprávu, ukáže se text „⚠️ Tento bod nemá žádný zápis“
+přepisem jde rozbalit každý bod. Údaje ze zápisu (`vyjadrili`, `predsedajici`, `zapisovatele`, `podepisuji`; `jUcastBoduHtml()`, `.agenda-ucast`) se ukazují pod názvem bodu. Nemá-li bod důvodovou zprávu ani tyto údaje, ukáže se text „⚠️ Zápis k tomuto bodu neuvádí důvodovou zprávu ani diskusi“
 (`.agenda-bez-popisu`), **i když má usnesení nebo textový přepis** (u výborů ho nahrazují odkazy na jednání,
 `_vyborLinks`); předkladatel, video a délka se zobrazí, pokud jsou v datech.
 
@@ -1420,8 +1420,7 @@ PečkyBot přepisy nečte.
 - Rozděleno je všech 25 zastupitelstev s přepisem (26. 4. 2023 a od 20. 9. 2023). Začátky bodů 4. 11. a 25. 11. 2026 jsou psané ručně, ostatní navrhl
   `python3 jednani/scripts/prepisy-zacatky-bodu.py <datum> […]` (`--nahled` nic nezapíše): hledá ohlášení „bod číslo N“ podle pořadí programu a očekávané polohy
   (`agenda[].video_ts`, jinak začátek předchozího bodu + `duration_seconds`); bod bez ohlášení padne na nejbližší začátek odstavce (příznak „odhad“,
-  zhruba 4 až 6 bodů na jednání, hranice může být o desítky sekund vedle). Bod, který by začal na stejném místě jako předchozí, se vynechá a nemá přepis (ZM 20. 9. 2023 bod 18,
-  ZM 22. 4. 2026 bod 9). Výsledek je v `prepisy-body.json`, pak `prepisy-po-bodech.py`.
+  zhruba 4 až 6 bodů na jednání, hranice může být o desítky sekund vedle). Bod, který by začal na stejném místě jako předchozí, se vynechá a nemá přepis (ZM 22. 4. 2026 body 8 a 9 byly stažené z programu; ZM 20. 9. 2023 body 13, 17 a 18 vyřazené nebo stažené, bez přepisu). Výsledek je v `prepisy-body.json`, pak `prepisy-po-bodech.py`.
   Jednání bez titulků (25. 5.–14. 12. 2022, 15. 2., 21. 6., 9. 8. 2023) přepis nemají.
 - Přepis (i opravený) obsahuje chyby, hlavně ve jménech a názvech. Citaci, jméno ani
   číslo z něj nepřebírat bez ověření ve videu.

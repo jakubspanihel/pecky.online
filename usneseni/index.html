@@ -197,7 +197,7 @@
       #usneseni-results .res-votes-title:has(+ .res-detail[hidden]){margin-bottom:var(--u-py);}
       #usneseni-results .res-telo:has(+ .res-votes > .res-detail:first-child[hidden]){margin-bottom:0; border-radius:0 0 6px 6px; border-bottom:0;}
       #usneseni-results .u-detail .res-block-head .hit-number{font-family:var(--font-mono);}
-      #usneseni-results .u-text{margin:0 0 var(--space-3); white-space:pre-line;}
+      #usneseni-results .u-text{margin-top:0; margin-bottom:var(--space-3); white-space:pre-line;}
       /* nahoře číslo usnesení a na konci řádku přepínač detailů; části .u-vic přepínač skrývá a ukazuje */
       #usneseni-results .u-radek{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2) var(--space-4);}
       #usneseni-results .u-jednani{font-size:var(--fs-6); font-weight:var(--fw-bold); color:var(--ink);}
@@ -207,7 +207,7 @@
       #usneseni-results .u-vic[hidden]{display:none;}
       #usneseni-results .u-card:has(.u-bod-btn){cursor:pointer;}
       /* obsah karty má stejnou max. šířku jako text v šedém bloku; na celou šířku zůstává jen řádek .u-radek a řádek zdroje */
-      #usneseni-results .u-detail > .u-vic{width:min(var(--res-sirka,38.5rem), calc(100% - 2 * var(--u-px)));}
+      #usneseni-results .u-hlava, #usneseni-results .u-detail > .u-vic{width:min(var(--res-sirka,38.5rem), calc(100% - 2 * var(--u-px)));}
       #usneseni-results .u-hlava, #usneseni-results .u-detail > .u-vic, #usneseni-results .res-votes, #usneseni-results .res-pod .res-termin{max-width:var(--res-sirka,38.5rem); margin-left:auto; margin-right:auto;}
       #usneseni-results .u-bod-btn{display:none; align-items:center; gap:var(--space-2); margin:0 0 0 auto; padding:0; border:0; background:none; color:var(--cyan-deep); font-family:var(--font-body); font-size:var(--fs-6); text-decoration:none; cursor:pointer;}
       #usneseni-results .u-bod-popis{text-decoration:underline; text-underline-offset:3px;}

@@ -144,6 +144,7 @@ Ze `zápis` textu:
   časové značky (odložen/prázdný text) — bez `duration_seconds`, nic
   nedopočítávat.
 - **`predkladatel`**: řádek „Předkladatel: …" u bodu.
+- **`vyjadrili`, `predsedajici`, `zapisovatele`, `podepisuji`**: řádek „K tomuto bodu se vyjádřili: …" a blok „Předsedající: / Zapisovatelé: / Zápis podepisující osoba:" (bod 1). Doplní je `python3 jednani/scripts/doplnit-ucast-bodu.py <datum>-<typ>` (např. `2026-11-23-rada`) z `raw_text` v `archive/`; pole, která bod nemá, se vynechají. Spouští se v kroku 5b.4b po doplnění zápisu nového jednání; `--vse` zpracuje všechna jednání.
 - **`duvodova_zprava`**: text pod „Důvodová zpráva:" — jen pokud bod nějakou
   má, jinak pole vynechat.
 - **Délka celého jednání** (`duration_seconds` na úrovni jednání):
@@ -269,6 +270,10 @@ Postup (Claude in Chrome, jedna karta na `https://mesto-pecky.usneseni.cz/verejn
 4. Kontrola: počet usnesení a jejich čísla/hlasy v archivu sedí s `resolutions[]` v `pecky-jednani.json`,
    počet bodů programu a přítomných také. Rozdíl nejdřív vysvětli (nová data na webu?), nepřepisuj naslepo.
    Parser zápisu hlídá `python3 jednani/scripts/archive_parse.py --test` — po úpravě parseru spustit.
+4b. **Údaje ze zápisu k bodům** (`vyjadrili`, `predsedajici`, `zapisovatele`, `podepisuji`; vyžaduje hotový archiv z kroků 3–4):
+   `python3 jednani/scripts/doplnit-ucast-bodu.py <datum>-<typ>` (např. `2026-12-07-rada`) a pak `python3 scripts/build.py`.
+   Dělá se hned při zakládání dat jednání, ne dodatečně: `scripts/build.py` jinak selže (kontrola `check_ucast_bodu()`:
+   rada/zastupitelstvo se zápisem, u jehož bodů není žádné `vyjadrili` ani `predsedajici`).
 5. Pozvánka se čte z PDF přes pdf.js (kvůli Cloudflare), proto je text v archivu jen přibližný
    (pořadí řádků může být jiné než v pdftotext). U starších jednání web pozvánku nevydává
    (`invitation.status: site_error`) — to je v pořádku.
@@ -442,6 +447,83 @@ Popis souborů je v `jednani/README.md` → „Přepisy záznamů zastupitelstva
   a míst k ověření, nebo „přepisy: zkontrolováno, beze změny“.
 - Samotné stažení přepisu není změna obsahu webu (do „Stav sekcí“ se jako
   změna nezapisuje). Text z přepisu nepřebírat na web bez ověření ve videu.
+
+### 7c. Textový přepis po bodech (dělat u každého nového zastupitelstva s přepisem)
+
+Přepis z kroku 7b se po stažení ukáže na webu až po rozdělení na body.
+Pro každé zastupitelstvo, které má opravený přepis (`prepisy/opravene/`),
+a ještě nemá klíč v `jednani/prepisy-body.json`:
+
+```bash
+python3 jednani/scripts/prepisy-zacatky-bodu.py --nahled <datum>   # jen výpis
+python3 jednani/scripts/prepisy-zacatky-bodu.py <datum>            # zapíše do prepisy-body.json
+python3 jednani/scripts/prepisy-po-bodech.py                       # prepisy/body/<id>.json + zacatky.json
+```
+
+- Skript hledá ohlášení „bod číslo N“ podle pořadí programu (`agenda[]`)
+  a očekávané polohy. Bod bez ohlášení dostane příznak „odhad“ (nejbližší
+  začátek odstavce, hranice může být o desítky sekund vedle). Existující
+  záznamy v `prepisy-body.json` nepřepisuje.
+- Ve výpisu zkontrolovat, že pořadí začátků odpovídá pořadí programu a že
+  nějaký bod nezačíná na samém konci záznamu (věta „děkuji, hezký večer“
+  není začátek bodu). Takový bod opravit ručně v `prepisy-body.json`.
+- **Po každé změně opraveného přepisu** (nový slovník, `opravit-prepisy.py
+  --vse`) se věty v `prepisy-body.json` už nemusí shodovat s textem;
+  `prepisy-po-bodech.py` pak skončí hláškou „v odstavci … není …“.
+  Záznamy dotčených jednání smazat a vytvořit znovu (první příkaz výše).
+- Do výpisu běhu uvést počet bodů, počet „odhadů“ a vynechané body.
+- **Vynechané body** (skript je vynechá a nemají textový přepis):
+  - ZM 22. 4. 2026, body 8 a 9: stažené z programu na začátku jednání (0:18:19,
+    „stahuje se bod číslo šest … a bod číslo devět“), přepis k nim neexistuje.
+  - ZM 20. 9. 2023, body 13, 17 a 18 (DPP k sídlišti, park pod vodojemem,
+    dětské hřiště ve Velkých Chvalovicích): zastupitelé při schvalování
+    programu (0:19:14, 14 pro, 0 proti) body 17 a 18 vyřadili a bod 13 stáhli.
+    Nebyly projednány, proto nemají textový přepis (v programu na webu je
+    bez délky). Skript bod 18 správně vynechal; příznaky „odhad“ u bodů 13 a
+    17 (konec záznamu) byly chybné a 2. 12. 2026 se z `prepisy-body.json`
+    odstranily. Obecně: bod, který se stahuje nebo vyřazuje z programu,
+    do `prepisy-body.json` nepatří, i když mu skript navrhne „odhad“.
+- **Přiznaná mezera:** bez titulků na YouTube jsou zastupitelstva z 25. 5.,
+  15. 6., 10. 8., 21. 9., 20. 10., 23. 11., 14. 12. 2022 a z 15. 2., 21. 6.,
+  9. 8. 2023. Přepis ani textový přepis po bodech nemají. `youtube-prepisy.py`
+  to zkusí znovu při každém běhu; nic doplňovat ručně.
+- **K ověření v přepisech** (např. „212 2024“ v ZM 2. 4. 2025, 2:40:27 –
+  datum, které může být 2. 12. nebo 21. 2.): neřešit průběžně. Projít
+  najednou, až bude přepisů alespoň 20 s nevyřešeným „K ověření“ v `.zmeny.md`
+  (hlášku „K ověření“ u jednotlivých přepisů do té doby jen uvádět ve výpisu).
+
+### 7d. Audio (MP3) a synchronizace se záznamem
+
+Odkaz „Audio (mp3)“ je v `links.audio`. Odkazy do zvuku u bodů a v textovém
+přepisu se zapnou až s `audio_offset` u jednání (MP3 čas = čas videa +
+`audio_offset`, v sekundách). Bez něj se u bodů ukáže jen odkaz na video.
+
+U nového zastupitelstva s videem a MP3:
+1. Stáhnout MP3 z usneseni.cz (Cloudflare, jde jen přes `claude-in-chrome`:
+   `fetch` na mp3 → blob → `a[download]` do `~/Downloads`) a přesunout do
+   `jednani/Data/audio-sync/<datum>-mp3.mp3`; zvuk z YouTube:
+   `yt-dlp -f 140 -o jednani/Data/audio-sync/<datum>-yt.m4a <url videa>`.
+   Složka je v `.gitignore`, MP3 se do repa nedávají (41 MP3 = 2,65 GB).
+2. `python3 jednani/scripts/synchronizuj-audio.py <datum>` (několik minut,
+   zvuk se převádí přes `afconvert` nebo `ffmpeg`). Výstup `<datum>-sync.json`:
+   posun je konstantní, `useky` má mít jediný úsek. Kotvy s jistotou pod 8 se
+   zahazují.
+3. Posun (druhé číslo v `useky`) zapsat jako `audio_offset` do
+   `pecky-jednani.json`. Jiný počet úseků než jeden nebo posun mimo rozsah
+   ±900 s neprojde bez kontroly: uvést ve výpisu a `audio_offset` nezapisovat.
+4. Jednání bez videa (nejstarších 7, 2021 až 3/2022) `audio_offset` mít
+   nemůže; odkaz na MP3 zůstává bez časových značek.
+
+- **Známý problém: VBR MP3.** Většina MP3 má proměnnou bitrate a Chrome v nich
+  při přeskoku na čas (`#t=`, `currentTime`) chybuje (naměřeno +17,7 s na 2902 s,
+  −24,4 s na 8813 s). Synchronizace samotná je správně, přesné jsou jen čtyři
+  záznamy s konstantní bitratou (18. 12. 2024, 2. 4. 2025, 17. 12. 2025,
+  4. 3. 2026). Zatím se **neřeší**; vrátit se k tomu, až se budou hledat
+  problémy se synchronizací zvuku. Možná řešení: upozornění u VBR záznamů,
+  tabulka oprav jen pro Chrome, nebo překódování na CBR (asi 2,7 GB).
+- **Nepovedlo se stáhnout MP3 / Chrome není připojené:** krok neopakovat,
+  uvést ve výpisu, že audio nebylo napárováno (příští běh to zkusí znovu).
+- Do výpisu uvést, u kterých jednání přibyl `audio_offset` a s jakou hodnotou.
 
 ### 8. Pozemky a odkazy na parcely — POVINNÉ při každém novém jednání
 

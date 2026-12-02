@@ -7,7 +7,8 @@ hledá nejpodobnější úsek (křížová korelace spektrálního příznaku) a
 
 Vstup (jednani/Data/audio-sync/, složka je v .gitignore):
   <datum>-yt.m4a    zvuk z YouTube    (yt-dlp -f 140 <url>)
-  <datum>-mp3.mp3   MP3 z usneseni.cz (viz prijmi-mp3.py)
+  <datum>-mp3.mp3   MP3 z usneseni.cz (stažený přes Chrome, viz krok 7d dokumentu
+                    automation-kontrola-usneseni-cz.md)
 Výstup: jednani/Data/audio-sync/<datum>-sync.json
   {"kotvy": [[cas_videa, cas_mp3, jistota], ...],
    "useky": [[od_videa_s, posun_s, pocet_kotev], ...]}   # čas_mp3 = čas_videa + posun

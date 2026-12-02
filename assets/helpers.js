@@ -96,7 +96,15 @@ function jSetFunkce(affs){
   });
 }
 
-function jAvatarHtml(name, extraClass, title){
+// `odkaz` = avatar vede na profil osoby v Lidech (jen když je osoba známá)
+function jAvatarHtml(name, extraClass, title, odkaz){
+  const photo = PEOPLE_PHOTOS[jNameKey(name)];
+  const cls = extraClass ? ' ' + extraClass : '';
+  const id = odkaz && PEOPLE_IDS[jNameKey(name)];
+  const vnitrek = jAvatarHtmlBez(name, extraClass, title);
+  return id ? `<a class="av-odkaz" href="${jWithBase('/lide/' + id + '.html')}">${vnitrek}</a>` : vnitrek;
+}
+function jAvatarHtmlBez(name, extraClass, title){
   const photo = PEOPLE_PHOTOS[jNameKey(name)];
   const cls = extraClass ? ' ' + extraClass : '';
   return photo
@@ -104,7 +112,7 @@ function jAvatarHtml(name, extraClass, title){
     : `<span class="av-init${cls}" style="background:#5B5347;" title="${jEscapeHtml(title)}">${jInitials(name)}</span>`;
 }
 
-function jAttendanceAvatarsHtml(m){
+function jAttendanceAvatarsHtml(m, odkazy){
   const a = m.attendance;
   if (!a || (!a.present_names && !a.absent_names)) return '';
   const leftAt = {}, arrivedAt = {};
@@ -113,10 +121,10 @@ function jAttendanceAvatarsHtml(m){
   const present = (a.present_names || []).map(n => {
     const extra = [arrivedAt[n] ? `${jPrisel(n)} v ${arrivedAt[n]}` : '', n in leftAt ? `${jOdesel(n)}${leftAt[n] ? ` v ${leftAt[n]}` : ' během jednání'}` : '']
       .filter(Boolean).join(', ');
-    return jAvatarHtml(n, '', extra ? `${n} (${extra})` : n);
+    return jAvatarHtml(n, '', extra ? `${n} (${extra})` : n, odkazy);
   }).join('');
   const absent = (a.absent_names || []).map(x =>
-    jAvatarHtml(x.name, 'av-absent', `${x.name} (${x.note})`)
+    jAvatarHtml(x.name, 'av-absent', `${x.name} (${x.note})`, odkazy)
   ).join('');
   if (!present && !absent) return '';
   const sep = present && absent ? '<span class="attendance-sep" aria-hidden="true"></span>' : '';
@@ -696,7 +704,27 @@ function jFormatItemTime(sec){
 }
 // „Jednalo se 5 min“ u rozbaleného bodu v Jednání i na kartě v Usnesení; před „min“ pevná mezera
 function jJednaloSeText(sec, nejdelsi){
-  return `Jednalo se ${nejdelsi ? '🔥 ' : ''}${jFormatItemTime(sec).replace(/min$/, '\u00a0min')}${nejdelsi ? ' (nejdelší bod jednání)' : ''}`;
+  // bod kratší než půl minuty by se zaokrouhlil na „0 min“, proto sekundy
+  const cas = sec < 30 ? `${Math.max(1, Math.round(sec))}\u00a0s` : jFormatItemTime(sec).replace(/min$/, '\u00a0min');
+  return `Jednalo se ${nejdelsi ? '🔥 ' : ''}${cas}${nejdelsi ? ' (nejdelší bod jednání)' : ''}`;
+}
+// údaje ze zápisu k bodu, které nejsou důvodovou zprávou: kdo se vyjádřil a (u bodu o zapisovatelích) předsedající,
+// zapisovatelé a podepisující osoby. Jména vedou na profil v Lidech, když ho osoba má. Prázdný řetězec bez údajů.
+function jUcastBoduHtml(a){
+  const radek = (popisek, jmena) => {
+    const seznam = (Array.isArray(jmena) ? jmena : [jmena]).filter(Boolean);
+    if (!seznam.length) return '';
+    const odkazy = seznam.map(j => {
+      const id = PEOPLE_IDS[jNameKey(j)];
+      return id ? `<a href="${jWithBase('/lide/' + id + '.html')}">${jEscapeHtml(j)}</a>` : jEscapeHtml(j);
+    }).join(', ');
+    return `<div class="agenda-ucast-radek"><span>${popisek}:</span> ${odkazy}</div>`;
+  };
+  const html = radek('Předsedající', a && a.predsedajici)
+    + radek(a && a.zapisovatele && a.zapisovatele.length > 1 ? 'Zapisovatelé' : 'Zapisovatel', a && a.zapisovatele)
+    + radek('Zápis podepisují', a && a.podepisuji)
+    + radek('Vyjádřili se', a && a.vyjadrili);
+  return html;
 }
 // nejdéle projednávaný bod jednání (v Jednání i Usnesení má u času 🔥); jen když je měřených bodů víc než jeden
 function jJeNejdelsiBod(m, a){
@@ -725,9 +753,9 @@ function jResOdstavecHtml(text, odkazy){
   return `<div class="res-text"><strong class="res-uvod">${prevod(sp.head, false)}</strong>${zbytek ? znak + (radek ? '\n' : ' ') + zbytek : ''}</div>`;
 }
 // text rozbaleného usnesení; `fallback` (HTML) je hlavička jen pro text bez rozpoznaného úvodu
-function jResBodyHtml(text, fallback){
+function jResBodyHtml(text, fallback, stav){   // stav = HTML řádku se štítkem výsledku a zkráceným hlasováním na začátku bloku
   const hlavicka = !jResSplit(text).head && fallback ? `<div class="res-block-head">${fallback}</div>` : '';
-  return `<div class="res-telo">${hlavicka}${jResOdstavecHtml(text)}</div>`;
+  return `<div class="res-telo">${hlavicka}${jResOdstavecHtml(text)}${stav ? `<div class="res-stav">${stav}</div>` : ''}</div>`;
 }
 // osoba s rolí: avatar (bez fotky iniciály), vedle „Předkládá:“ / „Zodpovídá:“ a pod tím jméno;
 // `odkaz` = jméno vede na profil v Lidech (jen když ho osoba má)
@@ -782,7 +810,7 @@ function jUcastSkupiny(m, r, names){
   const nehlasovali = [...nehl].concat(pritomni.filter(n => !hlasovali.has(n) && !nehl.has(n)));
   const nepNote = Object.fromEntries(nepritomni.map(x => [x.name, x.note]));
   const nepr = nepritomni.map(x => x.name).filter(n => !hlasovali.has(n) && !nehl.has(n));
-  const av = (lide, absent) => lide.map(n => jAvatarHtml(n, absent ? 'av-absent' : '', absent && nepNote[n] ? `${n} (${nepNote[n]})` : titul(n))).join('');
+  const av = (lide, absent) => lide.map(n => jAvatarHtml(n, absent ? 'av-absent' : '', absent && nepNote[n] ? `${n} (${nepNote[n]})` : titul(n), true)).join('');
   const radek = (popis, avatary) => `<div class="res-ucast-skupina"><span class="res-skupina-popis">${popis}</span><span class="people-avatars">${avatary}</span></div>`;
   const tvar = (n, jeden, dva, pet) => n === 1 ? jeden : n >= 2 && n <= 4 ? dva : pet;
   const radky = [];
@@ -800,6 +828,17 @@ function jUcastSkupiny(m, r, names){
   return radky.length ? `<div class="res-ucast">${radky.join('')}</div>` : null;
 }
 // „5 pro, 0 proti, 1 se zdržel“ pro anonymní hlasování (rada): počty z zápisu, i nulové; neuvedený počet se vynechá
+// zkrácené hlasování čistým textem: „5 pro, 0 proti, 0 se zdrželo“; počty z r.pro/proti/zdrzel, jinak z jmen hlasujících
+function jPoctyHlasuKratce(r, names){
+  const tvar = n => n === 1 ? 'se zdržel' : n >= 2 && n <= 4 ? 'se zdrželi' : 'se zdrželo';
+  const p = (k, jm) => r[k] != null ? r[k] : (names && names[jm] ? names[jm].length : null);
+  const pro = p('pro', 'pro'), proti = p('proti', 'proti'), zdrzel = p('zdrzel', 'zdrzel');
+  const casti = [];
+  if (pro != null) casti.push(`<strong>${pro}</strong> pro`);
+  if (proti != null) casti.push(`<strong>${proti}</strong> proti`);
+  if (zdrzel != null) casti.push(`<strong>${zdrzel}</strong> ${tvar(zdrzel)}`);
+  return casti.join(', ');
+}
 function jPoctyHlasuText(r){
   const tvar = n => n === 1 ? 'se zdržel' : n >= 2 && n <= 4 ? 'se zdrželi' : 'se zdrželo';
   const casti = [];
@@ -859,7 +898,7 @@ function jVotesBlockHtml(r, names, chip, src){
     if (names) {
       const n = names[k] || [];
       if (k === 'nehlasoval' && !n.length) return '';
-      return `<div class="res-votes-row"><strong>${label} (${n.length}):</strong> ${n.length ? n.map(jEscapeHtml).join(', ') : 'nikdo'}</div>`;
+      return `<div class="res-votes-row"><strong>${label}:</strong> ${n.length ? n.map(jEscapeHtml).join(', ') : 'nikdo'}</div>`;
     }
     if (k === 'nehlasoval' || r[k] == null) return '';   // počet, který zápis neuvádí, se nevypisuje
     return `<span><strong>${label}:</strong> ${r[k]}</span>`;

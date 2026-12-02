@@ -648,6 +648,8 @@
      vnitřní okraj je o 2 px menší, protože je nahrazuje obrys */
   .banner .banner-cta.banner-cta--outline{padding:calc(var(--space-5) - 2px) calc(var(--space-11) - 2px); border:2px solid currentColor; background:transparent; color:var(--banner-fg,var(--white)); box-shadow:none;}
   .banner .banner-cta.banner-cta--outline:hover{background:var(--white-a15);}
+  .banner .banner-cta.zaznam-video-cta img{width:18px; height:18px; object-fit:contain; flex:none;}
+  .banner .banner-cta.zaznam-video-cta svg{width:14px; height:14px; flex:none;}
   .banner .banner-hot{margin:var(--space-7) 0 0; font-size:var(--fs-11); line-height:1.4; color:var(--white);}
   .banner .banner-hot + .banner-actions{margin-top:var(--space-4);}
   .banner > li > .banner-note{flex:0 0 100%; margin:0; text-align:right;}
@@ -1082,6 +1084,9 @@
   .people-avatars{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-1); max-width:340px;}
   .people-avatars .av-img{width:26px; height:26px; border-radius:var(--radius-round); object-fit:cover; border:1px solid var(--line); background:var(--material-deep);}
   .people-avatars .av-init{width:26px; height:26px; border-radius:var(--radius-round); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:var(--fw-semibold); font-size:var(--fs-1); color:var(--white); flex-shrink:0;}
+  .people-avatars .av-odkaz{display:flex; flex:none; border-radius:var(--radius-round); text-decoration:none;}
+  .meeting-row:not(.meeting-row--expanded) .av-odkaz{pointer-events:none;}   /* sbalená karta: klik na avatar rozbalí kartu, odkazy jsou až v rozbalené */
+  .people-avatars .av-odkaz:hover{box-shadow:0 0 0 2px var(--cyan-deep);}
   .people-avatars .av-init.av-absent, .people-avatars .av-img.av-absent{opacity:0.4;}
   .people-avatars .attendance-sep{width:1px; align-self:stretch; background:var(--line); margin:0 2px; flex-shrink:0;}
   /* karty volebních uskupení (Volby 2018/2022/2026) */
@@ -1244,7 +1249,6 @@
   .meeting-row--other .meeting-row-main, .meeting-row--other .meeting-row-main:hover{background:var(--line);}
   .meeting-row--other .meeting-row-main:hover{filter:brightness(0.97);}
   /* rozbalené jednání: bez rámečku, celá karta (hlavička i detail) má jedno pozadí jako karty na Domů */
-  #jednani-results .meeting-row--expanded:is(.meeting-row--rada, .meeting-row--zm, .meeting-row--other){border:0;}
   #jednani-results .meeting-row--expanded:is(.meeting-row--rada, .meeting-row--zm){background:linear-gradient(135deg,var(--mr-from) 0%,var(--mr-to) 100%); color:var(--white);}
   #jednani-results .meeting-row--expanded.meeting-row--other{background:var(--line);}
   #jednani-results .meeting-row--expanded:is(.meeting-row--rada, .meeting-row--zm, .meeting-row--other) .meeting-row-main{background:transparent; filter:none;}
@@ -1392,15 +1396,14 @@
   }
   /* rozbalený bod: délka, video a počet usnesení se z řádku s názvem přesouvají do řádku nad usneseními */
   #jednani-results .agenda-item--expanded .agenda-item-main > .agenda-konec{display:none;}
-  .agenda-info{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:center; gap:var(--space-2) var(--space-5); margin:var(--space-5) 0 var(--space-2);}
+  .agenda-info{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:center; gap:var(--space-2) var(--space-3); margin:var(--space-5) 0 var(--space-2);}
   .agenda-info[hidden]{display:none;}
   /* nad prvním řádkem („Jednalo se“) je čára jako pod hlavičkou programu */
-  .agenda-info:not(.agenda-info--usneseni){padding-top:var(--space-5); border-top:1px solid var(--line);}
-  .agenda-info--usneseni{margin-top:var(--space-3);}
+  .agenda-info{padding-top:var(--space-5); border-top:1px dotted var(--line);}
+  .agenda-info-odd{font-family:var(--font-mono); font-size:var(--fs-5); color:var(--ink-soft);}
   /* úzká obrazovka: menší mezery (při mnoha kuličkách se řádek zalomí), širší karty usnesení */
   @media (max-width:480px){
     .agenda-info{flex-wrap:wrap; column-gap:var(--space-3);}
-    #jednani-results .agenda-res-list--vice > .agenda-res{flex-basis:94%;}
     .agenda-res-list--vice .res-ukonceno{white-space:normal;}
   }
   .agenda-pred:not([hidden]){display:flex; align-items:center; justify-content:space-between; gap:var(--space-5);}
@@ -1410,14 +1413,14 @@
   .agenda-video-chip img{width:13px; height:13px; object-fit:contain;}
   .agenda-info-pocet, .agenda-info-delka{font-family:var(--font-mono); font-size:var(--fs-5); color:var(--ink-soft); white-space:nowrap;}
   /* „Textový přepis“: odkaz v řádku bodu, pod ním rozbalovací text s vlastním posuvníkem */
-  .multimedia{--mm-h:30px; display:flex; flex-wrap:wrap; align-items:center; float:right; gap:var(--space-2); margin:0 0 var(--space-3) var(--space-4); padding:0; background:transparent;}
+  .multimedia{--mm-h:30px; display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; float:right; gap:var(--space-2); margin:0 0 var(--space-3) var(--space-4); padding:0; background:transparent;}
   .multimedia[hidden]{display:none;}
   /* blok stojí na začátku bodu vpravo (před předkladatelem), šířku určuje obsah; s rozbaleným přepisem má celou šířku */
   #jednani-results .agenda-item--expanded::after{content:""; display:block; clear:both;}
   @media (max-width:640px){ .multimedia{float:none; margin-left:0;} }
   /* při rozbaleném přepisu zůstávají odkazy na liště pod záhlavím jednání */
   #jednani-results .multimedia .audio-mini{height:var(--mm-h);}
-  li:has(> .agenda-prepis:not([hidden])) > .multimedia{float:none; margin:0; justify-content:flex-end; padding:var(--space-3) var(--space-4); background:#000; border-radius:var(--mm-radius,24px) var(--mm-radius,24px) 0 0; position:sticky; top:calc(var(--nav-h,0px) + var(--j-mesic-h,40px) + var(--j-titul-h,0px) + var(--j-program-h,0px)); z-index:5;}
+  li:has(> .agenda-prepis:not([hidden])) > .multimedia{float:none; margin:calc(-1 * var(--space-5)) calc(-1 * var(--space-7)) 0; justify-content:flex-end; padding:var(--space-6) calc(var(--space-7) + max(0px, (100% - var(--res-sirka,38.5rem)) / 2)) var(--space-3) var(--space-7); background:#000; border-radius:0; position:sticky; top:calc(var(--nav-h,0px) + var(--j-mesic-h,40px) + var(--j-titul-h,0px) + var(--j-program-h,0px)); z-index:5;}
   /* odkazy v bloku multimedia: bílá kulatá tlačítka na černém pozadí */
   #jednani-results .multimedia > :is(a.agenda-video-odkaz, button){display:inline-flex; align-items:center; gap:var(--space-2); height:var(--mm-h); box-sizing:border-box; padding:0 var(--space-4); border:1px solid var(--line); border-radius:var(--radius-pill); background:var(--white); color:var(--ink); font-family:var(--font-body); font-size:var(--fs-5); line-height:1.5; text-decoration:none; white-space:nowrap; cursor:pointer;}
   #jednani-results .multimedia > :is(a.agenda-video-odkaz, button):hover{background:var(--material); color:var(--burgundy);}
@@ -1426,7 +1429,9 @@
   #jednani-results .multimedia .audio-mini{border:1px solid var(--line);}
   #jednani-results li:has(> .agenda-prepis:not([hidden])) > .multimedia .audio-mini{border-color:transparent;}
   #jednani-results .multimedia .agenda-video-odkaz > span, #jednani-results .multimedia .agenda-prepis-popis{text-decoration:none;}
-  .multimedia + .agenda-prepis{margin-top:0; border-radius:0 0 var(--mm-radius,24px) var(--mm-radius,24px);}
+  /* aktivní přehrávač bez otevřeného textu: blok multimedia zůstává vpravo (bez pozadí), jen je přilepený shora, dokud přehrávač běží */
+  #jednani-results li:has(> .multimedia .audio-mini--bod):not(:has(> .agenda-prepis:not([hidden]))) > .multimedia{position:sticky; top:calc(var(--nav-h,0px) + var(--j-mesic-h,40px) + var(--j-titul-h,0px) + var(--j-program-h,0px) + var(--space-3)); z-index:5;}
+  .multimedia + .agenda-prepis{margin:0 calc(-1 * var(--space-7)) var(--space-7); padding-left:var(--space-7); padding-right:var(--space-7); border-radius:0;}   /* černý blok sahá k okrajům karty a nahoře k čáře pod hlavičkou */
   .agenda-prepis-hraje > a.agenda-prepis-cas{color:var(--yellow);}
   #jednani-results .agenda-prepis p.agenda-prepis-hraje a.agenda-prepis-cas{color:var(--yellow);}
   .agenda-prepis-tl{display:inline-flex; align-items:center; gap:var(--space-2); padding:0; border:0; background:none; cursor:pointer; font-family:var(--font-mono); font-size:var(--fs-5); color:var(--cyan-deep); white-space:nowrap;}
@@ -1453,10 +1458,13 @@
   .audio-mini--cta.audio-mini--siroky{min-width:200px;}
   .audio-mini--cta.audio-mini--zavira{min-width:0;}
   .audio-mini--cta .audio-mini-rychlost{width:28px; height:28px; background:transparent; color:var(--ink);}
-  .audio-mini--cta .audio-mini-rychlost:hover{background:var(--material);}
+  .audio-mini-rychlost-kolo{display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; width:24px; height:24px; background:#000; color:#fff; border-radius:var(--radius-round); font-family:var(--font-mono); font-size:9px; font-weight:var(--fw-semibold); line-height:1; letter-spacing:-.03em;}
   /* detail bodu: jen vlna + „Audio“, celý blok je tlačítko pauza/přehrát */
-  .audio-mini--bod{gap:var(--space-2); padding:0 var(--space-4); cursor:pointer; user-select:none;}
+  .audio-mini--bod{gap:var(--space-2); padding:0 var(--space-4); cursor:pointer; user-select:none; touch-action:pan-y;}
   .audio-mini--bod .audio-mini-tl{display:inline-flex; align-items:center; justify-content:center; width:auto;}
+  .audio-mini--bod:has(.audio-mini-rychlost){padding-right:calc((var(--mm-h) - 20px) / 2 - 1px);}   /* kolečko s rychlostí je od pravého kraje stejně daleko jako od horního a dolního */
+  .audio-mini--bod .audio-mini-rychlost{display:inline-flex; align-items:center; padding:0; margin-left:var(--space-1); border:0; background:none; cursor:pointer;}
+  .audio-mini--bod .audio-mini-rychlost-kolo{width:20px; height:20px; font-size:8px;}
   .audio-mini-popis{font-weight:var(--fw-bold); font-size:var(--fs-5); line-height:1;}
   .audio-mini--pauza .audio-vlna i{animation-play-state:paused;}
   .audio-mini--cta .audio-mini-celkem, .audio-mini--cta .audio-mini-zbyva{flex:none; font-family:var(--font-mono); font-size:var(--fs-5); line-height:1; white-space:nowrap; font-variant-numeric:tabular-nums;}
@@ -1499,15 +1507,19 @@
   .agenda-prepis[hidden]{display:none;}
   .agenda-prepis p{margin:0 0 var(--space-5);}
   .agenda-prepis p:last-child{margin-bottom:0;}
-  .agenda-prepis .agenda-prepis-pozn{font-size:var(--fs-6); color:var(--yellow); font-weight:var(--fw-semibold);}
+  .agenda-prepis .agenda-prepis-pozn{font-size:var(--fs-6); color:var(--yellow); font-weight:var(--fw-regular);}
   a.agenda-prepis-cas{display:inline-flex; align-items:center; gap:var(--space-2); vertical-align:baseline;}
   .agenda-prepis-cas img, .agenda-prepis-cas svg.meeting-zvuk{width:13px; height:13px; object-fit:contain; flex:none;}
   .agenda-prepis-cas{margin-right:var(--space-2); font-family:var(--font-mono); font-size:var(--fs-5); color:rgba(255,255,255,0.7);}
   #jednani-results .agenda-prepis a.agenda-prepis-cas{color:rgba(255,255,255,0.7);}
   #jednani-results .agenda-prepis a.agenda-prepis-cas:hover{color:#fff;}
-  /* víc usnesení u bodu: karty vedle sebe ve vodorovně posuvném pásu, další karta zčásti vyčnívá */
-  #jednani-results .agenda-item--expanded > .agenda-res-list--vice{flex-direction:row; align-items:flex-start; gap:var(--space-5); max-width:none; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; padding-bottom:var(--space-3); scrollbar-width:thin;}
-  #jednani-results .agenda-res-list--vice > .agenda-res{flex:0 0 min(420px, 86%); min-width:0; scroll-snap-align:start;}
+  /* usnesení u bodu pod sebou; vždy je vidět jen šedý blok s textem, klik na něj zobrazí hlasování, termín a zdroj */
+  #jednani-results .agenda-item--expanded > .agenda-res-list--vice{gap:0;}
+  #jednani-results .agenda-res--toggle:not(.agenda-res--otevreno) :is(.res-votes, .res-pod){display:none;}
+  #jednani-results .agenda-res .res-telo{margin-bottom:0;}
+  #jednani-results .agenda-res--toggle .res-telo{cursor:pointer;}
+  #jednani-results .agenda-res--toggle .res-telo:hover{background:rgba(0,0,0,0.05);}
+  #jednani-results .agenda-res--toggle .res-telo a{cursor:pointer;}
   .res-orphans{display:flex; flex-direction:column; gap:var(--space-5); margin:var(--space-3) 0 var(--space-5);}
   .res-orphan-item{font-weight:var(--fw-semibold); font-size:var(--fs-10); margin-bottom:var(--space-2);}
   .agenda-res-list{margin:5px 0 0 24px; display:flex; flex-direction:column; gap:var(--space-1);}
@@ -1556,8 +1568,23 @@
      --res-px a --res-pt = vnitřní okraje obalu, o které se šedá plocha roztáhne ke krajům */
   .res-telo{margin:calc(-1 * var(--res-pt,7px)) calc(-1 * var(--res-px,9px)) var(--space-3); padding:var(--res-pt,7px) var(--res-px,9px) var(--space-1); background:rgba(0,0,0,0.03); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
   .res-telo:empty{display:none;}
+  .res-stav{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2) var(--space-3); margin-top:var(--space-3); font-size:var(--fs-6); color:var(--ink-soft);}
+  .res-stav .tag{margin:0;}
   /* text v šedém bloku má omezenou šířku řádku (38,5 rem ≈ 65 znaků; stejná hodnota `--res-sirka` je i pro záhlaví a patičku karty v Usnesení) a je uprostřed bloku (Jednání i Usnesení) */
   .res-telo > *{max-width:var(--res-sirka,38.5rem); margin-left:auto; margin-right:auto;}
+  /* obsah rozbaleného bodu (předkladatel, název, popis, délka) má stejnou největší šířku a je uprostřed stejně jako text usnesení;
+     blok multimedia (kromě otevřeného textu, ten sahá k okrajům karty) zůstává v pravém okraji tohoto sloupce */
+  #jednani-results .agenda-item--expanded > :is(.agenda-pred, .agenda-item-main, .info-toggle-text, .agenda-info, .agenda-vybor, .agenda-bez-popisu, .agenda-ucast){max-width:var(--res-sirka,38.5rem); margin-left:auto; margin-right:auto; box-sizing:border-box;}
+  /* předkladatel obtéká blok multimedia (float), proto ho nelze centrovat auto okraji: levý okraj se dopočítá stejně jako u sloupce ostatního obsahu */
+  #jednani-results .agenda-item--expanded > .agenda-pred{max-width:none; margin-left:max(0px, calc((100% - var(--res-sirka,38.5rem)) / 2)); margin-right:0;}
+  /* horní okraj a pravý okraj tlačítek je v obou stavech stejný (po otevření textu se neposunou): rozdíl 2 px = horní odsazení otevřeného bloku minus záporný okraj */
+  #jednani-results li.agenda-item--expanded:not(:has(> .agenda-prepis:not([hidden]))) > .multimedia{margin-top:calc(var(--space-6) - var(--space-5)); margin-right:max(0px, calc((100% - var(--res-sirka,38.5rem)) / 2));}
+  /* hlasování, termín a zdroj usnesení (po rozkliknutí) stojí ve stejném sloupci jako text usnesení */
+  #jednani-results .agenda-res > .info-toggle-text > :is(.res-votes, .res-pod){max-width:var(--res-sirka,38.5rem); margin-left:auto; margin-right:auto;}
+  /* rozkliknuté usnesení: větší mezera mezi šedým blokem a hlasováním a mezi zdrojem a dalším usnesením */
+  #jednani-results .agenda-res > .info-toggle-text > .res-votes{padding-top:var(--space-7);}
+  #jednani-results .agenda-res > .info-toggle-text > .res-pod{padding-bottom:var(--space-7);}
+  #jednani-results .agenda-prepis > *{max-width:var(--res-sirka,38.5rem); margin-left:auto; margin-right:auto;}
   .res-telo{padding-top:calc(var(--res-pt,7px) + var(--space-3)); padding-bottom:calc(var(--space-1) + var(--space-3));}
   /* Jednání, rozbalený bod: šedý blok usnesení sahá po okraje bílé karty (jako na kartě v Usnesení) */
   #jednani-results .agenda-item--expanded > .agenda-res-list{margin:0 calc(-1 * var(--space-7)); max-width:none;}
@@ -1587,7 +1614,7 @@
   #jednani-results .meeting-row.meeting-row--expanded{overflow:clip;}
   .meeting-lepka{display:none;}
   #jednani-results .meeting-row--expanded > .meeting-lepka{display:block; position:sticky; top:calc(var(--nav-h,0px) + var(--j-mesic-h,40px)); z-index:7; height:0;}
-  #jednani-results .meeting-lepka-zavrit{position:absolute; z-index:1; top:calc((var(--j-titul-zaklad,44px) - 28px) / 2); right:var(--space-4); display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; padding:0; border:0; border-radius:var(--radius-round); background:var(--ink); color:var(--white); cursor:pointer;}
+  #jednani-results .meeting-lepka-zavrit{position:absolute; z-index:1; top:calc((var(--j-titul-zaklad,44px) - 28px) / 2); right:calc((var(--j-titul-zaklad,44px) - 28px) / 2); display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; padding:0; border:0; border-radius:var(--radius-round); background:var(--ink); color:var(--white); cursor:pointer;}
   #jednani-results .meeting-lepka-zavrit:hover{background:color-mix(in srgb, var(--ink) 75%, var(--white));}
   #jednani-results .meeting-lepka-nazev{position:absolute; top:0; left:0; right:0; box-sizing:border-box; height:var(--j-titul-h); padding:0 var(--space-9); border:0; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-family:var(--font-banner); font-size:var(--fs-h3); font-weight:var(--fw-semibold); background:var(--line); color:var(--ink); cursor:pointer; visibility:hidden;}
   #jednani-results :is(.meeting-row--rada, .meeting-row--zm) .meeting-lepka-nazev{background:linear-gradient(135deg,var(--mr-from) 0%,var(--mr-to) 100%); color:var(--white);}
@@ -1598,8 +1625,20 @@
   /* odkazy na jednání výboru u bodu „Zpráva z jednání … výboru“ (doplňuje web), jen v rozbaleném bodu */
   .agenda-vybor{margin:var(--space-3) 0 var(--space-2); font-size:var(--fs-10);}
   .agenda-vybor[hidden]{display:none;}
-  .agenda-bez-popisu{margin:var(--space-3) 0 var(--space-2); padding:var(--space-5) 0; color:var(--ink-soft); font-size:var(--fs-10);}
+  .agenda-bez-popisu{margin:var(--space-3) 0 var(--space-2); padding:var(--space-5) 0; color:var(--ink-soft); font-family:var(--font-mono); font-size:var(--fs-5);}
   .agenda-bez-popisu[hidden]{display:none;}
+  /* údaje ze zápisu k bodu (Jednání): předsedající, zapisovatelé, podepisující, kdo se vyjádřil */
+  .agenda-ucast{margin:var(--space-3) 0 var(--space-2); color:var(--ink-soft); font-size:var(--fs-5); line-height:1.5;}
+  .agenda-ucast[hidden]{display:none;}
+  .agenda-ucast-radek > span{color:var(--ink-soft);}
+  .agenda-ucast-radek a{color:var(--ink);}
+  /* stránkování pod kartou Program: kuličky 12 px, rozbalený bod plná */
+  .jd-strankovani{--kulicka:var(--white); display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:var(--space-2); margin:calc(-1 * var(--space-3)) 0 var(--space-7);}
+  .jd-strankovani[hidden]{display:none;}
+  .meeting-row--other .jd-strankovani{--kulicka:var(--ink);}
+  .jd-kulicka{width:8px; height:8px; padding:0; border-radius:var(--radius-round); border:0; background:var(--kulicka); opacity:.55; cursor:pointer; transition:background .15s, opacity .15s;}
+  .jd-kulicka:hover{opacity:1;}
+  .jd-kulicka--aktivni{width:16px; height:16px; background:var(--kulicka); opacity:1; cursor:default;}
   .jd-program-hlava{display:flex; align-items:center; gap:var(--space-5); margin:0 0 var(--space-5); padding-bottom:var(--space-5); border-bottom:1px solid var(--line);}
   .jd-program-hlava .jd-nadpis{flex:1 1 auto; margin:0;}
   #jednani-results .meeting-row-detail .jd-nadpis-odkaz{color:inherit; text-decoration:none;}
