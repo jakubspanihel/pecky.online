@@ -4,7 +4,7 @@ Vygeneruje kompaktní předpočítané soubory pro nástroje PečkyBota: peckybo
 
 Worker (Cloudflare Free, 10 ms CPU) nesmí parsovat velké zdrojové JSONy, proto z nich
 tenhle skript předem spočítá malé soubory (formát viz peckybot/data/SCHEMA.md):
-osoby.json, slozeni.json, kalendar.json, jednani.json, statistiky.json, svoz.json.
+osoby.json, slozeni.json, jednani.json, statistiky.json.
 
 Logika (funkce, složení, uskupení, ústředna) se přebírá z build_peckybot_index.py,
 aby si index a nástroje neodporovaly. Soubory se přepisují jen při změně obsahu,
@@ -25,7 +25,7 @@ from build_peckybot_index import (  # noqa: E402
     FUNKCNI, ROLE_TAGY, _d_from, _d_to, _full_name, _lide_data, _party, clean_phone, clip,
     cz_date, meeting_ref,
 )
-from peckybot_sources import SVOZ_LOKALITY, kalendar_od, SVOZ_PRAVIDLO, _load, _org_names, _vzorec_serie, shrnuti_jednani  # noqa: E402
+from peckybot_sources import _load, _org_names, shrnuti_jednani  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / 'peckybot' / 'data'
@@ -175,37 +175,6 @@ def build_slozeni():
 
 
 # ---------------------------------------------------------------- kalendář
-
-def build_kalendar():
-    od = kalendar_od()
-    events = [e for e in _load('kalendar/udalosti.json')['events'] if (e.get('date_end') or e['date']) >= od]
-    org = _org_names()
-    # jednání, která už jsou v jednani.json, se v kalendáři neopakují
-    mtg = {(m['typ'], m['datum']) for m in build_jednani()['jednani']}
-    ud, kurzy = [], defaultdict(list)
-    for e in sorted(events, key=lambda x: (x['date'], x.get('time') or '', x['id'])):
-        cat = e['category']
-        porad = e.get('organizer_name') or org.get(e.get('organizer')) or ''
-        if cat == 'kurz':
-            kurzy[(e['title'], porad)].append(e)
-            continue
-        if cat in ('rada', 'zastupitelstvo') and (cat, e['date']) in mtg:
-            continue
-        if cat == 'vybor' and any((t, e['date']) in mtg for t in ('vybor', 'skolska-rada', 'komise')):
-            continue
-        link = e.get('link') or ''
-        ud.append({'datum': e['date'], 'datum_do': e.get('date_end') or None, 'cas': e.get('time') or '',
-                   'nazev': e['title'], 'misto': e.get('place') or '', 'poradatel': porad, 'typ': cat,
-                   'url': link})
-    serie = []
-    for (titul, porad), evs in sorted(kurzy.items()):
-        e0 = evs[0]
-        v = _vzorec_serie(evs)
-        popis = ' '.join(x for x in (f'Pořádá {porad}.' if porad else '', f'Koná se {v}.' if v else '',
-                                      f'Místo: {e0["place"]}.' if e0.get('place') else '') if x)
-        serie.append({'nazev': titul, 'popis': popis, 'od': evs[0]['date'], 'do': evs[-1]['date']})
-    return {'v': 1, 'udalosti': ud, 'serie': serie}
-
 
 # ---------------------------------------------------------------- jednání
 
@@ -485,25 +454,11 @@ def write_uredni_deska():
 SCHEMA_NOTE = 'peckybot/data/SCHEMA.md'
 
 
-def build_svoz():
-    """Termíny svozu odpadu po lokalitách pro nástroj `svoz` (nejbližší termíny se počítají za běhu)."""
-    sv = _load('kalendar/svoz-odpadu.json')
-    typy = {t['id']: t for t in sv['types']}
-    lokality = []
-    for lok in SVOZ_LOKALITY:
-        druhy = []
-        for klic, nazev, tid in (('komunal', 'Komunální odpad', lok['kom']), ('bio', 'BIO odpad', 'bio'),
-                                 ('plast', 'Plast', 'plast'), ('papir', 'Papír', 'papir')):
-            druhy.append({'id': klic, 'nazev': nazev, 'pravidlo': SVOZ_PRAVIDLO[tid], 'terminy': typy[tid]['dates']})
-        lokality.append({'id': lok['id'], 'nazev': lok['nazev'], 'druhy': druhy})
-    return {'v': 1, 'rok': sv['meta']['year'], 'url': '/kalendar/svoz.html', 'lokality': lokality}
-
-
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     soubory = (('osoby.json', build_osoby()), ('slozeni.json', build_slozeni()),
-               ('kalendar.json', build_kalendar()), ('jednani.json', build_jednani()),
-               ('statistiky.json', build_statistiky()), ('svoz.json', build_svoz()))
+               ('jednani.json', build_jednani()),
+               ('statistiky.json', build_statistiky()))
     zmeneno, popis = False, []
     zm_doc, pocet, velikost = write_jednani_docs()
     zmeneno |= zm_doc

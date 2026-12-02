@@ -101,8 +101,11 @@ test("sestavený archiv: titulek odpovídá textu dávky, hlavní rejstřík neo
   const arch = load("archiv/index.json");
   assert.ok(arch.h && main.h && arch.h !== main.h);
   assert.ok(main.chunks.every((c) => !/^(Rada|Zastupitelstvo) \(/.test(c.t)));
-  assert.ok(arch.chunks.every((c) => /^(Rada|Zastupitelstvo) \(/.test(c.t)));
-  for (const id of [0, 150, arch.chunks.length - 1]) {
+  // v archivu jsou zápisy z úřední desky a RM/ZM z usneseni.cz do roku 2022 (ARCHIV_DO_ROKU)
+  assert.ok(arch.chunks.every((c) => /^(Rada|Zastupitelstvo) \(/.test(c.t) || /^\/jednani\/#(rada|zastupitelstvo)-20(1\d|2[0-2])-/.test(c.u)));
+  assert.ok(main.chunks.every((c) => !/^\/jednani\/#(rada|zastupitelstvo)-20(1\d|2[0-2])-/.test(c.u) || c.t.startsWith("Shrnutí")));
+  const stare = arch.chunks.map((c, i) => i).filter((i) => /^(Rada|Zastupitelstvo) \(/.test(arch.chunks[i].t));
+  for (const id of [stare[0], stare[150], stare.at(-1)]) {
     const texts: string[] = JSON.parse(readFileSync(new URL(`archiv/chunks/${Math.floor(id / arch.shard)}.json`, root), "utf8"));
     assert.ok(texts[id % arch.shard].startsWith(arch.chunks[id].t.slice(0, 30)), arch.chunks[id].t);
   }

@@ -27,7 +27,6 @@ MESICE_1P = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červe
 
 
 SHRNUTI_OD = '2025-01-01'  # starší shrnutí jednání nejsou ve fulltextu (zůstávají v cti_dokument)
-KALENDAR_ZPET_DNI = 7  # události starší než týden bot „zapomene“
 
 
 def _load(rel):
@@ -183,94 +182,11 @@ def _org_names():
     return {o['id']: o.get('short_name') or o['name'] for o in _load('lide/organizations.json')['organizations']}
 
 
-def _vzorec_serie(evs):
-    """'každé pondělí 14:45, středa 16:00' z opakujících se termínů."""
-    c = Counter((_d(e['date']).weekday(), e.get('time') or '') for e in evs)
-    nejc = sorted(c.items(), key=lambda kv: (kv[0][0], kv[0][1]))
-    out = []
-    for (wd, cas), n in nejc:
-        if n < max(2, 0.15 * max(c.values())):
-            continue
-        out.append(f"{DNY_4P[wd]}" + (f' v {cas}' if cas else ''))
-    return ', '.join(out)
-
-
-def kalendar_od():
-    """První den, od kterého bot kalendářní události ještě zná (dnes − 7 dní)."""
-    return (date.today() - timedelta(days=KALENDAR_ZPET_DNI)).isoformat()
-
-
-def chunks_kalendar():
-    od = kalendar_od()
-    data = [e for e in _load('kalendar/udalosti.json')['events'] if (e.get('date_end') or e['date']) >= od]
-    org = _org_names()
-    out = []
-    meet_ids = set()
-    for fn, key in (('jednani/pecky-jednani.json', 'meetings'),):
-        for m in _load(fn)[key]:
-            if m.get('agenda') or m.get('resolutions'):
-                meet_ids.add((m['type'], m['date']))
-    kurzy = defaultdict(list)
-    for e in sorted(data, key=lambda x: (x['date'], x.get('time') or '')):
-        cat = e['category']
-        poradatel = e.get('organizer_name') or org.get(e.get('organizer')) or ''
-        if cat == 'akce':
-            kdy = rozsah(e['date'], e.get('date_end'))
-            t = [f"Akce v Pečkách: {e['title']}. Kdy, datum: {kdy}."]
-            wk = _d(e['date']).weekday()
-            if wk >= 5 or (e.get('date_end') and _d(e['date_end']).weekday() >= 5 and wk >= 4):
-                t.append('Koná se o víkendu (sobota, neděle).')
-            if e.get('time'):
-                t.append(f"Začátek v {e['time']}.")
-            elif e.get('all_day'):
-                t.append('Celodenní akce.')
-            if e.get('place'):
-                t.append(f"Kde, místo konání: {e['place']}.")
-            if poradatel:
-                t.append(f"Pořadatel: {poradatel}.")
-            if e.get('description') and e['description'] not in (e.get('place') or ''):
-                t.append(_clip(e['description'], 260))
-            out.append({'u': '/kalendar/', 't': f"Kalendář — {e['title']} ({cz(e['date'])})",
-                        'x': _clip(' '.join(t), MAX + 100)})
-        elif cat in ('rada', 'zastupitelstvo', 'volby'):
-            # už proběhlá jednání s programem jsou v indexu z Jednání; tady jen plánované termíny
-            typ = {'rada': 'Rada', 'zastupitelstvo': 'Zastupitelstvo'}.get(cat)
-            if typ and (typ, e['date']) in meet_ids:
-                continue
-            if e['date'] < '2026-09-01':
-                continue
-            nazev = e['title']
-            kdy = rozsah(e['date'], e.get('date_end'))
-            t = f"Termín: {nazev}. Kdy, datum: {kdy}."
-            if e.get('time'):
-                t += f" Začátek v {e['time']}."
-            if e.get('description'):
-                t += ' ' + e['description'] + '.'
-            url = e['link'] if (e.get('link') or '').startswith('/') else '/kalendar/'
-            out.append({'u': url, 't': f"Kalendář — {nazev} ({cz(e['date'])})", 'x': _clip(t, MAX)})
-        elif cat == 'kurz':
-            kurzy[(e['title'], e.get('organizer'))].append(e)
-    # pravidelné kurzy a kroužky: jeden úryvek na sérii
-    for (titul, o), evs in kurzy.items():
-        evs.sort(key=lambda x: x['date'])
-        e0 = evs[0]
-        poradatel = e0.get('organizer_name') or org.get(o) or ''
-        t = [f"Pravidelný kurz, kroužek nebo cvičení: {titul}."]
-        if poradatel:
-            t.append(f"Pořádá: {poradatel}.")
-        v = _vzorec_serie(evs)
-        if v:
-            t.append(f"Kdy se koná: {v}.")
-        t.append(f"Termíny od {cz(evs[0]['date'])} do {cz(evs[-1]['date'])}, celkem {len(evs)} lekcí.")
-        if e0.get('place'):
-            t.append(f"Kde, místo: {e0['place']}.")
-        if e0.get('description') and e0['description'] != e0.get('place'):
-            t.append(_clip(e0['description'], 160))
-        out.append({'u': '/kalendar/', 't': f"Kalendář — kurz {titul}" + (f' ({poradatel})' if poradatel else ''),
-                    'x': _clip(' '.join(t), MAX)})
-    out += _chunks_pristi(data)
-    out += _chunks_provoz()
-    return out
+def chunks_pristi_jednani():
+    """Termíny příštích jednání z kalendáře (jen rada, zastupitelstvo, výbory; ostatní kalendář bot nezná)."""
+    data = [e for e in _load('kalendar/udalosti.json')['events']
+            if e['category'] in ('rada', 'zastupitelstvo', 'vybor')]
+    return _chunks_pristi(data)
 
 
 def _chunks_pristi(data):
@@ -279,29 +195,10 @@ def _chunks_pristi(data):
     jedn = [e for e in data if e['category'] in ('rada', 'zastupitelstvo', 'vybor') and e['date'] >= dnes]
     jedn.sort(key=lambda e: (e['date'], e['title']))
     out = []
-    do = date.fromordinal(date.today().toordinal() + 14).isoformat()
-    bl = [e for e in data if e['category'] in ('akce', 'volby', 'zastupitelstvo', 'rada')
-          and dnes <= (e.get('date_end') or e['date']) and e['date'] <= do]
-    bl.sort(key=lambda e: (e['date'], e.get('time') or ''))
-    if bl:
-        r = []
-        for e in bl[:20]:
-            x = f"{DNY[_d(e['date']).weekday()]} {_d(e['date']).day}. {_d(e['date']).month}."
-            if e.get('date_end') and e['date_end'] != e['date']:
-                x += f"–{cz(e['date_end'])}"
-            if e.get('time'):
-                x += f" {e['time']}"
-            x += f" {e['title']}"
-            if e.get('place'):
-                x += f" ({e['place']})"
-            r.append(x)
-        out.append({'u': '/kalendar/', 't': 'Kalendář — Nejbližší akce',
-                    'x': _clip('Nejbližší akce, co se děje v Pečkách, co nového, program na příští dva týdny, '
-                               'kulturní a společenské akce, víkend, tento týden: ' + '; '.join(r) + '.', 1800)})
     if jedn:
         kusy = [f"{e['title']} — {datum_tvary(e['date'])}" + (f", od {e['time']}" if e.get('time') else '')
                 for e in jedn[:10]]
-        out.append({'u': '/jednani/', 't': 'Kalendář — Příští jednání',
+        out.append({'u': '/jednani/', 't': 'Příští jednání',
                     'x': _clip('Příští jednání, kdy je další zasedání zastupitelstva, rady, komise nebo výboru: '
                                + '; '.join(kusy) + '.', MAX + 400)})
     for cat, nazev in (('zastupitelstvo', 'zastupitelstva'), ('rada', 'rady města')):
@@ -309,71 +206,10 @@ def _chunks_pristi(data):
         if z:
             e = z[0]
             out.append({'u': e['link'] if e.get('link', '').startswith('/') else '/jednani/',
-                        't': f"Kalendář — Příští zasedání {nazev} ({e['title']}, {cz(e['date'])})",
+                        't': f"Příští zasedání {nazev} ({e['title']}, {cz(e['date'])})",
                         'x': f"Příští zasedání {nazev}: {e['title']}, kdy: {datum_tvary(e['date'])}"
                              + (f", začátek v {e['time']}" if e.get('time') else '')
                              + ". Další jednání, příští schůze, termín."})
-    return out
-
-
-SVOZ_LOKALITY = [
-    {'id': 'sever', 'nazev': 'Pečky sever a Velké Chvalovice', 'kom': 'komunalni-sever',
-     'kom_nazev': 'Komunální odpad'},
-    {'id': 'jih', 'nazev': 'Pečky jih', 'kom': 'komunalni-jih', 'kom_nazev': 'Komunální odpad'},
-    {'id': 'sidliste', 'nazev': 'Pečky sídliště', 'kom': 'komunalni-sidliste', 'kom_nazev': 'Komunální odpad'},
-]
-SVOZ_PRAVIDLO = {
-    'komunalni-sever': 'každé druhé pondělí, od června do srpna každé pondělí.',
-    'komunalni-jih': 'každé druhé úterý, od června do srpna každé úterý.',
-    'komunalni-sidliste': 'každé pondělí.',
-    'bio': 'každé úterý podle rozpisu (v lednu a únoru jen jednou měsíčně).',
-    'plast': 'vždy první pátek v měsíci.',
-    'papir': 'vždy první pátek v měsíci.',
-}
-
-
-def _chunks_provoz():
-    """Úřední hodiny, sběrný dvůr a svoz odpadu — z pravidel/harmonogramu, ne z tisíců dat."""
-    out = []
-    for fn, nazev, dopl in (
-            ('kalendar/sberny-dvur.json', 'Sběrný dvůr Pečecké služby — otevírací doba', 'Kdy je otevřeno, sběrný dvůr'),):
-        d = _load(fn)
-        meta = d['meta']
-        dny = defaultdict(list)
-        for r in d['rules']:
-            dny[r['weekday']].append(f"{r['from']}–{r['to']}")
-        popis = '; '.join(f"{DNY[w]} {', '.join(h)}" for w, h in sorted(dny.items()))
-        t = (f"{nazev}. {dopl}. {meta.get('place', '')}. Otevírací doba podle dne: {popis}. "
-             f"Platí od {cz(meta['from'])}. Zdroj: {meta['evidence']['label']}.")
-        out.append({'u': '/kalendar/', 't': 'Kalendář — ' + nazev, 'x': _clip(t, MAX + 100)})
-    sv = _load('kalendar/svoz-odpadu.json')
-    typy = {t['id']: t for t in sv['types']}
-    rok = sv['meta']['year']
-
-    def mesice(ty):
-        by_m = defaultdict(list)
-        for iso in ty['dates']:
-            d = _d(iso)
-            by_m[d.month].append(str(d.day) + '.')
-        return '; '.join(f"{MESICE_1P[m - 1]} {' '.join(ds)}" for m, ds in sorted(by_m.items()))
-
-    URL = '/kalendar/svoz.html'
-    for lok in SVOZ_LOKALITY:
-        # krátké úryvky (hledání je citlivé na délku): pravidla lokality + termíny komunálního odpadu
-        t = (f"Svoz odpadu {lok['nazev']} — harmonogram svozu odpadů z domácností {rok}, kdy se odpad vyváží "
-             f"(popelnice, odvoz): komunální odpad {SVOZ_PRAVIDLO[lok['kom']]} BIO odpad {SVOZ_PRAVIDLO['bio']} "
-             f"Plast a papír {SVOZ_PRAVIDLO['plast']} Harmonogram neuvádí, které ulice patří do které lokality. "
-             f"Přehled k vytištění: {URL}.")
-        out.append({'u': URL, 't': f"Kalendář — svoz odpadu: {lok['nazev']}", 'x': _clip(t, MAX + 200)})
-        t = (f"Svoz komunálního odpadu {lok['nazev']} {rok}, kdy jedou popelnice: {SVOZ_PRAVIDLO[lok['kom']]} "
-             f"Termíny podle měsíců: {mesice(typy[lok['kom']])}.")
-        out.append({'u': URL, 't': f"Kalendář — svoz odpadu: komunální odpad, {lok['nazev']}", 'x': _clip(t, MAX + 350)})
-    t = (f"Svoz BIO odpadu Pečky a Velké Chvalovice {rok}, kdy jede bioodpad (hnědá popelnice, zahradní odpad): "
-         f"{SVOZ_PRAVIDLO['bio']} Termíny podle měsíců: {mesice(typy['bio'])}.")
-    out.append({'u': URL, 't': 'Kalendář — svoz odpadu: BIO odpad', 'x': _clip(t, MAX + 350)})
-    t = (f"Svoz plastu a papíru Pečky a Velké Chvalovice {rok}, kdy jedou plasty a papír (žlutý a modrý kontejner): "
-         f"{SVOZ_PRAVIDLO['plast']} Termíny podle měsíců: {mesice(typy['plast'])}.")
-    out.append({'u': URL, 't': 'Kalendář — svoz odpadu: plast a papír', 'x': _clip(t, MAX + 350)})
     return out
 
 
@@ -792,7 +628,7 @@ def chunks_okolo():
 
 def chunks_extra():
     out = []
-    for fn in (chunks_komise, chunks_vybory, chunks_skolska_rada, chunks_kalendar, chunks_organizace,
+    for fn in (chunks_komise, chunks_vybory, chunks_skolska_rada, chunks_pristi_jednani, chunks_organizace,
                chunks_noviny, chunks_noviny_pravidla, chunks_naobed, chunks_absence, chunks_shrnuti, chunks_voda, chunks_okolo):
         out += fn()
     return out
