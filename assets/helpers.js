@@ -694,6 +694,10 @@ function jFormatItemTime(sec){
   const h = Math.floor(totalMin / 60), m = totalMin % 60;
   return h > 0 ? `${h}h:${String(m).padStart(2, '0')}min` : `${m}min`;
 }
+// „Jednalo se 5 min“ u rozbaleného bodu v Jednání i na kartě v Usnesení; před „min“ pevná mezera
+function jJednaloSeText(sec, nejdelsi){
+  return `Jednalo se ${nejdelsi ? '🔥 ' : ''}${jFormatItemTime(sec).replace(/min$/, '\u00a0min')}${nejdelsi ? ' (nejdelší bod jednání)' : ''}`;
+}
 // nejdéle projednávaný bod jednání (v Jednání i Usnesení má u času 🔥); jen když je měřených bodů víc než jeden
 function jJeNejdelsiBod(m, a){
   const casy = (m.agenda || []).map(x => x.duration_seconds).filter(d => d != null);
@@ -723,7 +727,7 @@ function jResOdstavecHtml(text, odkazy){
 // text rozbaleného usnesení; `fallback` (HTML) je hlavička jen pro text bez rozpoznaného úvodu
 function jResBodyHtml(text, fallback){
   const hlavicka = !jResSplit(text).head && fallback ? `<div class="res-block-head">${fallback}</div>` : '';
-  return hlavicka + jResOdstavecHtml(text);
+  return `<div class="res-telo">${hlavicka}${jResOdstavecHtml(text)}</div>`;
 }
 // osoba s rolí: avatar (bez fotky iniciály), vedle „Předkládá:“ / „Zodpovídá:“ a pod tím jméno;
 // `odkaz` = jméno vede na profil v Lidech (jen když ho osoba má)
@@ -735,34 +739,109 @@ function jOsobaHtml(role, jmeno, odkaz){
   const kdo = id ? `<a href="${jWithBase('/lide/' + id + '.html')}" title="${jEscapeHtml(funkce)}">${text}</a>` : text;
   return `<div class="res-osoba"><span class="people-avatars" aria-hidden="true">${jAvatarHtml(jmeno, '', jmeno)}</span><span>${role}:<br><strong>${kdo}</strong></span></div>`;
 }
+// chip s videem od času bodu stojí na řádku s předkladatelem vpravo (Jednání i Usnesení, řádek .agenda-pred)
+function jBodVideoHtml(a){
+  return a && a.video_url ? ` <a class="tag agenda-video-chip" href="${jEscapeHtml(a.video_url)}" target="_blank" rel="noopener" title="Video od začátku bodu na YouTube"><img src="/img/favicons/youtube-com.png" alt="" width="13" height="13" loading="lazy">Video</a>` : '';
+}
 // dva bloky po polovině šířky: „Zodpovídá“ s avatarem a „Termín“, pod jehož datem je na jednom řádku „Ukončeno“.
 // `x` = záznam z usneseni/terminy.json: {z: zodpovídá, t: termín, i: ihned, u: ukončeno}
+// U termínu „ihned“ se blok „Termín“ nezobrazuje vůbec, ani s „Ukončeno“.
 function jTerminHtml(x){
   if (!x) return '';
   const datum = iso => { const [r, m, d] = (iso || '').split('-'); return r ? `${parseInt(d, 10)}. ${parseInt(m, 10)}. ${r}` : ''; };
   const casti = [];
   if (x.z) casti.push(jOsobaHtml('Zodpovídá', x.z));
   const cas = [];
-  if (x.t) {
-    const rel = x.i ? null : relBudouci(x.t);
+  if (x.t && !x.i) {
+    const rel = relBudouci(x.t);
     const chip = rel ? ` <span class="tag probiha fut-chip" data-date="${x.t}">${jEscapeHtml(rel)}</span>` : '';
-    cas.push(`<span>Termín:</span><br><strong>${x.i ? 'ihned' : datum(x.t)}</strong>${chip}`);
+    cas.push(`<span>Termín:</span><br><strong>${datum(x.t)}</strong>${chip}`);
   }
-  if (x.u) cas.push(`<span class="res-ukonceno">Ukončeno: <strong>${datum(x.u)}</strong></span>`);
+  if (x.u && !x.i) cas.push(`<span class="res-ukonceno">Ukončeno: <strong>${datum(x.u)}</strong></span>`);
   if (cas.length) casti.push(`<div>${cas.join('')}</div>`);
   return casti.length ? `<div class="res-termin">${casti.join('')}</div>` : '';
 }
 
-// Blok hlasování pod rozbaleným usnesením (Jednání i Usnesení): řádky Pro / Proti / Zdrželi se
-// (/ Nehlasovali), pod nimi štítek výsledku jako razítko a na konci řádek „Zdroj: …“ s ikonou sdílení.
+// Hlasování zastupitelstva (jsou jména) jako řádky „10 pro [avatary]“, „5 proti [avatary]“ a „5 zdrželi se / nepřítomní
+// [avatary]“ (zdržení, nehlasující přítomní a nepřítomní jsou v jedné skupině, nepřítomní s průhledností).
+// Vrací HTML řádků, nebo null bez jmen nebo bez docházky (jen Usnesení).
+function jUcastSkupiny(m, r, names){
+  const a = m && m.attendance;
+  if (!names || !a || (!a.present_names && !a.absent_names)) return null;
+  const pritomni = a.present_names || [], nepritomni = a.absent_names || [];
+  const leftAt = {}, arrivedAt = {};
+  (a.left_early || []).forEach(x => { leftAt[x.name] = x.time; });
+  (a.arrived_late || []).forEach(x => { arrivedAt[x.name] = x.time; });
+  const titul = n => {
+    const extra = [arrivedAt[n] ? `${jPrisel(n)} v ${arrivedAt[n]}` : '', n in leftAt ? `${jOdesel(n)}${leftAt[n] ? ` v ${leftAt[n]}` : ' během jednání'}` : ''].filter(Boolean).join(', ');
+    return extra ? `${n} (${extra})` : n;
+  };
+  const pro = names.pro || [], proti = names.proti || [], zdrzel = names.zdrzel || [];
+  const hlasovali = new Set([...pro, ...proti, ...zdrzel]);
+  const nehl = new Set(names.nehlasoval || []);
+  const nehlasovali = [...nehl].concat(pritomni.filter(n => !hlasovali.has(n) && !nehl.has(n)));
+  const nepNote = Object.fromEntries(nepritomni.map(x => [x.name, x.note]));
+  const nepr = nepritomni.map(x => x.name).filter(n => !hlasovali.has(n) && !nehl.has(n));
+  const av = (lide, absent) => lide.map(n => jAvatarHtml(n, absent ? 'av-absent' : '', absent && nepNote[n] ? `${n} (${nepNote[n]})` : titul(n))).join('');
+  const radek = (popis, avatary) => `<div class="res-ucast-skupina"><span class="res-skupina-popis">${popis}</span><span class="people-avatars">${avatary}</span></div>`;
+  const tvar = (n, jeden, dva, pet) => n === 1 ? jeden : n >= 2 && n <= 4 ? dva : pet;
+  const radky = [];
+  if (pro.length) radky.push(radek(`<strong>${pro.length}</strong> pro`, av(pro)));
+  if (proti.length) radky.push(radek(`<strong>${proti.length}</strong> proti`, av(proti)));
+  const druhy = [];   // [počet, tvar pro jednoho/2–4/5+, množné číslo do souhrnu]
+  if (zdrzel.length) druhy.push([zdrzel.length, ['se zdržel', 'se zdrželi', 'se zdrželo'], 'zdrželi se']);
+  if (nehlasovali.length) druhy.push([nehlasovali.length, ['nehlasoval', 'nehlasovali', 'nehlasovalo'], 'nehlasovali']);
+  if (nepr.length) druhy.push([nepr.length, ['nepřítomen', 'nepřítomni', 'nepřítomno'], 'nepřítomní']);
+  if (druhy.length) {
+    const celkem = zdrzel.length + nehlasovali.length + nepr.length;
+    const popis = druhy.length === 1 ? tvar(celkem, ...druhy[0][1]) : druhy.map(d => d[2]).join(' / ');
+    radky.push(radek(`<strong>${celkem}</strong> ${popis}`, av(zdrzel) + av(nehlasovali) + av(nepr, true)));
+  }
+  return radky.length ? `<div class="res-ucast">${radky.join('')}</div>` : null;
+}
+// „5 pro, 0 proti, 1 se zdržel“ pro anonymní hlasování (rada): počty z zápisu, i nulové; neuvedený počet se vynechá
+function jPoctyHlasuText(r){
+  const tvar = n => n === 1 ? 'se zdržel' : n >= 2 && n <= 4 ? 'se zdrželi' : 'se zdrželo';
+  const casti = [];
+  if (r.pro != null) casti.push(`<strong>${r.pro}</strong> pro`);
+  if (r.proti != null) casti.push(`<strong>${r.proti}</strong> proti`);
+  if (r.zdrzel != null) casti.push(`<strong>${r.zdrzel}</strong> ${tvar(r.zdrzel)}`);
+  return casti.join(', ');
+}
+// Poznámka, když se údaje neshodují (jen Usnesení): zastupitelstvo — počty hlasů v zápisu jinak než jména, nebo hlasující
+// uvedený mezi nepřítomnými; rada — součet hlasů jiný než počet přítomných podle docházky. Bez neshody ''.
+function jHlasyPoznamka(m, r, names){
+  const a = m && m.attendance;
+  const pritomnych = a && a.present_names ? a.present_names.length : null;
+  const duvody = [];
+  if (names) {
+    const kat = [['pro', 'pro'], ['proti', 'proti'], ['zdrzel', 'zdrželo se']];
+    kat.forEach(([k, popis]) => { if (r[k] != null && r[k] !== (names[k] || []).length) duvody.push(`zápis uvádí ${r[k]} hlasů ${popis}, jmenovitě je jich ${(names[k] || []).length}`); });
+    const nepr = new Set(((a && a.absent_names) || []).map(x => x.name));
+    const spor = ['pro', 'proti', 'zdrzel'].flatMap(k => names[k] || []).filter(n => nepr.has(n));
+    if (spor.length) duvody.push(`${spor.join(', ')} ${spor.length > 1 ? 'jsou' : 'je'} uveden${spor.length > 1 ? 'i' : ''} mezi hlasujícími i nepřítomnými`);
+  } else if (pritomnych != null && r.pro != null) {
+    const soucet = (r.pro || 0) + (r.proti || 0) + (r.zdrzel || 0);
+    if (soucet !== pritomnych) duvody.push(`součet hlasů (${soucet}) neodpovídá počtu přítomných (${pritomnych})`);
+  }
+  return duvody.length ? `<div class="res-neshoda">Údaje se neshodují: ${duvody.join('; ')}.</div>` : '';
+}
+// Blok usnesení (Jednání i Usnesení), shora: šedý blok s textem (`src.telo` = jResBodyHtml()), pod ním malý
+// štítek výsledku (`chip`), hlasování Pro / Proti / Zdrželi se (/ Nehlasovali), „Zodpovídá | Termín“
+// (`src.termin` = jTerminHtml()) a řádek „Zdroj: …“ s ikonou sdílení. Vše pod textem je v obalech
+// .res-detail; `src.sbaleno` je vykreslí skryté (sbalená karta v Usnesení ukazuje jen text a štítek).
 // `names` = {pro, proti, zdrzel, nehlasoval} s jmény (jen zastupitelstvo); bez jmen (rada) jsou v řádcích
-// jen počty. `chip` = hotové HTML štítku výsledku. `src` = {url, label, share}: detail usnesení na
+// jen počty. `src` = {url, label, share}: detail usnesení na
 // mesto-pecky.usneseni.cz (text odkazu = označení usnesení), `meeting` = {url, label} zápis celého jednání
 // tamtéž jako první odkaz (jen na stránce Usnesení) a odkaz na obrázek pro sociální sítě.
 const J_OUTLINK_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7 9M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg>';
 const J_SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>';
 function jVotesBlockHtml(r, names, chip, src){
   src = src || {};
+  // `src.ucast` = jAttendanceAvatarsHtml(): účast na jednání pod hlasováním (jen Usnesení, Jednání ji má v záhlaví)
+  // `src.skupiny` = jUcastSkupiny(): řádky „10 pro [avatary]“ místo řádků se jmény (zastupitelstvo); bez nich a s `src.ucast`
+  // (rada) je jeden řádek „5 pro, 0 proti, 1 se zdržel“ s avatary účasti; `src.neshoda` = jHlasyPoznamka()
+  const neshoda = src.neshoda || '';
   const title = chip ? `<div class="res-votes-title">${chip}</div>` : '';
   const venku = (url, label, title) => `<a href="${jEscapeHtml(url)}" target="_blank" rel="noopener"${title ? ` title="${jEscapeHtml(title)}"` : ''}>${jEscapeHtml(label)}${J_OUTLINK_ICON}</a>`;
   const odkazy = [
@@ -770,8 +849,12 @@ function jVotesBlockHtml(r, names, chip, src){
     src.url ? venku(src.url, src.label || 'mesto-pecky.usneseni.cz') : ''
   ].filter(Boolean).join(' · ');
   const zdroj = (odkazy || src.share) ? `<div class="res-votes-src"><span>${odkazy ? 'Zdroj: ' + odkazy : ''}</span>${src.share ? `<a class="res-share" href="${jEscapeHtml(src.share)}" title="Obrázek usnesení pro sociální sítě" aria-label="Sdílet usnesení jako obrázek">${J_SHARE_ICON}</a>` : ''}</div>` : '';
-  const blok = radky => `<div class="res-votes">${radky}${title}${zdroj}</div>`;
+  const cast = html => html ? `<div class="res-detail${src.sbaleno ? ' u-vic" hidden' : '"'}>${html}</div>` : '';
+  const pod = cast((src.termin || '') + zdroj);
+  const blok = radky => `${src.telo || ''}<div class="res-votes">${title}${cast(radky + neshoda)}</div>${pod ? `<div class="res-pod">${pod}</div>` : ''}`;
+  if (src.skupiny) return blok(src.skupiny);
   if (r.pro == null && !names) return blok('<div class="res-votes-row">hlasování zápis neuvádí</div>');
+  if (!names && src.ucast) return blok(`<div class="res-ucast"><div class="res-ucast-skupina"><span class="res-skupina-popis">${jPoctyHlasuText(r)}</span><span class="people-avatars">${src.ucast}</span></div></div>`);
   const rows = [['pro', 'Pro'], ['proti', 'Proti'], ['zdrzel', 'Zdrželi se'], ['nehlasoval', 'Nehlasovali']].map(([k, label]) => {
     if (names) {
       const n = names[k] || [];
@@ -779,7 +862,8 @@ function jVotesBlockHtml(r, names, chip, src){
       return `<div class="res-votes-row"><strong>${label} (${n.length}):</strong> ${n.length ? n.map(jEscapeHtml).join(', ') : 'nikdo'}</div>`;
     }
     if (k === 'nehlasoval' || r[k] == null) return '';   // počet, který zápis neuvádí, se nevypisuje
-    return `<div class="res-votes-row"><strong>${label}:</strong> ${r[k]}</div>`;
-  }).join('');
-  return blok(rows);
+    return `<span><strong>${label}:</strong> ${r[k]}</span>`;
+  });
+  // bez jmen (anonymní hlasování) jsou počty vedle sebe na jednom řádku
+  return blok(names ? rows.join('') : `<div class="res-votes-row res-votes-pocty">${rows.join('')}</div>`);
 }

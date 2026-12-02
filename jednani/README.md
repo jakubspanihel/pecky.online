@@ -198,7 +198,7 @@ jednání i jednotlivých bodů do `pecky-jednani.json`.
 
 **Nejdéle projednávaný bod (🔥, od 23. 9. 2026):** bod programu s nejvyšším
 `duration_seconds` v rámci jednání dostane u svého času ve výpisu předponu
-„🔥 " (`🔥 bod se projednával: 2h:14min`). Počítá se za běhu z dat, která už
+„🔥 " (`🔥 2h:14min`). Počítá se za běhu z dat, která už
 v `pecky-jednani.json` jsou — žádné nové pole, žádný ruční krok při
 doplňování jednání. Podmínka: jednání musí mít aspoň dva body s vyplněným
 `duration_seconds`, jinak by "nejdelší" u jediného časovaného bodu nic
@@ -522,7 +522,7 @@ U všech usnesení Zastupitelstva (2021–2026) je v `pecky-jednani.json` pole
 `vote_names` — `{"pro": […], "proti": […], "zdrzel": […], "nehlasoval": […]}` se jmény tak, jak je uvádí
 zápis. Web je zobrazí v rozbaleném bodu programu pod textem usnesení jako blok hlasování
 (`jVotesBlockHtml()` v `assets/helpers.js`, sdílí ho Usnesení: řádky Pro / Proti /
-Zdrželi se, pod nimi štítek výsledku, na konci odkaz na zdroj; prázdná skupina je „nikdo“). Rada pole nemá: usneseni.cz u ní uvádí jen počty hlasů, takže blok má
+Zdrželi se, na konci odkaz na zdroj; prázdná skupina je „nikdo“). Rada pole nemá: usneseni.cz u ní uvádí jen počty hlasů, takže blok má
 stejný vzhled, ale řádky jen s počty.
 
 Zdroj: velký archiv (`archive/*zastupitelstvo*.json`, `vote.pro/proti/zdrzel_se.names`) a `nehlasoval` z hlasování
@@ -606,7 +606,9 @@ resetu filtrů, protože řádek je už viditelný na místě (`jToggleRow()`).
 Ctrl/Cmd/Shift/prostřední klik na název se nechává prohlížeči beze změny
 (otevření v nové kartě). Teprve příchod zvenčí (přímý odkaz, historie
 zpět/vpřed) spustí těžší `jGotoMeetingBySlug()` — reset filtrů, dohledání
-řádku a scroll.
+řádku a scroll. Odkaz na konkrétní jednání (i na jeho bod nebo video) filtr
+typu nikdy nezapíná, zůstane „Vše“; filtr zapínají jen odkazy `#rada`,
+`#zastupitelstvo` apod.
 
 **V seznamu smí být rozbalený vždy jen jeden řádek** — `jToggleRow()` před
 rozbalením nového řádku sbalí všechny ostatní (`jCollapseRow()`). Netýká se
@@ -614,7 +616,10 @@ rozbalením nového řádku sbalí všechny ostatní (`jCollapseRow()`). Netýk�
 (`jRunSearch()` znovu sestaví celé HTML), kde je jinak rozbalených řádků
 vždy nula.
 
-Doskok na jednání (odkaz i kliknutí na řádek) počítá s přilepeným menu, vyhledáváním a nadpisem roku, aby byl
+Výpis dělí **nadpisy po měsících** („Listopad 2025“, u letošního roku jen „Listopad“; bez počtu jednání,
+`jNadpisMesice()`, CSS třída `j-year`).
+Lišta hledání se **nelepí** (odjede s obsahem; v poli je „Hledat v zápisech z jednání“).
+Doskok na jednání (odkaz i kliknutí na řádek) počítá s přilepeným menu a nadpisem měsíce, aby byl
 vidět celý název jednání (`scroll-margin-top` u `.meeting-row` v `content/jednani.html`, na počítači i mobilu).
 
 ## Fotky u avatarů účastníků (od 31. 8. 2026)
@@ -641,16 +646,51 @@ klik kdekoli v hlavičce bodu (ne jen na text jako dřív), `+`/`−` indikátor
 vpravo (`.agenda-toggle`, stejný vizuální jazyk jako `.meeting-toggle` u
 řádku jednání). Rozbaluje se jen obsah samotné důvodové zprávy a plný text
 usnesení — čísla usnesení s výsledkem (přijato/zamítnuto apod.) zůstávají
-vidět vždy, bez rozbalení, stejně jako dřív. Na rozdíl od řádků jednání
-(kde je vždy rozbalený nejvýš jeden) se body programu rozbalují nezávisle
-na sobě — u jednání s víc body je běžné chtít porovnat text dvou z nich
-najednou. Zdrojová funkce: `jRenderAgendaList`/click handler v
-`content/jednani.html`.
+vidět vždy, bez rozbalení, stejně jako dřív. **Rozbalený smí být jen jeden bod** a po
+dobu rozbalení se **ostatní body úplně skryjí** (`.agenda-list--jeden`, `jSetAgendaItem()`), bez animace.
+Text nadpisu bílé karty **„Program“ se nemění**. S rozbaleným bodem je z něj **odkaz zpět na celý
+program** (samostatné tlačítko na zavření není), za ním stojí šipka „›“ a **„bod č. X“** a na konci řádku jsou šipky
+předchozí / další bod (`jHlavaProgramuHtml()`, `jHlavaProgramu()`, `.jd-nadpis-odkaz`, `.jd-bod-ovladani`).
+Pod řádkem hlavičky je čára. Šipky procházejí všechny body, na prvním a posledním jsou neaktivní;
+adresa se mění na `…-bod-N`. Samotný rozbalený bod své číslo (`.agenda-num`) neukazuje a jeho obsah
+začíná u levého okraje. **Po rozbalení, sbalení i přechodu na jiný bod** (i z trvalého odkazu na bod)
+stránka plynule doroluje na začátek karty s programem (`jUkazBod()`).
+
+**Jednání výborů u bodu „Zpráva z jednání … výboru“** (`jLinkVyborItems()`, doplňuje web podle data:
+zveřejněná jednání od minulého zasedání, jinak poslední starší) se ukazují **jen v rozbaleném bodu**
+(`.agenda-vybor`) a takový bod se nepovažuje za bod bez popisu.
+
+**Body jdou rozbalit u jednání se zápisem** (`links.minutes`) **nebo s přepisem po bodech**; jinak (budoucí
+jednání, jen pozvánka) je program prostý seznam bez zvýraznění po najetí a název není odkaz. Se zápisem nebo
+přepisem jde rozbalit každý bod. Nemá-li důvodovou zprávu, ukáže se text „⚠️ Tento bod nemá žádný zápis“
+(`.agenda-bez-popisu`), **i když má usnesení nebo textový přepis** (u výborů ho nahrazují odkazy na jednání,
+`_vyborLinks`); předkladatel, video a délka se zobrazí, pokud jsou v datech.
+
+**Rozbalený bod** nemá délku, video ani počet za názvem: stojí v řádcích nad výpisem usnesení (`.agenda-info`,
+`jBodInfoHtml()`), zarovnaných **vlevo**. Nad prvním řádkem je vodorovná čára. První řádek: délka projednávání ve tvaru „Jednalo se 5 min“
+(`jJednaloSeText()`), po „·“ odkaz „Video 0:16:50“ s ikonou YouTube (čas začátku bodu ve videu, vede na to místo na YouTube,
+`jBodVideoOdkazHtml()`; **přednost má vždy údaj k videu ze zápisu** (`video_ts` / `video_url`), teprve když
+chybí, bere se začátek bodu podle přepisu z `prepisy/body/zacatky.json`) a odkaz „Textový přepis“; přepis se rozbaluje pod tímto řádkem v černém bloku. Druhý, samostatný řádek
+(`.agenda-info--usneseni`): tečky usnesení a jejich počet („3 usnesení“, zamítnutý návrh se nepočítá). Má-li bod **víc usnesení** (včetně zamítnutého návrhu),
+jejich karty stojí vedle sebe ve vodorovně posuvném pásu (`.agenda-res-list--vice`, karta nejvýš 420 px,
+další zčásti vyčnívá); vzhled samotného detailu usnesení se nemění.
+
+**Řádek sbaleného bodu:** číslo, název a **na konci řádku délka projednávání** (u nejdelšího s 🔥, bez
+závorek). **Na konci řádku** za délkou je odkaz na video, jen ikona YouTube bez textu (na úzké obrazovce pod délkou). Kuličky mají mezi sebou 2 px. Před délkou stojí barevné tečky usnesení
+(`jAgendaDotsHtml()`, `.agenda-konec`; význam v nápovědě po najetí, slovní počet se neuvádí). Body mají svislé odsazení a oddělují je tečkované vodorovné
+čáry. Název rozbaleného bodu je patkovým písmem nadpisů, `--fs-12` 18 px, polotučný (společné pravidlo
+v `assets/styles.css` s názvem bodu na kartě v Usnesení); písmo bodů ve výpisu je netučné.
+**Bod otevírá klik kamkoli do jeho bloku:** po najetí myší se zvýrazní celý blok (pozadí, malé vodorovné
+odsazení), nic se nepodtrhává. Název je zároveň odkaz (`.agenda-nazev`, `jNazevBoduHtml()`), takže ho
+Ctrl/Cmd klik otevře v nové kartě a jde na něj klávesnicí; obsahuje-li sám odkaz (parcela, jednání), je to
+prvek s rolí odkazu. Ostatní odkazy v bloku fungují zvlášť. Rozbalený bod se nezvýrazňuje a zavírá ho
+odkaz „Program“. Zdrojová funkce: `jRenderAgendaList`
+a click handler v `content/jednani.html`.
 
 ## Vzhled textu usnesení v rozbaleném bodu (od 5. 11. 2026)
 
 Blok s textem usnesení (`.agenda-res .info-toggle-text`) nemá levý okraj. Stejně tak důvodová zpráva bodu (`.agenda-item > .info-toggle-text`): bez okraje a pozadí, písmo `--fs-10` (15 px) a text začíná ve stejném místě jako název bodu (levý odstup 33 px, na mobilu 35 px). Blok s usnesením (`.agenda-res-list`, levý odstup 24 px + padding 9 px, do šířky 560 px bez odstupu) začíná textem ve stejném místě. Rozhodnutí na začátku
-(„Rada města schvaluje“, „Zastupitelstvo města ukládá“, „bere na vědomí“ …) je tučně na žlutém pozadí jako začátek
+(„Rada města schvaluje“, „Zastupitelstvo města ukládá“, „bere na vědomí“ …) je tučně (bez podbarvení) jako začátek
 odstavce, peněžní částky (`150 000 Kč`, `2.000,-`) jsou tučně. Tučné se přidává až při vykreslení (`jResTextHtml()`
 v `assets/helpers.js`, regulární výrazy `J_RES_VERB` a `J_RES_AMOUNT`) — text v datech zůstává
 doslovný. Nové sloveso, které se netučí, patří do `J_RES_VERB`. Platí i pro zamítnuté návrhy.
@@ -659,11 +699,13 @@ Bez zvýraznění zůstávají jen texty, které orgánem a slovesem nezačínaj
 města v souladu s…“, číslované body); po rozšíření pravidla ověřit, že se dřívější úvody nezměnily.
 
 **Detail usnesení je společný se stránkou Usnesení** (`assets/helpers.js` + `assets/styles.css` → „Detail
-usnesení“; pravidlo v `CLAUDE.md`): odstavec (`jResOdstavecHtml()`), pod ním bloky „Zodpovídá“ (s avatarem)
-a „Termín“ s řádkem „Ukončeno“ z `usneseni/terminy.json` (`jTerminHtml()`; bez záznamu chybí, stejně
-u zamítnutých návrhů), hlasy a pod nimi štítek výsledku jako razítko (bílé pozadí, barevný tučný text a rámeček, náklon −4°).
+usnesení“; pravidlo v `CLAUDE.md`): odstavec (`jResOdstavecHtml()`) v šedém bloku, pod ním malý štítek výsledku (chip;
+u zamítnutého návrhu „Nepřijato“), hlasy (bez jmen na jednom řádku), bloky „Zodpovídá“ (s avatarem) a „Termín“
+s řádkem „Ukončeno“ z `usneseni/terminy.json` (`jTerminHtml()`; bez záznamu chybí, stejně u zamítnutých návrhů;
+u termínu „ihned“ chybí celý blok „Termín“)
+a zdroj. Šedý blok s textem sahá po okraje bílé karty a nahoře i dole má šedou linku (stejně v Usnesení).
 
-**Předkládá:** nad textem rozbaleného bodu je blok s avatarem (`jOsobaHtml()`, `.agenda-pred`) z
+**Předkládá:** v rozbaleném bodu je **nad názvem bodu** blok s avatarem (`jOsobaHtml()`, `.agenda-pred`) z
 `agenda[].predkladatel`. Rozbalit proto jde i bod, který má jen předkladatele. Jednání bez programu a nepřiřazená
 usnesení blok nemají.
 
@@ -673,15 +715,25 @@ Hlavička řádku jednání (`.meeting-row-main`) je v barvě bannerů z Domů, 
 bordó (přechod `--burgundy` → `--burgundy-deep`, třída `meeting-row--rada`), Zastupitelstvo modrá
 (`--cyan`, `meeting-row--zm`). Třídu přidává `jRowTypeClass()` v `content/jednani.html` podle `m.type`,
 včetně starších jednání z úřední desky, novin a archivu města. Výbory, komise a školská rada
-(`meeting-row--other`) mají hlavičku v šedé rámečku (`--line`) s tmavým textem. Rozbalené jednání má kolem
-celého bloku 3px rámeček v barvě hlavičky (bordó, modrá, šedá).
-Záhlaví je stejné ve sbaleném i rozbaleném stavu (viz „Shrnutí jednání“ níže); rozbalené navíc ukazuje
-„schůze trvala: …“ (`.meeting-duration--own`). Detail rozbaleného jednání (`.meeting-row-detail`) má padding 14 px ze všech stran.
+(`meeting-row--other`) mají hlavičku v šedé rámečku (`--line`) s tmavým textem. Rozbalené jednání nemá
+rámeček: hlavička i detail sdílejí jedno pozadí karty (stejné jako karty na Domů).
+Záhlaví je stejné ve sbaleném i rozbaleném stavu (viz „Shrnutí jednání“ níže). Rozbalené jednání ukazuje
+„schůze trvala: …“ a počet usnesení (`jSouhrnHtml()`, `jPocetUsneseni()`) **pod body bloku „Stručně“** (`.jd-souhrn`,
+zarovnané vlevo). Nemá-li jednání blok „Stručně“, stojí tento řádek v záhlaví pod avatary (`.meeting-duration--own`;
+na úzké obrazovce vlevo, od 768 px vpravo). Počet: u rady a zastupitelstva
+„přijato N usnesení“; u výborů, komisí a školské rady se počítají jen schválená, a neuvádí-li zápis u některého
+hlasování, stojí tam „N usnesení v zápisu“. Bez usnesení se počet neukazuje. Detail rozbaleného jednání (`.meeting-row-detail`) má padding 14 px ze všech stran.
 Avatary účastníků v záhlaví (`.meeting-row-avatars`) mají 32 px a jsou u všech typů jednání stejně (přítomní, svislá
 linka, omluvení/nepřítomní zeslabení); text „sešlo se N z M“ se zobrazí jen u jednání bez jmenné prezence. Od 768 px
-jsou vpravo na řádku s názvem a datem (u zastupitelstva se víc překrývají), na mobilu pod textem. +/− je v pravém
-horním rohu. Hlavička rozbaleného jednání se při scrollu nelepí. Styl je v `assets/styles.css`
-(`--mr-from/-to/-accent`); štítky v hlavičce jsou bílé s barvou jednání. Rozbalený detail zůstává na bílém pozadí.
+jsou vpravo na řádku s názvem a datem (u zastupitelstva se víc překrývají), na mobilu pod textem, zarovnané zleva. +/− je v pravém
+horním rohu. Celá hlavička rozbaleného jednání se při scrollu nelepí, **lepí se jen jeho název**: pruh v barvě jednání pod
+nadpisem měsíce (`.meeting-lepka`, `jPrepocitejLepky()`), klik na něj vrátí na začátek karty. U rozbaleného bodu
+se pod ním lepí i **hlavička karty programu** („Program › bod č. X“ a šipky). Rozbalená karta proto má
+`overflow:clip` (s `hidden` by sticky nefungovalo). Styl je v `assets/styles.css`
+(`--mr-from/-to/-accent`); štítky v hlavičce jsou bílé s barvou jednání. Program jednání (včetně hostů, shrnutí ze zápisu
+a usnesení výborů a komisí; nadpis „Program“) stojí v bílé kartě `.jd-karta`
+a má uvnitř původní barvy. V detailu rady a zastupitelstva je vše mimo ně (témata, linky) bílé; texty starších
+dokumentů stojí na bílém panelu. Nový prvek mimo kartu musí mít barvu čitelnou na bordó i modré.
 
 ## Zamítnuté návrhy usnesení (`agenda[].rejected_vote`, od 25. 9. 2026)
 
@@ -812,13 +864,47 @@ Z nejnovějšího `*-rada.md` build
 Existuje od
 15. 10. 2026 (první: `2026-10-12-rada.md`).
 
-Sekce Jednání témata ani blok „Shrnutí“ nezobrazuje. Záhlaví sbalené karty jednání
+V sekci Jednání se v detailu jednání ukazují jen témata (viz „Rozložení detailu jednání“ níže); blok „Shrnutí“ se nezobrazuje. Záhlaví sbalené karty jednání
 skládají `jKartaNazev()` a `jKartaChipy()` v `content/jednani.html`: nahoře
 stáří · datum (stáří začíná velkým písmenem; v den konání k němu patří čas z `time`, pokud ho jednání má: „Dnes, 15:00“), pod ním název s číslem (stejně jako karty na Domů a bloky na Usnesení), pak upozornění na chybějící
 zápis a video (stav „Zápis zatím není k dispozici“ mají proběhlá i dnešní jednání bez zápisu, budoucí ne). Stáří i datum jsou obyčejný text, a to i u dnešního a budoucího
 jednání (výjimka z pravidla o chipu u budoucího data, na žádost uživatele); avatary jsou od tabletu vpravo na stejném řádku (na mobilu pod
 textem). Místo konání se v záhlaví neuvádí. U rady a zastupitelstva bez zápisu jsou avatary podle
 funkcí platných k datu jednání (`jRoleAvatarsHtml()`), nejde o docházku.
+
+### Rozložení detailu jednání
+
+Skládá `jDetailPanelyHtml()` v `content/jednani.html`, styly `.jd…` v `assets/styles.css`.
+
+- **Témata** s nadpisem **„Stručně“** (skryje je jen otevřené video). Na široké obrazovce (od 900 px) se levý
+  sloupec při posouvání přilepí pod název jednání; je-li vyšší než okno, posouvá se sám. Nadpis má
+  stejný styl jako „Program“ (`.jd-nadpis`); blok `.jd-temata-blok` má stejné odsazení shora a zleva
+  jako karta programu, aby nadpisy stály na stejné lince (na mobilu na stejné svislici) — při změně odsazení
+  `.jd-karta` upravit i `.jd-temata-blok`. Obsah: stejné odrážky jako karta jednání na Domů (`_zaznam_bod()`). Rada
+  a zastupitelstvo bez zápisu a bez souboru shrnutí mají první 3 věcné body z pozvánky. Od šířky 900 px
+  stojí v levém sloupci o šířce 380 px, stejně jako výpis bodů v kartě na Domů (karta 420 px minus
+  odsazení; při změně šířky té karty upravit i `.jd--sloupce`). Na užší obrazovce jsou nad ostatním obsahem.
+- **Program jednání** je v pravém sloupci (na úzké obrazovce pod tématy): seznam bodů s usneseními,
+  u výborů a komisí i hosté, shrnutí ze zápisu a usnesení. Délka bodu je bez popisku (význam v nápovědě po
+  najetí myší), stojí na prvním řádku bodu u rozbalovací ikony na všech šířkách; odkaz na video je pod názvem.
+  Bez témat zabírá celou šířku (včetně starších jednání z úřední desky, archivu a novin, která mají
+  jen text dokumentu).
+- **Tlačítka Video a Audio** (`jZaznamyHtml()`, `.meeting-cta`, řádek `.jd-cta`) jsou kulatá bílá CTA tlačítka jako
+  v bannerech, text v barvě jednání (`--mr-accent`). Stojí **pod body „Stručně“** (za řádkem „schůze trvala …“; „Video na YouTube“, „Audio (mp3)“) a vidět
+  jsou jen v rozbalené kartě. Jednání bez bloku „Stručně“ je má v záhlaví karty vedle upozornění na chybějící zápis.
+  „Audio (mp3)“ je odkaz na zvukový záznam (`links.audio`, jen přímý odkaz na mp3).
+- **Video se na webu nepřehrává** (od 2. 12. 2026 bez vloženého přehrávače, `<iframe>` ani přepínání karty):
+  tlačítko „Video na YouTube“ (u budoucího zastupitelstva „Živé vysílání od …“) otevře YouTube
+  (`links.youtube`, jinak `links.livestream`) v novém okně. Karty na Domů, stránka Usnesení i odkazy
+  „Video h:mm:ss“ u bodů vedou taky rovnou na YouTube. Starý trvalý odkaz `#zastupitelstvo-RRRR-MM-DD-video`
+  jednání jen otevře. Soubor `video-vlozeni.json` a skript `scripts/video-vlozeni.py` (zjišťovaly, která videa
+  nejdou vložit) stránka už nepoužívá.
+
+Poznámka k videu a odkazy pod detailem jsou společné; před odkazy stojí „Zdroj:“. Odkaz na zápis rady a zastupitelstva se jmenuje podle jednání („Rada 42/2026“, `jZdrojZapis()`). Odkazy mají stejnou ikonu odkazu ven jako na Usnesení (`J_OUTLINK_ICON`, `jZdrojPopis()`; šipka „↗“ z dat se vypouští). Řádek je od kraje karty odsazený stejně jako datum v levém horním rohu. Trvalý odkaz na bod (`#…-bod-N`) ukáže program.
+
+Data skládá build (`_jednani_detail_json()` v `scripts/build.py`) do `jednani/detail-shrnuti.json`
+(hotové HTML, klíč = id jednání; soubor needitovat). Po změně souboru shrnutí nebo doplnění zápisu
+stačí spustit build.
 
 ## Lokální PDF archiv (`Data/`)
 
@@ -1275,6 +1361,70 @@ napárované na `d4c6e9ea-649c-11f1-95ba-0242c0a80003` (4/2026), ne na
 Při doplňování `links.youtube`/`video_ts` u budoucích jednání vždy ověřit
 shodu podle **obsahu** videa (program, zmíněná data), ne jen podle čísla
 v titulku na YouTube.
+
+## Přepisy záznamů zastupitelstva (`prepisy/`)
+
+Strojové přepisy z automatických českých titulků YouTube. Na webu je u jednání
+rozdělených po bodech (viz níže) v rozbaleném bodu odkaz „Textový přepis“;
+PečkyBot přepisy nečte.
+
+- `prepisy/<datum>-zastupitelstvo.txt` – text po odstavcích s časem ve
+  videu; `>>` naznačuje změnu řečníka, jména řečníků v přepisu nejsou.
+- `prepisy/zdroj/<datum>-zastupitelstvo.json3.gz` – původní data z YouTube
+  s časovými značkami.
+- Stažení a doplnění nových: `python3 jednani/scripts/youtube-prepisy.py`
+  (potřebuje `yt-dlp` v PATH nebo v proměnné `YT_DLP`; už stažené
+  přeskočí, `--znovu` stáhne vše znovu). Spouští se při každé kontrole
+  Jednání (`automation-kontrola-usneseni-cz.md` → krok 7b) a nakonec sám
+  opraví přepisy, které opravenou verzi ještě nemají.
+- Stav k 1. 12. 2026: 25 přepisů z 35 videí (26. 4. 2023 a od 20. 9. 2023
+  do 25. 11. 2026). Titulky nemají záznamy 25. 5., 15. 6., 10. 8., 21. 9.,
+  20. 10., 23. 11., 14. 12. 2022, 15. 2., 21. 6. a 9. 8. 2023.
+- Dlouhá mezera v textu nemusí být chyba: 2. 4. 2025 byl při bodu
+  o čestném občanství vypnutý zvuk (oznámeno v záznamu).
+- **Opravy:** `python3 jednani/scripts/opravit-prepisy.py <datum>` (nebo
+  `--vse`; `--nahled` nic nezapíše). Surový přepis se nemění; opravená verze
+  je v `prepisy/opravene/<datum>-zastupitelstvo.txt`, seznam změn a návrhy
+  k ověření v `….zmeny.md`. Opravuje podle slovníku
+  `prepisy-opravy.json` a zkomolená příjmení podle adresáře `lide/`
+  (automaticky jen s křestním jménem před příjmením, nebo s oslovením
+  u lidí ve funkci v den jednání). Opravuje i názvy sdružení a organizací z `lide/organizations.json`
+  (např. „Lidé pro pičky“ → „Lidé pro Pečky“): slovo, které se od názvu liší jedním písmenem uprostřed slova,
+  a velikost písmen vlastního jména ve víceslovném názvu; jiné koncovky (skloňování) a obecně znějící názvy
+  („naše Pečky“) nemění. Datumy, které titulky zapsaly číslicemi bez teček, převádí na zápis „16. 9. 2026“
+  („169 2026“, „313. 2026“, „3112.2022“, „k 3112 24“), po předložce (dne, k, do, od, ze dne) i bez roku („k 3112“ → „k 31. 12.“);
+  nejednoznačné případy („212 2024“ = 2. 12. nebo 21. 2.) se rozhodnou podle jednání z `pecky-jednani.json`, jinak zůstanou
+  beze změny a jsou v `….zmeny.md` v části „K ověření“. Mluvené tvary a ostatní čísla neupravuje.
+  Opakovanou chybu doplnit do `vsude`, jednorázovou do `jednani` s časem
+  odstavce. 1. 12. 2026
+  spuštěn na všech 25 přepisech; po nich zkontrolovány automatické opravy
+  jmen v krátkém kontextu, ostatní text ne.
+- **Přepis po bodech na webu:** začátky bodů se zapisují do
+  `prepisy-body.json` (klíč = id jednání; u bodu čas odstavce v opraveném
+  přepisu a první slova bodu, v `konec` poslední slova jednání – vše za nimi,
+  tedy i hovory po skončení, se vypouští). Pak
+  `python3 jednani/scripts/prepisy-po-bodech.py` zapíše
+  `prepisy/body/<id jednání>.json` a `prepisy/body/zacatky.json` (začátky bodů, z nich stránka pozná, kde je
+  přepis) a vypíše začátek a délku každého bodu ke
+  kontrole. Po nové opravě přepisu skript spustit znovu. Začátky se hledají
+  podle toho, jak body ohlašuje předsedající („máme bod číslo …“); bez zápisu
+  jde o jediný zdroj, protože `video_ts` jednání ještě nemá.
+- V jednání s přepisem jdou body rozbalit, i když zápis ještě není. Odkaz
+  „Textový přepis“ (`jPrepisHtml()`, `jPrepniPrepis()` v `content/jednani.html`)
+  stojí v prvním řádku bodu za „Jednalo se“ a odkazem na video, text se stáhne až po kliknutí. Čas u
+  odstavce (s ikonou YouTube) vede na stejné místo videa na YouTube, `>>` se ukazuje jako pomlčka
+  na novém řádku a nad textem je upozornění na chyby strojového přepisu.
+- U jednání se zápisem pomáhá `agenda[].video_ts` (pozice bodu ve videu):
+  u ZM 8/2026 seděla na ohlášení v přepisu; začátek se i tak zapisuje podle
+  věty, kterou bod začíná.
+- Rozděleno je všech 25 zastupitelstev s přepisem (26. 4. 2023 a od 20. 9. 2023). Začátky bodů 4. 11. a 25. 11. 2026 jsou psané ručně, ostatní navrhl
+  `python3 jednani/scripts/prepisy-zacatky-bodu.py <datum> […]` (`--nahled` nic nezapíše): hledá ohlášení „bod číslo N“ podle pořadí programu a očekávané polohy
+  (`agenda[].video_ts`, jinak začátek předchozího bodu + `duration_seconds`); bod bez ohlášení padne na nejbližší začátek odstavce (příznak „odhad“,
+  zhruba 4 až 6 bodů na jednání, hranice může být o desítky sekund vedle). Bod, který by začal na stejném místě jako předchozí, se vynechá a nemá přepis (ZM 20. 9. 2023 bod 18,
+  ZM 22. 4. 2026 bod 9). Výsledek je v `prepisy-body.json`, pak `prepisy-po-bodech.py`.
+  Jednání bez titulků (25. 5.–14. 12. 2022, 15. 2., 21. 6., 9. 8. 2023) přepis nemají.
+- Přepis (i opravený) obsahuje chyby, hlavně ve jménech a názvech. Citaci, jméno ani
+  číslo z něj nepřebírat bez ověření ve videu.
 
 ## Cloudflare
 

@@ -1196,6 +1196,7 @@ def _jednani_insta_json():
             'druh': kdo, 'number': m.get('number'), 'year': m.get('year'), 'date': m['date'],
             'time': m.get('time') or '', 'venue': (m.get('venue') or '').split(',')[0].strip(),
             'zapis': bool(zapis), 'temata': li,
+            'video': bool((m.get('links') or {}).get('youtube')),
             'avatary': _insta_avatary(m, people, aff, zm),
         }
         # budoucí jednání: texty jako v banneru příštího zasedání na Domů (stránka je použije, dokud jednání neproběhlo)
@@ -1321,6 +1322,35 @@ def _odkazy_na_jednani(html, jednani):
                   nahrad, html)
 
 
+def _jednani_detail_json():
+    """Data pro témata v detailu jednání (/jednani/), do
+    jednani/detail-shrnuti.json: {id jednání (hash): {'temata': html}}.
+    Témata: blok „Nejdůležitější témata“ ze souboru shrnutí (stejné odrážky jako karta na
+    Domů), rada a zastupitelstvo bez souboru i zápisu mají program z pozvánky."""
+    jednani = json.loads(read('jednani/pecky-jednani.json'))['meetings']
+    vsechna = {}
+    for m in jednani:
+        kdo = 'zastupitelstvo' if m['type'] == 'Zastupitelstvo' else 'rada'
+        vsechna[f'{kdo}-{m["date"]}'] = m
+    for fn in ('komise', 'vybory', 'skolska-rada'):
+        for m in json.loads(read(f'jednani/{fn}.json'))['meetings']:
+            vsechna[m['id']] = m
+    out = {}
+    for jid, m in sorted(vsechna.items()):
+        datum, typ = jid[-10:], jid[:-11]
+        cesta = f'jednani/shrnuti/{datum}-{typ}.md'
+        zapis = (m.get('links') or {}).get('minutes')
+        md = read(cesta) if (ROOT / cesta).exists() else ''
+        blok = re.search(r'^##\s+Nejdůležitější témata\s*\n(.*?)(?=^##\s|\Z)', md, re.S | re.M)
+        pol = re.findall(r'^\d+\.\s+(.+)$', blok.group(1), re.M) if blok else []
+        if not md and not zapis and typ in ('rada', 'zastupitelstvo'):
+            pol = _temata_z_programu(m)
+        if pol:
+            out[jid] = {'temata': ''.join(_zaznam_bod(t) for t in pol)}
+    (ROOT / 'jednani' / 'detail-shrnuti.json').write_text(
+        json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+
 def _zaznam_shrnuti(m, kdo):
     """MOMENTÁLNĚ NEPOUŽITÁ (28. 11. 2026 zmizela ikona PečkyBota z karet, okno se nedalo otevřít).
     Celý blok „## Shrnutí“ ze souboru jednani/shrnuti/{datum}-{typ}.md jako okno s článkem PečkyBota
@@ -1404,7 +1434,7 @@ def _dash_shrnuti(druh):
         pod_carou = ''
         if not zapis and budouci:
             if m['date'] == dnes:   # jednání v den konání: stejný stav jako u proběhlého
-                upozorneni = '<mark>Zápis zatím není k dispozici</mark>'
+                upozorneni = '<mark>Zápis zatím není k dispozici <span class="zapis-odhad">(trvá to 2–7 dní)</span></mark>'
             nota = '<h4 class="zaznam-nadpis">Bude se jednat o:</h4>'
             misto = (m.get('venue') or '').split(',')[0].strip()
             kde = ''
@@ -1414,7 +1444,7 @@ def _dash_shrnuti(druh):
                 kde = f' {MISTO_V[misto]}'
             pod_carou = f'<p class="zaznam-misto">Jednání se koná{kde} a je neveřejné</p>'
         elif not zapis:
-            upozorneni = '<mark>Zápis zatím není k dispozici</mark>'
+            upozorneni = '<mark>Zápis zatím není k dispozici <span class="zapis-odhad">(trvá to 2–7 dní)</span></mark>'
         # chip „Video“ stojí za upozorněním; bez upozornění (zápis už je) samotný na stejném místě
         upozorneni += _zaznam_video(m)
         if upozorneni:
@@ -1879,6 +1909,7 @@ def out_file_for(path):
 
 def build_all(stav_rows=None):
     _jednani_insta_json()
+    _jednani_detail_json()
     page_tpl = read('templates/page.html')
     footer_tpl = read('assets/footer.html')
     rows = stav_rows or parse_stav_sekci()

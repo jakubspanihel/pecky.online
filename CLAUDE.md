@@ -137,10 +137,11 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   JS `_rel_minule()` v `scripts/build.py`, stejná pravidla — měnit obě);
   vlastní varianty na stránkách nepsat.
 - **Detail usnesení vypadá v Jednání i na Usnesení stejně**, i při dalších
-  úpravách: odstavec s úvodem věty na žlutém pozadí, „Předkládá:“ a
-  „Zodpovídá:“ s avatarem, bloky Zodpovídá | Termín (pod datem „Ukončeno“),
-  hlasy a pod nimi nakloněný štítek výsledku (bílé pozadí, tučný
-  barevný text a rámeček v barvě textu). HTML se
+  úpravách: odstavec s tučným úvodem věty (bez podbarvení), „Předkládá:“ a
+  „Zodpovídá:“ s avatarem. Shora: šedý blok s textem, malý štítek výsledku
+  (chip, ne „razítko“), hlasy (bez jmen na jednom řádku), bloky Zodpovídá |
+  Termín (pod datem „Ukončeno“) a řádek „Zdroj“; šedý blok s textem
+  sahá po okraje karty. HTML se
   skládá jen v `assets/helpers.js` (`jResOdstavecHtml()`, `jOsobaHtml()`,
   `jTerminHtml()`, `jVotesBlockHtml()`) a styly jsou jen v `assets/styles.css`
   („Detail usnesení“). Vzhled neměnit CSS ani kódem v `content/jednani.html`
@@ -174,6 +175,14 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   - Kontrola před publikací: `grep -iE "\b(máme|jsme|naše|našich|nám|nás)\b"`
     v `content/*.html` a generátorech; shody jsou povolené jen v citacích
     a v názvech (např. uskupení NAŠE PEČKY, skupina „Máme rádi Pečky").
+- **Popupy (celoobrazovkové stránky s tlačítkem „Zavřít“ v rohu: `*/insta.html`,
+  detail osoby `/lide/<id>.html`) respektují historii prohlížeče.** Tlačítko je
+  `<a class="overlay-close" href="<nadřazená sekce>">`; `assets/common.js` ho při
+  přechodu z jiné stránky webu (stejný origin v `document.referrer`) obslouží přes
+  `history.back()`, jinak (nová karta, odkaz odjinud) platí `href`. Nový popup
+  stavět na `a.overlay-close` a vlastní „zpět“ tlačítko ani `location.href`
+  nepsat. Změny uvnitř popupu (přepínání jednání apod.) dělat přes
+  `history.replaceState`, ne `pushState`, aby jedno „zpět“ zavřelo celý popup.
 - **Stav načítání** (`.search-status`) je vždy `<h3 class="search-status">` s `<span class="spinner" aria-hidden="true"></span>` před textem (vzor: Jednání) a po načtení v něm zůstává jen počet záznamů. Platí pro každou novou sekci s načítáním dat.
 - Žádná vymyšlená data — každý fakt buď označit jako ověřený (.stamp),
   nebo přiznat jako mezeru (.callout)
@@ -197,8 +206,8 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   `jednani/INSTRUKCE-shrnuti-schuzky.md` (Nejdůležitější témata + Shrnutí),
   uložené do **nového souboru** `jednani/shrnuti/{datum}-{typ}.md`
   (název začíná datem, např. `2026-10-12-rada.md`). U Rady města z něj build
-  sestaví kartu rady v pásu jednání na Domů; v sekci Jednání se témata
-  nezobrazují,
+  sestaví kartu rady v pásu jednání na Domů; v detailu jednání v sekci
+  Jednání jsou témata (na široké obrazovce v levém sloupci),
   blok Shrnutí se na stránkách webu nezobrazuje; build ho předá PečkyBotovi (fulltext a `cti_dokument`). Zařazeno do kroku 8f
   `jednani/automation-kontrola-usneseni-cz.md` a do postupů komisí a výborů
   v `jednani/README.md`; do výpisu běhu.

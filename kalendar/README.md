@@ -1632,6 +1632,9 @@ seznam místo rozházených poznámek po repu.
      upozornění o uzavření haly (léto, opravy) — uzavření se do kalendáře
      nezapisuje, jen se podle něj nesmí generovat termíny.
   5. Zavřít záložku (`tabs_close_mcp`).
+  **Rozsah:** hala se drží vždy **3 měsíce dopředu od dne stažení** (rozhodnutí
+  uživatele 2. 12. 2026). Při každém stažení se čtou týdny do data „dnes + 3
+  měsíce“ a `meta.to` se na něj posune; rezervace za tímto datem se nezapisují.
 - **Data a generátor:** `kalendar/sportovni-hala.json` (`meta` + `events[]` =
   `date`, `time`, `time_end`, `title`, `status` potvrzeno/nepotvrzeno, `category`),
   funkce `build_hala_events()`. Každé stažení soubor **celý přepíše** (převod

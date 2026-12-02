@@ -2,7 +2,8 @@
 """Označí procedurální a rutinní body programu příznakem `"routine": true`.
 
 Spouští se po přidání nového jednání (idempotentní — příznak jen doplní/odebere
-podle názvu bodu). Na webu se rutinní bod vykreslí netučně, ostatní tučně.
+podle názvu bodu). V programu jednání na webu vypadají všechny body stejně; příznak slouží k výběru témat
+z programu pozvánky (_temata_z_programu() v scripts/build.py).
 Použití: python3 jednani/scripts/oznac-rutinni-body.py [--dry]
 """
 import json, re, sys

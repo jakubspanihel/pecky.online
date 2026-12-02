@@ -126,6 +126,10 @@
     .today-frame[data-vzhled="novy"] .ji-temata li{margin:0; padding:calc(6px * var(--k)) 0 calc(6px * var(--k)) 2px;}
     .today-frame[data-vzhled="novy"] .ji-temata li::marker{color:#fff;}
     .today-frame[data-vzhled="novy"] .ji-temata a{color:inherit;}
+
+    /* tlačítko se záznamem stojí hned pod posledním bodem; volné místo je až pod ním */
+    .today-frame .ji-card.ji-s-videem .ji-temata{margin-bottom:0;}
+    .today-frame .ji-card.ji-s-videem .ji-live{margin-bottom:auto;}
   </style>
 
 <script>
@@ -167,8 +171,11 @@
       sub.textContent = `${d}. ${mm}. ${r}`;
     }
     const live = document.getElementById('ji-live');
-    live.hidden = !(budouci && m.dom.live);
-    live.innerHTML = live.hidden ? '' : `<span class="ji-cta">${JI_ICO_YT}Živé vysílání${m.time ? ' od ' + m.time : ''} na YouTube</span>`;
+    // pod body bílá pilulka: před jednáním živé vysílání, u jednání se záznamem „Video z jednání k dispozici“ (hned pod posledním bodem)
+    const cta = budouci && m.dom.live ? `Živé vysílání${m.time ? ' od ' + m.time : ''} na YouTube` : (m.video ? 'Video z jednání k dispozici' : '');
+    live.hidden = !cta;
+    card.classList.toggle('ji-s-videem', cta !== '' && !(budouci && m.dom.live));
+    live.innerHTML = cta ? `<span class="ji-cta">${JI_ICO_YT}${cta}</span>` : '';
     document.getElementById('ji-avatary').innerHTML = m.avatary;
     jiAvatary();
     document.getElementById('ji-temata').innerHTML = budouci && m.dom.temata ? m.dom.temata + '<li>a další...</li>' : m.temata;
@@ -186,9 +193,16 @@
     const w = box.clientWidth, a = av[0].offsetWidth, naRadek = Math.ceil(av.length / 2);
     if (naRadek * a > w) box.style.setProperty('--av-ov', (a - w / naRadek + 0.5) + 'px');
   }
-  // obsah pozvánky se někdy nevejde do karty (delší titulek, „a další...“): zmenšuje písmo, dokud se nevejde (min. 0,6)
+  // obsah pozvánky nebo karty s tlačítkem se někdy nevejde (delší titulek, „a další...“): zmenšuje písmo, dokud se nevejde (min. 0,6)
   function jiVejde(){
-    if (!JI.data[JI.id] || !JI.data[JI.id].dom || JI.data[JI.id].date < new Date().toISOString().slice(0, 10)) return;
+    const m = JI.data[JI.id];
+    if (!m) return;
+    const pozvanka = m.dom && m.date >= new Date().toISOString().slice(0, 10);
+    if (!pozvanka && document.getElementById('ji-live').hidden) {
+      document.getElementById('Frame').style.setProperty('--k', 0.82);
+      document.getElementById('ji-avatary').hidden = false;
+      return;
+    }
     const f = document.getElementById('Frame'), t = document.getElementById('ji-temata');
     let k = 0.82;      // výchozí velikost; ruční změna tlačítkem Aa platí do dalšího přepnutí jednání nebo formátu
     const av = document.getElementById('ji-avatary');
