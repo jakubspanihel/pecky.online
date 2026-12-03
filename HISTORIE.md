@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+3. prosince 2026 (Nové akce ze sociálních sítí, NEÚPLNÉ). Projity Události 6 z 8 účtů s událostmi (Město Pečky, Knihovna, KS Pečky, TJ Sokol, Vzdělávací centrum, skupina Máme rádi Pečky; Pečecké služby a Siňorita vrátily prázdný výstup, mezera) a nejnovější příspěvky Města, KS a Knihovny (jen úvodní příspěvky); Aktuality města (obě strany) bez nové akce, vše už v Kalendáři. Žádná nová akce nezapsána. Ostatní účty, fotky, Instagram a sportovní hala (ParkHala) přeskočeny. `kalendar/nove-akce-stav.json`: obnovena data kontroly událostí (a příspěvků u 3 účtů).
+
 3. prosince 2026 (Na oběd: kontrola denního menu). U Marka: z fotografie přepsán lístek na 3. 12. 2026 do `naobed/data/u-marka-pecky/2026-12.json`. U Stříkačky: nejnovější lístek je 24. 11., žádné oznámení, jen `checked`. Siňorita a školní jídelna už měly dnešek (přeskočeno). Build, `naobed/menu.json`.
 
 3. prosince 2026 (Volby 2026: banner po ustavujícím zasedání). `content/volby2026.html`: banner „Hlasy spočítány“ přepsán z budoucího času na proběhlé ZM 8/2026 (starosta Milan Paluska, místostarostové Zdeněk Fejfar a Ivana Trčková); z `jednani/k-overeni.md` smazány ověřené body ZM 8/2026.
