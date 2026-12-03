@@ -1,24 +1,26 @@
 ## Nejdůležitější témata
-1. **Schváleno ==doplatit tělocvičnu==** — K tomu výdaje, které dotace nekryje.
-2. **Schválena nová vyhláška o odpadech** — Od 1. 1. 2025.
-3. **Uloženo jednat o přechodu u hřbitova** — Bude jednat se správcem silnice.
-4. **Schválen odkup pozemku pod chodníkem** — U Billy 58 m² ==za 11 600 Kč==.
-5. **Schválena péče o 20 nových slivoní** — Péče na deset let.
-6. **Schválena pravidla oceňování občanů** — Pravidla čestného občanství a medailí.
+1. **Schváleno dofinancování tělocvičny** — Podmínka žádosti o dotaci; město doplatí ==nejméně 30 %==.
+2. **Schválena vyšší sazba poplatku za odpady** — Od 2025 ==z 900 na 1 000 Kč== ročně za osobu.
+3. **Uloženo jednat o přechodu u hřbitova** — Řešení zatím nevybráno; zazněl kruhový objezd i semafor.
+4. **Schválen odkup pozemku pod chodníkem** — U Billy 58 m² ==za 11 600 Kč==; pro 16, zdrželo se 5.
+5. **Schválena péče o 20 nových slivoní** — Desetiletá péče; pro 11, zdrželo se 10.
+6. **Schválena pravidla čestného občanství** — Platí i pro pamětní medaili a Cenu starosty.
 
 ## Shrnutí
 Zastupitelstvo města se sešlo 13. 11. 2024 a jednalo 2 h 51 min. Přítomno bylo všech 21 členů, několik jich v průběhu odcházelo a vracelo se. Přijalo 13 usnesení (UZ-45-5/24 až UZ-57-5/24).
 
-- **Program (UZ-45-5/24):** doplněn o zápis kontrolního výboru, bezpečnost na přechodu u hřbitova a dofinancování dostavby tělocvičny; jednomyslně.
-- **Plán společných zařízení KoPÚ Dobřichov (UZ-46-5/24):** návrh včetně cesty VC4-R v lokalitě Na Karpálce; jednomyslně.
-- **Kontrolní výbor (UZ-47-5/24):** zvolena další členka Jaroslava Vosecká, aby výbor měl lichý počet členů; pro 13, proti 4, zdrželi se 4.
-- **Rozpočtové opatření č. 12/2024 (UZ-48-5/24):** zahrnuje předfinancování dotace pro MŠ Mašinka (680 000 Kč); jednomyslně.
-- **Pravidla pro Čestné občanství, Pamětní medaili a Cenu starosty (UZ-49-5/24):** pro oslavy 100 let povýšení Peček na město; pro 19, zdrželi se 2; bod trval 8 minut.
-- **Výsadba zeleně (UZ-50-5/24 a UZ-57-5/24):** závazek desetileté péče o dvacet slivoní u silnice ve Velkých Chvalovicích s organizací Sázíme stromy, z.ú. (pro 11, zdrželo se 10; bod trval 13 minut) a uložení vytipovat místa pro tři lípy (jednomyslně; bod trval 24 minut).
-- **Chodník k OC Billa (UZ-51-5/24):** odkup 58 m² pozemku parc. č. 2169/25 za 11 600 Kč (200 Kč/m²); pro 16, zdrželo se 5; prodávající je ve zdroji zakryt. Promítá se do sekce Pozemky.
-- **Vyhlášky (UZ-52 až UZ-54-5/24):** poplatek za odpady od 1. 1. 2025 (zrušuje vyhlášku č. 1/2023), zrušení vyhlášky č. 1/1991 o lokalitách pro sjednávání cen nájmu nebytových prostor jako nesouladné s právními předpisy a nová vyhláška o regulaci hazardních her; poslední dvě jednomyslně.
-- **Dostavba učeben a tělocvičny (UZ-55-5/24):** dofinancování nejméně 30 % z celkových způsobilých výdajů a nezpůsobilé výdaje; jednomyslně; bod trval 4 minuty.
-- **Přechod u hřbitova (UZ-56-5/24):** jednání se silničním správcem o zvýšení bezpečnosti; jednomyslně.
-- **Bez usnesení:** informace vedení města (9 minut), zápis kontrolního výboru (8 minut), diskuse a dotazy občanů (13 minut).
+- **Program (UZ-45-5/24):** doplněn o zápis kontrolního výboru, bezpečnost na přechodu u hřbitova a dofinancování dostavby tělocvičny; jednomyslně. Bod o dofinancování byl přidán narychlo kvůli nově vyhlášené dotační výzvě.
+- **Plán společných zařízení KoPÚ Dobřichov (UZ-46-5/24):** návrh včetně cesty VC4-R v lokalitě Na Karpálce, která leží v katastru Dobřichova, ale obsluhuje pozemky města; po zápisu pozemkové úpravy zůstane ve vlastnictví města Pečky. Jednomyslně. Tomáš Vodička litoval, že se do návrhu nepodařilo prosadit cestu podél mlýnského náhonu.
+- **Informace vedení města (bez usnesení, 9 minut):** nový vodovod na Bačově je hotový a přepojený, osazena sekční šoupata; plot mateřské školy dokončen; s dodavatelem kabin AFK byla podepsána dohoda o narovnání (inflační doložka se plní z 55 %). Alena Švejnohová se ptala na odbočovací pruh u Billy a jeho soulad s územním plánem.
+- **Kontrolní výbor (UZ-47-5/24):** zvolena další členka Jaroslava Vosecká, aby výbor měl lichý počet členů; pro 13, proti 4, zdrželi se 4. Navržený Jiří Katrnoška zvolen nebyl.
+- **Zápis kontrolního výboru (bez usnesení, 8 minut):** výbor uvedl, že za leden až říjen 2024 nezjistil v zápisech a plnění usnesení nedostatky. Zazněl dotaz, zda mohli kontrolu provést jen někteří členové výboru; odpověď: šlo o ústní dohodu a výsledek byl sdělen celému výboru.
+- **Rozpočtové opatření č. 12/2024 (UZ-48-5/24):** zahrnuje předfinancování dotace pro MŠ Mašinka (680 000 Kč) na vybavení kuchyně; jednomyslně.
+- **Pravidla pro Čestné občanství, Pamětní medaili a Cenu starosty (UZ-49-5/24):** pro oslavy 100 let povýšení Peček na město; pro 19, zdrželi se 2; bod trval 8 minut. Návrhy mohou podávat občané i organizace, rozhoduje zastupitelstvo; Cena starosty je v pravomoci starosty. Pamětní medaili teprve vytvoří grafik.
+- **Výsadba zeleně (UZ-50-5/24 a UZ-57-5/24):** závazek desetileté péče o dvacet slivoní u silnice ve Velkých Chvalovicích s organizací Sázíme stromy, z.ú. (pro 11, zdrželo se 10; bod trval 13 minut). Vedení odhadlo náklady na péči na 72 600 Kč za pět let. Bod o třech lipách zastupitelé odložili na prosincové zasedání a uložili vytipovat místa v majetku města (jednomyslně; bod trval 24 minut); diskuse se týkala vhodných lokalit a rizika náhradní výsadby.
+- **Chodník k OC Billa (UZ-51-5/24):** odkup 58 m² pozemku parc. č. 2169/25 za 11 600 Kč (200 Kč/m²); pro 16, zdrželo se 5; prodávající je ve zdroji zakryt. Alena Švejnohová namítla, že prodávající původně nabízel nižší cenu, a označila postup za nehospodárný; vedení uvedlo, že zvýšení navrhlo kvůli cenám obvyklým u okolních pozemků a z důvodu dalších jednání. Promítá se do sekce Pozemky.
+- **Vyhlášky (UZ-52 až UZ-54-5/24):** poplatek za odpady od 1. 1. 2025 (zrušuje vyhlášku č. 1/2023; pro 17, proti 1, zdrželi se 3), zrušení vyhlášky č. 1/1991 o lokalitách pro sjednávání cen nájmu nebytových prostor jako nesouladné s právními předpisy a nová vyhláška o regulaci hazardních her; poslední dvě jednomyslně. U odpadů vedení uvedlo zvýšení z 900 na 1 000 Kč ročně a doporučení nezavádět výjimky pro skupiny obyvatel; náklady systému jsou podle vedení 8 až 9 mil. Kč ročně. Alena Švejnohová a Iveta Dvořáková žádaly zachovat úlevu pro seniory nebo posuzovat rodiny jednotlivě; bod trval 25 minut.
+- **Dostavba učeben a tělocvičny (UZ-55-5/24):** dofinancování nejméně 30 % z celkových způsobilých výdajů a nezpůsobilé výdaje; jednomyslně; bod trval 4 minuty. Podle vedení vypsala Národní sportovní agentura dotační výzvu 4. 11. 2024, žádosti se přijímají od 15. 11. a město se chystá žádost podat. Milan Urban se ptal, jak je zdůvodněn maximální počet bodů, který by vyžadoval ukončené výběrové řízení na zhotovitele.
+- **Přechod u hřbitova (UZ-56-5/24):** jednání se silničním správcem o zvýšení bezpečnosti; jednomyslně; bod trval 9 minut. Alena Švejnohová připomněla nedávnou dopravní nehodu; Tomáš Vodička uvedl, že od roku 2010 se tam stalo zhruba deset nehod, a popsal možnosti (kruhový objezd z projektu z roku 2020, světelná signalizace); starosta požádal o pověření k jednání s majitelem komunikace.
+- **Diskuse občanů a různé (bez usnesení, 13 a 7 minut):** dotazy k rychlosti na výjezdu z Velkých Chvalovic do Milčic (vedení: výběrové řízení se vypíše do konce roku, stavba má být dokončena do listopadu 2025 a zahrnout kamerový systém a úsekové měření), k houkání vlaků na přejezdu a k semaforu u kulturního domu. Pozvánky na 17. 11. 2024 (35 let od sametové revoluce) a adventní setkání ve Velkých Chvalovicích.
 
-*Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, důvodových zpráv a usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj je třeba ověřit ve videu.*

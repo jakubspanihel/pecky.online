@@ -1561,7 +1561,8 @@ def _dash_zm_po(meetings, dnes):
         if links.get('minutes'):
             stav = 'zápis je zveřejněný'
         elif m.get('resolutions'):
-            stav = f'přijato {len(m["resolutions"])} usnesení'
+            _n = len(m["resolutions"])
+            stav = f'{"přijata" if 2 <= _n <= 4 else "přijato"} {_n} usnesení'
         else:
             stav = 'zápis zatím nezveřejněn'
         # po konání je záznam na YouTube (odkaz 'youtube', případně původní livestream)

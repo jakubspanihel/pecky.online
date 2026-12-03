@@ -1,21 +1,27 @@
 ## Nejdůležitější témata
-1. **Jednání trvalo 3 h 48 min** — Informace vedení zabraly 82 minut.
-2. **Schváleno ==255 000 Kč== AFK na sekačku** — Modeláři získají 70 000 Kč.
-3. **Schválen nový plot u MŠ Mašinka** — Kovový, bezúdržbový a červený.
-4. **Schválen odkup podílu na náhonu** — ==Za 2 400,12 Kč==.
-5. **Schváleno přijetí darovaných pozemků**
-6. **Dražba v Dobřichově bez závěru** — 9 minut; zveřejněné usnesení chybí.
+1. **Schváleno ==255 000 Kč== AFK na sekačku** — Hlasování 14:1:4 po diskusi o ceně a výběru stroje.
+2. **Kulturní středisko dražší o 3 mil. Kč** — Schváleno rozpočtové opatření, ==cena 37 mil. Kč==.
+3. **Schválen nový plot u MŠ Mašinka** — Hlasování 13:3:3; spor o postup bez studie.
+4. **Jednosměrka V Kaštánkách bez usnesení** — Vedení zvažuje obousměrný provoz, část zastupitelů je proti.
+5. **Lávka přes Výrovku zatím chybí** — Vrátit se má o metr výš; diskuse o nákladech a vodě.
+6. **Návrh na dražbu pozemku nebyl přijat** — Podíl ¼ pole v Dobřichově; spor o cenu a směnu.
 
 ## Shrnutí
-Zastupitelstvo města se sešlo 26. 4. 2023 a jednalo 3 h 48 min. Přítomno bylo 19 z 21 členů (omluveni Jiří Katrnoška a Lenka Třísková). Přijalo 9 usnesení (UZ-14-2/23 až UZ-22-2/23).
+Zastupitelstvo města se sešlo 26. 4. 2023 a jednalo 3 h 48 min. Přítomno bylo 19 z 21 členů. Přijalo 9 usnesení (UZ-14-2/23 až UZ-22-2/23), 7 z nich jednomyslně. Informace vedení zabraly 82 minut.
 
-- **Program (UZ-14-2/23) a Jednací řád (UZ-15-2/23):** program schválen a aktualizovaný Jednací řád zastupitelstva přijat; obojí jednomyslně.
-- **Mateřská škola Mašinka (UZ-16-2/23):** vybudování bezúdržbového poplastovaného kovového plotu červené barvy ve stejném stylu jako plot mezi farou a školkou; pro 13, proti 3, zdrželi se 3.
+- **Program (UZ-14-2/23) a Jednací řád (UZ-15-2/23):** program schválen a aktualizovaný Jednací řád zastupitelstva přijat; obojí jednomyslně. Změny řádu se týkaly časových limitů vystoupení a zápisu stručného průběhu rozpravy; zastupitelka se ptala, jak se limity budou hlídat.
+- **Informace vedení (bez usnesení, 82 minut):** zpráva o přezkumu hospodaření města za rok 2022 bez zjištěných chyb; změna č. 2 územního plánu s veřejným projednáním 10. 5. 2023 od 16:00; žádost o územní rozhodnutí k obchvatu a jednání o výšce protihlukové stěny (podmínka nejvýše 2,5 m) a o směně pozemků; podle starosty se rozhodnutí o dotaci na intenzifikaci ČOV čeká do týdne a na úpravnu vody do 14 dnů (ústní odhad).
+- **Lávka přes Výrovku (bez usnesení):** vedení uvedlo, že lávku kvůli stoupající vodě v ochranném pásmu dráhy odstranili hasiči jeřábem a že se má vrátit zhruba o metr výš po posudku statika. Zastupitel namítl, že lávku šlo vytáhnout levněji a že hladina 100 cm je na Výrovce výjimečná; vedení odpovědělo údaji o hmotnosti lávky a průběhu zásahu. Obě strany se shodly, že se lávka má vrátit.
+- **Stavební úřad, personál a sociální služby (bez usnesení):** dvě dlouhodobě nemocné úřednice, upozornění krajského úřadu na nečinnost u starších žádostí, výběrové řízení na referenta a dohoda s právničkou na pomoc; výběr referenta investic (tři uchazeči pozváni na pohovor) a hledání sociálního pracovníka; dotaz na dluhovou poradnu, šatník a potravinovou banku.
+- **Ulice V Kaštánkách (bez usnesení):** zastupitel předložil písemné stanovisko společenství vlastníků (28 bytů) pro zachování jednosměrného provozu. Vedení uvedlo, že zvažuje obousměrný provoz, a oznámilo zadání větší dopravní studie; část zastupitelů upozornila, že jednosměrku schválilo zastupitelstvo, a požadovala nejdřív jeho rozhodnutí. Ve vystoupení občanů zazněly protichůdné názory na bezpečnost cesty do školy.
+- **Zápisy komisí, kronika, dotační tituly, kvalita ovzduší (bez usnesení):** stížnost na chybějící zápisy komisí a rady na webu, informace, že kronika za rok 2021 není dokončena a smlouva na rok 2022 chybí; tipy na dotační výzvy a měření částic PM10 a benzo(a)pyrenu s vyhodnocením od ČHMÚ očekávaným v druhé polovině roku.
+- **Probíhající investiční akce a Mateřská škola Mašinka (UZ-16-2/23):** vodorovné značení přechodu u Sladkovského ulice se čeká v polovině května; u vodárny hasiči dokumentovali praskliny sloupů jako podklad pro statické posouzení; v kulturním středisku jsou vybourané konstrukce. Vybudování bezúdržbového poplastovaného kovového plotu červené barvy ve stejném stylu jako mezi farou a školkou; pro 13, proti 3, zdrželi se 3. Diskuse se týkala chybějící studie, ceny (bude známa na příštím zastupitelstvu) a slova „oprava“ v návrhu.
+- **Městská policie (bez usnesení, 9 minut):** čtyři strážníci, od 1. 5. 2023 stálá denní služba od pondělí do pátku a vybrané víkendy; od 1. 2. přijali 52 oznámení, řešili dopravní přestupky (64 domluv, 8 blokových pokut) a odchytili 8 psů; zazněla i diskuse o svozu potravinové banky a o nálezech injekčních stříkaček.
+- **Dražba pozemku v Dobřichově (parc. č. 213/12, id. podíl ¼; bez usnesení mezi zveřejněnými):** ve zdroji je návrh bez usnesení; v přepisu zazněl protinávrh vyšší ceny, který byl stažen, a předsedající oznámil, že návrh nebyl přijat. Vedení upozornilo, že o pozemek má zájem další vlastník podílu.
 - **Darování pozemků (UZ-17-2/23):** darovací smlouva na pozemky z LV 1880, 1946 a 2153 od soukromé osoby, jméno je ve zdroji zakryto; jednomyslně.
 - **Mlýnský náhon (UZ-18-2/23):** odkup podílu ⅛ pozemku parc. č. 2178/10 (339 m²) za 2 400,12 Kč (56,64 Kč/m²); jednomyslně. Promítá se do sekce Pozemky.
-- **Rozpočtové opatření č. 2/2023 (UZ-19-2/23):** jednomyslně.
-- **Dotace (UZ-20 až UZ-22-2/23):** Spolek železničních modelářů 70 000 Kč; AFK Pečky 255 000 Kč na traktorovou sekačku; dodatek smlouvy s TJ Spartak Pečky umožňující použít 88 685,51 Kč z dotace 2022 do 30. 6. 2023.
-- **Dražba pozemku v Dobřichově (parc. č. 213/12, id. podíl ¼):** 9 minut, usnesení mezi zveřejněnými není.
-- **Zpráva Městské policie:** 9 minut, bez usnesení; dotazy a připomínky občanů 6 minut, různé a diskuse 20 minut.
+- **Rozpočtové opatření č. 2/2023 (UZ-19-2/23):** hlavní položkou je navýšení výdajů na rekonstrukci interiéru kulturního střediska o 3 mil. Kč na zhruba 37 mil. Kč včetně vícenákladů a dozorů; zdrojem je nerealizované sportovně společenské centrum a kabiny AFK. Největší položkou jsou protipožární dveře. Protinávrh vypustit řádek na sekačku AFK nebyl přijat; opatření schváleno jednomyslně.
+- **Dotace (UZ-20 až UZ-22-2/23):** Spolek železničních modelářů 70 000 Kč; AFK Pečky 255 000 Kč na traktorovou sekačku (14 pro, 1 proti, 4 zdrželi se); dodatek smlouvy s TJ Spartak Pečky umožňující použít 88 685,51 Kč z dotace 2022 do 30. 6. 2023. V diskusi o sekačce zazněly výhrady k tomu, že žádost přišla mimo rozpočet a bez výběrového řízení, a vysvětlení vedení o poruchovosti stávajícího stroje.
+- **Kontrola plnění usnesení, dotazy občanů, různé:** starosta uvedl, že odpadá úkol k prodeji rekreačního areálu odborového svazu, protože areál se prodává jinému zájemci; občané se ptali na dopravní značení cyklistů a na zapojení města do rozloučení s nejstarší občankou ČR; v různém zazněla pozvání (čarodějnice, 12. 6. u lípy Olgy Havlové, Noc kostelů 2. 6., pečecká Mašinka 27. 5. 2023), vedení uvedlo, že jedná s developery o pravidlech příspěvků na rozvoj města, a dotazy na květináče, hřbitov a dětské hřiště.
 
-*Shrnutí vychází z programu a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj je třeba ověřit ve videu.*

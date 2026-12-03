@@ -1366,7 +1366,9 @@ v titulku na YouTube.
 
 Strojové přepisy z automatických českých titulků YouTube. Na webu je u jednání
 rozdělených po bodech (viz níže) v rozbaleném bodu odkaz „Textový přepis“;
-PečkyBot přepisy nečte.
+PečkyBot přepisy nečte. Přepis lze použít k doplnění souboru
+`shrnuti/{datum}-zastupitelstvo.md` (pravidla v `INSTRUKCE-shrnuti-schuzky.md` →
+„Doplnění z přepisu záznamu“); do PečkyBota se tak dostane jen v podobě shrnutí.
 
 - `prepisy/<datum>-zastupitelstvo.txt` – text po odstavcích s časem ve
   videu; `>>` naznačuje změnu řečníka, jména řečníků v přepisu nejsou.

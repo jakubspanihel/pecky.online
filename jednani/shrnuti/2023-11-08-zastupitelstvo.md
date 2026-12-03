@@ -1,23 +1,27 @@
 ## Nejdůležitější témata
-1. **Schváleny dva fondy obnovy sítí** — ==Do každého jde 1,5 mil. Kč==.
-2. **Schválena nová vyhláška o odpadech** — Platí od roku 2024.
-3. **Schválen odkup nemovitostí u radnice** — Cena ==celkem 4,2 mil. Kč==.
-4. **Schválen nový školní obvod ZŠ** — Nová vyhláška od roku 2024.
-5. **Schválen odkup kusu potoka** — A také další malý pozemek.
-6. **Schválena nová pravidla fondu bydlení** — Platí od 1. 1. 2024.
+1. **Schválen odkup nemovitostí u radnice** — Za ==4,2 mil. Kč==; starosta po dotazu nehlasoval.
+2. **Schválena vyhláška o odpadech od 2024** — Poplatek 900 Kč; ==sleva seniorů 75+ klesá o 200 Kč==.
+3. **Schváleny dva fondy obnovy sítí** — Do každého jde ==1,5 mil. Kč== z rozpočtu 2024.
+4. **Schváleny levnější půjčky na bydlení** — Úrok polovina repo sazby ČNB, ručitel od 200 000 Kč.
+5. **Kontrolní výbor: chyby u 3 zakázek** — Nejdelší bod (40 minut); zápis jen vzat na vědomí.
+6. **Neschváleno zpřístupnění podkladů rady** — Návrh kontrolního výboru; diskuse o přístupu k podkladům.
 
 ## Shrnutí
-Zastupitelstvo města se sešlo 8. 11. 2023 a jednalo 3 h 4 min. Na začátku bylo přítomno 18 z 21 členů (3 omluvení), dva se později připojili. Přijalo 12 usnesení (UZ-39-6/23 až UZ-50-6/23).
+Zastupitelstvo města se sešlo 8. 11. 2023 poprvé po roce v rekonstruovaném kulturním středisku a jednalo 3 h 4 min. Na začátku bylo přítomno 18 z 21 členů, dva se připojili později. Přijalo 12 usnesení (UZ-39-6/23 až UZ-50-6/23).
 
-- **Program (UZ-39-6/23):** upraveny body 11 a 17; jednomyslně.
-- **Fond rozvoje bydlení (UZ-40-6/23):** nová pravidla s účinností od 1. 1. 2024; jednomyslně.
-- **Fond obnovy vodovodů a Fond obnovy kanalizací (UZ-41 až UZ-44-6/23):** založení k 1. 1. 2024, schválení statutů a mimořádné vklady po 1 500 000 Kč z rozpočtu 2024.
-- **Rozpočtové opatření č. 9/2023 (UZ-45-6/23):** podle důvodové zprávy zvýšení výdajů na nákup pozemků o 1,7 mil. Kč a na rekonstrukci kabin AFK o 1,5 mil. Kč; pro 19, zdržel se 1.
-- **Vyhláška o poplatku za odpady (UZ-46-6/23):** s účinností od 1. 1. 2024, zrušuje vyhlášku č. 3/2022; pro 14, proti 5, zdržel se 1.
-- **Společný školský obvod ZŠ (UZ-47-6/23):** nová vyhláška od 1. 1. 2024, zrušuje vyhlášku č. 2/2007; jednomyslně.
-- **Velké Chvalovice (UZ-48-6/23):** odkup pozemku parc. č. 370/18 (687 m², část Chvalovického potoka) za 56,64 Kč/m² a pozemku parc. č. 215/3 (76 m²) za 35 Kč/m²; jednomyslně.
-- **RP Pečky, s.r.o. (UZ-49-6/23):** smlouva o budoucí smlouvě o zřízení služebnosti pro příjezdovou cestu za 995 Kč + DPH; jednomyslně.
-- **Nemovitosti v sousedství radnice (UZ-50-6/23):** odkup osmi pozemků a budov bez čp. (celkem 987 m²) od soukromé osoby, jméno je ve zdroji zakryto; pro 18, zdržel se 1. Promítá se do sekce Pozemky.
-- **Bez usnesení:** zápis kontrolního výboru (40 minut, nejdelší bod), zápis finančního výboru (10 minut), informace vedení města (6 minut), investiční akce (8 minut), kontrola plnění usnesení (9 minut), různé a diskuse (26 minut).
+- **Program (UZ-39-6/23):** upraveny body 11 (rozpočtové opatření) a 17 (odkup nemovitostí u radnice); jednomyslně.
+- **Informace vedení a investiční akce (bez usnesení, 6 a 8 minut):** kulturní středisko je po rekonstrukci otevřeno a za první víkend ho podle ředitele navštívilo zhruba 1 000 lidí; na úpravně vody mají v prosinci začít technologické zkoušky; žádost o stavební povolení na obchodní centrum zatím není podána; rekonstrukce kabin AFK má trvat do pěti měsíců; ve Velkých Chvalovicích probíhá stavba dopravního ostrůvku, kde podloží neodpovídá projektu. Žádost o společné povolení zatáčky u podchodu byla podána, projektová dokumentace skutečného provedení Mlýnského náhonu měla být odevzdána, výzva z norských fondů se podle zastupitele čeká nejdřív na podzim 2025. Výběrové řízení na plot u mateřské školy se kvůli nemoci zpozdilo. Zastupitelka Alena Švejnohová namítla, že vedení mění rozhodnutí zastupitelstva o velkých projektech.
+- **Městská policie (bez usnesení, 3 minuty):** radar si policie půjčuje od města Sadská a měří vždy jeden týden v měsíci; při kontrole v říjnu předala státní policii řidiče se soudním zákazem řízení; souhrnné údaje budou za celý rok v prosinci.
+- **Plnění rozpočtu k 30. 9. 2023 (bez usnesení, 3 minuty) a zápis finančního výboru (bez usnesení, 10 minut):** zastupitel Tomáš Vodička upozornil, že ze 37 položek investic je zatím na dokončení vidět sedm a u více než 15 je čerpání nulové; vedení odpovědělo, že část projektů doběhne do konce roku. Finanční výbor se sešel 11. 10. a jednomyslně doporučil úpravu pravidel Fondu rozvoje bydlení a založení dvou fondů; k rozpočtu 2024 se sejde dvakrát v listopadu a rozpočet má být projednán 20. 12.
+- **Fond rozvoje bydlení (UZ-40-6/23):** nová pravidla s účinností od 1. 1. 2024: úrok na půjčky odpovídá polovině repo sazby ČNB (při sazbě 7 % tedy 3,5 %) a ručitel je nutný až od 200 000 Kč místo 100 000 Kč; pro 19.
+- **Fondy obnovy vodovodů a kanalizací (UZ-41 až UZ-44-6/23):** založení k 1. 1. 2024, schválení statutů a mimořádné vklady po 1 500 000 Kč z rozpočtu 2024; jednomyslně (19 a 20 hlasů). Zdrojem mají být i nájmy od Pečeckých služeb; zastupitel upozornil na doporučení plánů obnovy z roku 2014 a vedení uvedlo, že vyšší nájem by zvýšil vodné a stočné.
+- **Rozpočtové opatření č. 9/2023 (UZ-45-6/23):** výdaje na nákup pozemků rostou o 1,7 mil. Kč a na rekonstrukci kabin AFK o 1,5 mil. Kč, o 3,2 mil. Kč klesají výdaje na úpravu parku, která se letos nerealizuje; pro 19, zdržel se 1.
+- **Zápis kontrolního výboru (bez usnesení, 40 minut, nejdelší bod):** předsedkyně uvedla, že výbor se sešel třikrát (5., 9. a 25. 10.) a zjistil nedodržení pravidel pro zakázky malého rozsahu u střechy fotbalového hřiště, štítu a opravy schodiště smuteční síně, včetně rozporů v datech nabídek. Vedení odpovědělo, že chyby vznikly při administraci, nešlo o úmysl, přijalo opatření (dokumenty v PDF nebo zamčené, nové šablony, školení) a zakázka na schodiště bude zrušena a vypsána znovu. Zastupitel Karel Krištoufek namítl, že zápis nemá náležitosti podle zákona o obcích a neobsahuje usnesení; výbor slíbil zápis dopracovat. Zastupitelstvo vzalo zápis na vědomí.
+- **Vyhláška o poplatku za odpady (UZ-46-6/23):** s účinností od 1. 1. 2024, zrušuje vyhlášku č. 3/2022; poplatek zůstává 900 Kč, sleva pro osoby nad 75 let klesá ze 400 na 200 Kč (zhruba 100 000 Kč ročně navíc ve prospěch města); pro 14, proti 5, zdržel se 1. Opozice namítla, že chyběly podklady k výpočtu; vedení vysvětlilo nový způsob stanovení poplatku a že podpora určité skupiny nemá oporu v podkladech.
+- **Společný školský obvod ZŠ (UZ-47-6/23):** nová vyhláška od 1. 1. 2024, zrušuje vyhlášku č. 2/2007; obce v obvodu zůstávají stejné; jednomyslně (20 hlasů).
+- **Velké Chvalovice a služebnost (UZ-48 a UZ-49-6/23):** odkup pozemku parc. č. 370/18 (687 m², část Chvalovického potoka) za 56,64 Kč/m² a pozemku parc. č. 215/3 (76 m²) za 35 Kč/m²; smlouva o budoucí smlouvě o zřízení služebnosti pro příjezdovou cestu u připravovaného retail parku za 995 Kč + DPH; oba jednomyslně.
+- **Nemovitosti v sousedství radnice (UZ-50-6/23):** odkup osmi pozemků a budov bez čp. (celkem 987 m²) od soukromé osoby, jméno je ve zdroji zakryto, za 4,2 mil. Kč; vedení je chce využít ke skladování, pro hasiče a při rekonstrukci úřadu. Po dotazu zastupitele na střet zájmů starosta o bodu nehlasoval; pro 18, zdržel se 1. Promítá se do sekce Pozemky.
+- **Kontrola plnění usnesení (bez usnesení, 9 minut):** nesplněný úkol k úpravě provozu V Kaštánkách a v Nymburské; vedení oznámilo setkání s obyvateli v listopadu. Část zastupitelů namítla, že platí usnesení o jednosměrné ulici, vedení slíbilo do příštího zastupitelstva dohledat podklady.
+- **Různé a dotazy (bez usnesení, 26 minut):** návrh zpřístupnit zastupitelům podklady rady města přes systém usnesení.cz nebyl přijat. Zazněly dotazy na zápisy komisí, na plán kulturních akcí na příští rok a na uvádění autorů fotografií v Pečeckých novinách, vysvětlení k pověření pečovatelské služby k vyššímu počtu úvazků a pozvánky (potravinová sbírka 11. 11., advent ve Velkých Chvalovicích 2. 12., závody 20. 1.).
 
-*Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj je třeba ověřit ve videu.*

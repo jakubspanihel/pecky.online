@@ -1,26 +1,26 @@
 ## Nejdůležitější témata
-1. **Schválen rozpočet 2025 se schodkem** — ==Schodek 40,7 mil. Kč==.
-2. **Schválena koupě sítí a parku od PALMA** — ==Za 10 000 Kč bez DPH==.
-3. **Vyhlášen dotační program Dešťovka** — Platí pro Pečky a Chvalovice.
-4. **Doporučena nová vyhláška o psech** — Týká se veřejných prostranství.
-5. **Schválena výsadba tří lip** — V Pečkách a Velkých Chvalovicích.
-6. **Schválena dohoda o vodovodu v Tatcích** — S obcemi Tatce a Milčice.
+1. **Schválen rozpočet 2025 se schodkem** — ==Schodek 40,7 mil. Kč==; pro 14, proti 2, zdrželi se 4.
+2. **Nepřijat návrh na přechod v rozpočtu** — Navrženo ==750 000 Kč== u Hellichovy ulice; vedení čeká na povolení.
+3. **Schválena koupě sítí a parku od PALMA** — Za ==10 000 Kč bez DPH==; nedodělky u zeleně.
+4. **Schválen střednědobý výhled rozpočtu** — Zazněla otázka na tělocvičnu; pro 17, zdrželi se 3.
+5. **Vyhlášen dotační program Dešťovka** — Platí pro Pečky a Velké Chvalovice; jednomyslně.
+6. **Schválena dohoda o vodovodu v Tatcích** — S obcemi Tatce a Milčice; jednomyslně.
 
 ## Shrnutí
 Zastupitelstvo města se sešlo 18. 12. 2024 a jednalo 3 h 21 min. Přítomno bylo 20 z 21 členů (omluven Lubomír Metelák). Přijalo 14 usnesení (UZ-58-6/24 až UZ-71-6/24).
 
 - **Program (UZ-58-6/24):** doplněn o plnění úkolu z UZ-57-5/24 a smlouvu o spolupráci s obcí Tatce; jednomyslně.
-- **Akční plán 2024–2026, příloha č. 1 (UZ-59-6/24):** aktualizace v oblastech dopravy, životního prostředí, kultury, školství a sociálních služeb; pro 16, zdrželi se 4.
-- **Střednědobý výhled rozpočtu 2025–2027 (UZ-60-6/24):** pro 17, zdrželi se 3; bod trval 14 minut.
-- **Rozpočet 2025 (UZ-61-6/24):** schodek 40 677 690 Kč; pro 14, proti 2, zdrželi se 4. Zápisy finančního výboru, které rozpočet doporučují, zabraly 25 minut.
-- **Rozpočtová opatření č. 15/2024 a čerpání Fondu obnovy vodovodů (UZ-62-6/24 a UZ-63-6/24):** čerpání nejvýše 630 000 Kč na opravy vodovodní infrastruktury podle pachtovní smlouvy; obojí jednomyslně.
-- **Služebnost KSÚS, ulice Milčická (UZ-64-6/24):** uložení inženýrských sítí v délce zhruba 700 m v rámci stezky pro pěší a cyklisty ve Velkých Chvalovicích; jednomyslně.
-- **PALMA development s.r.o. (UZ-65-6/24):** smlouva o koupi nemovitých věcí včetně veřejné infrastruktury za 10 000 Kč bez DPH (12 100 Kč s DPH); podle důvodové zprávy jde o komunikaci, chodníky, park (hodnota 3,9 mil. Kč), vodovod (1,1 mil. Kč) a splaškovou kanalizaci (1,5 mil. Kč); jednomyslně; bod trval 8 minut. Promítá se do sekce Pozemky.
-- **Dešťovka (UZ-66-6/24):** vyhlášení dotačního programu Dešťovka Pečky – Velké Chvalovice; jednomyslně; bod trval 9 minut.
-- **BESIP (UZ-67-6/24):** akční plán na období 2025–2026 Strategie BESIP 2023–2030; jednomyslně.
-- **Pohyb psů a oddávání (UZ-68-6/24 a UZ-69-6/24):** vyhláška o pravidlech pro pohyb psů na veřejném prostranství a pověření Tomáše Vodičky dalším oddávajícím členem; obojí 19 hlasů.
-- **Lípy (UZ-70-6/24):** výsadba tří lip na pozemcích města parc. č. 247/3 a 1468/16 v Pečkách a 47/2 ve Velkých Chvalovicích; 19 hlasů.
-- **Tatce a Milčice (UZ-71-6/24):** smlouva o spolupráci před výstavbou vodovodní infrastruktury v Tatcích; jednomyslně; bod trval 6 minut.
-- **Bez usnesení:** plnění rozpočtu (17 minut), zpráva Městské policie (9 minut), diskuse a dotazy občanů (12 minut), různé a úkoly (13 minut).
+- **Informace vedení města a zpráva Městské policie (bez usnesení, 7 a 9 minut):** na Bačově je hotová dešťová kanalizace a vodovod 1. a 2. etapy, práce se vrací 6. 1. 2025; po pádu římsy v Praze nechalo město prověřit římsy základní školy statikem a odstraňují se havarijní místa; u prodejny Penny budou tři nabíjecí stanice financované společností ČEZ. Městská policie vybrala za rok 177 800 Kč na pokutách; vedení jedná s okolními obcemi o sdílení strážníka, jejich zájem je zatím zdrženlivý kvůli plným nákladům.
+- **Plnění rozpočtu k 31. 10. 2024 (bez usnesení, 17 minut):** Tomáš Vodička upozornil, že z plánovaných 141 mil. Kč investic bylo k 30. 11. proinvestováno 34 mil. Kč; vedení vysvětlilo, že faktury přicházejí se zpožděním (za Bačov 15,6 mil. Kč) a že výměna 453 svítidel veřejného osvětlení bude hotová do Vánoc, ale proplacená až v roce 2025. **Vodné a stočné 2025 (bez usnesení):** podle zástupce provozovatele klesne stočné díky úspoře energie z fotovoltaické elektrárny na čistírně odpadních vod.
+- **Aktualizace akčního plánu (UZ-59-6/24):** příloha č. 1 Akčního plánu na roky 2024–2026; pro 16, zdrželi se 4. Tomáš Vodička se ptal na studii chodníku k Bille; vedení slíbilo informativní bod na dalším zasedání.
+- **Střednědobý výhled rozpočtu 2025–2027 (UZ-60-6/24):** pro 17, zdrželi se 3; bod trval 14 minut. Zápisy finančního výboru, který výhled i rozpočet doporučil, zabraly 25 minut. Jiří Katrnoška namítl, že výhled nepočítá s dostavbou učeben a tělocvičny. Vedení uvedlo, že financování se předpokládá kombinací dotace, vlastních peněz a úvěru a že akce se bude platit průběžně několik let.
+- **Dostavba učeben a tělocvičny (bez usnesení, v diskusi k výhledu a rozpočtu):** v rozpočtu 2025 je 5 mil. Kč na administrativní přípravu a výběrové řízení; podle vedení se má do tří měsíců vypsat výběrové řízení a stavba by měla začít zhruba v červnu. Odhad ceny je kolem 170 mil. Kč, při dotaci kolem 30 mil. Kč by spoluúčast činila přibližně 140 mil. Kč; vedení uvedlo, že cena může vyjít i níže nebo výše (120 až 250 mil. Kč) a po vysoutěžení rozhodne zastupitelstvo. Podle vedení byla dotační výzva Národní sportovní agentury vypsána později, než se čekalo; příjem žádostí končí podle něj 15. 1. 2025. Stavební povolení je podle vedení platné do června a bude se prodlužovat. Alena Švejnohová vyjádřila obavu, že město nedosáhne plného počtu bodů.
+- **Rozpočet 2025 (UZ-61-6/24):** schodkový, příjmy 176 961 300 Kč, výdaje 217 638 990 Kč, schodek 40 677 690 Kč krytý prostředky z minulých let; pro 14, proti 2, zdrželi se 4; bod trval 42 minut. Vedení uvedlo investice zhruba 110 mil. Kč, mj. odhad 20 mil. Kč na 3. a 4. etapu Bačova a 30 mil. Kč na cyklostezku a chodník ve Velkých Chvalovicích. Tomáš Vodička navrhl doplnit 750 000 Kč na přechod u Hellichovy ulice; vedení uvedlo, že chybí platné stavební povolení a položkový rozpočet je z roku 2022 a že po aktualizaci cen navrhne rozpočtové opatření; návrh nebyl přijat a o přechodu se diskutovalo asi půl hodiny. Alena Švejnohová a Iveta Dvořáková namítaly obecnost některých položek rozpočtu. Starosta informoval o obchvatu: ornice 18 000 m³ je uložena u dvou zemědělců a čeká se na územní rozhodnutí.
+- **Rozpočtová opatření, fond obnovy vodovodů a služebnost (UZ-62 až UZ-64-6/24):** opatření č. 15/2024; čerpání Fondu obnovy vodovodů nejvýše 630 000 Kč (opravy v Tatcích; vedení uvedlo špatný stav přivaděče z prameniště a plánovanou obnovu); služebnost pro inženýrské sítě podél KSÚS v ulici Milčická (zhruba 700 m, stezka pro pěší a cyklisty ve Velkých Chvalovicích); vše jednomyslně.
+- **PALMA development s.r.o. (UZ-65-6/24):** smlouva o koupi nemovitých věcí včetně veřejné infrastruktury za 10 000 Kč bez DPH (12 100 Kč s DPH); podle důvodové zprávy jde o komunikaci, chodníky, park (hodnota 3,9 mil. Kč), vodovod (1,1 mil. Kč) a splaškovou kanalizaci (1,5 mil. Kč); jednomyslně; bod trval 8 minut. Tomáš Vodička namítl, že v podkladech chyběla informace o uschlých stromech; vedení uvedlo, že infrastruktura se přebírá s vadami a nedodělky a investor má stromy vyměnit na podzim 2025. Promítá se do sekce Pozemky.
+- **Dešťovka a BESIP (UZ-66 a UZ-67-6/24):** vyhlášení dotačního programu Dešťovka Pečky – Velké Chvalovice pro všechny občany města (bod trval 9 minut) a Akční plán 2025–2026 Strategie BESIP 2023–2030; obojí jednomyslně.
+- **Psi, oddávající a lípy (UZ-68 až UZ-70-6/24):** vyhláška o pravidlech pro pohyb psů na veřejném prostranství; pověření Tomáše Vodičky dalším oddávajícím členem; výsadba tří lip na pozemcích města parc. č. 247/3 a 1468/16 v Pečkách a 47/2 ve Velkých Chvalovicích; vždy 19 hlasů.
+- **Tatce a Milčice (UZ-71-6/24):** smlouva o spolupráci před výstavbou vodovodní infrastruktury v Tatcích; Pečky mají dodávat vodu do předávacího bodu u Milčic; jednomyslně; bod trval 6 minut.
+- **Diskuse a různé (bez usnesení, 13 a 12 minut):** dotazy občanů na označení chodců reflexními prvky, opravu dlažby na průtahu městem a parkování na chodníku u haly; vedení informovalo o soudním řízení o městský pozemek. Iveta Dvořáková oznámila rezignaci na mandát a funkci předsedkyně kontrolního výboru ke konci roku. Pozvánky: silvestrovský ohňostroj a Městský ples 25. 1. 2025.
 
-*Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, důvodových zpráv a usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj je třeba ověřit ve videu.*

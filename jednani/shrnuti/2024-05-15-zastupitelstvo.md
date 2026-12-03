@@ -1,23 +1,27 @@
 ## Nejdůležitější témata
-1. **Schválen plán pro energii a klima** — Akční plán Podlipanska.
-2. **Vydána nová vyhláška o záboru plochy** — S vyššími poplatky.
-3. **Schváleny benefity pro zastupitele** — Stravenky, penze a ==1 000 Kč měsíčně==.
-4. **Schválena směna pozemků u Benešáku** — Bez finančního doplatku.
-5. **Schváleno víceleté placení Bačova** — Pro 16, 1 se zdržel.
-6. **Schválena ==půjčka 250 000 Kč== na koupelnu** — Z fondu rozvoje bydlení.
+1. **Benefity pro vedení města schváleny** — Stravenky, penze a ==1 000 Kč měsíčně==; 12 pro.
+2. **Schválena vyhláška s vyššími poplatky** — Za veřejné prostranství; 11 pro, 3 se zdrželi.
+3. **Do areálu ZPA míří nová výroba dílů** — Podnájem na 10 let; bez usnesení.
+4. **Schváleno víceleté financování Bačova** — 1. a 2. etapa komunikací a vodovodu; 16 pro.
+5. **Schválena ==zápůjčka 250 000 Kč==** — Z Fondu rozvoje bydlení; nová pravidla od 1. 7.
+6. **Schválen plán pro energii a klima** — SECAP Podlipansko jako závazný dokument.
 
 ## Shrnutí
-Zastupitelstvo města se sešlo 15. 5. 2024 a jednalo 2 h 13 min. Na začátku bylo přítomno 18 z 21 členů (3 omluvení). Přijalo 10 usnesení (UZ-16-2/24 až UZ-25-2/24).
+Zastupitelstvo města 2/2024 se sešlo 15. 5. 2024, jednání trvalo 2 h 13 min. Na začátku bylo přítomno 18 z 21 členů (3 omluvení), během jednání dva zastupitelé odešli a jeden se vrátil. Přijalo 10 usnesení (UZ-16-2/24 až UZ-25-2/24).
 
 - **Program (UZ-16-2/24):** jednomyslně.
-- **Rozpočtové opatření č. 5/2024 (UZ-17-2/24):** podle důvodové zprávy zvyšuje výdaje na sportovně společenské centrum a kabiny AFK o 200 000 Kč a o stejnou částku snižuje výdaje na úpravnu vody; jednomyslně.
-- **Fond rozvoje bydlení (UZ-18-2/24 a UZ-19-2/24):** zápůjčka 250 000 Kč na vybudování koupelny a WC (žadatel je ve zdroji zakryt) a nová pravidla od 1. 7. 2024 (půjčka se nově nazývá zápůjčka); jednomyslně.
-- **Poplatek za užívání veřejného prostranství (UZ-20-2/24):** vyhláška nahrazuje vyhlášku č. 2/2024; bod trval 13 minut.
-- **Příspěvky uvolněným zastupitelům (UZ-21-2/24):** stravenky 100 Kč za odpracovaný den, penzijní připojištění 500 Kč měsíčně, podpora zdravotních, kulturních a sportovních aktivit 1 000 Kč měsíčně.
-- **SECAP Podlipansko (UZ-22-2/24):** schválen jako závazný strategický dokument.
-- **Bačov (UZ-23-2/24):** závazek víceletého financování stavby Rekonstrukce místních komunikací a vodovodních řadů v části Bačov, 1. a 2. etapa; pro 16, zdržel se 1.
-- **Pozemkové úpravy (UZ-24-2/24 a UZ-25-2/24):** dohody o vypořádání spoluvlastnických podílů v k.ú. Pečky a směnná smlouva za pozemky u Benešáku, vlastníci jsou ve zdroji zakryti; jednomyslně. Promítá se do sekce Pozemky.
-- **Prezentace společnosti Tawesco Automotive s.r.o.:** výroba lisovaných dílů v areálu ZPA Pečky, 17 minut, bez usnesení.
-- **Bez usnesení:** informace vedení města (22 minut), zpráva Městské policie (6 minut), investiční akce (6 minut).
+- **Prezentace společnosti Tawesco Automotive s.r.o. (bez usnesení, 17 minut):** jednatel představil výrobu lisovaných a svařovaných kovových dílů pro automobily, která se z Letňan stěhuje do areálu ZPA Pečky. Společnost má podle prezentace podepsanou podnájemní smlouvu na 10 let s ústní předběžnou dohodou o odkupu areálu; v dotazu zastupitele uvedla, že počítá s 10 až 15 kamiony denně ve všední dny. Vedení města k tomu sdělilo, že toho dne dostalo město informaci o zahájení územního řízení k Severnímu obchvatu. Promítá se do sekce Obchvat.
+- **Informace vedení města (bez usnesení, 22 minut):** podle vedení je úpravna vody zkolaudována a v provozu, v přivaděči se ale zřejmě objevuje porucha, která vnáší nečistoty do filtru. U rekonstrukce kabin AFK vedení uvedlo další problémy s projektem a nálezové stavy, které vyvolávají rozpočtová opatření. Probíhá stavba obchodního centra u Vrbové Lhoty (otevření podle vedení kolem Vánoc), následující den měla proběhnout kolaudace lokality firmy Palma development a čeká se rekonstrukce vodovodu a kanalizace na sídlišti. Diskuse se týkala také pokládky kabelů na sídlišti, kroniky města za roky 2022 a 2023 a nerealizované dotace „dešťovka“, jejíž stavební povolení propadlo; vedení uvedlo, že zasakovací nádrže pro dané budovy jsou podle jeho propočtu nerentabilní.
+- **Investiční akce (bez usnesení, 6 minut):** podle vedení výběrové řízení na rekonstrukci v části Bačov není ukončeno.
+- **Městská policie (bez usnesení, 6 minut):** podle vedení začala měřit radarem, zintenzivnila hlídky u škol, parku a nádraží a prodloužila službu do 19 hodin; zastupitel požádal o dohled nad dopravou při výkopech na sídlišti.
+- **Rozpočtové opatření č. 5/2024 (UZ-17-2/24):** podle důvodové zprávy zvyšuje výdaje na sportovně společenské centrum a kabiny AFK o 200 000 Kč a o stejnou částku snižuje výdaje na úpravnu vody; vedení zmínilo mimo jiné nový rozvod vody v kabinách; jednomyslně.
+- **Fond rozvoje bydlení (UZ-18-2/24 a UZ-19-2/24):** v prvním kole přišla jedna žádost, zápůjčka 250 000 Kč na vybudování koupelny a WC (žadatel je ve zdroji zakryt), a nová pravidla od 1. 7. 2024 (půjčka se nově nazývá zápůjčka); jednomyslně. Vedení oznámilo druhé kolo žádostí v srpnu.
+- **Poplatek za užívání veřejného prostranství (UZ-20-2/24):** nová vyhláška nahrazuje vyhlášku č. 2/2024; podle vedení se sazby zvýšily po průzkumu v okolních městech (například u reklamy z 500 na 1 500 Kč); pro 11, proti 2, zdrželi se 3. Návrh zastupitele osvobodit sportovní a kulturní akce místních spolků nebyl přijat; bod trval 14 minut.
+- **Příspěvky uvolněným zastupitelům (UZ-21-2/24):** stravenky 100 Kč za odpracovaný den, penzijní připojištění 500 Kč měsíčně a podpora zdravotních, kulturních a sportovních aktivit 1 000 Kč měsíčně pro dva uvolněné zastupitele (starostu a prvního místostarostu); pro 12, proti 2, zdrželi se 3. Vedení označilo úpravu za narovnání stavu z minulého období, zastupitelka vznesla výhrady a odkázala na zákon o obcích; bod trval 5 minut.
+- **SECAP Podlipansko (UZ-22-2/24):** akční plán pro udržitelnou energii a klima schválen jako závazný strategický dokument; pro 17. V diskusi (19 minut) se řešily fotovoltaika na městských objektech a odhad investic do úspor energie, u něhož zazněl údaj přes 200 milionů Kč do roku 2030 pro všechny zapojené obce a jeho přepočet na obyvatele se stal předmětem sporu.
+- **Bačov (UZ-23-2/24):** závazek víceletého financování rekonstrukce místních komunikací a vodovodních řadů v části Bačov, 1. a 2. etapa; vedení uvedlo, že předpokládaná cena od projektanta převyšovala částku v rozpočtu a část prací se rozloží do dvou let; pro 16, zdržel se 1.
+- **Pozemkové úpravy (UZ-24-2/24):** dohody o vypořádání spoluvlastnických podílů v k.ú. Pečky; jednomyslně (17 pro). Zastupitel se ptal, kolik vlastníků města oslovilo; vedení uvedlo, že asi 10 z prvního balíku vlastníků odpovědělo. Promítá se do sekce Pozemky.
+- **Směna pozemků (UZ-25-2/24):** směnná smlouva za pozemek v parku a menší pozemek u Benešáku (druhý vlastník je ve zdroji zakryt); zastupitel namítl, že město vydává asi 2,7násobek rozlohy, vedení označilo výsledek za maximální dosažitelný kompromis; pro 17. Promítá se do sekce Pozemky.
+- **Kontrola plnění usnesení, diskuse občanů a různé (bez usnesení):** všechna usnesení jsou splněna; dotaz občana na plánovanou výstavbu u sídliště, dotaz na evidenci příjmů z reklamy na veřejném osvětlení a pozvánka na župní sokolský slet 1. a 2. 6. 2024 v areálu AFK (podle organizátorů 1 000 až 1 200 cvičenců). Příští zasedání je 19. 6. 2024.
 
-*Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, důvodových zpráv, usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj (zejména ústní informace vedení města a Tawesco, sazby poplatků, zdůvodnění financování Bačova a odhad investic u SECAP) je třeba ověřit ve videu.*

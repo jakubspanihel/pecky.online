@@ -58,9 +58,13 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Usnesení](usneseni/README.md) | odvozená | 2. 12. 2026 | 2. 12. 2026 | hlasování v kartě usnesení jsou řádky „10 pro“, „5 proti“, „5 zdrželi se / nepřítomní“ s avatary; u rady jeden řádek s počty a poznámka při neshodě údajů |
+| [Jednání](jednani/README.md) | týdně | 3. 12. 2026 | 3. 12. 2026 | shrnutí 25 zastupitelstev doplněna z textových přepisů záznamu (diskuse, vystoupení, informace vedení), nová pravidla: hlavička do 250 znaků, 5–15 odrážek |
+| [Tělocvična](telocvicna/README.md) | týdně | 3. 12. 2026 | 3. 12. 2026 | do tabulek přibyly ústní informace ze zastupitelstev od 20. 9. 2023 do 25. 11. 2026 (odhady ceny, financování, dotační výzvy, zjištění o pilotách) |
+| [Voda](voda/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | v Úpravně vody přibyly dvě události podle strojových přepisů zastupitelstva: pokles vydatnosti zdroje v Tatcích (16. 9. 2026) a dokupování 120–140 m³ vody denně, přivaděč (25. 11. 2026) |
+| [Obchvat](obchvat/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | do časové osy přibyl řádek ze zastupitelstva 25. 11. 2026 (projekce se posouvá k žádosti o stavební povolení, pracovní výbor s krajem; podle strojového přepisu) |
+| [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | banner nad záložkami přepsán po ustavujícím zasedání (ZM 8/2026, 4. 11. 2026): starosta Paluska, místostarostové Fejfar a Trčková |
 | [Na oběd](naobed/README.md) | denně | 3. 12. 2026 | 3. 12. 2026 | U Marka: nové menu na 3. 12. 2026 |
-| [Jednání](jednani/README.md) | týdně | 2. 12. 2026 | 2. 12. 2026 | v rozbaleném bodu všech jednání přibyli předsedající, zapisovatelé, podepisující a ti, kdo se k bodu vyjádřili; body kratší než 30 s ukazují sekundy |
+| [Usnesení](usneseni/README.md) | odvozená | 2. 12. 2026 | 2. 12. 2026 | karty usnesení jdou ovládat šipkami: ↓/↑ další/předchozí karta, →/← rozbalí/sbalí celý text |
 | [Kalendář](kalendar/README.md) | týdně | 1. 12. 2026 | 1. 12. 2026 | prosincový program komunitního centra Pramínek (18 termínů do ledna 2027) a změny rezervací sportovní haly |
 | [Pečecké noviny](noviny/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | v úvodu stránky vede text „Vydává město Pečky“ na podstránku Redakce Pečeckých novin |
 | [Lidé](lide/README.md) | na vyžádání | 30. 11. 2026 | 30. 11. 2026 | nový profil Niny Vlčkové (referentka odboru investic a rozvoje) s poznámkou, že možná jde o Ninu Husovou, což není ověřené |
@@ -68,11 +72,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [Volby 2018](volby/2018/README.md) | uzavřené | — | 30. 11. 2026 | karta kandidátky Ivety Minaříkové (dnes Dvořáková) má fotku a odkaz na profil |
 | [O webu](o-webu/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | Sociální sítě: nové počty sledujících a data posledních příspěvků, dva dvojmo uvedené účty zůstávají jen jednou; Facebook města Pečky: listopad doplněn o 8 příspěvků (stav k 30. 11. 2026) |
 | [Prostory](prostory/README.md) | odvozená | 28. 11. 2026 | 27. 11. 2026 | Část ochozu vodárenské věže: na programu rady 43/2026 (30. 11. 2026) je dodatek č. 23 s Vantage Towers |
-| [Tělocvična](telocvicna/README.md) | týdně | 28. 11. 2026 | 27. 11. 2026 | Cena díla po Dodatku č. 2 (180,1 mil. Kč bez DPH) doplněna do úvodu stránky a do tabulky vývoje cen |
-| [Obchvat](obchvat/README.md) | na vyžádání | 24. 11. 2026 | 24. 11. 2026 | nový blok „Výkup pozemků“ (vlastnictví 106 parcel pod trasou z katastru, doložené kroky výkupu), banner „Kde projekt stojí“ pod mapou, bloky o územním plánu a zástavbě na konci stránky, časová osa od nejnovějších; kontrola zdrojů po RM 2. 3. 2026: k severnímu obchvatu nic nového (časová osa i „Aktuální fáze“ beze změny); do oddílu o staré silnici II/329 doplněn přechod u Hellichovy (RM 29. 6., ZM 16. 9. 2026) a oprava u OC Billa (uzavírka 2.–15. 11. 2026) |
 | [Smlouvy](smlouvy/README.md) | týdně | 28. 11. 2026 | 24. 11. 2026 | souhrn skupiny přepsán na 189 smluv / 105,7 mil. Kč (Hlídač státu už počítá smlouvu z 12. 11. 2026 — dotace Středočeského kraje na bezplatné stravování, MŠ Mašinka, 72 420 Kč); úřad beze změny (51 smluv / 34,8 mil. Kč) |
-| [Voda](voda/README.md) | na vyžádání | 28. 11. 2026 | 24. 11. 2026 | k výzvě k šetření vodou z 27. 10. 2026 doplněn zdroj: oznámení Pečeckých služeb z 3. 11. 2026 o opravě tří úniků (Dobřichovská, Tř. Jana Švermy, Nymburská × V Kaštánkách); celkem 60 událostí / 73 zdrojů |
-| [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 11. 2026 | 3. 11. 2026 | z tabulky uskupení odstraněny odkazy na sociální sítě a počty sledujících, ponechán odkaz na kandidátní listinu |
 | [Dotace od města](dotace/README.md) | na vyžádání | 25. 10. 2026 | 20. 11. 2026 | nová stránka `/dotace/`: sloupcový graf dotací po letech 2016–2026 a příjemcích (77 smluv, 17,94 mil. Kč), investiční akce Sokola 2019 a tabulka dodatků ke smlouvám |
 | [Plán](plan/README.md) | na vyžádání | 25. 10. 2026 | 25. 10. 2026 | projity všechny dokumenty strategického plánu na pecky.cz: nový výklad plnění plánu (Excel 2020: 197 z 339 úkolů 2016–2020 splněno), čísla 697 úkolů / 558,5 mil. Kč po aktualizaci 2020, tabulka dalších položek Akčního plánu 2024–2026 a srovnání částek |
 | [Pozemky](pozemky/README.md) | odvozená | 27. 11. 2026 | 18. 10. 2026 | fulltextové vyhledávání v tabulkách Nákup/Prodej (`?q=` v URL, Kopírovat odkaz); doplněno 133 bodů ze starších jednání 2013–3/2021 (nákup 95, prodej 44 unikátních obchodů) |

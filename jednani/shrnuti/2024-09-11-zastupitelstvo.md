@@ -1,20 +1,24 @@
 ## Nejdůležitější témata
-1. **Schváleny ==nové koeficienty daně==** — Vyhláška platí od roku 2025.
-2. **Schváleno čerpání na vodovod v Bačově** — ==Až 3,2 mil. Kč==.
-3. **Schválen plán cest k projednání** — Doplní se návrhy T. Vodičky.
-4. **Schválen převod ostrůvku kraji** — Bezúplatný převod i s pozemky.
-5. **Schválen akční plán na roky 2024–2026**
+1. **Schváleny koeficienty daně z nemovitostí** — Podle vedení města ==výnos vyšší o 3 mil. Kč ročně==.
+2. **Starosta varoval před silnými srážkami** — Bez usnesení; příprava na možné povodně.
+3. **Schváleno čerpání na vodovod v Bačově** — Z fondu obnovy ==až 3,2 mil. Kč==.
+4. **Plnění investic: dotazy a odpovědi** — Bez usnesení; vedení vysvětlilo zpoždění fakturací.
+5. **Schválen plán cest a větrolamů v krajině** — Doplní se návrhy T. Vodičky na propojení cest.
+6. **Schválen akční plán na roky 2024–2026** — Zrušeny pracovní skupiny; pro 13, proti 1.
 
 ## Shrnutí
-Zastupitelstvo města se sešlo 11. 9. 2024 a jednalo 3 h 5 min. Na začátku bylo přítomno 19 z 21 členů (2 omluvení), Tomáš Růžička později odešel. Na začátku jednání složila slib Jaroslava Vosecká jako náhradnice za uvolněný mandát. Přijalo 8 usnesení (UZ-37-4/24 až UZ-44-4/24).
+Zastupitelstvo města se sešlo 11. 9. 2024 a jednalo 3 h 5 min. Přítomno bylo 19 z 21 členů (2 omluvení), Jaroslava Vosecká složila slib jako náhradnice. Přijato 8 usnesení (UZ-37-4/24 až UZ-44-4/24).
 
-- **Program (UZ-37-4/24):** pro 15, zdrželi se 4; schvalování programu trvalo 8 minut.
-- **Plán společných zařízení KoPÚ Pečky (UZ-38-4/24):** návrh pro k.ú. Pečky, část Vrbové Lhoty, Velké Chvalovice a Dobřichov; do aktualizace plánu se doplní návrhy Tomáše Vodičky. Promítá se do sekce Pozemky.
+- **Program (UZ-37-4/24):** pro 15, zdrželi se 4. Návrh T. Růžičky ponechat program bez bodu o doplnění kontrolního výboru byl přijat; volba členů do kontrolního výboru se tak odložila na další zasedání. Schvalování programu trvalo 8 minut.
+- **Plán společných zařízení KoPÚ Pečky (UZ-38-4/24):** návrh pro k.ú. Pečky, část Vrbové Lhoty, Velké Chvalovice a Dobřichov; do aktualizace plánu se doplní návrhy Tomáše Vodičky. Bod trval 30 minut. Přizvaní projektanti popsali 19 navržených cest, šest větrolamů a vodohospodářská opatření; plán je podle nich základem, který se v dalších fázích upřesní. Tomáš Vodička namítl, že podklady obdrželi zastupitelé krátce před jednáním, a navrhl doplnit propojky pro pěší a cyklisty mezi Pečkami, Velkými Chvalovicemi a Tatcemi. Projektant uvedl, že je lze doplnit. Promítá se do sekce Pozemky.
+- **Informace vedení města (bez usnesení, 14 minut):** vedení varovalo před extrémními srážkami a možným druhým až třetím povodňovým stupněm; připravovaly se pytle s pískem, zásah na mlýnském náhonu a povodňová komise. Dále zazněl stav akcí: předané kabiny AFK, vodovod v Bačově (nová sekční šoupata), plot u mateřské školy a čtyři nádrže na dešťovou vodu. Škola obdržela e-mail, který řešila policie; výuka pokračovala.
+- **Investiční akce a plnění rozpočtu (bez usnesení, 17 a 13 minut):** Alena Švejnohová se ptala na odložené kabiny ve Velkých Chvalovicích, dešťovou kanalizaci a opravu vodojemu; vedení uvedlo, že kabiny jsou odložené a projektant pro vodojem byl sehnán až v září. Iveta Dvořáková uvedla, že plnění investic za třetí kvartál dosahuje 17 % (po odečtení tří největších akcí 2 %). Karel Krištoufek vysvětlil, že tabulka je k 31. 8. a faktury přicházejí se zpožděním; za kabiny AFK bylo k tomu dni proplaceno 8 milionů Kč.
+- **Zpráva Městské policie (bez usnesení, 13 minut):** zvýšený odchyt psů a měření rychlosti ve Velkých Chvalovicích; městská policie má čtyři členy; vedení řešilo zneužívání kontejnerů na sídlišti občany z okolních obcí.
 - **Rozpočtová opatření č. 10/2024 (UZ-39-4/24):** podle důvodové zprávy zahrnují dotace na volby, doplatek dotace na rekonstrukci čistírny odpadních vod a vyšší nájem z pachtovní smlouvy; jednomyslně.
-- **Fond obnovy vodovodů (UZ-40-4/24):** rekonstrukce vodovodu Bačov nejvýše 3 200 000 Kč; bod trval 15 minut.
-- **Koeficienty daně z nemovitých věcí (UZ-41-4/24):** vyhláška od 1. 1. 2025.
+- **Fond obnovy vodovodů (UZ-40-4/24):** rekonstrukce vodovodu Bačov nejvýše 3 200 000 Kč; pro 18, zdržel se 1; bod trval 15 minut. Tomáš Vodička se ptal, proč se nepoužijí prostředky z rozpočtu; vedení odpovědělo, že akce je v rozpočtu 2024 a použití fondu schvaluje zastupitelstvo. Alena Švejnohová upozornila, že podklady uváděly doporučení rady před jejím jednáním.
+- **Koeficienty daně z nemovitých věcí (UZ-41-4/24):** vyhláška od 1. 1. 2025; pro 16, proti 1, zdrželi se 2; bod trval 22 minut. Vedení uvedlo, že bez schválení by město od roku 2025 přišlo o 1,5 až 2 mil. Kč a že zvolená varianta přinese zhruba 3 mil. Kč ročně. Alena Švejnohová navrhovala zvýšení odložit. Karel Krištoufek jako důvod uvedl investiční potřeby, mimo jiné stavbu tělocvičny a auly s učebnami: podle něj za 130 až 170 mil. Kč při očekávané dotaci 30 až 50 mil. Kč, projektová dokumentace stála přes 8 mil. Kč. Ondřej Šulc (tehdy občan) namítl, že příjem z navýšení nepokryje chybějící desítky milionů.
 - **Dopravní ostrůvek ve Velkých Chvalovicích (UZ-42-4/24):** bezúplatný převod pozemků parc. č. 172/18 (58 m²) a 367/39 (31 m²) a stavby ostrůvku, které jsou součástí silnice III/32913, na Krajskou správu a údržbu silnic Středočeského kraje; jednomyslně.
-- **Akční plán rozvoje města 2024–2026 (UZ-43-4/24):** včetně zrušení pracovních skupin; pro 13, proti 1, zdrželo se 5; **aktualizace Strategického plánu za rok 2023 (UZ-44-4/24):** pro 13, zdrželo se 6; bod trval 13 minut.
-- **Bez usnesení:** informace vedení města (14 minut), investiční akce (17 minut), zpráva Městské policie (13 minut), plnění rozpočtu (13 minut), různé a úkoly (17 minut).
+- **Akční plán rozvoje města 2024–2026 (UZ-43-4/24):** včetně zrušení pracovních skupin; pro 13, proti 1, zdrželo se 5. **Aktualizace Strategického plánu za rok 2023 (UZ-44-4/24):** pro 13, zdrželo se 6; bod trval 13 minut. Iveta Dvořáková a Tomáš Vodička namítali, že plán opakuje rozpočet a neobsahuje sociální oblast; vedení uvedlo, že se plán na konci roku aktualizuje.
+- **Různé (bez usnesení, 17 minut):** připomenuty krajské volby 20. a 21. 9. 2024; návrh připomenout zesnulou zastupitelku Lenku Třískovou na lavičce nebo stromem v parku; vedení města i hasiči informovali o přípravě na povodně.
 
-*Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, důvodových zpráv a usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj je třeba ověřit ve videu.*

@@ -1,22 +1,27 @@
 ## Nejdůležitější témata
-1. **Schváleno ==převzetí staré silnice==** — Jde o dnešní průtah Pečkami.
-2. **Upraveny plány cest u Peček a Dobřichova** — V rámci pozemkových úprav.
-3. **Schválen odkup podílu pozemků** — V ==Chvalovicích za 53 739 Kč==.
-4. **Pověřen starosta jednat o koupi domu** — Starosta bude jednat o koupi čp. 179.
-5. **Schváleny cíle města v energetice** — Týkají se i ochrany klimatu.
-6. **Schválena nová pravidla fondu bydlení** — Mění se převod půjček příjemcům.
+1. **Schváleno ==převzetí průtahu== od kraje** — Silnice II/329, asi 2,9 km, po dostavbě obchvatu.
+2. **Schválen dodatek k dohodě s VPK Suchý** — Sanace silnice: ==město 70 %==, investor 30 %.
+3. **Pověřen starosta jednat o koupi domu** — Čp. 179; požadovaná cena podle diskuse ==5,8 mil. Kč==.
+4. **Lékařky ve středisku jsou ve výpovědi** — Mediklinic hledá náhradu; zubař skončil.
+5. **Návrh rozpočtu 2026 počítá se schodkem** — Pracovní verze: ==schodek 70 mil. Kč==, tělocvična 120–150 mil.
+6. **Schváleny plány cest Pečky a Dobřichov** — Součást komplexních pozemkových úprav.
 
 ## Shrnutí
-Zastupitelstvo města se sešlo 12. 11. 2025 a jednalo 1 h 51 min. Na začátku bylo přítomno 18 z 21 členů (3 omluvení). Přijalo 9 usnesení (UZ-47-5/25 až UZ-55-5/25).
+Zastupitelstvo města se sešlo 12. 11. 2025 a jednalo 1 h 51 min. Na začátku bylo přítomno 18 z 21 členů (3 omluvení, jeden z nich dorazil později). Přijalo 9 usnesení (UZ-47-5/25 až UZ-55-5/25).
 
-- **Program (UZ-47-5/25):** doplněn o dodatek č. 2 k dohodě s VPK Suchý Development; pro 15, proti 2, zdržel se 1; schvalování programu trvalo 5 minut.
-- **Plány společných zařízení KoPÚ (UZ-48-5/25 a UZ-49-5/25):** aktualizace pro k.ú. Pečky a k.ú. Dobřichov; pro 16, zdrželi se 2.
-- **Fond rozvoje bydlení (UZ-50-5/25):** nová pravidla od 1. 12. 2025, změna se týká způsobu převodu půjčky příjemcům po ukončení služby České spořitelny; jednomyslně.
-- **Silnice II/329 (UZ-51-5/25):** viz nejdůležitější témata.
-- **Energetika a klima (UZ-52-5/25):** dokument Politické cíle města Pečky v oblasti energetického managementu, ochrany klimatu a podpory udržitelné energetiky; jednomyslně.
+- **Program (UZ-47-5/25):** doplněn o dodatek č. 2 k dohodě s VPK Suchý Development; pro 15, proti 2, zdržel se 1; schvalování programu trvalo 5 minut. Zastupitelka žádala odložit doplněný bod, protože podklady dostala den předem; vedení uvedlo, že jde o akutní věc, protože smlouva o dílo platí do 30. 11.
+- **Plány společných zařízení KoPÚ (UZ-48-5/25 a UZ-49-5/25):** aktualizace pro k.ú. Pečky a k.ú. Dobřichov; pro 16, zdrželi se 2. Podle starosty jsou zapracovány změny projektantů a pro pokračování úpravy je dost pozemků, takže ji největší vlastník v této fázi nemůže zastavit; může podat odvolání.
+- **Informace vedení města (bez usnesení, 9 minut):** na Bačově se pokračuje kanalizací a vodovodem v ulici Jungmannova a na Renčínově náměstí; cyklostezka a chodník ve Velkých Chvalovicích jsou hotové. V ulici Prokopa Holého nevyšly zkoušky hutnění podloží, proto je dodatek č. 2. Průtahem Pečkami se opravují přídlažby (akce Středočeského kraje, podle starosty asi za 6 mil. Kč); dopravní značení v bočních ulicích směrem na Kostelní Lhotu povoluje jen dopravní obsluhu, mělo by tam zůstat do léta 2026. Reklamovaná propadlá silnice u vjezdu do Peček se má opravit do konce roku při týdenní plné uzávěře. Zastupitel se ptal na zrcadla v křižovatkách ve Velkých Chvalovicích; potřebu má posoudit dopravní odborník.
+- **Zdravotní středisko (bez usnesení):** starosta po jednání s vedením společnosti Mediklinic uvedl, že všechny tři lékařky dostaly výpověď, společnost se podle něj snaží zajistit péči a zítřejší jednání mělo situaci upřesnit; zubař skončil koncem října. Starosta navrhl, aby zastupitelstvo v prosinci zvážilo finanční pobídku pro lékaře nebo vybavení ordinace.
+- **Městská policie (bez usnesení, 2 minuty):** za dva měsíce 35 událostí, z toho 15 na oznámení občanů (jednotné číslo na autě městské policie); injekční stříkačky se nacházejí minimálně, asi jedna měsíčně.
+- **Plnění rozpočtu k 30. 9. a kontrolní výbor (bez usnesení):** zastupitelka namítla, že údaje o plnění rozpočtu jsou starší o měsíc a půl; pracovnice ekonomického odboru vysvětlila, že plnění se zpracovává k 15. následujícího měsíce a investice se projeví s několikaměsíčním zpožděním podle splatnosti faktur. Kontrolní výbor se sešel 30. 10., zkontroloval zápisy rady od 19. 5. do 25. 8. a neměl připomínky.
+- **Fond rozvoje bydlení (UZ-50-5/25):** nová pravidla od 1. 12. 2025; Česká spořitelna přestala vést účty pro čerpání zápůjček, proto kontrolu faktur a převod prostředků žadatelům převezme městský úřad; úroky ani účel zápůjček se nemění; jednomyslně.
+- **Silnice II/329 (UZ-51-5/25):** bezúplatné převzetí stávající silnice II/329 (průtah Pečkami, asi 2,9 km, včetně příslušenství) po výstavbě severního obchvatu; vyřazení ze silniční sítě nastane nejdříve po realizaci obchvatu; jednomyslně. Zastupitel upozornil na stav asfaltu při předání; starosta uvedl, že město bude žádat předání v řádném stavu. Starosta také uvedl, že proti dokumentu předcházejícímu územnímu rozhodnutí se žádný dotčený vlastník pozemků neodvolal.
+- **Energetika a klima (UZ-52-5/25):** dokument Politické cíle města Pečky v oblasti energetického managementu, ochrany klimatu a podpory udržitelné energetiky; jednomyslně. Podle starosty je závazek měkčí než v Paktu starostů a primátorů (10 %), cílem je zavedení energetického managementu a sledování spotřeby budov.
 - **Pozemky ve Velkých Chvalovicích (UZ-53-5/25):** odkup podílu 3/20 pozemků z LV 228 a LV 541 (341 m², 80 m² a 5 550 m²) za 53 739 Kč (60 Kč/m²); prodávající je ve zdroji zakryt; jednomyslně. Promítá se do sekce Pozemky.
-- **VPK Suchý Development s.r.o. (UZ-54-5/25):** dodatek č. 2 k dohodě o spolupráci z 13. 4. 2022.
-- **Nemovitost čp. 179 v ulici Bačovská (UZ-55-5/25):** starosta pověřen jednat s realitní kanceláří ERA reality o odkoupení; pro 19.
-- **Bez usnesení:** informace vedení města (9 minut), zpráva Městské policie (2 minuty), plnění rozpočtu (3 minuty), diskuse a dotazy občanů (33 minut), úkoly (8 minut).
+- **VPK Suchý Development s.r.o. (UZ-54-5/25):** dodatek č. 2 k dohodě o spolupráci z 13. 4. 2022; pro 16, proti 1, zdrželi se 2. Při stavbě chodníku v ulici Prokopa Holého nevyšla únosnost pláně, nutná je sanace o hloubce asi 35 až 40 cm. Podle místostarosty Zdeňka Fejfara se po dohodě rozdělí náklady města a investora v poměru 70 : 30 a dodatek posouvá termíny do 30. 5. 2026; sanace jde jako dodatečná stavební práce asi za 1,6 mil. Kč; krytí je podle vedení v rozpočtu stavby. Zastupitelka se ptala na rozpočtové krytí, přílohu č. 6 a zadání práce bez nového výběru.
+- **Nemovitost čp. 179 v ulici Bačovská (UZ-55-5/25):** starosta pověřen jednat s realitní kanceláří ERA reality o odkoupení; pro 19. Dům sousedí s kulturním domem; podle diskuse je požadovaná cena asi 5,8 mil. Kč (kolem 12 000 Kč za m²). Zastupitelé hodnotili místo jako strategické, část z nich vytýkala vysokou cenu a stav domu a chtěla znalecký posudek; starosta uvedl, že v rozpočtu na koupi není položka a rozhodnutí by mohlo být nejdříve 17. 12. 2025.
+- **Dostavba učeben a tělocvičny ZŠ a rozpočet 2026 (bez usnesení):** starosta uvedl, že příští rok se chystá velká investice, dostavba tělocvičny a pavilonu školy, a zakázka má být zveřejněna na profilu zadavatele. Předseda finančního výboru Karel Krištoufek uvedl, že pracovní návrh rozpočtu na rok 2026 počítá se schodkem 70 mil. Kč a výdaji kolem 200 milionů; po plánovaných investicích zbude na účtu zhruba 50 mil. Kč a dofinancování tělocvičny může vyžadovat dalších zhruba 120 až 150 mil. Kč. Podle zastupitelky je v rozpočtu pro první fázi stavby plánováno 30 mil. Kč. Finanční výbor zasedne k rozpočtu znovu 25. 11. 2025 v 15:30. Údaje z přepisu je třeba ověřit.
+- **Diskuse občanů (33 minut) a různé:** odpověď na dotaz o úklidu listí (zametací stroj měl poruchu, díl dorazil), poděkování za rychlé hubení krys na sídlišti, představení nové pracovnice odboru životního prostředí. Pozvánky: 17. 11. 2025 v 16:00 výsadba dubu zimního na počest výročí města v proluce u kostela a v 17:00 tradiční vzpomínka, 29. a 30. 11. advent v Pečkách a Velkých Chvalovicích. Zastupitelé požadovali dřívější rozesílání pozvánek. Poslední zastupitelstvo roku je plánováno na 17. 12. 2025 od 16:30 (návrh rozpočtu).
 
-*Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, důvodových zpráv a usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj je třeba ověřit ve videu.*

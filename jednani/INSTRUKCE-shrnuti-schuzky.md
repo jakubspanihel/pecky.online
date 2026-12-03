@@ -227,12 +227,13 @@ označit jako „bez usnesení“.
 
 ## 5. Výstup 2: Shrnutí
 
-**Hlavička jednou větou:** typ a číslo jednání, datum, místo, délka
+**Hlavička:** jedna až několik vět, **nejvýš 250 znaků včetně mezer**.
+Uvádí typ a číslo jednání, datum, místo, délku
 (u neobvykle dlouhého/krátkého jednání s porovnáním),
 kolik členů bylo přítomno a kolik usnesení se přijalo (a jestli
-jednomyslně).
+jednomyslně). Co se do limitu nevejde, patří do odrážek.
 
-**Bulletky:** 5 až 10 odrážek, jedna na věcný bod nebo téma.
+**Bulletky:** 5 až 15 odrážek, jedna na věcný bod nebo téma.
 Pořadí podle programu. Každá odrážka:
 
 - začíná tučným štítkem tématu (např. **Logopedie (UR-323-36/26):**),
@@ -241,8 +242,48 @@ Pořadí podle programu. Každá odrážka:
 - u usnesení uvádí číslo (`UR-…` / `UZ-…`).
 
 **Závěrečná poznámka** (1 věta): z čeho shrnutí vychází (program,
-důvodové zprávy, usnesení) a že zápis z diskuse nebyl čten, pokud tomu
-tak je.
+důvodové zprávy, usnesení, případně přepis záznamu) a že zápis z diskuse
+nebyl čten, pokud tomu tak je.
+
+**Doplnění z přepisu záznamu (zastupitelstvo).** Má-li jednání textový
+přepis (`jednani/prepisy/opravene/{datum}-zastupitelstvo.txt`, viz
+`README.md` → „Přepisy záznamů zastupitelstva“), lze jím shrnutí doplnit.
+Přepis je strojový (titulky YouTube), proto:
+
+- Doplňuje, nenahrazuje: fakta o usneseních a hlasování se berou ze zápisu
+  a `resolutions[]`; z přepisu jen to, co v datech chybí (průběh diskuse,
+  vystoupení občanů, odpovědi vedení, ústní informace starosty, oznámení
+  dalších termínů, čísla uvedená jen ústně).
+- **Bez zápisu** (jen pozvánka) jde o jediný zdroj výsledků: výsledek bodu
+  („přijat“, „nebyl přijat“) lze uvést, jen když ho předsedající v přepisu
+  výslovně oznámí; počty hlasů a čísla usnesení se neuvádějí a hlavička
+  přizná, že zápis ani usnesení nejsou zveřejněny.
+- Jména, čísla a citace z přepisu se přebírají jen tam, kde jsou jednoznačné
+  (jména se ověří proti `lide/`); sporná místa se vynechají, ne domýšlejí.
+  Nic se nepřebírá doslova v uvozovkách.
+- Vystoupení se popisují neutrálně (kdo co navrhl nebo namítl, jak
+  odpovědělo vedení), bez hodnocení a bez spekulací o motivech.
+- Soukromé a osobní věci řečníků do shrnutí nepatří.
+- Poznámka na konci to uvede: „… a ze strojového přepisu záznamu, který
+  obsahuje chyby; údaje z něj je třeba ověřit ve videu“.
+- V „Nejdůležitějších tématech“ se přepis použije jen k doplnění popisu
+  nebo výsledku; témata bez opory v usnesení ani oznámeném výsledku se
+  nepřidávají.
+- **Soubor „k ověření“.** Údaje převzaté z přepisu, které jsou nejisté
+  (čísla řečená „tuším“, nejasný řečník, částky, data), se zapíší do
+  `jednani/k-overeni.md` pod nadpis jednání, který odkazuje na detail jednání
+  (`/jednani/#<id>`); u každého údaje se uvede důvod, proč ho ověřit. Po každém stažení nového
+  jednání se v závěru běhu do chatu vypíše odkaz na tento soubor
+  ([k-overeni.md](jednani/k-overeni.md)).
+- **Volby a odměny.** Kdykoli shrnutí zmiňuje volby (účast, mandáty, hlasy), údaje se ověří proti sekci Volby (`/volby/<rok>/`) nebo zdroji volby.gov.cz; výše odměn a jiné částky se ověří proti zápisu a usnesením. Rozpory se uvedou v `jednani/k-overeni.md`.
+- **Promítnutí do tématických sekcí.** Při psaní shrnutí vždy hledat
+  zmínky o tělocvičně (dostavba ZŠ, piloty, statik, dodatky, cena),
+  vodě (úniky, nákup vody, vydatnost zdrojů, vodojem, Pečecké služby)
+  a obchvatu (územní řízení, projekce, kraj) a doplnit je do sekcí
+  Tělocvična (`content/telocvicna.html`), Voda (`content/voda.html`)
+  a Obchvat (`content/obchvat.html`) podle jejich README; údaje z
+  přepisu se tam označí „podle strojového přepisu záznamu“ a přidají
+  do `jednani/k-overeni.md`.
 
 ## 6. Pravidla textu
 
@@ -272,6 +313,7 @@ Platí `CLAUDE.md` → Konvence:
 
 ## 7. Kontrola před odevzdáním
 
+- Hlavička má nejvýš 250 znaků, odrážek je 5 až 15.
 - Témat je 5 až 6, pokud je jednání má (§4), název má nejvýš 40 znaků, popis nejvýš
   70 znaků a v tématech nejsou čísla pozemků.
 - Všechny částky, plochy, data a čísla usnesení opsané ze záznamu a

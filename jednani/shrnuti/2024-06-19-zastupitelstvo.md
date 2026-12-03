@@ -1,23 +1,26 @@
 ## Nejdůležitější témata
-1. **Schválen ==zákres obnovy Výrovky do plánu==** — Na pozemcích souhlasících vlastníků.
-2. **Schváleno hospodaření za rok 2023** — Závěrečný účet prošel bez výhrad.
-3. **Schváleny vklady do fondů vodovodů** — ==Přes 5 mil. Kč== z nerozděleného zisku.
-4. **Schválena nová listina pro pečovatele** — Zřizovací listina od 1. 7. 2024.
-5. **Pověřen starosta jednat o kabinách AFK** — Starosta bude jednat se Stafiko.
-6. **Schváleno vytvoření akčního plánu města**
+1. **Schválen zákres obnovy Výrovky do plánu** — Zábor 12,4 ha; ==diskuse trvala 73 minut==.
+2. **Schváleny vklady do fondů vodovodů** — ==Celkem 5,6 mil. Kč== z nerozděleného zisku.
+3. **Schváleno navýšení výdajů na osvětlení** — Položka vzroste na 6,5 mil. Kč kvůli dotaci.
+4. **Schváleno hospodaření za rok 2023** — Závěrečný účet bez výhrad.
+5. **Kraj sloučí ZŠ Pečky s kolínskou školou** — Od 1. 9. 2024; bez usnesení.
+6. **Schváleno vytvoření akčního plánu města** — Na roky 2024–2026; návrh v září.
 
 ## Shrnutí
-Zastupitelstvo města se sešlo 19. 6. 2024 a jednalo 2 h 42 min. Na začátku bylo přítomno 17 z 21 členů (4 omluvení). Přijalo 11 usnesení (UZ-26-3/24 až UZ-36-3/24).
+Zastupitelstvo města 3/2024 se sešlo 19. 6. 2024, jednání trvalo 2 h 42 min. Na začátku bylo přítomno 17 z 21 členů (4 omluvení), jeden zastupitel na několik minut odešel. Přijalo 11 usnesení (UZ-26-3/24 až UZ-36-3/24).
 
 - **Program (UZ-26-3/24):** jednomyslně.
-- **Výrovka (UZ-27-3/24):** zakreslení revitalizace do plánu společných zařízení; pro 15, zdrželi se 2.
-- **Závěrečný účet 2023 a účetní závěrka (UZ-28-3/24 a UZ-29-3/24):** závěrečný účet schválen bez výhrad (zpráva o přezkoumání hospodaření bez zjištěných chyb a nedostatků); obě jednomyslně.
-- **Fondy obnovy (UZ-30-3/24 a UZ-31-3/24):** vklady 1 960 000 Kč do fondu kanalizací a 3 640 000 Kč do fondu vodovodů a možnost ukládat prostředky fondů na termínované vklady; jednomyslně.
-- **Pečovatelská služba (UZ-32-3/24):** nová zřizovací listina od 1. 7. 2024; jednomyslně.
-- **Rozpočtové opatření č. 7/2024 (UZ-33-3/24):** podle důvodové zprávy úprava kvůli rekonstrukci vodovodní a kanalizační sítě v ulicích Letohradská a Prokopa Holého; jednomyslně; bod trval 7 minut.
-- **Rekonstrukce kabin AFK (UZ-34-3/24):** starosta pověřen jednat se stavební firmou Stafiko Poděbrady, spol. s r.o., o plnění inflační doložky; jednomyslně.
-- **VPK Suchý Development s.r.o. (UZ-35-3/24):** dodatek č. 1 k dohodě o spolupráci; jednomyslně.
-- **Strategický plán (UZ-36-3/24):** Akční plán 2024–2026 má být předložen na zářijovém zasedání; bod trval 13 minut.
-- **Bez usnesení:** informace o sloučení příspěvkových organizací ZŠ Pečky a ZŠ, MŠ a PŠ Kolín (6 minut), zpráva Městské policie (4 minuty), informace vedení města (6 minut), diskuse a dotazy občanů (10 minut).
+- **Revitalizace Výrovky (UZ-27-3/24):** zastupitelé vyslechli prezentaci projekční kanceláře a pozemkového úřadu: do plánu společných zařízení komplexních pozemkových úprav se má zakreslit revitalizace Výrovky v úseku zhruba 4 km; uváděný zábor je kolem 12,4 ha. Podle zpracovatelů model při dvacetileté povodni ukazuje zvýšení hladiny o 10 až 15 cm na plochách, které se už dnes zaplavují, mimo zastavěné území. V diskusi zazněly dotazy na vliv na hladinu podzemní vody, na zemědělce, na údržbu koryta a na dopad na sousední obce. Pokud by vlastníci pozemků nesouhlasili, revitalizace se podle usnesení omezí na pozemky souhlasících vlastníků. Plán se má zastupitelstvu předložit znovu na podzim; pro 15, zdrželi se 2; bod trval 73 minut.
+- **Informace vedení města (bez usnesení, 6 minut):** uzavření smlouvy na monitoring staré dešťové kanalizace se očekává v prvním červencovém týdnu; stavba kabin AFK je ve skluzu a podle vedení má být dokončena za zhruba tři týdny; na sídlišti probíhá výměna kabelů společnosti Cetin s komplikacemi při výkopech; u nové obchodní zóny u Vrbové Lhoty bude podle vedení nově také lékárna. V diskusi zazněly dotazy na značení výkopů.
+- **Městská policie (bez usnesení, 4 minuty):** obce z dobrovolného svazku žádají o obnovení služby strážníka; vedení uvedlo, že chce vyčíslit roční náklady na jednoho nebo dva strážníky a zvážit veřejnoprávní smlouvu.
+- **Finanční výbor, závěrečný účet a účetní závěrka (UZ-28-3/24 a UZ-29-3/24):** zápis finančního výboru vzat na vědomí; závěrečný účet za rok 2023 schválen bez výhrad (zpráva o přezkoumání hospodaření bez zjištěných chyb a nedostatků, k závěrečnému účtu nebyly doručeny připomínky); účetní závěrka k 31. 12. 2023 schválena; obě jednomyslně.
+- **Sloučení základních škol (bez usnesení, 6 minut):** zastupitelstvo vzalo na vědomí rozhodnutí Středočeského kraje sloučit od 1. 9. 2024 Základní školu Pečky se Základní školou, Mateřskou školou a Praktickou školou Kolín. Vedení města uvedlo, že s městem o sloučení nikdo předem nejednal; škola v Pečkách podle něj nezanikne, ale ztratí právní subjektivitu.
+- **Fondy obnovy (UZ-30-3/24 a UZ-31-3/24):** mimořádný vklad 1 960 000 Kč do fondu obnovy kanalizací a 3 640 000 Kč do fondu obnovy vodovodů (celkem 5,6 mil. Kč; podle vedení z nerozděleného zisku Pečeckých služeb) a možnost ukládat prostředky fondů na termínované vklady; jednomyslně.
+- **Pečovatelská služba (UZ-32-3/24):** nová zřizovací listina od 1. 7. 2024, která podle ředitelky rozšiřuje služby o půjčovnu kompenzačních pomůcek; jednomyslně.
+- **Rozpočtové opatření č. 7/2024 (UZ-33-3/24):** úprava kvůli rekonstrukci vodovodní a kanalizační sítě v ulicích Letohradská a Prokopa Holého; v den jednání doplněno o zvýšení výdajů na výměnu svítidel veřejného osvětlení z 2,5 na 6,5 mil. Kč, protože poskytovatel dotace vyžaduje mít v rozpočtu celou částku. Zastupitel navrhl zveřejňovat anonymizované podklady pro zastupitele i pro občany; vedení nabídlo projednat to v průběhu léta. Jednomyslně; bod trval 7 minut.
+- **Rekonstrukce kabin AFK (UZ-34-3/24):** starosta pověřen jednat se stavební firmou Stafiko Poděbrady, spol. s r.o., o plnění inflační doložky ze smlouvy o dílo ze dne 18. 10. 2022; jednomyslně. Podle důvodové zprávy doložku do smlouvy zařadilo dřívější vedení a právní stanovisko k jejímu plnění není jednoznačné. V přepisu chybí zhruba čtyři minuty projednávání.
+- **VPK Suchý Development s.r.o. (UZ-35-3/24):** dodatek č. 1 k dohodě o spolupráci, který podle zastupitelky mění lhůtu pro vybudování parkoviště v ulici Letohradská a požaduje nový podnět ke změně územního plánu; jednomyslně.
+- **Strategický plán 2016–2026 (UZ-36-3/24):** vytvoření Akčního plánu na roky 2024–2026 a vyhodnocení akcí za rok 2023; zrušeny pracovní skupiny, které se podílely na aktualizaci plánu; akční plán má být předložen v září 2024. Návrh zastupitele doplnit vyhodnocení i za rok 2022 nebyl přijat; hlasování pro 12, proti 1, zdrželi se 4; bod trval 13 minut.
+- **Diskuse občanů a různé (bez usnesení, 10 a 7 minut):** dotaz na nefunkční výtah v budově ZUŠ (vedení se omluvilo a slíbilo opravu během několika dní), na nízkou návštěvnost benefičního koncertu, na termín zprovoznění lávky u Dobřichova (podle vedení za 7 až 10 dní), pozvánka na letní slavnost u Benešáku 30. 6. 2024. Příští zasedání je 11. 9. 2024.
 
-*Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, důvodových zpráv, usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj (zejména technické údaje o Výrovce, ústní informace vedení města, termíny oprav a rozsah chybějícího úseku u inflační doložky) je třeba ověřit ve videu.*

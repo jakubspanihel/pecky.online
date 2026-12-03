@@ -117,6 +117,11 @@ Hash v URL drží stav výpisu, takže jde poslat odkazem (`uWriteHash()` / `uPa
 - `#cely-text` — aktivní karta je rozbalená (`#UR-365-42/26&cely-text`). Platí jen pro aktivní
   kartu; otevřený text jiných karet v hashi není.
 
+**Klávesnice:** ↓ / ↑ vybere další / předchozí kartu (i v dalším jednání) a posune na ni stránku, → rozbalí celý
+text vybrané karty a ← ho sbalí. Vybraná karta se zapisuje do adresy stejně jako po kliknutí. Není-li vybraná karta
+vidět, klávesy začnou první kartou na obrazovce. Mimo pole formulářů a se stisknutým modifikátorem se klávesy chovají
+jako obvykle (`keydown` u „Klávesnice“ v `content/usneseni.html`).
+
 Části se spojují `&` (`#dotace&vse&UR-353-41/26&cely-text`) a odkaz obnoví vše. Samotné číslo (i s `cely-text`)
 filtry podle potřeby zruší. Po otevření odkazu se výpis i stránka posunou na kartu a ta se vybere (`uGoto()`),
 případně se u ní otevře text (`uRozbalZHashe()`). Číslo zapsané do hledání má v hashi lomítko jako `%2F`, čímž

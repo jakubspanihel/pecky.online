@@ -1,18 +1,21 @@
 ## Nejdůležitější témata
-1. **Navrženy ==mimořádné odměny vedení města==** — Návrh zahrnuje i příspěvky uvolněným zastupitelům.
-2. **Navrženo ==nové pověření k řízení policie==** — Spolu se zprávou o její činnosti.
-3. **Navržena 11. úprava rozpočtu 2026** — Spolu s přehledem plnění k 31. 10.
-4. **Plánovací smlouva na halu v Chvalovicích** — Jde o návrh pro novou výrobní halu.
-5. **Žádost o odkup pozemku u zastupitelů** — Výsledek zatím není zveřejněn.
-6. **Navrženi další oddávající zastupitelé** — Jména pozvánka neuvádí.
+1. **Vedení města dostane ==mimořádné odměny==** — Oba návrhy prošly, zazněly námitky k načasování i znění.
+2. **Zamítnut prodej části městského pozemku** — Žadatel nabízel ==300 Kč za m²==; rada prodej nedoporučila.
+3. **Schválena plánovací smlouva na halu** — Nová hala firmy Claro ve Velkých Chvalovicích, bez nárůstu výroby.
+4. **Radě zvýšeny limity na úpravy rozpočtu** — Návrh prošel; limity jsou vyšší než v minulém období.
+5. **Zamítnut přístup výboru k podkladům rady** — Starosta svolá schůzku k elektronickému přístupu.
+6. **Dokupuje se ==120–140 m³ vody denně==** — Po opravě tří úniků hladina studny stoupá.
 
 ## Shrnutí
-Zastupitelstvo města Pečky č. 9/2026 se koná 25. 11. 2026 od 16:30 v Kulturním domě Pečky. Program má 18 bodů. Kromě volby pracovních komisí, schválení programu, kontroly plnění usnesení, diskuse občanů a úkolů z jednání obsahuje informace vedení města a níže uvedené věcné body.
+Zastupitelstvo města Pečky č. 9/2026 se konalo 25. 11. 2026 od 16:30 v Kulturním domě, trvalo asi 2 h 23 min a byli přítomni všech 21 zastupitelů. Zápis a usnesení zatím nejsou zveřejněny, počet usnesení tedy není znám.
 
-- **Organizace a odměny (body 8, 10, 11, 12, 13):** pravomoci k provádění rozpočtových opatření, určení místostarosty, který zastupuje starostu, příspěvky pro uvolněné členy ZM, mimořádné odměny starosty a místostarosty a návrh na určení dalších oddávajících členů zastupitelstva.
-- **Rozpočet (body 6, 7):** plnění rozpočtu k 31. 10. 2026 a plánu hospodářské činnosti k 30. 9. 2026, rozpočtová opatření č. 11/2026.
-- **Městská policie (body 5, 9):** zpráva o činnosti a pověření řízením Městské policie Pečky.
-- **Majetek a investice (body 4, 14, 15):** probíhající investiční akce ve městě, plánovací smlouva pro výrobní halu ve Velkých Chvalovicích a žádost o odkoupení části pozemku parc. č. 1468/170 (k. ú. Pečky).
-- **Veřejnost:** zasedání je přenášeno na YouTube a veřejnost se může zúčastnit prezenčně i distančně.
+- **Informace vedení města (bod 3):** u dostavby školy probíhá zakonzervování stavby před zimou, město má od statika nabídku návrhu odlehčení konstrukce a doufá v pokračování na jaře; soudní znalec spolupracuje s právničkou města na posudku pro případné trestní oznámení nebo žalobu. Podle odpovědi vedení změna řešení nevyžaduje změnu stavebního povolení. Po nočních měřeních byl nalezen největší únik vody (roh ulic Prodloužená Nymburská a Kaštánky) a další dva; město stále dokupuje 120 až 140 m³ vody denně z Radimi. Myslivecký spolek odchytává nutrie do klecí, do jedné klece ve Velkých Chvalovicích se za 11 dní chytilo 47 kusů. Zastupitelka požádala, aby se body z informací promítaly i do zápisu; vedení odpovědělo, že to připraví.
+- **Investiční akce (bod 4):** vzato na vědomí. V diskusi zaznělo: projekt vodovodního přivaděče do Peček čeká na dohodu s posledním vlastníkem pozemku, vodojem má být sanován a po průzkumu zůstává otázka mobilního vodojemu; k obchvatu se projekce posouvá od územního rozhodnutí k žádosti o stavební povolení, město chce svolat pracovní výbor se Středočeským krajem; zateplení budovy prvního stupně školy je zatím ve fázi sběru dat, fasáda historické budovy se zateplovat nebude; hřiště pro starší děti u rybníka je blízko povolení.
+- **Městská policie (body 5, 9):** za tři měsíce 56 událostí a 70 přestupků vyřešených na místě (34 domluvou, 36 pokutou, celkem 29 400 Kč), odchyceno 6 psů, objasněny dvě nehody s ujetím řidiče. Zastupitelstvo zprávu vzalo na vědomí a pověřilo řízením městské policie zastupitele Martina Jedličku.
+- **Rozpočet (body 6–8):** plnění rozpočtu vzato na vědomí; rozpočtové opatření č. 11/2026 schváleno (mimo jiné navýšení příspěvku kulturnímu středisku kvůli platům); schváleny nové pravomoci rady k rozpočtovým opatřením s vyššími limity než v minulém období. Pracovnice úřadu vysvětlila, že limity nevychází z výpočtu a že bez schválení by rada nemohla opatření provádět.
+- **Orgány města (body 10, 11, 13):** zastupovat starostu bude první místostarosta Zdeněk Fejfar; příspěvky pro uvolněné členy zastupitelstva schváleny podle původního návrhu, protinávrh omezit je na stravenky 100 Kč za pracovní den nebyl přijat; dalšími oddávajícími byli určeni dva zastupitelé.
+- **Mimořádné odměny (bod 12):** schváleny obě usnesení (starosta za řízení rekonstrukce místní komunikace a řešení úniků vody, místostarosta za koordinaci investic a další úkoly). V diskusi zaznělo, že odměna nepatří k běžné práci starosty, že je návrh načasován těsně po volbách a že zdůvodnění v usnesení se liší od toho, co zaznělo na jednání; zastánci odkazovali na osobní řízení staveb a nasazení při haváriích. Částky přepis neuvádí.
+- **Majetek (body 14, 15):** schválena plánovací smlouva s firmou Claro (nová výrobní hala ve Velkých Chvalovicích, zhruba 10 zaměstnanců v dílně i v kancelářích převedených z jiné části provozu; podle vedení nepřibude doprava ani spotřeba vody). Žádost o odkup části pozemku u plotu (nabídka 300 Kč za m²) zastupitelstvo nepřijalo.
+- **Kontrola usnesení, diskuse (body 16–18):** nesplněné zůstávají pověření starosty k hlasování ve svazku obcí (svazek zatím nemá potřebných 15 členů, má 13) a úkol finančnímu výboru. Z diskuse zazněl dotaz na hřiště, komise a pravidla prodeje městských pozemků; dotazy z YouTube chatu slíbil starosta zodpovědět písemně. Návrh uložit starostovi zajistit čtecí přístup členům kontrolního výboru do systému usnesení.cz nebyl přijat; starosta slíbil sjednat schůzku se zástupcem dodavatele systému. Příští zasedání je 16. 12. 2026 a hlavním bodem bude rozpočet.
 
-*Shrnutí vychází jen z programu pozvánky; zápis ani usnesení zatím nejsou zveřejněny.*
+*Shrnutí vychází z programu pozvánky a z automatického přepisu záznamu z YouTube (jména řečníků a hlasování bez počtu hlasů nejsou v přepisu); zápis ani usnesení zatím nejsou zveřejněny. Údaje z přepisu je třeba ověřit ve videu.*

@@ -634,8 +634,7 @@
     const tecky = jAgendaDotsHtml(a).trim();
     const n = (a._res || []).length;   // zamítnutý návrh má tečku, ale usnesení to není
     // „přijato 1 usnesení“ / „přijata 2–4 usnesení“ / „přijato 5 usnesení“; zamítnutý návrh usnesení nepřibývá
-    const prijato = n === 1 ? 'přijato' : n >= 2 && n <= 4 ? 'přijata' : 'přijato';
-    const pocet = n ? `<span class="agenda-info-pocet">${prijato} ${n} usnesení</span>`
+    const pocet = n ? `<span class="agenda-info-pocet">${jPrijatoUsneseni(n)}</span>`
       : (tecky || (m.links && m.links.minutes && !jIsVybor(m)) ? '<span class="agenda-info-pocet">Nebylo přijato žádné usnesení</span>' : '');
     const delka = a.duration_seconds != null ? `<span class="agenda-info-delka" title="Délka projednávání bodu${isLongest ? ' (nejdelší na tomto jednání)' : ''}">${jJednaloSeText(a.duration_seconds, isLongest)}</span>` : '';
     const videoOdkaz = video ? jBodVideoOdkazHtml(a, m) : '';
@@ -963,12 +962,16 @@
   // počet usnesení do záhlaví karty. Rada a ZM mají v datech jen přijatá usnesení. U výborů, komisí
   // a školské rady se počítají ta s `adopted: true`; neuvádí-li zápis u některého hlasování
   // (`adopted: null`), nejde říct, kolik jich prošlo, a uvede se jen počet usnesení v zápisu
+  // „přijato 1 usnesení“ / „přijata 2–4 usnesení“ / „přijato 5 usnesení“ (podle počtu)
+  function jPrijatoUsneseni(n){
+    return `${n >= 2 && n <= 4 ? 'přijata' : 'přijato'} ${n} usnesení`;
+  }
   function jPocetUsneseni(m){
     const r = m.resolutions || [];
     if (!r.length) return '';
-    if (!jIsVybor(m)) return `přijato ${r.length} usnesení`;
+    if (!jIsVybor(m)) return jPrijatoUsneseni(r.length);
     if (r.some(x => x.adopted == null)) return `${r.length} usnesení v zápisu`;
-    return `přijato ${r.filter(x => x.adopted).length} usnesení`;
+    return jPrijatoUsneseni(r.filter(x => x.adopted).length);
   }
 
   // zvukový záznam: jen přímý odkaz na mp3 (u starších jednání je v links.audio jen zástupná adresa bez souboru)

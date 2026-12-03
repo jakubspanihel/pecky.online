@@ -1,23 +1,26 @@
 ## Nejdůležitější témata
-1. **Schválen rozpočet 2024 se schodkem** — ==Schodek 78 mil. Kč==.
+1. **Schválen rozpočet 2024 se schodkem** — ==Schodek 78 mil. Kč==; návrh přidat 0,5 mil. Kč výdajů neprošel.
 2. **Schválena koupě ==sítě za 9,4 mil. Kč==** — Od Pečeckých služeb, bez DPH.
-3. **Schváleny odměny vyšší o 19 %** — Od 1. 1. 2024.
+3. **Schváleny odměny vyšší o 19 %** — Neuvolnění zastupitelé od 1. 1. 2024, bod trval 19 minut.
 4. **Schválen odkup pozemků pro park** — Od Palma za 486 540 Kč.
-5. **Schválena změna smlouvy o úpravně vody** — Dodatek č. 1.
-6. **Schválena strategie bezpečnosti provozu** — BESIP s akčním plánem.
+5. **Tělocvična čeká na financování** — Povolení je; hledají se dotace a úvěr.
+6. **Dodatek s developerem jen vzat na vědomí** — General Property X; spor o dlažbu.
 
 ## Shrnutí
-Zastupitelstvo města se sešlo 20. 12. 2023 a jednalo 4 h 20 min. Na začátku bylo přítomno 19 z 21 členů (2 omluvení), dva později odešli. Přijalo 10 usnesení (UZ-56-8/23 až UZ-65-8/23).
+Zastupitelstvo města 8/2023 se sešlo 20. 12. 2023, jednání trvalo 4 h 20 min včetně 13minutové přestávky. Na začátku bylo přítomno 19 z 21 členů (2 omluvení), dva později odešli. Přijalo 10 usnesení (UZ-56-8/23 až UZ-65-8/23).
 
-- **Program (UZ-56-8/23):** doplněn o body 19 až 21 a aktualizováno rozpočtové opatření č. 11/2023; pro 13, proti 3, zdrželi se 3; schvalování programu trvalo 17 minut.
-- **Odměny neuvolněných zastupitelů (UZ-57-8/23):** zvýšení o 19 % od 1. 1. 2024; pro 12, zdrželo se 6; bod trval 19 minut.
-- **Rozpočtové opatření č. 11/2023 (UZ-58-8/23):** jednomyslně.
-- **Střednědobý výhled rozpočtu 2024–2026 (UZ-59-8/23):** pro 16, zdrželi se 2.
-- **Rozpočet 2024 (UZ-60-8/23):** pro 16, zdrželi se 2.
-- **Vodohospodářská infrastruktura (UZ-61-8/23):** kupní smlouva s Pečeckými službami, s.r.o., podle znaleckého posudku 9 400 000 Kč bez DPH; jednomyslně.
-- **Úpravna vody Pečky, zdroj Tatce (UZ-62-8/23):** dodatek č. 1 smlouvy o dílo uzavřené 30. 6. 2022 se společností ÚV Pečky (VPK Suchý s.r.o. a POHL cz, a.s.); jednomyslně.
-- **Strategie BESIP 2023–2030 (UZ-63-8/23):** včetně akčního plánu na období 2023–2024; pro 16, zdrželi se 2.
-- **Palma development (UZ-64-8/23 a UZ-65-8/23):** nová dohoda o spolupráci a odkup pozemků parc. č. 832/54 (562 m²) a 832/115 (356 m²) za cenu podle znaleckého posudku 486 540 Kč; město hradí náklady převodu. Promítá se do sekce Pozemky.
-- **Bez usnesení mezi zveřejněnými:** dodatek č. 1 k dohodě s General Property X s.r.o. (29 minut), smlouva s NEVAJGLUJ a.s. o úhradě nákladů na úklid tabákových výrobků (17 minut), investiční akce (21 minut), informace vedení města (10 minut).
+- **Program (UZ-56-8/23):** program s doplněním bodů 19 až 23 (smlouva o úklidu tabákových odpadků, zápis kontrolního výboru, dodatek s General Property X, dohoda a odkup pozemků s Palma development) a aktualizací rozpočtového opatření č. 11/2023; pro 13, proti 3, zdrželi se 3. Dva zastupitelé namítli, že podklady k doplněným bodům dostali den předem, a navrhli body 21 až 23 vyřadit; tento návrh nebyl přijat. Schvalování programu trvalo 17 minut.
+- **Informace vedení města (bez usnesení):** schválený rozpočet dobrovolného svazku Pečecký region na rok 2024, dílčí přezkoumání hospodaření města Středočeským krajem bez zjištěných chyb a nedostatků a navržené termíny zasedání na rok 2024 (21. 2., 24. 4., 19. 6., 11. 9., 13. 11. a 18. 12.). Dále úpravna vody Tatce, kde technologie je namontována a na začátku roku mají začít zkoušky; rekonstrukce kabin AFK, u které vedení uvedlo problémy se statikou a neúplnou projektovou dokumentací a očekávané navýšení nákladů i termínu; dopravní ostrůvek ve Velkých Chvalovicích s dvěma změnovými listy (466 000 Kč s DPH a 770 000 Kč), které měla den po zasedání schvalovat rada.
+- **Investiční akce (bez usnesení):** dotazy na položky bez pokroku. Tělocvična: stavební povolení je, převzatá projektová dokumentace se připomínkuje, financování se má řešit v roce 2024; vedení uvedlo, že bez zajištěného financování celé akce se stavba nezahájí, dotace zatím nejsou vypsány a počítá se s kombinací dotací a velkého úvěru se splácením 8 až 12 let. Park Pod Vodojemem: podle vedení 10 mil. Kč nestačí a dotace by vyžadovala další prvky, proto se peníze přesouvají k bezpečnostním stavbám ve Velkých Chvalovicích. Vodojem: nabídka studie proveditelnosti za zhruba 280 000 Kč bez DPH. Bod trval 21 minut.
+- **Další zprávy (bez usnesení):** Městská policie řešila od začátku roku zhruba 140 oznámení od občanů, 15 případů zjištěných hlídkou a 41 na žádost Policie ČR. Zastupitelstvo vzalo na vědomí zápisy finančního výboru z 23. a 30. 11. 2023, informaci o ceně vodného a stočného na rok 2024 a zápisy kontrolního výboru.
+- **Odměny neuvolněných zastupitelů (UZ-57-8/23):** zvýšení o 19 % od 1. 1. 2024; pro 12, zdrželo se 6. V diskusi zazněl návrh, aby předsedové pracovních komisí pobírali odměnu jen za funkci zastupitele nebo radního, a další zastupitelé s ním polemizovali; bod trval 19 minut.
+- **Rozpočtové opatření č. 11/2023 a střednědobý výhled 2024–2026 (UZ-58-8/23 a UZ-59-8/23):** rozpočtové opatření jednomyslně (18 pro); výhled pro 16, zdrželi se 2, podle předsedy finančního výboru počítá s vyrovnaným rozpočtem v letech 2025 a 2026.
+- **Rozpočet 2024 (UZ-60-8/23):** příjmy 164 843 000 Kč, výdaje 242 843 000 Kč, schodek 78 000 000 Kč kryje zůstatek z minulých let (odhad zůstatku na účtech k 31. 12. 2023 zhruba 90 mil. Kč); pro 16, zdrželi se 2. Návrh doplnit výdaje o participativní rozpočet 300 000 Kč a knihu o Františku Vágnerovi 200 000 Kč nebyl přijat. Vedení slíbilo doplnit nákup sekačky pro Velké Chvalovice rozpočtovým opatřením nejpozději v dubnu. Dotazy se týkaly také nákladů na noviny a výměny služebních aut; bod trval 62 minut.
+- **Vodohospodářská infrastruktura a úpravna vody (UZ-61-8/23 a UZ-62-8/23):** kupní smlouva s Pečeckými službami, s.r.o., podle znaleckého posudku 9 400 000 Kč bez DPH, převod bude podle vedení financován zápočtem z rezervy na obnovu vodovodů; dodatek č. 1 smlouvy o dílo uzavřené 30. 6. 2022 se společností ÚV Pečky (VPK Suchý s.r.o. a POHL cz, a.s.); obě jednomyslně.
+- **Strategie BESIP 2023–2030 (UZ-63-8/23):** včetně akčního plánu na období 2023–2024; pro 16, zdrželi se 2. Dotazy se týkaly časového plnění plánu informačních kampaní.
+- **Smlouva s NEVAJGLUJ a.s. (bez přijatého usnesení):** návrh smlouvy o úhradě nákladů na úklid a nakládání s odpadem z tabákových výrobků (roční příspěvek zhruba 32 000 Kč) nebyl přijat; diskuse se týkala nutnosti vykazovat náklady a hmotnost odpadu; bod trval 18 minut.
+- **General Property X s.r.o. (bez usnesení):** dodatek č. 1 k dohodě o spolupráci mění povrch chodníků a vjezdů; spor se vedl o ústní dohodě o použití žulových kostek a o dopadu změny na nákladnost provedení. Bod byl jen vzat na vědomí; vedení uvedlo, že ho připraví znovu. Bod trval 30 minut. Dodatek schválilo zastupitelstvo až 21. 2. 2024.
+- **Palma development (UZ-64-8/23 a UZ-65-8/23):** developer od záměru výstavby devíti rodinných domů odstoupil, příspěvek městu se snížil na 2 × 800 000 Kč a nová dohoda o spolupráci nahrazuje původní (pro 12, proti 4, zdrželi se 2). Odkup pozemků parc. č. 832/54 (562 m²) a 832/115 (356 m²) za cenu podle znaleckého posudku 486 540 Kč, náklady převodu hradí město (pro 15, proti 1, zdrželi se 2). Promítá se do sekce Pozemky.
+- **Různé (bez usnesení):** dotaz na distribuci Pečeckých novin a pozvánka na závody dětí 20. 1. 2024 od 9:00 ve sportovní hale.
 
-*Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, důvodových zpráv, usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj (zejména ústní informace vedení města, částky změnových listů a výsledek hlasování o smlouvě s NEVAJGLUJ a.s.) je třeba ověřit ve videu.*

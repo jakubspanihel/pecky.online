@@ -1,21 +1,27 @@
 ## Nejdůležitější témata
-1. **Vybráni stavitelé tělocvičny** — MARHOLD a POHL cz, ==168,6 mil. Kč bez DPH==.
-2. **Schváleny dotace Sokolu a AFK Pečky** — AFK Pečky ==získá 490 000 Kč==.
-3. **Uloženo žádat ČEZ o přípojné místo** — U fotbalového hřiště v Chvalovicích.
-4. **Zvolena nová oddávající Švejnohová** — Zastupitelstvo ji určilo jako oddávající.
-5. **Schválena první úprava rozpočtu 2026**
-6. **O půjčku z fondu bydlení nikdo nežádal** — V 1. kole; bez usnesení.
+1. **Schválen výběr stavitele tělocvičny** — MARHOLD a POHL cz za ==168,6 mil. Kč bez DPH==; úvěr 100 mil. Kč.
+2. **Starosta nechce koupit dům čp. 179** — Nabízen za ==5 mil. Kč==; bez usnesení.
+3. **Schváleny dotace Sokolu a AFK Pečky** — Sokol 700 000 Kč, AFK Pečky 490 000 Kč.
+4. **Uloženo žádat ČEZ o přípojné místo** — U fotbalového hřiště ve Velkých Chvalovicích.
+5. **Hladina studny v Tatcích klesla** — Bez usnesení; revitalizace prameniště je v plánu.
+6. **Schválena první úprava rozpočtu 2026** — Obsahuje 150 000 Kč na přípojku pro elektrocentrálu.
 
 ## Shrnutí
-Zastupitelstvo města se sešlo 4. 3. 2026 a jednalo 2 h 27 min. Na začátku bylo přítomno 19 z 21 členů (2 omluvení). Přijalo 6 usnesení (UZ-1-1/26 až UZ-6-1/26).
+Zastupitelstvo města se sešlo 4. 3. 2026 a jednalo 2 h 27 min. Podle předsedajícího bylo přítomno 20 z 21 členů (omluvena Jaroslava Vosecká). Přijalo 6 usnesení (UZ-1-1/26 až UZ-6-1/26).
 
 - **Program (UZ-1-1/26):** jednomyslně.
-- **Dostavba učeben a tělocvičny (UZ-2-1/26):** rozhodnutí o výběru dodavatele v otevřeném nadlimitním řízení a uzavření smlouvy o dílo se sdružením MARHOLD a.s. a POHL cz, a.s., za 168 614 851 Kč bez DPH; podle důvodové zprávy jde o ekonomicky nejvýhodnější nabídku doporučenou hodnotící komisí a radou města (UR-54-5/26); pro 18, zdrželi se 2.
-- **Rozpočtová opatření č. 1/2026 (UZ-3-1/26):** jednomyslně.
-- **Dotace na činnost sportovních oddílů nad 250 000 Kč (UZ-4-1/26):** TJ Sokol Pečky 700 000 Kč, AFK Pečky 490 000 Kč; jednomyslně.
-- **Oddávající člen (UZ-5-1/26):** další oddávající členkou zastupitelstva Mgr. Alena Švejnohová; jednomyslně.
-- **Přípojné místo ČEZ ve Velkých Chvalovicích (UZ-6-1/26):** vedení města požádá ČEZ Distribuce o zřízení nového přípojného místa u fotbalového hřiště; jednomyslně.
+- **Informace vedení města (bez usnesení, 13 min):** starosta představil novou jednatelku Pečeckých služeb Zuzanu Hegrovou. Zastupitelka se ptala na výběr jednatelů obou městských společností a na zápisy z výběru; starosta uvedl, že postup konzultoval s právníky, a slíbil doplnit případně chybějící podklady. Další zastupitel upozornil, že na novém webu města chybí některé informace, například dokumentace tělocvičny a sekce pro návštěvníky; vedení slíbilo opravy. Na Bačově byl dokončen páteřní vodovod a dešťová kanalizace, přechod na třídě Jana Švermy se má začít stavět po 1. 4., kdy skončí zimní údržba.
+- **Probíhající investiční akce (bez usnesení, 12 min):** u prameniště v Tatcích hladina vody v zimě klesla; vedení ji monitoruje a den po zasedání měla proběhnout schůzka s odborníkem na řízení úpravny. Revitalizace studny a potrubí je v plánu, u vodojemu se připravuje výběr projektanta. U Mlýnského náhonu propadla vodohospodářská část stavebního povolení a dotace nebyla získána ani po odvolání. Do tabulky investic přibude řádek pro neinvestiční akci strategického plánu města na období 2027–2037. Zastupitel upozornil na plán Ministerstva dopravy trojkolejně a čtyřkolejně rozšířit trať Pořičany–Kolín se zahájením kolem roku 2030; jiný zastupitel připomněl, že město má zpracované požadavky k nádraží.
+- **Městská policie (bez usnesení):** od ledna do 20. 2. řešila 31 událostí (9 podnětů občanů, 5 na žádost Policie ČR, 6 zjištěných hlídkou, 8 z městského úřadu, 2 z kamerového systému); rozšířil se kamerový dohled v parku a u školy a byla nalezena jedna injekční stříkačka. Zastupitelé upozornili na odpad u kontejnerových stání a na řadové garáže v Kamenoprůmyslu.
+- **Dostavba učeben a tělocvičny (UZ-2-1/26):** zastupitelstvo schválilo výběr dodavatele v otevřeném nadlimitním řízení, sdružení MARHOLD a.s. a POHL cz, a.s., za 168 614 851 Kč bez DPH, a uzavření smlouvy o dílo; pro 18, zdrželi se 2. Podle důvodové zprávy jde o nabídku doporučenou hodnotící komisí a radou (UR-54-5/26). Bod trval 45 min z celkových 2 h 27 min. Starosta označil stavbu za nejdražší investiční akci v historii města a uvedl, že ji město nezaplatí z vlastních prostředků a bude potřebovat úvěr 100 mil. Kč; dosavadní výdaje na přípravu činí asi 11 mil. Kč. Ředitel školy uvedl, že škola má kapacitu 720 žáků a navštěvuje ji téměř 770. Dvě zastupitelky navrhovaly zakázku znovu soutěžit nebo zvážit nižší cenu a upozornily na více náklady, provoz a omezení investic v letech 2027 a 2028; další zastupitelé poukázali na to, že bez vybraného dodavatele hrozí ztráta bodů při žádosti o dotaci Národní sportovní agentury a že stavba bude jen dražší. Místostarosta vysvětlil, že rozpočet pro soutěž pocházel z let 2023 až 2024, že projekt prošel více než 400 připomínkami a že lze počítat jen s drobnějšími dotacemi. Právní služby při zadávacím řízení stály asi 140 000 Kč. Jeden ze zastupitelů se zeptal, zda projekt počítá s piloty z dřívější stavby jídelny, které byly zhotoveny pro užší rozsah.
+- **Plnění rozpočtu a hospodářské činnosti k 31. 12. 2025 (bez usnesení):** zastupitelka se ptala na položku ostatních příjmů za služby a prodej zboží (902 000 Kč místo plánovaných 50 000 Kč); odpověď měla přijít písemně.
+- **Rozpočtová opatření č. 1/2026 (UZ-3-1/26):** jednomyslně. Protinávrh doplnit rozpočet o elektrickou přípojku u hřiště ve Velkých Chvalovicích byl po dohodě stažen a změnil se na úkol (UZ-6-1/26). Vedení k opatření vysvětlilo, že 150 000 Kč se týká přípojného místa na úpravně vody, aby šla v nouzi připojit elektrocentrála a úpravna fungovala v plném provozu.
+- **Dotace sportovním oddílům nad 250 000 Kč (UZ-4-1/26):** TJ Sokol Pečky 700 000 Kč, AFK Pečky 490 000 Kč; pro 19. Na rok 2026 je pro sportovní oddíly v rozpočtu 2 250 000 Kč, členská základna mládeže vzrostla a volejbal se oddělil do samostatného spolku.
 - **Fond rozvoje bydlení – I. kolo (bez usnesení):** úroková sazba zápůjčky 1,75 % ročně; do 28. 2. 2026 nebyla podána žádná žádost.
-- **Bez usnesení:** informace vedení města (13 minut), investiční akce (12 minut), kontrola plnění usnesení (15 minut), diskuse a dotazy občanů (9 minut), různé (13 minut).
+- **Oddávající člen (UZ-5-1/26):** další oddávající členkou zastupitelstva Mgr. Alena Švejnohová; jednomyslně.
+- **Kontrolní výbor (bez usnesení):** výbor se sešel 18. 2., zkontroloval zápisy rady od 24. 11. 2025 do 9. 2. 2026 a zápisy zastupitelstva z 12. 11. a 17. 12. 2025 a nevznesl připomínky.
+- **Dům čp. 179, Bačovská (kontrola plnění usnesení, bez usnesení):** starosta oznámil, že dům je nabízen za 5 mil. Kč, a uvedl, že s ohledem na úvěr 100 mil. Kč a bez využití pro město koupi osobně nepodporuje. Část zastupitelů namítala, že měl být bod předložen k hlasování; vedení uvedlo, že informaci získalo až po rozeslání podkladů. Věc se vrátila na ZM 2/2026.
+- **Přípojné místo ČEZ ve Velkých Chvalovicích (UZ-6-1/26):** vedení města požádá ČEZ Distribuce o zřízení nového přípojného místa u fotbalového hřiště; jednomyslně. Vedení upozornilo, že projekt zajišťuje ČEZ a trvá přibližně rok.
+- **Diskuse a různé (bez usnesení, 9 + 13 min):** u obchvatu je územní rozhodnutí v právní moci, ale výkup pozemků čeká na geometrický plán a nové odhady cen; starosta uvedl, že nebyl přizván na páteční jednání krajské správy silnic, a slíbil informovat, až dorazí písemný zápis. K lékařské péči starosta uvedl, že jedna lékařka působí dočasně, dvě další jsou předjednány a péče nebude zajištěna pět dní v týdnu; v Pečkách zůstal jediný zubní lékař a město vypsalo záměr i pro zubní hygienu. Organizátor pozval na Pečeckou desítku 14. 3. 2026 (46. ročník, dosud kolem 500 přihlášených dospělých).
 
-*Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, důvodových zpráv a usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj je třeba ověřit ve videu.*

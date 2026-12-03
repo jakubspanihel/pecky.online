@@ -1,26 +1,27 @@
 ## Nejdůležitější témata
 1. **Schváleny dotace sportovním oddílům** — TJ ==Sokol 560 000 Kč== a AFK 450 000 Kč.
-2. **Schválena ==dražba podílu v Radimi==** — Rozhodnuto 12 hlasy.
-3. **Schváleno doplacení auta pro hasiče** — Město doplatí, co nepokryje dotace.
-4. **Vydána vyhláška o veřejné ploše** — U psů se výše poplatku nemění.
-5. **Schválena změna smlouvy o úpravně vody** — Dodatek č. 2 ke smlouvě.
-6. **Schválen dodatek dohody s developerem** — General Property X; 13 pro, 5 se zdrželo.
+2. **Schválena dražba podílu v Radimi** — Bez zvukového záznamu; ==12 pro, 6 zdrželo==.
+3. **Vydány vyhlášky o poplatcích** — Psi beze změn; paušál 50 Kč pro akce neprošel.
+4. **Schválen dodatek dohody s developerem** — 13 pro; dá 240 000 Kč na opravy ulic.
+5. **Schváleno doplacení auta pro hasiče** — Nabídky převýšily rozpočet; město doplatí rozdíl.
+6. **Schválen dodatek č. 2 k úpravně vody** — Změna ceny; provoz od března.
 
 ## Shrnutí
-Zastupitelstvo města se sešlo 21. 2. 2024 a jednalo 2 h 36 min. Přítomno bylo 18 z 21 členů (3 omluvení). Přijalo 15 usnesení (UZ-1-1/24 až UZ-15-1/24).
+Zastupitelstvo města 1/2024 se sešlo 21. 2. 2024, jednání trvalo 2 h 36 min. Přítomno bylo 18 z 21 členů (3 omluvení). Přijalo 15 usnesení (UZ-1-1/24 až UZ-15-1/24).
 
-- **Program (UZ-1-1/24):** doplněn o dražbu pozemku a rozpočtové opatření č. 3/2024; pro 16, proti 1, zdržel se 1.
-- **Rozpočtové opatření č. 2/2024 (UZ-2-1/24):** jednomyslně.
-- **Poplatky (UZ-3-1/24 a UZ-4-1/24):** vyhláška o poplatku ze psů, která mění jen formální náležitosti a nemění výši poplatků (jednomyslně), a vyhláška o poplatku za užívání veřejného prostranství (pro 13, proti 2, zdrželi se 3).
-- **Dodatky k dotacím z roku 2023 (UZ-5-1/24 a UZ-6-1/24):** TJ Sokol Pečky smí použít 253 019,29 Kč do 31. 7. 2024 a TJ Spartak Pečky 13 296,09 Kč do 30. 6. 2024; jednomyslně.
-- **Dotace na činnost sportovních oddílů (UZ-7-1/24):** TJ Sokol Pečky 560 000 Kč a AFK Pečky 450 000 Kč; jednomyslně.
-- **Rekonstrukce ulic Pražská, Stará, Jarní (UZ-8-1/24):** koordinační situace ve Velkých Chvalovicích; pro 16, zdrželi se 2.
-- **General Property X s.r.o. (UZ-9-1/24):** dodatek č. 1 k dohodě o spolupráci; pro 13, zdrželo se 5; bod trval 12 minut.
-- **Křižovatka P. Bezruče × Tř. 5. května (UZ-10-1/24):** smlouva o právu provedení stavby s Českými drahami na zhruba 47 m² pozemku, bezúplatně; jednomyslně.
-- **Vodovodní přivaděč (UZ-11-1/24):** věcné břemeno na pozemcích firmy PALMA development s.r.o. za 17 576 Kč bez DPH (87,88 m po 200 Kč); jednomyslně.
-- **Úpravna vody Pečky, zdroj Tatce (UZ-12-1/24):** dodatek č. 2 smlouvy o dílo se změnou rozsahu a ceny; jednomyslně.
-- **Dopravní automobil pro jednotku požární ochrany (UZ-13-1/24 a UZ-14-1/24):** rozpočtové opatření č. 3/2024 a závazek dofinancovat rozdíl mezi cenou a dotací z vlastních zdrojů; jednomyslně.
-- **Dražba pozemku v Radimi u Kolína (UZ-15-1/24):** maximální cena je ve zdroji zakryta; pro 12, zdrželo se 6.
-- **Bez usnesení:** informace vedení města (11 minut), investiční akce (12 minut), kontrola plnění usnesení (5 minut), různé a úkoly (20 minut), diskuse a dotazy občanů (16 minut).
+- **Program (UZ-1-1/24):** doplněn o dražbu pozemku; pro 16, proti 1, zdržel se 1. Návrh přesunout obě vyhlášky na příští zasedání, protože podklady přišly den předem, nebyl přijat. Před hlasováním o programu zazněl návrh vypnout u dražby zvukový záznam, aby se nezveřejnila taktika dražby.
+- **Informace vedení města (bez usnesení, 11 minut):** úpravna vody Tatce je podle vedení fyzicky hotová a po posledním souhlasu odboru životního prostředí má začít zkušební provoz na začátku března; krajská hygienická stanice žádá dvojnásobný počet rozborů vody v prvním roce provozu. Rekonstrukce kabin AFK se potýká s komplikacemi, termín byl posunut na 31. 5. 2024 a Sokolský župní slet má proběhnout 1. a 2. 6. Městský úřad zaměstnal sociální pracovnici na 0,75 úvazku od 1. 2. 2024.
+- **Investiční akce (bez usnesení, 12 minut):** Příspěvek ze státního fondu (v přepisu zkratka SFD) byl schválen na chodník ve Velkých Chvalovicích. K revitalizaci parku Pod Vodojemem vedení uvedlo celkové náklady téměř 15 mil. Kč, z toho způsobilé výdaje 6 708 000 Kč; projekt centrálního parku se podle vedení kvůli podmínkám výzvy přestává hodit. Vodojem má kapacitu 325 m³ a úpravna 80 m³; zvažuje se studie proveditelnosti oprav nebo nového vodojemu. Zastupitelka doporučila sledovat výzvy z Norských fondů.
+- **Městská policie (bez usnesení):** za leden 31 událostí, z toho 13 oznámení občanů, 3 přestupky zjištěné hlídkou, 3 na žádost Policie ČR, 7 od městského úřadu a 2 z kamerového systému; zastupitelka požádala o zaměření na parkování na trávníku na sídlišti.
+- **Rozpočtové opatření č. 2/2024 (UZ-2-1/24):** mimo jiné zvýšení dotace na výkon státní správy o 50 500 Kč a prostředky pro nákup sekacího traktoru pro Sokol Velké Chvalovice, který vedení slíbilo v prosinci; jednomyslně.
+- **Poplatky (UZ-3-1/24 a UZ-4-1/24):** vyhláška o poplatku ze psů a vyhláška o poplatku za užívání veřejného prostranství byly podle vedení jen převedeny do šablony ministerstva bez změny sazeb. Vyhlášku o psech schválili všichni, vyhlášku o veřejném prostranství pro 13, proti 2, zdrželi se 3. Návrh zastupitele přesunout sportovní a kulturní akce z poplatku podle plochy do paušálu 50 Kč za den nebyl přijat; bod trval 15 minut.
+- **Dotace sportovním klubům (UZ-5-1/24 až UZ-7-1/24):** TJ Sokol Pečky smí použít nevyčerpaných 253 019,29 Kč do 31. 7. 2024 a TJ Spartak Pečky 13 296,09 Kč do 30. 6. 2024; dotace na činnost oddílů TJ Sokol Pečky 560 000 Kč a AFK Pečky 450 000 Kč; všechna jednomyslně. Podle vedení se kritéria upravila podle počtu trénujících dětí týdně.
+- **Koordinační situace rekonstrukce ulic Pražská, Stará a Jarní (UZ-8-1/24):** ve Velkých Chvalovicích; zastupitel v diskusi namítl rozmanitost povrchů (v koordinační situaci šest druhů), vedení slíbilo jednat o jejich sjednocení; pro 16, zdrželi se 2.
+- **General Property X s.r.o. (UZ-9-1/24):** dodatek č. 1 k dohodě o spolupráci, který po prosincovém odložení nově zahrnuje příspěvek developera 240 000 Kč bez DPH na opravy okolních ulic; pro 13, zdrželo se 5. Zastupitelé se v diskusi neshodli, zda je kompromis pro město výhodný, a zazněl dotaz na nezávislé ověření propočtu; bod trval 12 minut.
+- **Smlouvy a stavby (UZ-10-1/24 až UZ-12-1/24):** smlouva o právu provedení stavby s Českými drahami na zhruba 47 m² pozemku u křižovatky P. Bezruče × Tř. 5. května, bezúplatně; věcné břemeno pro vodovodní přivaděč na pozemcích firmy PALMA development s.r.o. za 17 576 Kč bez DPH (87,88 m po 200 Kč); dodatek č. 2 smlouvy o dílo na úpravnu vody se změnou ceny bez dopadu na termín; vše jednomyslně.
+- **Dopravní automobil pro jednotku požární ochrany (UZ-13-1/24 a UZ-14-1/24):** nabídky ve výběrovém řízení převýšily částku v rozpočtu, proto rozpočtové opatření č. 3/2024 a závazek dofinancovat rozdíl mezi cenou a dotací z vlastních zdrojů; jednomyslně.
+- **Dražba pozemku v Radimi u Kolína (UZ-15-1/24):** účast na dražbě id. podílu ½ pozemku o výměře 5 620 m² a pověření starosty dražit do stanovené maximální ceny, která je ve zdroji zakryta; pro 12, zdrželo se 6. Záznam a přepis mají během projednání mezeru 18 minut, po které předsedající při závěru omluvil veřejnosti, že přenos neběžel.
+- **Kontrola plnění usnesení (bez usnesení, 5 minut):** spor o splnění usnesení k obousměrnému provozu v ulici Kaštánky; vedení uvedlo, že splnilo vyvěšením oznámení na úřední desce (14.–29. 8. 2023), zastupitel s tím nesouhlasil.
+- **Různé a diskuse (bez usnesení, 20 a 16 minut):** parkoviště u nádraží, od prosince možné nasazení nových souprav na trati a návazné autobusy, formulace inzerátu na půjčky z Fondu rozvoje bydlení (vedení se odvolalo na stanovisko právničky města), plyn a směna pozemků (čeká se na odhad cen), pozvánky na Pečeckou desítku a na akci Ukliďme Česko 23. 3. 2024.
 
-*Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, důvodových zpráv, usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj (zejména ústní informace vedení města, částky z investičních akcí, příčina mezery v záznamu u dražby a datum akce Ukliďme Česko) je třeba ověřit ve videu.*

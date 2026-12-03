@@ -1,13 +1,19 @@
 ## Nejdůležitější témata
-1. **Stav tělocvičny probrán bez usnesení** — Informace ==trvala 23 minut==.
-2. **Koupě pozemku v Chvalovicích bez závěru** — Bod ==trval 8 minut==; usnesení chybí.
+1. **Stavba tělocvičny stojí kvůli pilotám** — Zjištěno ==6,5 m místo 8,5 m==; čeká se na statika.
+2. **Pole ve Chvalovicích se nekoupí** — Nabízeno za ==319 000 Kč==; návrh nebyl schválen.
+3. **Dopad na cenu ani termín zatím neznámý** — Řešení navrhne projektant a statik.
+4. **Věc pilot předána právní kanceláři** — Město chce vymáhat škodu; výsledek je nejistý.
+5. **Jídelna ZŠ bude od 1. 9. vařit** — Sanace pilot pod jídelnou zabrala celé prázdniny.
+6. **Hrubá stavba by byla až v lednu** — Posun o dva měsíce, pokud by práce pokračovaly hned.
 
 ## Shrnutí
-Zastupitelstvo města se sešlo 26. 8. 2026 v Kulturním domě. Jednání trvalo 49 min, přítomno bylo 17 z 21 členů (omluveni Ing. Martin Jedlička, Tomáš Vodička a Mgr. Alena Švejnohová, nepřítomen Pavel Sedláček). Přijalo 1 usnesení.
+Zastupitelstvo města se sešlo 26. 8. 2026 v Kulturním domě mimo plánovaný rozpis kvůli stavbě tělocvičny. Jednání trvalo 49 min, přítomno bylo 17 z 21 členů. Přijalo 1 usnesení, schválení programu.
 
-- **Program (UZ-33-5/26):** schválen jednomyslně, 17 hlasů pro.
-- **Odkoupení pozemku parc. č. 359/27 v k.ú. Velké Chvalovice:** bod trval 8 minut; usnesení k němu mezi přijatými není.
-- **Dostavba učeben a tělocvičny v ZŠ Pečky:** informace o aktuálním stavu realizace, 23 minut; usnesení k bodu není.
-- **Diskuse občanů:** trvala 10 minut.
+- **Program (UZ-33-5/26):** schválen jednomyslně, 17 hlasů pro. Předsedající uvedl, že zasedání bylo svoláno kvůli závažným zjištěním na stavbě dostavby školy a že mu předcházela prohlídka staveniště; bod o koupi pozemku byl zařazen operativně po nabídce realitní kanceláře.
+- **Odkoupení pozemku ve Velkých Chvalovicích (bod trval 8 min, usnesení mezi přijatými není):** nabízena orná půda o výměře asi 4 650 m² za 319 000 Kč, za hřištěm směrem k lesu. Předkladatel, zastupitel, chtěl pozemek využít k případné směně za pozemky pod plánovaný obchvat. Předsedající uvedl, že rada nezaujala jednoznačné stanovisko, cenu považuje za výrazně vyšší než tržní (uvedl 25 až 30 Kč za metr čtvereční), pozemek je nízké bonity a o koupi ani pronájem nemají zájem místní zemědělci, o směnu pozemkový úřad. Oznámil, že návrh nebyl schválen. K obchvatu dodal, že územní rozhodnutí je pravomocné, krajský radní zmínil možnost stavebního povolení kolem přelomu roku a u dosud nevykoupených pozemků může být nabízena až osminásobná cena; většina vlastníků ochotných jednat byla vyměněna.
+- **Dostavba učeben a tělocvičny, aktuální stav (bez usnesení, 23 min):** technický a finanční dozor investora uvedl, že při zahájení stavby se zjistilo, že piloty pod stávající jídelnou nejsou tam, kde projekt počítal (posunuty od původní polohy); statik navrhl jejich zajištění tryskovou injektáží ze střechy jídelny, což zabralo celé prázdniny. Při demolici se pak zjistilo, že u 3 z 6 pilot se asi 2 m odděluje od hlavy; zkoušky ukázaly, že piloty měří 6,5 m místo 8,5 m, což potvrdil i jádrový vrt v pátek před zasedáním. Práce na zakládání byly pozastaveny a na stávajících pilotách nelze přístavbu bez dalšího posouzení postavit. Příčinu by podle dozoru měl posoudit soudní znalec.
+- **Další postup a náklady (bez usnesení):** řešení musí navrhnout generální projektant a statik; jednání s nimi proběhne na kontrolním dni den po zasedání. Zastavení stavby přináší náklady (jeřáb, buňkoviště, řízení stavby). Pokračují jen nezbytné práce, např. osazování požární nádrže, jejíž nedokončení by podle vedení stálo asi 100 000 Kč měsíčně na pažení. Vedení předalo věc právní kanceláři, která administrovala zadávací řízení; schůzka s právníky byla sjednána na příští týden. Zhotovitel pilot z doby stavby jídelny zanikl a vedení chce dohledat odpovědné osoby a škodu vymáhat, výsledek označilo za nejistý. Cena ani termín podle vedení nejsou známy a odhady by byly spekulací; zastupitelka upozornila, že vysoutěžená cena 205 mil. Kč by se mohla zvýšit k 300 mil. Kč. Další zasedání je plánováno na 16. 9. 2026, případně dříve, pokud by to situace vyžadovala. Hrubá stavba by při okamžitém pokračování byla zhruba v lednu, tedy o dva měsíce později než původně; při delším čekání by podle dozoru začínání základů před zimou nedávalo smysl.
+- **Provoz školy (bez usnesení):** ředitel ZŠ uvedl, že zastavení stavby provoz školy bezprostředně neohrožuje, omezení byla očekávána a investor i stavba vyšly škole vstříc; jídelna má od 1. 9. 2026 vařit.
+- **Diskuse občanů (10 min):** občan se ptal dozoru na spolehlivost jádrového vrtu, který měl průměr 47 mm; dozor odpověděl, že jde o nejrychlejší dostupné ověření, doplněné pěti laboratorními zkouškami, a že jiný způsob vytažení pilot z podloží není. Další dotaz se týkal účasti tehdejšího vedení města na kontrolních dnech v době výstavby jídelny a předání dokumentace skutečného provedení; zastupitelé, kteří vedli město v době výstavby jídelny, uvedli, že protokoly vrtů odpovídaly dokumentaci, posun pilot byl zapsán ve stavebním deníku a že nevědí, proč se nedostal do předané dokumentace. Předsedající uvedl, že se zastupitelé sešli hledat řešení, ne viníka.
 
-*Shrnutí vychází z programu a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj je třeba ověřit ve videu (zejména rozměry pilot, ceny, výměru pozemku a termíny).*

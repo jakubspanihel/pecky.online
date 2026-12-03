@@ -723,6 +723,45 @@
     U_VYBRANA = el.id;
     uOznacVybranou();
   }
+  // ===== Klávesnice =====
+  // ↓/↑ vybere další/předchozí kartu a posune na ni stránku, → otevře celý text vybrané karty a ← ho zavře.
+  // Není-li vybraná karta vidět, klávesy začnou první kartou na obrazovce. Mimo pole formulářů a se
+  // stisknutým modifikátorem se klávesy chovají jako obvykle (posun stránky, kurzor v textu).
+  function uVidnaKarta(){
+    return uKarty().find(k => { const b = k.getBoundingClientRect(); return b.bottom > 140 && b.top < window.innerHeight; });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    const t = e.target;
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable], [role="slider"], [role="listbox"]')) return;
+    if (document.getElementById('usneseni-help').classList.contains('u-help--open')) return;
+    const karty = uKarty();
+    if (!karty.length) return;
+    const vybrana = karty.find(k => k.id === U_VYBRANA);
+    const vb = vybrana && vybrana.getBoundingClientRect();
+    const vidna = vybrana && vb.bottom > 140 && vb.top < window.innerHeight;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const zaklad = vidna ? vybrana : uVidnaKarta();
+      if (!zaklad) return;
+      const dolu = e.key === 'ArrowDown';
+      // vybraná viditelná karta se posune o krok; jinak se nejdřív vybere první karta na obrazovce
+      const cil = vidna ? karty[karty.indexOf(zaklad) + (dolu ? 1 : -1)] : zaklad;
+      e.preventDefault();
+      if (!cil) return;
+      uVyber(cil);
+      uAktivuj();
+      cil.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      return;
+    }
+    const karta = vidna ? vybrana : uVidnaKarta();
+    if (!karta || !karta.querySelector('.u-bod-btn')) return;
+    e.preventDefault();
+    uVyber(karta);
+    uBodNastav(karta, e.key === 'ArrowRight', true);
+    uAktivuj();
+  });
+
   // přechod na usnesení z adresy: zruší filtry, aby karta byla ve výpisu, posune na ni
   function uGoto(n){
     if (!U_ALL) return;

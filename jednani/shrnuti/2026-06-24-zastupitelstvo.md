@@ -1,24 +1,28 @@
 ## Nejdůležitější témata
-1. **Schválen ==úvěr 100 mil. Kč== na tělocvičnu** — Od České spořitelny.
-2. **Schváleno: menší dodatky podepíše rada** — Zastupitelstvo na ni přeneslo pravomoc.
-3. **Schválen ==počet 21 zastupitelů==** — Platí pro období 2026–2030.
-4. **Schváleny společné školské obvody ZŠ** — Schváleny smlouvy s obcemi.
-5. **Schváleno hospodaření za rok 2025** — Závěrečný účet prošel bez výhrad.
-6. **Schválena přeměna svazku obcí** — Zastupitelé se záměrem souhlasili.
+1. **Schválen ==úvěr 100 mil. Kč== na tělocvičnu** — Sazba 4,34 % na 5 let; původní nabídka banky padla.
+2. **Dodatky ke stavbě schválí rada města** — Do ==nárůstu ceny o 5 %== bez DPH.
+3. **Schválen počet 21 zastupitelů** — Návrh na 15 členů nebyl přijat.
+4. **Uloženo doplnit podklady ke studii** — Dopravní studie dostane i studii nádraží; 12 pro, 6 proti.
+5. **Do zubní ordinace půjde 4 mil. Kč** — Součást rozpočtového opatření č. 6/2026.
+6. **Schváleny společné školské obvody ZŠ** — Platba obcí za dítě od roku 2027.
 
 ## Shrnutí
 Zastupitelstvo města se sešlo 24. 6. 2026. Jednání trvalo 4 h 30 min, přítomno bylo 19 z 21 členů (omluveni Ladislav Kejda a Jaroslava Vosecká). Přijalo 16 usnesení (UZ-17 až UZ-32-4/26).
 
-- **Účetní závěrka a závěrečný účet 2025 (UZ-19-4/26, UZ-20-4/26):** schváleny, závěrečný účet bez výhrad; jednomyslně.
-- **Rozpočtové opatření č. 6/2026 (UZ-21-4/26):** schváleno jednomyslně.
-- **Revokace úvěrového usnesení (UZ-22-4/26):** zrušení UZ-10-2/26 z 22. 4. 2026 pro nedodržení podmínek nabídky UniCreditBank, 14 pro, 5 se zdrželo.
-- **Úvěr 100 mil. Kč (UZ-23-4/26, UZ-24-4/26):** doba čerpání 1/2027–3/2028; finanční výbor má průběžně sledovat ekonomickou výhodnost úvěru.
-- **Dodatky ke smlouvě o dílo na tělocvičnu (UZ-25-4/26):** pravomoc přešla na radu města, 18 pro, 1 zdržel se.
-- **Společný školský obvod (UZ-26-4/26, UZ-27-4/26):** veřejnoprávní smlouvy s obcemi a opatření obecné povahy pro ZŠ Pečky, jednomyslně.
-- **Počet zastupitelů (UZ-28-4/26):** 21 členů na období 2026–2030.
-- **Transformace DSO Pečecký region na Společenství obcí (UZ-29-4/26, UZ-30-4/26):** souhlas se záměrem a pověření starosty k hlasování na valné hromadě, jednomyslně.
-- **Dopravní studie napojení chodníku v ulici Sladkovského (UZ-31-4/26):** schválena jako podklad pro projektovou přípravu, jednomyslně.
-- **Pečovatelská služba (UZ-18-4/26):** rozšíření bezplatně užívaného majetku o byt v čp. 1042, jednomyslně.
-- **Úkol k dopravní studii (UZ-32-4/26):** doplnit podklady o dokument SUDOP Praha z října 2020, 12 pro, 6 proti.
+- **Program (UZ-17-4/26):** schválen jednomyslně. Alena Švejnohová se před hlasováním ptala na změnu podkladů k bodu 20 (transformace DSO Pečecký region); vedení uvedlo, že materiály byly upraveny podle jejích připomínek a přítomná předsedkyně svazku je vysvětlí.
+- **Informace vedení města (bez usnesení, z přepisu):** od 1. 8. 2026 má základní školu vést nový ředitel Mgr. Tibor Flašík, který se představil a uvedl, že strategii školy předloží za 9 až 12 měsíců. Starosta uvedl, že u dostavby tělocvičny statik požaduje doplnit stávající pilotáž mikropiloty, jejich dopad na cenu zatím není vyčíslen a kontrolní dny jsou každý čtvrtek; do školy při bouřkách zatékalo. Dále oznámil převzetí sousedního domu a vydražení pozemku ve Velkých Chvalovicích za vyvolávací cenu a rezignaci jednatelky Pečeckých služeb k 25. 8. 2026 s vypsáním nového výběrového řízení.
+- **Městská policie (bez usnesení, z přepisu):** za dva měsíce 33 řešených blokových událostí (9 rychlost), 3 odchyty psů, 2 nalezené injekční stříkačky a 1 nalezená hledaná osoba. Policie je v režimu tří strážníků (jeden dlouhodobě nemocný) a po dobu zkoušky měsíc dohlíží u přechodů u školy po uzavření ulice za školou.
+- **Investiční akce a voda (bez usnesení, z přepisu):** po víkendovém výpadku vody (porucha rádiového přenosu mezi úpravnou a vodojemem a výpadek elektřiny) vedení uvedlo, že připojení elektrocentrály na úpravně a na prameništi je nekompatibilní a objednalo sjednocení. Čerpadla v Tatcích nejsou v dobrém stavu: jedno je mimo provoz, druhé se obsluhuje ručně a oprava je plánována na 13. 7. 2026.
+- **Pečovatelská služba (UZ-18-4/26):** rozšíření bezplatně užívaného majetku o byt v čp. 1042 pro zázemí zaměstnanců (ředitelka uvedla potřebu kanceláře pro sociální pracovnice), jednomyslně. Usnesení bylo později zrušeno a nahrazeno (ZM 16. 9. 2026).
+- **Zprávy výborů (bez usnesení):** kontrolní výbor 17. 6. 2026 konstatoval (4 pro, 2 proti), že usnesení UZ-65-6/25 o předložení podmínek zadání dopravní studie před soutěží nebylo splněno; vedení uvedlo, že zastupitele o zadání informovalo e-mailem a seznam podkladů poslalo den před jednáním. Finanční výbor 2. 6. 2026 doporučil schválit účetní závěrku bez výhrad.
+- **Účetní závěrka a závěrečný účet 2025 (UZ-19-4/26, UZ-20-4/26), rozpočtové opatření č. 6/2026 (UZ-21-4/26):** závěrka a závěrečný účet (bez výhrad) schváleny jednomyslně. Rozpočtové opatření zahrnuje mimo jiné 10,2 mil. Kč na Bačov (3. a 4. etapa) a oplocení MŠ Mašinka, 500 000 Kč na ochranné sítě u fotbalového hřiště ve Velkých Chvalovicích, 150 000 Kč na opravu povrchu sportovní haly a 4 mil. Kč na rekonstrukci a vybavení zubní ordinace ve zdravotním středisku; jednomyslně. Starosta uvedl, že se o zubní ordinaci jedná se zubařkou a provoz by mohl začít na přelomu roku (z přepisu).
+- **Úvěr 100 mil. Kč (UZ-22-4/26 až UZ-24-4/26):** zrušeno úvěrové usnesení UZ-10-2/26 z 22. 4. 2026 pro nedodržení podmínek nabídky UniCreditBank (14 pro, 5 se zdrželo). Schválen úvěr od České spořitelny s pětiletou fixní sazbou 4,34 %, čerpání 1/2027 až 3/2028, splácení 4/2028 až 3/2038 (18 pro, 1 zdržel se); finanční výbor má úvěr sledovat a zprávu předkládat nejméně jednou ročně (jednomyslně). Z přepisu: původní nabídka měla sazbu 4,1 %; Alena Švejnohová požadovala komunikaci s bankou a kritizovala postup, vedení uvedlo, že banka návrh smlouvy nedodala. Celkové úroky mají podle vedení činit 25 až 26 mil. Kč, splátky přibližně 12,5 mil. Kč ročně; předčasné splacení při fixaci stojí podle vedení 3 % zbývající jistiny. Předseda finančního výboru vysvětlil rozdíl mezi fixní a pohyblivou sazbou (alternativa: 1M PRIBOR + 0,02 % od ČSOB). Bod 13 trval 32 min a bod 14 46 min.
+- **Dodatky ke smlouvě o dílo na tělocvičnu (UZ-25-4/26):** pravomoc schvalovat a podepisovat dodatky přešla na radu města do nárůstu ceny o 5 % z vysoutěžené ceny bez DPH; 18 pro, 1 zdržel se. Místostarosta uvedl, že tato částka se týká i očekávaných víceprací kvůli pilotám a že rozpočet roku 2026 na stavbu je 30 mil. Kč a v září se počítá s rozpočtovým opatřením. Karel Krištoufek jako radní vyjádřil obavu z přenesení odpovědnosti na radu a připomněl, že vysoutěžená cena se oproti rozpočtované lišila o zhruba 30 mil. Kč (z přepisu, částky ověřit).
+- **Společný školský obvod (UZ-26-4/26, UZ-27-4/26):** veřejnoprávní smlouvy s obcemi Milčice, Dobřichov, Ratenice (1. a 2. stupeň) a Radim, Chotutice, Tatce (2. stupeň) a opatření obecné povahy pro ZŠ Pečky, jednomyslně. Z přepisu: obce mají od roku 2027 přispívat zhruba 10 000 Kč na žáka; přítomná starostka Tatců s příspěvkem souhlasila.
+- **Počet zastupitelů (UZ-28-4/26):** 21 členů na období 2026–2030 (16 pro, 2 proti, 1 zdržel se). Protinávrh Karla Krištoufka snížit počet na 15 (rada o 5 členech) nebyl přijat; hlasovali pro něj 4 členové.
+- **Transformace DSO Pečecký region na Společenství obcí (UZ-29-4/26, UZ-30-4/26):** souhlas se záměrem a pověření starosty k hlasování na valné hromadě, jednomyslně. Předsedkyně svazku uvedla, že společenství obcí může podle zákona sdružovat obce jen z jednoho správního obvodu obce s rozšířenou působností (ORP) a že ostatní obce zůstanou partnery.
+- **Prodej pozemku parc. č. 1652 a dopravní studie Sladkovského (UZ-31-4/26):** prodej pozemku na náměstí nájemci nebyl schválen (rada ho nedoporučila). Dopravní studie napojení chodníku v ulici Sladkovského na stezku směr Ratenice byla schválena jako podklad pro projekt, jednomyslně; podle vedení chybí souhlas vlastníků pozemků pro variantu po druhé straně a bude tam místo pro přecházení.
+- **Úkol k dopravní studii (UZ-32-4/26):** doplnit seznam podkladů o dokument SUDOP Praha z října 2020 (rekonstrukce železniční stanice, prodloužení podchodu); 12 pro, 6 proti. Tomáš Vodička upozornil, že podklady přišly den před jednáním; zazněly názory, zda zadání má vycházet z návrhů zastupitelů, nebo od úřadu.
+- **Různé (z přepisu):** starosta oznámil schůzku s náměstkem hejtmanky a zástupci KSÚS o dopravě a obchvatu 13. 7. 2026; zazněla pozvánka na letní slavnost v kulturním domě v pátek 26. 6. 2026 a na dětský den ve Velkých Chvalovicích v sobotu 27. 6. 2026 (data odvozena z přepisu, ověřit).
 
-*Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, důvodových zpráv, usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj (zejména jména, čísla, částky a termíny řečené ústně) je třeba ověřit ve videu.*

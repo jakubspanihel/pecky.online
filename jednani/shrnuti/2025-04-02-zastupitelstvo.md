@@ -1,21 +1,24 @@
 ## Nejdůležitější témata
-1. **Uděleno ==čestné občanství 12 lidem==** — Dva z nich in memoriam.
+1. **Uděleno ==čestné občanství 12 lidem==** — Dva in memoriam; zvuk záznamu byl při bodu vypnut.
 2. **Uděleny ==čtyři pamětní medaile==** — Mj. basketbalistkám Sokola.
-3. **Schválena ulice Radovana Lukavského** — Prodlouží se i ulice Dělnická.
-4. **Odložen spor o projekt na pozemcích KUTA** — Na červnové zasedání.
-5. **Schválena úprava rozpočtu 2025** — Hlavně o průtokové dotace.
-6. **Prodej dvou pozemků bez usnesení** — Zveřejněné usnesení k žádostem chybí.
+3. **Revokace usnesení o pozemcích odložena** — Diskuse 40 minut; téma se vrátí 25. 6. 2025.
+4. **Schválena ulice Radovana Lukavského** — Prodlouží se i ulice Dělnická.
+5. **Návrh prodeje dvou pozemků nebyl přijat** — Rada prodej nedoporučila; souvisí s odloženým bodem.
+6. **Schválena úprava rozpočtu 2025** — Mj. 100 000 Kč na knihu k výročí města.
 
 ## Shrnutí
-Zastupitelstvo města se sešlo 2. 4. 2025 a jednalo 3 h 3 min. Na začátku bylo přítomno 19 z 21 členů (omluveni Jaroslav Železný a Jaroslava Vosecká). Přijalo 20 usnesení (UZ-10-2/25 až UZ-29-2/25).
+Zastupitelstvo města se sešlo 2. 4. 2025 a jednalo 3 h 3 min; bod o čestném občanství se konal bez zvukového záznamu. Na začátku bylo přítomno 19 z 21 členů. Přijalo 20 usnesení (UZ-10-2/25 až UZ-29-2/25).
 
-- **Program (UZ-10-2/25):** doplněn o zápis kontrolního výboru a dodatečné udělení čestného občanství; pro 18, zdržel se 1.
-- **Čestné občanství (UZ-11 až UZ-21-2/25 a UZ-26-2/25):** Mgr. Ladislava Babková, MUDr. Jaroslava Jandová, Jiří Katrnoška (pro 12, zdrželo se 7), prof. PhDr. Ladislav Krištoufek, Ph.D., Ing. František Pospíšil, Jiří Rücker, František Šafránek, Ludmila Švandová, Mgr. Vlastimil Zitt, dále in memoriam Jaroslav Kučera a Jaroslav Tvrz a dodatečně Eva Jíchová; ostatní hlasování většinou jednomyslně.
+- **Program (UZ-10-2/25):** doplněn o zápis kontrolního výboru a dodatečné udělení čestného občanství; pro 18, zdržel se 1. V poznámce k programu je uvedeno, že u bodu o čestném občanství a pamětních medailích se z důvodu ochrany osobních údajů nepořizuje zvukový záznam.
+- **Informace vedení města (bez usnesení, 7 minut):** podle starosty je rekonstrukce Bačova ve finální fázi (zeleň a terénní úpravy mají být hotové do konce června); ve Velkých Chvalovicích začala stavba cyklostezky v ulici Milčická, která se staví za provozu s místními uzavírkami; zastupitelka upozornila na chybějící dopravní značení a vedení slíbilo častější přítomnost městské policie. Starosta také uvedl, že audit Středočeského kraje na hospodaření města proběhl bez zjištěných pochybení.
+- **Městská policie (bez usnesení, 2 minuty):** jedno měření rychlosti radarem, pokuty zhruba 9 000 Kč; proběhlo první jednání se starosty okolních obcí o rozšíření působnosti městské policie, která by u obcí fungovala jen za příspěvek na činnost strážníků, ne z rozpočtu Peček.
+- **Čestné občanství (UZ-11 až UZ-21-2/25 a UZ-26-2/25):** Mgr. Ladislava Babková, MUDr. Jaroslava Jandová, Jiří Katrnoška (pro 12, zdrželo se 7), prof. PhDr. Ladislav Krištoufek, Ph.D., Ing. František Pospíšil, Jiří Rücker, František Šafránek, Ludmila Švandová, Mgr. Vlastimil Zitt, dále in memoriam Jaroslav Kučera a Jaroslav Tvrz a dodatečně Eva Jíchová; ostatní hlasování většinou jednomyslně. Bod trval 74 minut; ze záznamu proto nelze doložit průběh projednání.
 - **Pamětní medaile k výročí města (UZ-22 až UZ-25-2/25):** Bc. Zdeněk Buřič, Marie Čerychová, Sbor dobrovolných hasičů města Pečky a TJ Sokol Pečky – družstvo žen v basketbalu.
-- **Nové ulice (UZ-27-2/25):** nová ulice Radovana Lukavského a prodloužení ulice Dělnická; jednomyslně.
-- **Rozpočtové opatření č. 2/2025 (UZ-28-2/25):** zvýšení příjmů i výdajů u průtokových dotací pro Pečovatelskou službu a ZŠ a u daně z příjmů; jednomyslně.
-- **Revokace UZ-38-5/21 (UZ-29-2/25):** body odloženy na zasedání 25. 6. 2025; pro 14, zdrželo se 5.
-- **Prodej pozemků parc. č. 1449/205 a 1449/206 (bez usnesení mezi zveřejněnými):** žádosti o odkoupení, 2 minuty. Promítá se do sekce Pozemky.
-- **Bez usnesení:** informace vedení města (7 minut), zpráva Městské policie (2 minuty), zápis kontrolního výboru (4 minuty), diskuse a dotazy občanů (12 minut), různé (20 minut).
+- **Nové ulice (UZ-27-2/25):** nová ulice Radovana Lukavského a prodloužení ulice Dělnická; jednomyslně. Rada původně navrhovala jméno Vladimíra Renčína; podle starosty se napříč zastupitelstvem shodli na jménu Radovana Lukavského, návrh podal zastupitel Ondřej Šulc. Zastupitelka požádala, aby se po změně usnesení rozesílaly aktualizované podklady.
+- **Rozpočtové opatření č. 2/2025 (UZ-28-2/25):** zvýšení příjmů i výdajů u průtokových dotací pro Pečovatelskou službu a ZŠ a u daně z příjmů; podle důvodové zprávy také zvýšení výdajů o 100 000 Kč na oslavy 100 let města, hlavně na vydání knihy; jednomyslně.
+- **Revokace UZ-38-5/21 (UZ-29-2/25):** usnesení z roku 2021 ukládalo vedení města připravit projekt na pozemcích firmy KUTA a zajistit s ním vybudování chybějících ulic (Fr. Voláka, M. Alše, U Náhonu). Vedení města navrhovalo zrušení, protože pozemky už patří městu a žádný projekt se nepřipravoval. Část zastupitelů namítala, že zrušením by odpadla podmínka z roku 2021, a požadovala nejprve nový návrh; zazněly i dotazy, jaký byl původní záměr. Bod trval 40 minut, usnesení navrhuje odložení na zasedání 25. 6. 2025; pro 14, zdrželo se 5.
+- **Prodej pozemků parc. č. 1449/205 a 1449/206 (bez usnesení mezi zveřejněnými):** podle důvodové zprávy rada prodej nedoporučila. Předsedající předložil návrh usnesení o schválení prodeje a oznámil, že nebyl schválen; počty hlasů se z přepisu nezjistí. Promítá se do sekce Pozemky.
+- **Zápis kontrolního výboru (bez usnesení, 4 minuty):** výbor z jednání 19. března uvedl drobná zjištění, např. potřebu zapisovat čas doručení nabídek při prodeji majetku obálkovou metodou a zaznamenávat schůzky rady s řediteli příspěvkových organizací.
+- **Diskuse a dotazy občanů (12 minut) a různé (20 minut):** diskuse o pamětní knize k výročí města (smlouvy s autory, text o rodákovi); starosta uvedl, že tisk může být odložen a kniha představena v září. V různém zazněla informace o Pečecké desítce 8. 3. 2025 (540 dospělých a 190 dětí, běžci z 9 zemí; další ročník 14. 3. 2026), dotaz na postup města u neoprávněně zaplocené části městského pozemku (výzva byla odeslána, odpověď zatím není) a na prodej služebního auta zaměstnanci města. Starosta oznámil slavnostní zasedání ke 100 letům povýšení města na sobotu 26. 4. 2025 ve 14:00 v kulturním středisku a slavnostní mši v neděli 27. 4. 2025 v 10:00 v kostele sv. Václava.
 
-*Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten.*
+*Shrnutí vychází z programu, důvodových zpráv a usnesení a ze strojového přepisu záznamu, který obsahuje chyby (část o čestném občanství nemá zvuk); údaje z něj je třeba ověřit ve videu.*
