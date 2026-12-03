@@ -5,12 +5,18 @@
     <div class="list-control">
       <div class="search-bar">
         <input type="search" id="ukoly-search" placeholder="Hledat" autocomplete="off" aria-label="Hledat v úkolech">
-        <label class="checkbox-label" id="ukoly-hotove-label" title="Skryjí se úkoly, u kterých je na usneseni.cz vyplněné datum ukončení"><input type="checkbox" id="ukoly-hotove" checked autocomplete="off"> Skrýt ukončené</label>
       </div>
+    </div>
+    <div class="uk-tabs" role="tablist">
+      <button type="button" class="subtablink active" role="tab" aria-selected="true" data-tab="todo">TODO <span class="uk-tab-count" id="ukoly-n-todo"></span></button>
+      <button type="button" class="subtablink" role="tab" aria-selected="false" data-tab="hotove">Naposledy ukončené <span class="uk-tab-count" id="ukoly-n-hotove"></span></button>
     </div>
     <h3 class="search-status" id="ukoly-status"><span class="spinner" aria-hidden="true"></span>Načítám úkoly…</h3>
     <style>
+      .uk-tabs{position:sticky; top:calc(var(--nav-h,0px) + var(--title-h,0px) + var(--lc-h,0px)); z-index:8; background:var(--material); display:flex; gap:var(--space-1); flex-wrap:wrap; border-bottom:1px solid var(--line); margin:0;}
+      .uk-tab-count{font-weight:400; color:var(--ink-soft);}
       #ukoly-results{margin-top:var(--space-5);}
+      #ukoly-results .uk-kdo{display:block; margin-top:var(--space-1); color:var(--ink-soft); font-size:var(--fs-6);}
       #ukoly-results h3.uk-osoba{margin:0 0 var(--space-3);}
       #ukoly-results h3.uk-osoba:not(:first-child){margin-top:var(--space-7);}
       #ukoly-results h3.uk-osoba .uk-count{font-weight:400; color:var(--ink-soft); font-size:var(--fs-6);}
@@ -70,12 +76,24 @@
       const rel = x.u ? null : relBudouci(x.t);
       return fmt(x.t) + (rel ? ` <span class="tag probiha fut-chip" data-date="${x.t}">${jEscapeHtml(rel)}</span>` : '');
     }
+    let tab = 'todo';
+    function radek(x, kdo){
+      return `<tr><td><p class="uk-text">${jEscapeHtml(x.text)}</p><a class="uk-cislo" href="${jEscapeHtml(x.url)}" target="_blank" rel="noopener" title="Detail usnesení na usneseni.cz">${jEscapeHtml(jResLabel(x.n))} · ${fmt(x.date)}${J_OUTLINK_ICON}</a>${kdo && x.z ? `<span class="uk-kdo">Zodpovídá: ${jEscapeHtml(x.z)}</span>` : ''}</td><td class="uk-termin">${termin(x)}</td><td class="uk-stav">${stav(x).html}</td></tr>`;
+    }
     function render(){
       const q = hHledac(document.getElementById('ukoly-search').value, 2);
-      const skryt = document.getElementById('ukoly-hotove').checked;
-      const list = U.filter(x => !(skryt && x.u) && q.test(x._norm));
+      const hledane = U.filter(x => q.test(x._norm));
+      document.getElementById('ukoly-n-todo').textContent = hledane.filter(x => !x.u).length;
+      document.getElementById('ukoly-n-hotove').textContent = hledane.filter(x => x.u).length;
+      const list = hledane.filter(x => tab === 'hotove' ? x.u : !x.u);
       statusEl.hidden = false;
       statusEl.textContent = list.length ? `${list.length} ${list.length === 1 ? 'úkol' : list.length < 5 ? 'úkoly' : 'úkolů'}` : 'Nic nenalezeno';
+      if (tab === 'hotove') {
+        list.sort((a, b) => b.u.localeCompare(a.u) || b.date.localeCompare(a.date));
+        out.innerHTML = `<div class="table-scroll"><table class="register"><thead><tr><th>Úkol</th><th>Termín</th><th>Stav</th></tr></thead><tbody>${
+          list.map(x => radek(x, true)).join('')}</tbody></table></div>`;
+        return;
+      }
       const skup = new Map();
       list.forEach(x => { const k = x.z || ''; if (!skup.has(k)) skup.set(k, []); skup.get(k).push(x); });
       const poradi = [...skup.entries()].sort((a, b) => (!a[0]) - (!b[0]) || b[1].length - a[1].length || a[0].localeCompare(b[0], 'cs'));
@@ -85,7 +103,7 @@
         const pocet = `${ul.length} ${ul.length === 1 ? 'úkol' : ul.length < 5 ? 'úkoly' : 'úkolů'}${otevr ? `, z toho ${otevr} ${otevr === 1 ? 'otevřený' : 'otevřených'}` : ''}`;
         return `<h3 class="display uk-osoba">${osoba ? jEscapeHtml(osoba) : 'Bez určené osoby'} <span class="uk-count">(${pocet})</span></h3>
           <div class="table-scroll"><table class="register"><thead><tr><th>Úkol</th><th>Termín</th><th>Stav</th></tr></thead><tbody>${
-          ul.map(x => `<tr><td><p class="uk-text">${jEscapeHtml(x.text)}</p><a class="uk-cislo" href="${jEscapeHtml(x.url)}" target="_blank" rel="noopener" title="Detail usnesení na usneseni.cz">${jEscapeHtml(jResLabel(x.n))} · ${fmt(x.date)}${J_OUTLINK_ICON}</a></td><td class="uk-termin">${termin(x)}</td><td class="uk-stav">${stav(x).html}</td></tr>`).join('')
+          ul.map(x => radek(x, false)).join('')
           }</tbody></table></div>`;
       }).join('');
     }
@@ -106,7 +124,11 @@
       hPoleVHashi(document.getElementById('ukoly-search'), render);
       render();
       document.getElementById('ukoly-search').addEventListener('input', render);
-      document.getElementById('ukoly-hotove').addEventListener('change', render);
+      document.querySelectorAll('.uk-tabs .subtablink').forEach(b => b.addEventListener('click', () => {
+        tab = b.dataset.tab;
+        document.querySelectorAll('.uk-tabs .subtablink').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-selected', x === b); });
+        render();
+      }));
     } catch (e) {
       statusEl.textContent = 'Úkoly se nepodařilo načíst.';
     }

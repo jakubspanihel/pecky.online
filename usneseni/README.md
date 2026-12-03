@@ -216,7 +216,7 @@ v sitemapě, bez položky v menu). Tabulka Úkol · Termín · Stav, seskupená 
 jiná usnesení s termínem tu nejsou. Data za běhu: `jednani/pecky-jednani.json` + `usneseni/terminy.json`.
 Stav: **Ukončeno** (vyplněné `u`, s datem), **Po termínu** (bez `u`, termín už uplynul; neznamená „nesplněno“, jen že zdroj
 ukončení neuvádí), jinak **Otevřeno**; u budoucího termínu chip s relativním údajem. V rámci osoby jdou nahoře po termínu,
-pak otevřené podle termínu, nakonec ukončené od nejnovějšího. Filtr: hledání a „Skrýt ukončené“ (ve výchozím stavu zapnuté). Číslo usnesení pod textem vede na detail na usneseni.cz (nová karta). Stav se mění s obnovou
+pak otevřené podle termínu, nakonec ukončené od nejnovějšího. Hledání a pod ním dvě sticky záložky: **TODO** (neukončené, seskupené podle osoby) a **Naposledy ukončené** (jeden seznam od nejnovějšího data ukončení, s řádkem „Zodpovídá“); počty v záložkách respektují hledání. Číslo usnesení pod textem vede na detail na usneseni.cz (nová karta). Stav se mění s obnovou
 termínů (krok 5c v `jednani/automation-kontrola-usneseni-cz.md`), build není potřeba.
 
 ## Celý text bodu jednání a délka projednávání

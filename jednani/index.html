@@ -76,6 +76,7 @@
     <a class="navlink secondary small" href="/o-webu/facebook-monitoring/uskupeni/">Facebook uskupení</a>
     <a class="navlink secondary small" href="/o-webu/uredni-deska-monitoring/">Úřední deska</a>
     <a class="navlink secondary small" href="/jednani/absence.html">Docházka zastupitelů</a>
+    <a class="navlink secondary small" href="/usneseni/ukoly.html">Úkoly zastupitelů</a>
     <a class="navlink secondary small" href="/jednani/youtube.html">YouTube města</a>
     <a class="navlink secondary small" href="/dotace/">Dotace od města</a>
   </template>
@@ -1235,7 +1236,13 @@
   function jSetAgendaItem(li, show){
     if (!li.classList.contains('agenda-item--expandable')) return;
     const list = li.closest('.agenda-list');
-    if (show) list.querySelectorAll(':scope > .agenda-item--expanded').forEach(x => { if (x !== li) jSetAgendaItem(x, false); });
+    let prepisOtevren = false;   // přepnutí na jiný bod nechá přepis otevřený, má-li ho i nový bod
+    if (show) list.querySelectorAll(':scope > .agenda-item--expanded').forEach(x => {
+      if (x === li) return;
+      const pr = x.querySelector(':scope > .agenda-prepis');
+      if (pr && !pr.hidden && !pr.dataset.zavira) prepisOtevren = true;
+      jSetAgendaItem(x, false);
+    });
     list.classList.toggle('agenda-list--jeden', show);
     const dzText = li.querySelector(':scope > .info-toggle-text');
     if (dzText) dzText.hidden = !show;
@@ -1246,6 +1253,10 @@
     if (prepis && !show) {   // sbaleným bodem se sbalí i přepis
       prepis.hidden = true;
       li.querySelector('.agenda-prepis-tl').setAttribute('aria-expanded', 'false');
+    }
+    if (show && prepisOtevren && prepis && prepis.hidden) {
+      const tlPrepis = li.querySelector('.agenda-prepis-tl');
+      if (tlPrepis) jPrepniPrepis(tlPrepis);
     }
     const vybor = li.querySelector(':scope > .agenda-vybor');
     if (vybor) vybor.hidden = !show;
