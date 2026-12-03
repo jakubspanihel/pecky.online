@@ -1419,21 +1419,21 @@
   #jednani-results .agenda-item--expanded::after{content:""; display:block; clear:both;}
   @media (max-width:640px){ .multimedia{float:none; margin-left:0;} }
   /* při rozbaleném přepisu zůstávají odkazy na liště pod záhlavím jednání */
-  #jednani-results .multimedia .audio-mini{height:var(--mm-h);}
+  :is(#jednani-results, #usneseni-results) .multimedia .audio-mini{height:var(--mm-h);}
   li:has(> .agenda-prepis:not([hidden])) > .multimedia{float:none; margin:calc(-1 * var(--space-5)) calc(-1 * var(--space-7)) 0; justify-content:flex-end; padding:var(--space-6) calc(var(--space-7) + max(0px, (100% - var(--res-sirka,38.5rem)) / 2)) var(--space-3) var(--space-7); background:#000; border-radius:0; position:sticky; top:calc(var(--nav-h,0px) + var(--j-mesic-h,40px) + var(--j-titul-h,0px) + var(--j-program-h,0px)); z-index:5;}
   /* odkazy v bloku multimedia: bílá kulatá tlačítka na černém pozadí */
-  #jednani-results .multimedia > :is(a.agenda-video-odkaz, button){display:inline-flex; align-items:center; gap:var(--space-2); height:var(--mm-h); box-sizing:border-box; padding:0 var(--space-4); border:1px solid var(--line); border-radius:var(--radius-pill); background:var(--white); color:var(--ink); font-family:var(--font-body); font-size:var(--fs-5); line-height:1.5; text-decoration:none; white-space:nowrap; cursor:pointer;}
-  #jednani-results .multimedia > :is(a.agenda-video-odkaz, button):hover{background:var(--material); color:var(--burgundy);}
+  :is(#jednani-results, #usneseni-results) .multimedia > :is(a.agenda-video-odkaz, button){display:inline-flex; align-items:center; gap:var(--space-2); height:var(--mm-h); box-sizing:border-box; padding:0 var(--space-4); border:1px solid var(--line); border-radius:var(--radius-pill); background:var(--white); color:var(--ink); font-family:var(--font-body); font-size:var(--fs-5); line-height:1.5; text-decoration:none; white-space:nowrap; cursor:pointer;}
+  :is(#jednani-results, #usneseni-results) .multimedia > :is(a.agenda-video-odkaz, button):hover{background:var(--material); color:var(--burgundy);}
   /* sbalený přepis: bílá tlačítka s šedým okrajem přímo na bílé kartě; s rozbaleným leží na černém bloku (okraj se neukazuje) */
-  #jednani-results li:has(> .agenda-prepis:not([hidden])) > .multimedia > :is(a.agenda-video-odkaz, button){border-color:transparent;}
-  #jednani-results .multimedia .audio-mini{border:1px solid var(--line);}
-  #jednani-results li:has(> .agenda-prepis:not([hidden])) > .multimedia .audio-mini{border-color:transparent;}
-  #jednani-results .multimedia .agenda-video-odkaz > span, #jednani-results .multimedia .agenda-prepis-popis{text-decoration:none;}
+  :is(#jednani-results li, #usneseni-results .u-mm):has(> .agenda-prepis:not([hidden])) > .multimedia > :is(a.agenda-video-odkaz, button){border-color:transparent;}
+  :is(#jednani-results, #usneseni-results) .multimedia .audio-mini{border:1px solid var(--line);}
+  :is(#jednani-results li, #usneseni-results .u-mm):has(> .agenda-prepis:not([hidden])) > .multimedia .audio-mini{border-color:transparent;}
+  :is(#jednani-results, #usneseni-results) .multimedia .agenda-video-odkaz > span, :is(#jednani-results, #usneseni-results) .multimedia .agenda-prepis-popis{text-decoration:none;}
   /* aktivní přehrávač bez otevřeného textu: blok multimedia zůstává vpravo (bez pozadí), jen je přilepený shora, dokud přehrávač běží */
   #jednani-results li:has(> .multimedia .audio-mini--bod):not(:has(> .agenda-prepis:not([hidden]))) > .multimedia{position:sticky; top:calc(var(--nav-h,0px) + var(--j-mesic-h,40px) + var(--j-titul-h,0px) + var(--j-program-h,0px) + var(--space-3)); z-index:5;}
   .multimedia + .agenda-prepis{margin:0 calc(-1 * var(--space-7)) var(--space-7); padding-left:var(--space-7); padding-right:var(--space-7); border-radius:0;}   /* černý blok sahá k okrajům karty a nahoře k čáře pod hlavičkou */
   .agenda-prepis-hraje > a.agenda-prepis-cas{color:var(--yellow);}
-  #jednani-results .agenda-prepis p.agenda-prepis-hraje a.agenda-prepis-cas{color:var(--yellow);}
+  :is(#jednani-results, #usneseni-results) .agenda-prepis p.agenda-prepis-hraje a.agenda-prepis-cas{color:var(--yellow);}
   .agenda-prepis-tl{display:inline-flex; align-items:center; gap:var(--space-2); padding:0; border:0; background:none; cursor:pointer; font-family:var(--font-mono); font-size:var(--fs-5); color:var(--cyan-deep); white-space:nowrap;}
   .agenda-prepis-popis{text-decoration:underline;}
   .agenda-prepis-tl:hover{color:var(--burgundy);}
@@ -1441,9 +1441,9 @@
   .agenda-prepis-x{display:none; align-items:center; justify-content:center; width:22px; height:22px; border-radius:var(--radius-round); background:var(--burgundy); color:var(--white);}
   .agenda-prepis-tl[aria-expanded="true"] > .agenda-prepis-x{display:inline-flex;}
   .agenda-prepis-tl[aria-expanded="true"] > .agenda-prepis-sipka{display:none;}
-  #jednani-results .multimedia > .agenda-prepis-tl[aria-expanded="true"]{padding-right:var(--space-1);}   /* kulatý křížek má od okraje stejný odstup jako v přehrávači */
-  #jednani-results a.agenda-video-odkaz{display:inline-flex; align-items:center; gap:var(--space-2); font-family:var(--font-mono); font-size:var(--fs-5); color:var(--cyan-deep); text-decoration:none; white-space:nowrap;}
-  #jednani-results a.agenda-video-odkaz:hover{color:var(--burgundy);}
+  :is(#jednani-results, #usneseni-results) .multimedia > .agenda-prepis-tl[aria-expanded="true"]{padding-right:var(--space-1);}   /* kulatý křížek má od okraje stejný odstup jako v přehrávači */
+  :is(#jednani-results, #usneseni-results) a.agenda-video-odkaz{display:inline-flex; align-items:center; gap:var(--space-2); font-family:var(--font-mono); font-size:var(--fs-5); color:var(--cyan-deep); text-decoration:none; white-space:nowrap;}
+  :is(#jednani-results, #usneseni-results) a.agenda-video-odkaz:hover{color:var(--burgundy);}
   .agenda-video-odkaz > span{text-decoration:underline;}
   /* mini přehrávač mp3: černý zaoblený blok nahrazuje odkaz „Audio“; průběh = šedé pozadí, které roste zleva (--audio-p) */
   .audio-mini{--audio-sede:color-mix(in srgb, var(--ink) 22%, var(--white)); display:inline-flex; align-items:center; justify-content:space-between; gap:var(--space-3); box-sizing:border-box; flex:none; padding:var(--space-1); color:var(--ink); background:linear-gradient(90deg, var(--audio-sede) var(--audio-p,0%), var(--white) var(--audio-p,0%)); border-radius:var(--radius-pill); vertical-align:middle; cursor:pointer;}
@@ -1511,8 +1511,8 @@
   a.agenda-prepis-cas{display:inline-flex; align-items:center; gap:var(--space-2); vertical-align:baseline;}
   .agenda-prepis-cas img, .agenda-prepis-cas svg.meeting-zvuk{width:13px; height:13px; object-fit:contain; flex:none;}
   .agenda-prepis-cas{margin-right:var(--space-2); font-family:var(--font-mono); font-size:var(--fs-5); color:rgba(255,255,255,0.7);}
-  #jednani-results .agenda-prepis a.agenda-prepis-cas{color:rgba(255,255,255,0.7);}
-  #jednani-results .agenda-prepis a.agenda-prepis-cas:hover{color:#fff;}
+  :is(#jednani-results, #usneseni-results) .agenda-prepis a.agenda-prepis-cas{color:rgba(255,255,255,0.7);}
+  :is(#jednani-results, #usneseni-results) .agenda-prepis a.agenda-prepis-cas:hover{color:#fff;}
   /* usnesení u bodu pod sebou; vždy je vidět jen šedý blok s textem, klik na něj zobrazí hlasování, termín a zdroj */
   #jednani-results .agenda-item--expanded > .agenda-res-list--vice{gap:0;}
   #jednani-results .agenda-res--toggle:not(.agenda-res--otevreno) :is(.res-votes, .res-pod){display:none;}

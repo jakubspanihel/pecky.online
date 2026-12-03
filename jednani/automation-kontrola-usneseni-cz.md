@@ -159,7 +159,10 @@ Ze `zápis` textu:
   blokem „Aktualizovaný stav prezence". Do dubna 2026 se tyhle věty vědomě
   vynechávaly — ukázalo se ale, že bez nich vypadá pozdní příchod jako
   celodenní absence a statistika docházky je pak u konkrétních lidí skoro
-  dvojnásobná (viz `INSTRUKCE-absence.md` §3). **Vytáhnout je vždy.**
+  dvojnásobná (viz `INSTRUKCE-absence.md` §3). **Vytáhnout je vždy.** U každé změny
+  uvést i `po_usneseni`: číslo posledního usnesení, které v zápise stojí před větou o změně
+  (chybí, když změna předchází prvnímu usnesení). Podle toho Usnesení ukáže účast při
+  konkrétním hlasování; skript `scripts/doplnit-prubeznou-prezenci.py` ho doplňuje sám.
 
   Tvar: pole objektů `{"time": "15:45:53", "event": "přišel",
   "name": "Ing. Petr Dürr", "present_after": 7}`, seřazené podle času.

@@ -289,10 +289,11 @@ vynechává. Pokrytí: 124 jednání z 286 (218 událostí — 140 příchodů,
 `archive/` skriptem `scripts/doplnit-prubeznou-prezenci.py`;
 pět jednání novějších než snímek archivu ověřeno ručně na `/zapis/`.
 
-Zatím jde o čistě datové pole — **v UI se nezobrazuje**. Řádek s avatary
-účastníků pořád ukazuje jen stav ze zahájení, takže kdo dorazil později,
-je tam mezi nepřítomnými. Až se bude řešit zobrazení, patří k tomu
-i rozhodnutí, jak takového člověka v řádku odlišit.
+Každá změna má `po_usneseni` (číslo posledního usnesení před větou o změně v zápise;
+chybí, když změna předchází prvnímu usnesení). Sekce Usnesení podle něj skládá účast
+při konkrétním hlasování (`jJednaniPriUsneseni()` v `assets/helpers.js`): avatary účasti,
+skupiny hlasujících i kontrola „Údaje se neshodují“ počítají s příchody a odchody. Jednání
+zobrazuje pořád stav ze zahájení. Nepřijaté návrhy bez čísla usnesení mají úvodní prezenci.
 
 **Pro budoucí automatizaci:** vytáhnout `changes` z každého nového zápisu
 podle `automation-kontrola-usneseni-cz.md`, krok 4.

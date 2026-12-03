@@ -20,7 +20,8 @@ nehlasovali, a nepřítomní na jednání (docházka; jejich avatary jsou průhl
 (`jUcastSkupiny()` v `assets/helpers.js`). Rada jména nemá: je tam jeden řádek „5 pro, 0 proti, 1 se zdržel“ (nuly se
 uvádějí) a za ním avatary účasti na jednání. Neshodují-li se údaje (zastupitelstvo: počty v zápisu jinak než jména, hlasující
 uvedený i mezi nepřítomnými; rada: součet hlasů jiný než počet přítomných), je pod hlasováním poznámka „Údaje se neshodují: …“
-(`jHlasyPoznamka()`; k 2. 12. 2026 je to 57 usnesení z 10 jednání).
+(`jHlasyPoznamka()`). Účast se bere při daném hlasování: úvodní prezence upravená o příchody a odchody z `attendance.changes`
+(`jJednaniPriUsneseni()`, podle `po_usneseni`), takže pozdní příchod ani dřívější odchod hlášku nevyvolá.
 uvnitř bloku jsou karty podle čísla bodu programu, bez mezinadpisu. Nedůležité a nepřijaté skrývá a zobrazuje
 jen volba „Jen důležité“ nahoře.
 Nejdůležitější témata jednání se na Usnesení nevypisují (zůstávají v detailu jednání
@@ -69,9 +70,16 @@ zarovnané vpravo); otevře se jako vrstva pod lištou, zavře ho výběr jedná
 Karta je ve výchozím stavu sbalená: nahoře krátký název jednání („Rada 42“, `uNazevJednani()`), číslo usnesení (`#UR-365-42/26`) pod nimi text
 usnesení na šedém pozadí. Detaily přepíná i klik kamkoli do karty (mimo odkazy, jiná tlačítka a označování textu). Přepínač ukáže i skryje najednou
 předkladatele a pod ním název bodu (stejné písmo jako název rozbaleného bodu
-v Jednání, společné pravidlo v `assets/styles.css`), celý text bodu, délku projednávání a pod textem
+v Jednání, společné pravidlo v `assets/styles.css`), celý text bodu, délku projednávání, řádek „Vyjádřili se:“ (`vyjadrili` z bodu programu, jména odkazují na Lidi; `uKartaPata()`) a pod textem
 usnesení termín, hlasování a zdroj (`uDetail()`, části `.u-vic`). Karta bez textu usnesení (většina nepřijatých návrhů)
 má předkladatele, název, délku i hlasování vidět vždy; přepínač má jen s celým textem bodu a skrývá jen ten. Karty se neotevírají v okně a výšku mají podle obsahu.
+
+### Multimedia u usnesení ze zastupitelstva
+V rozbalené kartě usnesení ze zastupitelstva je pod řádkem s číslem blok multimedia (`.u-mm`) jako v Jednání: Video od začátku
+bodu, Audio (mini přehrávač) a Text (přepis bodu, který se rozbalí jako černý pás přes celou šířku karty s lištou tlačítek přilepenou
+nahoře). Bod programu bere karta z `uBodProgramu()`; kód bloku (`jMultimediaHtml()`, `jPrepniPrepis()`, `jAudioOtevri()`,
+`jAudioKlik()`) je sdílený v `assets/helpers.js` a stránky mu jen dodají `jMmKontext()` (jednání + bod). Usnesení rady blok nemá;
+bez záznamu zůstává u předkladatele jen chip s videem. Sbalení karty zavře přepis i přehrávač.
 
 ### Aktivní karta
 Karta, na kterou čtenář klikl nebo na kterou vede odkaz, je aktivní (`u-card--vybrana`, `uVyber()`; vzhledem se

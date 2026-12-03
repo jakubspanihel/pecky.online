@@ -56,18 +56,32 @@ def klic(jmeno):
     return ' '.join(p for p in j.replace(',', ' ').split() if not TITUL.match(p)).lower()
 
 
+USNESENI = re.compile(r'usnesení číslo:\s*(U[RZ]-\d+-\d+/\d+)')
+
+
 def zmeny_ze_zapisu(full_text):
-    """Seznam změn prezence seřazený podle času, bez duplicit."""
+    """Seznam změn prezence seřazený podle času, bez duplicit. U každé změny je
+    `po_usneseni` = číslo posledního usnesení, které v zápise stojí před ní (chybí,
+    když změna předchází prvnímu usnesení): podle toho web pozná, kdo byl při
+    kterém hlasování přítomný."""
+    text = full_text or ''
+    usneseni = [(m.start(), m.group(1)) for m in USNESENI.finditer(text)]
     nalezy = {}
     for regex in (UDALOST, UDALOST_ALT):
-        for cas, sloveso, jmeno, po, celkem in regex.findall(full_text or ''):
+        for m in regex.finditer(text):
+            cas, sloveso, jmeno, po, celkem = m.groups()
             zaznam = {
                 'time': cas,
                 'event': NAZEV[sloveso],
                 'name': uklidit(jmeno),
                 'present_after': int(po),
             }
-            nalezy[(cas, zaznam['event'], klic(zaznam['name']))] = zaznam
+            predchozi = [c for pozice, c in usneseni if pozice < m.start()]
+            if predchozi:
+                zaznam['po_usneseni'] = predchozi[-1]
+            k = (cas, zaznam['event'], klic(zaznam['name']))
+            if k not in nalezy:
+                nalezy[k] = zaznam
     return [nalezy[k] for k in sorted(nalezy, key=lambda k: k[0])]
 
 

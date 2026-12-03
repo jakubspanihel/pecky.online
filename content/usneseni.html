@@ -103,6 +103,15 @@
       #usneseni-results .u-item{display:block; flex:0 0 auto;}
       #usneseni-results .u-foot{flex:1 0 100%; display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2) var(--space-4); margin:0 0 var(--space-3);}
       #usneseni-results .u-foot:empty{display:none;}
+      #usneseni-results .u-vyjadrili{margin:0 0 var(--space-3);}
+      /* blok multimedia (video, audio, text) vpravo nad předkladatelem; s rozbaleným přepisem černý pás přes celou šířku karty */
+      #usneseni-results .u-mm{width:min(var(--res-sirka,38.5rem), calc(100% - 2 * var(--u-px))); max-width:var(--res-sirka,38.5rem); margin:0 auto var(--space-2);}
+      #usneseni-results .u-mm[hidden]{display:none;}
+      #usneseni-results .u-mm > .multimedia{float:none; margin:0; justify-content:flex-end;}
+      #usneseni-results .u-mm:has(> .agenda-prepis:not([hidden])){width:auto; max-width:none; margin:0 calc(-1 * var(--u-px)) var(--space-3);}
+      #usneseni-results .u-mm:has(> .agenda-prepis:not([hidden])) > .multimedia{margin:0; padding:var(--space-4) calc(var(--u-px) + max(0px, (100% - 2 * var(--u-px) - var(--res-sirka,38.5rem)) / 2)) var(--space-3); background:#000; position:sticky; top:calc(var(--nav-h,0px) + var(--title-h,0px) + var(--lc-h,0px) + 56px); z-index:5;}
+      #usneseni-results .u-mm > .agenda-prepis{margin:0; padding:var(--space-3) var(--u-px) var(--space-5); border-radius:0;}
+      #usneseni-results .u-mm > .agenda-prepis > *{max-width:var(--res-sirka,38.5rem); margin-left:auto; margin-right:auto;}
       #usneseni-results .u-delka{font-family:var(--font-mono); font-size:var(--fs-3); font-weight:var(--fw-regular); color:var(--ink-soft); white-space:nowrap;}
       #usneseni-results .u-detail{margin:8px calc(-1 * var(--u-px)) calc(-1 * var(--u-py));}
       #usneseni-results .u-detail .info-toggle-text{--res-px:var(--u-px); --res-pt:var(--space-4); margin:0; padding:var(--res-pt) var(--u-px) 0;}
@@ -225,7 +234,7 @@
   }
   function uVoteBlock(r, chip, src){
     const v = (r._m.type === 'Zastupitelstvo' || r._nepr) ? U_VOTES[(r.n || '').toUpperCase()] : null;
-    return jVotesBlockHtml(r, v, chip, Object.assign({skupiny: jUcastSkupiny(r._m, r, v), neshoda: jHlasyPoznamka(r._m, r, v)}, src));
+    return jVotesBlockHtml(r, v, chip, Object.assign({skupiny: jUcastSkupiny(jJednaniPriUsneseni(r._m, r), r, v), neshoda: jHlasyPoznamka(jJednaniPriUsneseni(r._m, r), r, v)}, src));
   }
   const uTermin = r => jTerminHtml(U_TERM[(r.n || '').toUpperCase()]);
   // „Celý text bodu jednání“: důvodová zpráva k bodu z programu (agenda[].duvodova_zprava).
@@ -248,7 +257,8 @@
   // řádek pod rozbaleným celým textem, nad textem usnesení: délka projednávání bodu
   function uKartaPata(r){
     const a = uBodProgramu(r), delka = a && a.duration_seconds;
-    return delka == null ? '' : `<div class="u-foot"><span class="u-delka" title="${jJeNejdelsiBod(r._m, a) ? 'Nejdéle projednávaný bod jednání' : 'Jak dlouho se bod programu projednával'}">${jJednaloSeText(delka, jJeNejdelsiBod(r._m, a))}</span></div>`;
+    const kdo = a && a.vyjadrili && a.vyjadrili.length ? `<div class="agenda-ucast u-vyjadrili">${jUcastBoduHtml({vyjadrili: a.vyjadrili})}</div>` : '';
+    return (delka == null ? '' : `<div class="u-foot"><span class="u-delka" title="${jJeNejdelsiBod(r._m, a) ? 'Nejdéle projednávaný bod jednání' : 'Jak dlouho se bod programu projednával'}">${jJednaloSeText(delka, jJeNejdelsiBod(r._m, a))}</span></div>`) + kdo;
   }
   const uSlova = () => document.getElementById('usneseni-search').value.trim().split(/\s+/).filter(w => w.length > 1);
   // předkladatel stojí v kartě nad nadpisem: u nepřijatého návrhu ze záznamu o něm, jinak z bodu programu
@@ -270,6 +280,12 @@
     const bod = karta.querySelector('.u-bod');
     if (open && bod && !bod.innerHTML) bod.innerHTML = uBodObsah(U_BY_ID[karta.id.toUpperCase()]);
     karta.querySelectorAll('.u-vic').forEach(box => { if (animovat) uBodAnimuj(box, open); else box.hidden = !open; });
+    karta.querySelectorAll('.u-mm').forEach(box => { box.hidden = !open; });
+    if (!open) {   // sbalená karta zavře přepis i přehrávač
+      const pr = karta.querySelector('.agenda-prepis');
+      if (pr && !pr.hidden) { pr.hidden = true; karta.querySelector('.agenda-prepis-tl').setAttribute('aria-expanded', 'false'); }
+      if (jAudio && karta.contains(jAudio.box)) jAudioZavri(true);
+    }
     btn.setAttribute('aria-expanded', String(open));
     btn.firstElementChild.textContent = open ? 'Sbalit' : 'Rozbalit';
     btn.lastElementChild.textContent = open ? '▴' : '▾';
@@ -334,7 +350,7 @@
     const nad = `${uAgenda(r) ? '<div class="u-bod"></div>' : ''}${uKartaPata(r)}`;
     const telo = `<div class="res-telo">${head ? `<div class="res-block-head">${head}</div>` : ''}${body}</div>`;
     // sbalená karta ukazuje jen text a štítek výsledku; hlasy, termín a zdroj (.res-detail) skrývá
-    const blok = uVoteBlock(r, chip, Object.assign({telo, termin: r._nepr ? '' : uTermin(r), sbaleno: uMaText(r), ucast: jAttendanceAvatarsHtml(r._m)}, src));
+    const blok = uVoteBlock(r, chip, Object.assign({telo, termin: r._nepr ? '' : uTermin(r), sbaleno: uMaText(r), ucast: jAttendanceAvatarsHtml(jJednaniPriUsneseni(r._m, r))}, src));
     // u karty bez textu usnesení se skrývá jen celý text bodu, nadpis a hlasování zůstávají
     const nadHtml = uMaText(r) ? `<div class="u-vic" hidden>${nad}</div>` : (uAgenda(r) ? `<div class="u-vic" hidden><div class="u-bod"></div></div>` : '') + uKartaPata(r);
     return `${nadHtml}<div class="info-toggle-text">${blok}</div>`;
@@ -342,11 +358,15 @@
   function uCard(r, words){
     const item = uLinked(r.item, words);
     // řádek předkladatele, vpravo odkaz na video od začátku bodu (jako v Jednání)
-    const kdo = uKdoPredklada(r), video = jBodVideoHtml(uBodProgramu(r));
+    const kdo = uKdoPredklada(r), bodPr = uBodProgramu(r);
+    // zastupitelstvo se záznamem: blok multimedia (video, audio, přepis) jako v Jednání; jinak jen chip s videem u předkladatele
+    const mm = r._m.type === 'Zastupitelstvo' && bodPr ? jMultimediaHtml(bodPr, r._m, jMaPrepis(r._m, bodPr), true) : '';
+    const mmHtml = mm ? `<div class="u-mm" hidden>${mm.replace('class="multimedia" hidden', 'class="multimedia"')}${jMaPrepis(r._m, bodPr) ? '<div class="agenda-prepis" hidden></div>' : ''}</div>` : '';
+    const video = mm ? '' : jBodVideoHtml(bodPr);
     const pred = kdo || video ? `<div class="agenda-pred">${jOsobaHtml('Předkládá', kdo, true)}${video}</div>` : '';
     const hlava = `${pred}<span class="meeting-label u-item">${item || jEscapeHtml(r.n)}</span>`;
     return `<article class="u-card${r._nepr ? ' u-card--nepr' : ''}" id="${jEscapeHtml(r.n)}">
-      <div class="u-title"><div class="u-radek"><span class="u-jednani">${jEscapeHtml(uNazevJednani(r._m))}</span><span class="u-id">#${jEscapeHtml(r.n)}</span>${uBodTlacitko(r)}</div>${uMaText(r) ? `<div class="u-vic u-hlava" hidden>${hlava}</div>` : `<div class="u-hlava">${hlava}</div>`}</div>
+      <div class="u-title"><div class="u-radek"><span class="u-jednani">${jEscapeHtml(uNazevJednani(r._m))}</span><span class="u-id">#${jEscapeHtml(r.n)}</span>${uBodTlacitko(r)}</div>${mmHtml}${uMaText(r) ? `<div class="u-vic u-hlava" hidden>${hlava}</div>` : `<div class="u-hlava">${hlava}</div>`}</div>
       <div class="u-detail agenda-res">${uDetail(r, words)}</div>
     </article>`;
   }
@@ -521,6 +541,10 @@
       if (affRes && affRes.ok) {
         try { jSetFunkce((await affRes.json()).affiliations || []); } catch (e) { /* bublina bez funkce */ }
       }
+      try {   // začátky bodů ve videu (pro odkaz Video a přepis)
+        const prRes = await fetch('/jednani/prepisy/body/zacatky.json');
+        if (prRes.ok) J_PREPISY = await prRes.json();
+      } catch (e) { J_PREPISY = {}; }
       const data = await res.json();
       const byNumber = {};
       const all = [];
@@ -612,11 +636,18 @@
   document.getElementById('usneseni-results').addEventListener('click', e => {
     // klik kamkoli do karty přepne detaily (odkazy, jiná tlačítka a označování textu fungují jako obvykle)
     const karta = e.target.closest('.u-card');
-    if (!karta) return;
+    if (!karta || e.target.closest('.u-mm')) return;
     const prepinac = karta.querySelector('.u-bod-btn'), ovladac = e.target.closest('a, button, summary');
     if (ovladac ? ovladac !== prepinac : String(getSelection())) return;
     if (prepinac) uBodPrepni(prepinac);
     else if (karta.id !== U_ODKAZ) { uVyber(karta); uAktivuj(); }
+  });
+  // blok multimedia (assets/helpers.js): přehrávač a rozbalení přepisu
+  jMmKontext = karta => { const r = U_BY_ID[karta.id.toUpperCase()]; return {m: r._m, a: uBodProgramu(r)}; };
+  document.getElementById('usneseni-results').addEventListener('click', jAudioKlik);
+  document.getElementById('usneseni-results').addEventListener('click', e => {
+    const tl = e.target.closest('.agenda-prepis-tl');
+    if (tl) jPrepniPrepis(tl);
   });
   // ===== Vybraná karta =====
   // „Rozbalit vše“ / „Sbalit vše“ nad kartami jednání (bez animace)
