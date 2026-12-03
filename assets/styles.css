@@ -1458,6 +1458,8 @@
   .audio-mini--cta.audio-mini--siroky{min-width:200px;}
   .audio-mini--cta.audio-mini--zavira{min-width:0;}
   .audio-mini--cta .audio-mini-rychlost{width:28px; height:28px; background:transparent; color:var(--ink);}
+  .audio-mini--cta .audio-mini-zavrit{background:var(--burgundy); color:var(--white);}
+  .audio-mini--cta .audio-mini-zavrit:hover{background:color-mix(in srgb, var(--burgundy) 80%, var(--black, #000));}
   .audio-mini-rychlost-kolo{display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; width:24px; height:24px; background:#000; color:#fff; border-radius:var(--radius-round); font-family:var(--font-mono); font-size:9px; font-weight:var(--fw-semibold); line-height:1; letter-spacing:-.03em;}
   /* detail bodu: jen vlna + „Audio“, celý blok je tlačítko pauza/přehrát */
   .audio-mini--bod{gap:var(--space-2); padding:0 var(--space-4); cursor:pointer; user-select:none; touch-action:pan-y;}

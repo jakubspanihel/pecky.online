@@ -1117,7 +1117,8 @@ function jAudioOtevri(odkaz, skokNa){
       + `<span class="audio-mini-celkem">${delka ? jCasKratce(delka) : '…'}</span>`
       + `<span class="audio-mini-cas" role="slider" tabindex="0" aria-label="Pozice v záznamu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="audio-mini-draha"></i></span>`
       + `<span class="audio-mini-zbyva">${delka ? '−' + jCasKratce(delka) : '…'}</span>`
-      + `<button type="button" class="audio-mini-rychlost" aria-label="Rychlost přehrávání"></button>`;
+      + `<button type="button" class="audio-mini-rychlost" aria-label="Rychlost přehrávání"></button>`
+      + `<button type="button" class="audio-mini-zavrit" aria-label="Zavřít přehrávač" title="Zavřít přehrávač">${J_AUDIO_IKONY.close}</button>`;
   } else {
     // detail bodu: jen vlna a text Audio; klik na celý přehrávač střídá pauzu a přehrávání
     box.classList.add('audio-mini--bod');
@@ -1245,6 +1246,8 @@ function jAudioOtevri(odkaz, skokNa){
   } else {
     tl.addEventListener('click', prepni);
   }
+  const zavrit = box.querySelector('.audio-mini-zavrit');
+  if (zavrit) zavrit.addEventListener('click', e => { e.stopPropagation(); jAudioZavri(); });   // přehrávač se skryje, vrátí se tlačítko Audio
   if (rychl) rychl.addEventListener('click', e => { e.stopPropagation(); jRychlost = jRychlostDalsi(jRychlost); rychlIkona(); });
   rychlIkona();
   cas.addEventListener('keydown', e => {
