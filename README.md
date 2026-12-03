@@ -59,7 +59,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [Usnesení](usneseni/README.md) | odvozená | 2. 12. 2026 | 2. 12. 2026 | hlasování v kartě usnesení jsou řádky „10 pro“, „5 proti“, „5 zdrželi se / nepřítomní“ s avatary; u rady jeden řádek s počty a poznámka při neshodě údajů |
-| [Na oběd](naobed/README.md) | denně | 2. 12. 2026 | 2. 12. 2026 | Siňorita: nové menu na 3. 12. 2026 |
+| [Na oběd](naobed/README.md) | denně | 3. 12. 2026 | 3. 12. 2026 | U Marka: nové menu na 3. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 2. 12. 2026 | 2. 12. 2026 | v rozbaleném bodu všech jednání přibyli předsedající, zapisovatelé, podepisující a ti, kdo se k bodu vyjádřili; body kratší než 30 s ukazují sekundy |
 | [Kalendář](kalendar/README.md) | týdně | 1. 12. 2026 | 1. 12. 2026 | prosincový program komunitního centra Pramínek (18 termínů do ledna 2027) a změny rezervací sportovní haly |
 | [Pečecké noviny](noviny/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | v úvodu stránky vede text „Vydává město Pečky“ na podstránku Redakce Pečeckých novin |
