@@ -59,8 +59,9 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [Na oběd](naobed/README.md) | denně | 4. 12. 2026 | 4. 12. 2026 | U Marka: nové menu na 4. 12. 2026 |
-| [Jednání](jednani/README.md) | týdně | 3. 12. 2026 | 3. 12. 2026 | shrnutí 25 zastupitelstev doplněna z textových přepisů záznamu (diskuse, vystoupení, informace vedení), nová pravidla: hlavička do 250 znaků, 5–15 odrážek |
-| [Tělocvična](telocvicna/README.md) | týdně | 3. 12. 2026 | 3. 12. 2026 | do tabulek přibyly ústní informace ze zastupitelstev od 20. 9. 2023 do 25. 11. 2026 (odhady ceny, financování, dotační výzvy, zjištění o pilotách) |
+| [Jednání](jednani/README.md) | týdně | 4. 12. 2026 | 4. 12. 2026 | zápis a usnesení RM 43/2026 a ZM 9/2026 (10 usnesení, 3 nepřijaté návrhy), pozvánka RM 44/2026 (7. 12. 2026), časové značky videa ZM 9/2026, shrnutí RM 43, ZM 9 a RM 44 |
+| [Tělocvična](telocvicna/README.md) | týdně | 4. 12. 2026 | 4. 12. 2026 | RM 43/2026: zateplení střechy školní kuchyně (informace vedení města, bez usnesení) |
+| [Prostory](prostory/README.md) | odvozená | 4. 12. 2026 | 4. 12. 2026 | Část ochozu vodárenské věže: dodatek č. 23 s Vantage Towers (UR-371-43/26), nájem do 31. 12. 2027 za 150 000 Kč + DPH ročně |
 | [Voda](voda/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | v Úpravně vody přibyly dvě události podle strojových přepisů zastupitelstva: pokles vydatnosti zdroje v Tatcích (16. 9. 2026) a dokupování 120–140 m³ vody denně, přivaděč (25. 11. 2026) |
 | [Obchvat](obchvat/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | do časové osy přibyl řádek ze zastupitelstva 25. 11. 2026 (projekce se posouvá k žádosti o stavební povolení, pracovní výbor s krajem; podle strojového přepisu) |
 | [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | banner nad záložkami přepsán po ustavujícím zasedání (ZM 8/2026, 4. 11. 2026): starosta Paluska, místostarostové Fejfar a Trčková |
@@ -71,11 +72,10 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [Domů](domu/README.md) | odvozená | — | 30. 11. 2026 | v kartách posledních jednání je datum nad názvem, stáří i datum jsou obyčejný text; u dnešního jednání je i čas, stav zápisu a „minulý týden“ |
 | [Volby 2018](volby/2018/README.md) | uzavřené | — | 30. 11. 2026 | karta kandidátky Ivety Minaříkové (dnes Dvořáková) má fotku a odkaz na profil |
 | [O webu](o-webu/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | Sociální sítě: nové počty sledujících a data posledních příspěvků, dva dvojmo uvedené účty zůstávají jen jednou; Facebook města Pečky: listopad doplněn o 8 příspěvků (stav k 30. 11. 2026) |
-| [Prostory](prostory/README.md) | odvozená | 28. 11. 2026 | 27. 11. 2026 | Část ochozu vodárenské věže: na programu rady 43/2026 (30. 11. 2026) je dodatek č. 23 s Vantage Towers |
 | [Smlouvy](smlouvy/README.md) | týdně | 28. 11. 2026 | 24. 11. 2026 | souhrn skupiny přepsán na 189 smluv / 105,7 mil. Kč (Hlídač státu už počítá smlouvu z 12. 11. 2026 — dotace Středočeského kraje na bezplatné stravování, MŠ Mašinka, 72 420 Kč); úřad beze změny (51 smluv / 34,8 mil. Kč) |
 | [Dotace od města](dotace/README.md) | na vyžádání | 25. 10. 2026 | 20. 11. 2026 | nová stránka `/dotace/`: sloupcový graf dotací po letech 2016–2026 a příjemcích (77 smluv, 17,94 mil. Kč), investiční akce Sokola 2019 a tabulka dodatků ke smlouvám |
 | [Plán](plan/README.md) | na vyžádání | 25. 10. 2026 | 25. 10. 2026 | projity všechny dokumenty strategického plánu na pecky.cz: nový výklad plnění plánu (Excel 2020: 197 z 339 úkolů 2016–2020 splněno), čísla 697 úkolů / 558,5 mil. Kč po aktualizaci 2020, tabulka dalších položek Akčního plánu 2024–2026 a srovnání částek |
-| [Pozemky](pozemky/README.md) | odvozená | 27. 11. 2026 | 18. 10. 2026 | fulltextové vyhledávání v tabulkách Nákup/Prodej (`?q=` v URL, Kopírovat odkaz); doplněno 133 bodů ze starších jednání 2013–3/2021 (nákup 95, prodej 44 unikátních obchodů) |
+| [Pozemky](pozemky/README.md) | odvozená | 4. 12. 2026 | 18. 10. 2026 | fulltextové vyhledávání v tabulkách Nákup/Prodej (`?q=` v URL, Kopírovat odkaz); doplněno 133 bodů ze starších jednání 2013–3/2021 (nákup 95, prodej 44 unikátních obchodů) |
 | [Pro přespolní](okolo/README.md) | na vyžádání | 17. 10. 2026 | 17. 10. 2026 | nová stránka `/okolo/` (sekundární menu): SVG mapa devíti obcí správního obvodu Peček s názvy a zvýrazněnou obcí Pečky (hranice z OpenStreetMap, generátor `okolo/update-mapa.py`, data `okolo/mapa.json`) |
 | [Volby](volby/README.md) | odvozená | — | 10. 10. 2026 | graf „Volební účast stoupá“ doplněn o sloupec 2026 (53,68 %, 1 964 lidí), upraven text pod grafem a zdroje |
 | [Volby 2014](volby/2014/README.md) | uzavřené | — | 10. 10. 2026 | nová stránka `/volby/2014/`: výsledky pěti uskupení, tabulka 21 zvolených podle osobních hlasů s funkcemi, tlačítko ročníku v rozcestníku |

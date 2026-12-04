@@ -547,3 +547,7 @@ Perex a první číselná karta: 180,1 mil. Kč bez DPH (ve smlouvě původně 1
 ## Doplněno 3. 12. 2026: ústní informace ze zastupitelstev (strojové přepisy záznamů)
 
 Zdroj: strojové přepisy záznamů zastupitelstva (`jednani/prepisy/opravene/`), jednání od 20. 9. 2023 do 25. 11. 2026; zápisy ani usnesení tyto údaje neobsahují, proto jsou řádky označeny „podle strojového přepisu záznamu“. `content/telocvicna.html`: nové řádky v tabulce „Poslední události“ (25. 11. 2026; 24. 6. 2026) a v tabulce „Příprava stavby a financování“ (20. 9. 2023, 20. 12. 2023, 11. 9. 2024, 13. 11. 2024, 18. 12. 2024, 25. 6. 2025, 17. 9. 2025, 12. 11. 2025, 17. 12. 2025, 4. 3. 2026, 22. 4. 2026). Nejdůležitější: 22. 4. 2026 vedení při dohledávání ve stavebních denících zjistilo, že pilotáž u jídelny neodpovídá dokumentaci předané projektantovi dostavby (předávací protokol nenalezen), a 24. 6. 2026 statik požadoval doplnit stávající pilotáž mikropiloty. Údaje z přepisu (odhady ceny 130–170 mil. Kč, 175 mil. Kč, úvěr 100 mil. Kč na 10 let, termíny dotačních výzev) je třeba ověřit ve videu; do tabulky „Vývoj celkové ceny“ ani do úvodních čísel se z přepisů nic nepřevzalo.
+
+## Doplněno 4. 12. 2026: zápis RM 43/2026
+
+Bod 3 zápisu RM 43/2026 z 30. 11. 2026 (aktuální informace vedení města): realizace zateplení střechy školní kuchyně. Bez usnesení; zápis neuvádí rozsah, termín ani dopad na cenu. `content/telocvicna.html`: nový řádek 30. 11. 2026 v tabulce „Zastavení stavby v roce 2026“.

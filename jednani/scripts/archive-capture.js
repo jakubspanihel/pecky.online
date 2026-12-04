@@ -64,7 +64,7 @@
       for (const tr of [...tbl.querySelectorAll('tr')].slice(1)) {
         const tds = [...tr.children];
         if (tds.length < 6) continue;
-        const html = [tr, ...tr.querySelectorAll('*')].map(e => e.getAttribute('onclick') || '').join(' ');
+        const html = [tr, ...tr.querySelectorAll('*')].map(e => (e.getAttribute('onclick') || '') + ' ' + (e.getAttribute('href') || '')).join(' ');
         const m = /usneseni\/(\d+)(\?mod=\w+)?/.exec(html);
         const item = { cells: tds.map(c => c.innerHTML.replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim()),
           detail_id: m ? +m[1] : null, detail_mod: m && m[2] ? m[2] : null };

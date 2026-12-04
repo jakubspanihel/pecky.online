@@ -1,5 +1,5 @@
 {
-  "meta": {"stav_k": "2026-10-15", "zdroj": "jednani/pecky-jednani.json (usnesení rady města)", "poznamka": "Událost = usnesení rady (pole n). Datum a odkaz na jednání dopočítá update-prostory.py. Pole pozn je ručně přepsané z textu usnesení; jména fyzických osob nikdy neuvádět."},
+  "meta": {"stav_k": "2026-12-04", "zdroj": "jednani/pecky-jednani.json (usnesení rady města)", "poznamka": "Událost = usnesení rady (pole n). Datum a odkaz na jednání dopočítá update-prostory.py. Pole pozn je ručně přepsané z textu usnesení; jména fyzických osob nikdy neuvádět."},
   "typy": {"zamer": "záměr pronájmu", "zamer_vyp": "záměr výpůjčky", "smlouva": "smlouva", "vypujcka": "výpůjčka", "dodatek": "dodatek", "ukonceni": "ukončení", "podnajem": "podnájem"},
   "premises": [
     {
@@ -243,12 +243,12 @@
       "plocha": "část ochozu",
       "forma": "pronájem",
       "stav": "pronajato",
-      "stav_text": "pronajato do 31. 12. 2026",
+      "stav_text": "pronajato do 31. 12. 2027",
       "najemce": "Vantage Towers s.r.o. (Praha)",
-      "podminky": "75 000 Kč + DPH za 6 měsíců (1. 7.–31. 12. 2026)",
-      "poznamka_stav": "Vantage Towers pronajímá ochoz podle nájemní smlouvy č. 10305 ze 4. 9. 2001, kterou rada prodlužuje dodatky na dobu určitou (rok 2025, poté půlroční období). Další smlouvy k ochozu (KOMS Mělník, INSET) jsou z let 2021–2022.",
-      "na_programu": [{"jednani": "rada-2026-11-30", "bod": 4, "co": "uzavření dodatku č. 23 s Vantage Towers"}],
+      "podminky": "150 000 Kč + DPH za rok 2027 (úhrada do 31. 3. 2027)",
+      "poznamka_stav": "Vantage Towers pronajímá ochoz podle nájemní smlouvy č. 10305 ze 4. 9. 2001, kterou rada prodlužuje dodatky na dobu určitou (rok 2025, poté půlroční období, od 2027 na celý rok). Další smlouvy k ochozu (KOMS Mělník, INSET) jsou z let 2021–2022.",
       "events": [
+        {"n": "UR-371-43/26", "typ": "dodatek", "pozn": "dodatek č. 23 s Vantage Towers: 1. 1.–31. 12. 2027, 150 000 Kč + DPH/rok, úhrada do 31. 3. 2027"},
         {"n": "UR-341-40/26", "typ": "zamer", "pozn": "1. 1.–31. 12. 2027, 150 000 Kč + DPH/rok, úhrada do 31. 3. 2027; podmínkou spolehlivost nájemce", "deska": "500493"},
         {"n": "UR-240-25/26", "typ": "dodatek", "pozn": "dodatek č. 22 s Vantage Towers: 1. 7.–31. 12. 2026, 75 000 Kč + DPH za 6 měsíců"},
         {"n": "UR-209-22/26", "typ": "zamer", "pozn": "1. 7.–31. 12. 2026, 75 000 Kč + DPH za 6 měsíců", "deska": "432348"},
