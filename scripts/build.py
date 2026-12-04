@@ -1364,6 +1364,113 @@ def _jednani_detail_json():
         json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 
+JEDNANI_TYP_SLUG = {
+    'Rada': 'rada', 'Zastupitelstvo': 'zastupitelstvo',
+    'Finanční výbor': 'financni-vybor', 'Kontrolní výbor': 'kontrolni-vybor',
+    'Sportovní komise': 'sportovni-komise', 'Kulturní komise': 'kulturni-komise',
+    'Stavebně-dopravní komise': 'stavebni-komise',
+    'Pracovní skupina pro oslavy 100 let': 'pracovni-skupina',
+    'Sbor pro občanské záležitosti': 'sbor', 'Školská rada': 'skolska-rada'}
+# zdrojové soubory jednání (pořadí = přednost při shodě id, shody ale nejsou)
+JEDNANI_ZDROJE = ('pecky-jednani', 'vybory', 'komise', 'skolska-rada', 'starsi-jednani', 'noviny-jednani')
+# pole, která zůstávají v záznamu pro seznam (sbalená karta); ostatní je jen v data.json jednání
+JEDNANI_SEZNAM_POLE = (
+    'uuid', 'type', 'group', 'bodies', 'number', 'year', 'date', 'label', 'time', 'time_end', 'venue',
+    'duration_seconds', 'links', 'doc_kind', 'doc_title', 'source', 'ocr', 'file', 'posted')
+JEDNANI_ATTENDANCE_POLE = ('present', 'total', 'present_names', 'absent_names', 'arrived_late', 'left_early')
+JEDNANI_SLOZKA_RE = re.compile(r'^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$')
+
+
+def _zapis_json_pokud_zmeneno(cesta, data):
+    """Zapíše JSON (kompaktně), jen když se obsah liší — kvůli gitu a času buildu. Vrací True při zápisu."""
+    text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+    if cesta.exists() and cesta.read_text(encoding='utf-8') == text:
+        return False
+    cesta.parent.mkdir(parents=True, exist_ok=True)
+    cesta.write_text(text, encoding='utf-8')
+    return True
+
+
+def _jednani_id(zdroj, m):
+    """Nové id jednání „RRRR-MM-DD-typ“ a staré id (hash odkazů /jednani/#typ-RRRR-MM-DD)."""
+    if m.get('id'):
+        legacy = m['id']
+    else:
+        legacy = f'{JEDNANI_TYP_SLUG[m["type"]]}-{m["date"]}'
+    typ = legacy[:-11]
+    if not legacy.endswith(m['date']) or not typ:
+        raise SystemExit(f'Jednání {zdroj}: id „{legacy}“ nekončí datem {m["date"]}')
+    return f'{m["date"]}-{typ}', legacy
+
+
+def _jednani_zaznam_seznamu(jid, legacy, zdroj, m, ma_temata):
+    z = {'id': jid, 'legacy_id': legacy, 'zdroj_dat': zdroj}
+    for k in JEDNANI_SEZNAM_POLE:
+        if k in m:
+            z[k] = m[k]
+    a = m.get('attendance')
+    if a:
+        z['attendance'] = {k: a[k] for k in JEDNANI_ATTENDANCE_POLE if k in a}
+    res = m.get('resolutions') or []
+    if res:
+        z['n_usneseni'] = len(res)
+        z['n_prijato'] = sum(1 for r in res if r.get('adopted'))
+        z['n_bez_vysledku'] = sum(1 for r in res if r.get('adopted') is None and 'adopted' in r)
+    if m.get('agenda'):
+        z['n_bodu'] = len(m['agenda'])
+    if m.get('text'):
+        z['ma_text'] = True
+    if ma_temata:
+        z['ma_temata'] = True
+    return z
+
+
+def _jednani_slozky():
+    """Odvozená data sekce Jednání (generuje build, needitovat):
+    - jednani/<RRRR-MM-DD-typ>/data.json — celý záznam jednání beze změny v poli `meeting`
+      (+ `id`, `legacy_id`, `zdroj_dat`, `temata` z detail-shrnuti.json, `prepis_zacatky`),
+    - jednani/seznam/jednani-<RRRR>.json — záznamy pro sbalené karty po letech (bez agendy,
+      usnesení a textů),
+    - jednani/seznam/index.json — přehled let.
+    Zdrojem pravdy zůstává dnešních 6 souborů (viz JEDNANI_ZDROJE); sjednocení až později."""
+    temata = json.loads(read('jednani/detail-shrnuti.json'))
+    zacatky = json.loads(read('jednani/prepisy/body/zacatky.json')) if (ROOT / 'jednani/prepisy/body/zacatky.json').exists() else {}
+    po_letech, videna, zapsano = {}, {}, 0
+    for zdroj in JEDNANI_ZDROJE:
+        for m in json.loads(read(f'jednani/{zdroj}.json'))['meetings']:
+            jid, legacy = _jednani_id(zdroj, m)
+            if jid in videna:
+                raise SystemExit(f'Duplicitní id jednání {jid} ({videna[jid]} a {zdroj})')
+            videna[jid] = zdroj
+            t = (temata.get(legacy) or {}).get('temata')
+            obal = {'id': jid, 'legacy_id': legacy, 'zdroj_dat': zdroj}
+            if t:
+                obal['temata'] = t
+            if legacy in zacatky:
+                obal['prepis_zacatky'] = zacatky[legacy]
+            obal['meeting'] = m
+            zapsano += _zapis_json_pokud_zmeneno(ROOT / 'jednani' / jid / 'data.json', obal)
+            po_letech.setdefault(m['date'][:4], []).append(_jednani_zaznam_seznamu(jid, legacy, zdroj, m, bool(t)))
+    roky = []
+    for rok in sorted(po_letech, reverse=True):
+        zaznamy = sorted(po_letech[rok], key=lambda z: (z['date'], z['id']), reverse=True)
+        zapsano += _zapis_json_pokud_zmeneno(ROOT / 'jednani' / 'seznam' / f'jednani-{rok}.json', {'rok': int(rok), 'meetings': zaznamy})
+        roky.append({'rok': int(rok), 'pocet': len(zaznamy), 'soubor': f'jednani-{rok}.json'})
+    zapsano += _zapis_json_pokud_zmeneno(ROOT / 'jednani' / 'seznam' / 'index.json', {'celkem': len(videna), 'roky': roky})
+    # složky jednání, která už ve zdrojích nejsou
+    for slozka in (ROOT / 'jednani').iterdir():
+        if slozka.is_dir() and JEDNANI_SLOZKA_RE.match(slozka.name) and slozka.name not in videna:
+            (slozka / 'data.json').unlink(missing_ok=True)
+            try:
+                slozka.rmdir()
+            except OSError:
+                pass
+    for stary in (ROOT / 'jednani' / 'seznam').glob('jednani-*.json'):
+        if stary.stem[len('jednani-'):] not in po_letech:
+            stary.unlink()
+    return len(videna), zapsano
+
+
 def _zaznam_shrnuti(m, kdo):
     """MOMENTÁLNĚ NEPOUŽITÁ (28. 11. 2026 zmizela ikona PečkyBota z karet, okno se nedalo otevřít).
     Celý blok „## Shrnutí“ ze souboru jednani/shrnuti/{datum}-{typ}.md jako okno s článkem PečkyBota
@@ -1922,6 +2029,7 @@ def out_file_for(path):
 def build_all(stav_rows=None):
     _jednani_insta_json()
     _jednani_detail_json()
+    _jednani_slozky()
     page_tpl = read('templates/page.html')
     footer_tpl = read('assets/footer.html')
     rows = stav_rows or parse_stav_sekci()

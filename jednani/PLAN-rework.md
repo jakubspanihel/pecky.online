@@ -1,0 +1,152 @@
+# Plán: Jednání jako seznam + složka na každé jednání
+
+Pracovní plán rozsáhlé přestavby sekce Jednání. Stav a rozhodnutí se zde
+průběžně doplňují; po dokončení přesunout platné poznatky do `README.md`
+sekce a tento soubor smazat. Větev: `worktree-jednani-rework`
+(worktree `.claude/worktrees/jednani-rework`).
+
+## Cíl
+
+- `/jednani/` je jen rychlý seznam (karty s metadaty a tématy), nic těžkého.
+- Každé jednání má vlastní složku `/jednani/RRRR-MM-DD-typ/` s `index.html`
+  a `data.json` (usnesení, body, hlasování).
+- Společná data jsou po letech (`jednani-RRRR.json`), aby nic nerostlo do
+  jednoho velkého souboru.
+
+## Důvody (naměřeno 4. 12. 2026)
+
+- `jednani/index.html` má 97 KB, ale za běhu stahuje 13 JSON souborů
+  (zhruba 10 MB): `pecky-jednani.json` 5,1 MB (302 jednání, z toho `agenda`
+  2,4 MB a `resolutions` 2,4 MB), `starsi-jednani.json` 1,5 MB,
+  `noviny-jednani.json` 1,1 MB, `komise.json`, `vybory.json`,
+  `skolska-rada.json`, `detail-shrnuti.json` a další.
+- Jedno jednání má v průměru 17 KB. Seznam potřebuje jen metadata.
+- Celkem 840 jednání ve 6 zdrojích, ročně asi 60. Dvojice `datum + typ` je
+  jedinečná (bez kolizí).
+
+## Cílová struktura
+
+```
+/jednani/                                 seznam
+/jednani/2026-11-30-rada/index.html       detail jednání
+/jednani/2026-11-30-rada/data.json        jeho data
+/jednani/seznam/jednani-2026.json         souhrn roku (metadata + témata)
+/jednani/seznam/hledani.json              index názvů a témat pro hledání
+```
+
+ID jednání `RRRR-MM-DD-typ` odpovídá stávajícím názvům v `shrnuti/`
+a `prepisy/`.
+
+## Etapy
+
+Po každé etapě web funguje a jde commitnout. U každé etapy se před prací
+potvrzují otázky (viz „Rozhodnutí“).
+
+### Etapa 0 – měření a rozhodnutí
+- Změřit načtení `/jednani/` v Browseru: přenos (s gzipem), parsování,
+  vykreslení. Čísla zapsat sem.
+- Potvrdit rozhodnutí z oddílu „Rozhodnutí“.
+
+### Etapa 1 – jednotné schéma a odvozené soubory
+- Jednotný záznam jednání pro 6 zdrojů (`pecky-jednani`, `starsi-jednani`,
+  `noviny-jednani`, `komise`, `vybory`, `skolska-rada`) + klíč `id`.
+- `scripts/build.py`: krok, který ze starých souborů vygeneruje `data.json`
+  jednání, `jednani-RRRR.json`, `hledani.json` a souhrn pro stránky
+  potřebující všechna jednání (Absence, Odpracováno, Nejdelší, YouTube,
+  Usnesení). Staré soubory zůstávají zdrojem.
+- Ověření: počty sedí (840), `data.json` odpovídá původnímu záznamu.
+
+### Etapa 2 – seznam nad novými soubory
+- `content/jednani.html`: seznam z `jednani-RRRR.json` (aktuální rok hned,
+  starší na požádání), hledání z `hledani.json`.
+- Detail zatím ze stávající logiky, ale načte jen `data.json` jednání.
+- Zachovat hash filtry a stávající odkazy. Změřit znovu.
+
+### Etapa 3 – stránky jednání
+- Šablona `content/jednani-detail.html`, build 840 složek. Detail ze sdílených
+  funkcí v `assets/helpers.js` (stejný vzhled jako v Usnesení), odkazy
+  na předchozí a další jednání a zpět na seznam.
+- Skript na `/jednani/`, který staré `#rada-…` a `#zastupitelstvo-…` přesměruje
+  na novou složku (zůstane trvale).
+- Sitemap, robots, canonical. Přepsat odkazy na jednání (`content/*.html`,
+  `assets/osoba.js`, `jLinkRefs()`, `scripts/build.py`, `peckybot/*`)
+  a pravidlo v CLAUDE.md.
+
+### Etapa 4 – přepnutí zdroje pravdy
+- Zápis dat do složek jednání. Dotčené:
+  - `jednani/scripts/` (`komise-check.py`, `vybory-check.py`,
+    `skolska-rada-check.py`, `starsi-jednani.py`, `noviny-jednani.py`,
+    `as4u-archiv.py`, `oznac-rutinni-body.py`, `absence.py`,
+    `update-pozemky.py`), `jednani/update-youtube.py`,
+  - `usneseni/update-hlasovani.py`, `usneseni/obnovit-terminy.py`,
+  - `kalendar/scripts/update-kalendar.py`,
+  - `scripts/build_peckybot_index.py`, `build_peckybot_tools.py`,
+    `peckybot_sources.py`,
+  - skilly `DoPecek-jednani-check`, `DoPecek-komise-check`,
+    `DoPecek-vybory-check`,
+  - dokumenty `automation-kontrola-usneseni-cz.md`,
+    `INSTRUKCE-shrnuti-schuzky.md`, README sekcí.
+- Po ověření smazat staré velké JSON a aktualizovat `jednani/README.md`.
+
+## Rizika
+
+- Staré odkazy (hash → složka): přesměrování zůstává trvale.
+- Souběžné relace píšou do dat jednání: před etapou 4 domluvit pauzu
+  automatických kontrol, přepnutí v jednom commitu.
+- Vzhled detailu musí být v Jednání i Usnesení stejný (CLAUDE.md) —
+  porovnat screenshotem po každé etapě.
+- Změna navigace přepíše 840 souborů — build zapisuje jen změněné.
+- Slučování s `main`: pravidelně `git merge main` do větve; v `main` mezitím
+  běží kontroly, které mění stejná data.
+
+## Rozhodnutí
+
+Doplňují se při etapách.
+
+- [x] Hledání (4. 12. 2026): i celý text usnesení a bodů. Index se proto dělí
+  po letech (`hledani-RRRR.json`), načítá se až při hledání a stránka ho
+  nenačítá při otevření. Dál stavět na `assets/hledani.js` (`hHledac`, `hNorm`).
+- [x] Tenké stránky (4. 12. 2026): složka jako u ostatních, bez `noindex`.
+- [x] Adresa (4. 12. 2026): `/jednani/RRRR-MM-DD-typ/` s lomítkem na konci.
+
+## Průběh
+
+### Etapa 0 – měření (4. 12. 2026, produkce dopecek.cz, rychlé připojení, počítač)
+
+- Hosting je GitHub Pages a JSON posílá gzipovaný: `pecky-jednani.json`
+  5,14 MB → 0,81 MB, `starsi-jednani.json` 1,53 → 0,35 MB, `noviny-jednani.json`
+  1,11 → 0,29 MB. Přenos všech 15 JSON dohromady je asi 1,4 MB, ne 10 MB.
+  (10 MB je velikost po rozbalení, kterou prohlížeč parsuje.)
+- Čas: všechny JSON staženy za ~330 ms (od 808 do 1134 ms), DOMContentLoaded
+  897 ms, load 1048 ms. Stránka má 22 245 prvků DOM, JS heap 31 MB.
+- Závěr: na rychlém počítači je stránka rychlá. Zpomalení lze čekat hlavně
+  na mobilu a pomalé síti (parsování 10 MB JSON, 22 tisíc prvků DOM),
+  to jsem neměřil.
+- Zbývá změřit: mobil / pomalá síť a CPU (viz otázka k Etapě 0).
+
+### Etapa 1 – hotovo (4. 12. 2026), rozhodnutí: bezeztrátový obal, soubory v repu
+
+- `scripts/build.py` → `_jednani_slozky()` (volá se v `build_all()` hned po
+  `_jednani_detail_json()`). Zdroje zůstávají beze změny (6 souborů,
+  `JEDNANI_ZDROJE`), výstup je odvozený a zapisuje se jen při změně obsahu.
+- Výstup:
+  - `jednani/<RRRR-MM-DD-typ>/data.json`, 841 souborů, dohromady 7,1 MB:
+    `{id, legacy_id, zdroj_dat, temata?, prepis_zacatky?, meeting: <původní záznam>}`.
+    Původní záznam je v poli `meeting` beze změny (ověřeno porovnáním se zdrojem,
+    0 rozdílů); kvůli kolizi s původním polem `id` je vnořený.
+  - `jednani/seznam/jednani-RRRR.json`, 24 let (2001–2026), 671 KB celkem,
+    72 KB gzip; rok 2026 má 72 KB (6,8 KB gzip). Záznam obsahuje jen pole pro
+    sbalenou kartu (typ, datum, čas, odkazy, účast, počty usnesení a bodů,
+    příznaky `ma_temata` / `ma_text`).
+  - `jednani/seznam/index.json`: počet jednání a seznam let.
+- Kontroly: 841 jednání = součet zdrojů (303 + 49 + 49 + 35 + 210 + 195),
+  žádné duplicitní id, `legacy_id` odpovídá `jSlugForMeeting()` ve všech
+  841 případech (staré hashe jdou převést čistě podle pravidla
+  `typ-RRRR-MM-DD` → `RRRR-MM-DD-typ`, bez tabulky).
+- Zjištění pro Etapu 3: detail jednání dnes potřebuje data z jiných jednání.
+  `resByNumber` (jRevokeTargets → `_revokedBy`, zrušená usnesení) a
+  `jLinkVyborItems()` (body Rady/ZM „zápis z jednání výboru“ odkazují na
+  jednání výborů) pracují přes celý archiv. Při stránce jednání je
+  potřeba tyto vazby předpočítat při buildu nebo je dotahovat z ročních souborů.
+  Podobně `parcely-starsi.json` (odkazy parcel u starších jednání) a
+  `usneseni/terminy.json` (termíny usnesení).
