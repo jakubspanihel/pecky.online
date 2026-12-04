@@ -58,12 +58,12 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Na oběd](naobed/README.md) | denně | 4. 12. 2026 | 4. 12. 2026 | U Marka: nové menu na 4. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 3. 12. 2026 | 3. 12. 2026 | shrnutí 25 zastupitelstev doplněna z textových přepisů záznamu (diskuse, vystoupení, informace vedení), nová pravidla: hlavička do 250 znaků, 5–15 odrážek |
 | [Tělocvična](telocvicna/README.md) | týdně | 3. 12. 2026 | 3. 12. 2026 | do tabulek přibyly ústní informace ze zastupitelstev od 20. 9. 2023 do 25. 11. 2026 (odhady ceny, financování, dotační výzvy, zjištění o pilotách) |
 | [Voda](voda/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | v Úpravně vody přibyly dvě události podle strojových přepisů zastupitelstva: pokles vydatnosti zdroje v Tatcích (16. 9. 2026) a dokupování 120–140 m³ vody denně, přivaděč (25. 11. 2026) |
 | [Obchvat](obchvat/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | do časové osy přibyl řádek ze zastupitelstva 25. 11. 2026 (projekce se posouvá k žádosti o stavební povolení, pracovní výbor s krajem; podle strojového přepisu) |
 | [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | banner nad záložkami přepsán po ustavujícím zasedání (ZM 8/2026, 4. 11. 2026): starosta Paluska, místostarostové Fejfar a Trčková |
-| [Na oběd](naobed/README.md) | denně | 3. 12. 2026 | 3. 12. 2026 | U Marka: nové menu na 3. 12. 2026 |
 | [Usnesení](usneseni/README.md) | odvozená | 2. 12. 2026 | 2. 12. 2026 | karty usnesení jdou ovládat šipkami: ↓/↑ další/předchozí karta, →/← rozbalí/sbalí celý text |
 | [Kalendář](kalendar/README.md) | týdně | 1. 12. 2026 | 1. 12. 2026 | prosincový program komunitního centra Pramínek (18 termínů do ledna 2027) a změny rezervací sportovní haly |
 | [Pečecké noviny](noviny/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | v úvodu stránky vede text „Vydává město Pečky“ na podstránku Redakce Pečeckých novin |
