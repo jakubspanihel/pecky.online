@@ -126,8 +126,13 @@ def load_deska():
     return out
 
 
+def url_jednani(stare_id):
+    """Adresa stránky jednání z id „typ-RRRR-MM-DD“ (složka „RRRR-MM-DD-typ“)."""
+    return f'/jednani/{stare_id[-10:]}-{stare_id[:-11]}/'
+
+
 def usn_link(n, hash_id):
-    return f'<span class="tag"><a href="/jednani/#{hash_id}">{esc(n)}</a></span>'
+    return f'<span class="tag"><a href="{url_jednani(hash_id)}">{esc(n)}</a></span>'
 
 
 def deska_link(dk):
@@ -217,7 +222,7 @@ def render(data, res, desky, dnes, meetings):
             f'<span class="tag probiha fut-chip" data-date="{p["uzaverka"]}">plánováno</span></span></span></p>'
             f'<p class="banner-text">{esc(p["podminky"][0].upper() + p["podminky"][1:])}.'
             + (f' {esc(p["nabidka"])}' if p.get('nabidka') else '') + '</p>'
-            f'<div class="banner-actions"><a class="banner-cta" href="/jednani/#{ev["hash"]}">Usnesení rady {esc(ev["n"])}</a>'
+            f'<div class="banner-actions"><a class="banner-cta" href="{url_jednani(ev["hash"])}">Usnesení rady {esc(ev["n"])}</a>'
             + (f'<a class="banner-link" href="{esc(ev["dk"]["url"])}" target="_blank" rel="noopener">Záměr na úřední desce</a>' if ev.get('dk') else '')
             + f'<a class="banner-link" href="#prostor-{p["id"]}">Historie prostoru</a></div>'
             '</div></aside>')
@@ -245,7 +250,7 @@ def render(data, res, desky, dnes, meetings):
             f'<span class="tag probiha fut-chip" data-date="{m["date"]}">plánováno</span></span></span>{misto}</p>'
             + texty +
             '<p class="banner-text">Program pochází z pozvánky na jednání. Rozhodnutí bude známé po zveřejnění zápisu.</p>'
-            f'<div class="banner-actions"><a class="banner-cta" href="/jednani/#{jid}">Program {zkratka(m)}</a>'
+            f'<div class="banner-actions"><a class="banner-cta" href="{url_jednani(jid)}">Program {zkratka(m)}</a>'
             + odkazy_p + '</div></div></aside>')
 
     # --- souhrn
@@ -274,7 +279,7 @@ def render(data, res, desky, dnes, meetings):
         for g in p['_prog']:
             st = (f'<span class="tag probiha fut-chip" data-date="{g["date"]}">plánováno</span>' if g['date'] >= dnes
                   else '<span class="tag">zápis zatím chybí</span>')
-            najemce += (f'<br><span class="tag probiha">na programu <a href="/jednani/#{g["jednani"]}">'
+            najemce += (f'<br><span class="tag probiha">na programu <a href="{url_jednani(g["jednani"])}">'
                         f'{zkratka(g["m"])}</a></span> {st}')
         e0 = p['_ev'][0] if p['_ev'] else None
         posledni = f'{cz(e0["date"])}<br>{odkazy(e0)}' if e0 else '—'
@@ -294,7 +299,7 @@ def render(data, res, desky, dnes, meetings):
                 f'<tr><td style="white-space:nowrap;">{cz(g["date"])}</td>'
                 f'<td><span class="tag probiha">na programu</span> bod {g["bod"]}: {esc(g["co"])} '
                 f'<span class="muted-note">({esc(g["bod_t"])}). Zdroj: pozvánka na jednání; do zveřejnění zápisu nejde o rozhodnutí.</span></td>'
-                f'<td style="white-space:nowrap;"><span class="tag"><a href="/jednani/#{g["jednani"]}">{zkratka(g["m"])}</a></span></td></tr>')
+                f'<td style="white-space:nowrap;"><span class="tag"><a href="{url_jednani(g["jednani"])}">{zkratka(g["m"])}</a></span></td></tr>')
         for e in p['_ev']:
             det.append(
                 f'<tr><td style="white-space:nowrap;">{cz(e["date"])}</td>'

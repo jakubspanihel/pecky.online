@@ -52,7 +52,7 @@ def barva(pid):
 
 def jednani_odkaz(j):
     typ = 'zastupitelstvo' if j['typ'] == 'Zastupitelstvo' else 'rada'
-    return f'<a href="/jednani/#{typ}-{j["datum"]}">{escape(j["text"])}</a>'
+    return f'<a href="/jednani/{j["datum"]}-{typ}/">{escape(j["text"])}</a>'
 
 
 # ---- agregace -------------------------------------------------------
@@ -224,7 +224,7 @@ html = f'''  <style>
 
     <details class="collapsible" id="sokol-2019" style="margin-top:36px;">
       <summary style="cursor:pointer; list-style:none;"><h3 class="display" style="margin:0 0 4px; display:inline;">Investiční akce Sokola 2019 <span class="collapsible-arrow" aria-hidden="true">▾</span></h3></summary>
-    <p>V roce 2019 uzavřelo město s TJ Sokol Pečky smlouvu č. 30/2019 o investiční dotaci <b>{kc(inv_s["castka"])}</b>, kterou schválilo <a href="/jednani/#zastupitelstvo-2019-05-22">ZM 22. 5. 2019</a>. Peníze šly na projekt <b>Energeticky úsporná opatření objektu sokolovny</b> čp. 330, který spolufinancovalo Ministerstvo školství, mládeže a tělovýchovy. Příslib částečného spolufinancování „ve výši minimálně 1/3 spoluúčasti žadatele“ dalo zastupitelstvo už na <a href="/jednani/#zastupitelstvo-2018-09-19">ZM 19. 9. 2018</a> s podmínkami: Sokol uspěje se žádostí o dotaci, dva zástupci města budou členy výběrové komise na dodavatele stavby a po dobu udržitelnosti projektu (10 let) se nezmění vlastnictví sokolovny, s výjimkou přednostní nabídky odkupu městu. Sokol se také zavázal poskytovat prostory základní škole, sportovním oddílům, spolkům a dalším zájemcům.</p>
+    <p>V roce 2019 uzavřelo město s TJ Sokol Pečky smlouvu č. 30/2019 o investiční dotaci <b>{kc(inv_s["castka"])}</b>, kterou schválilo <a href="/jednani/2019-05-22-zastupitelstvo/">ZM 22. 5. 2019</a>. Peníze šly na projekt <b>Energeticky úsporná opatření objektu sokolovny</b> čp. 330, který spolufinancovalo Ministerstvo školství, mládeže a tělovýchovy. Příslib částečného spolufinancování „ve výši minimálně 1/3 spoluúčasti žadatele“ dalo zastupitelstvo už na <a href="/jednani/2018-09-19-zastupitelstvo/">ZM 19. 9. 2018</a> s podmínkami: Sokol uspěje se žádostí o dotaci, dva zástupci města budou členy výběrové komise na dodavatele stavby a po dobu udržitelnosti projektu (10 let) se nezmění vlastnictví sokolovny, s výjimkou přednostní nabídky odkupu městu. Sokol se také zavázal poskytovat prostory základní škole, sportovním oddílům, spolkům a dalším zájemcům.</p>
     <p>Podle <a href="{escape(inv_s["odkaz"])}" target="_blank" rel="noopener">smlouvy vyvěšené 13. 6. 2019</a> se dotace vyplácí ve třech splátkách po 1&nbsp;200&nbsp;000&nbsp;Kč (29. 8., 30. 9. a 30. 10. 2019) a podmínkou výplaty je doložené rozhodnutí nebo smlouva o dotaci z ministerstva. Použít ji bylo možné do 30. 5. 2020. Stejným usnesením schválilo zastupitelstvo Sokolu i bezúročnou půjčku 1&nbsp;500&nbsp;000&nbsp;Kč na 15 let (splátky 100&nbsp;000&nbsp;Kč ročně) na stejný projekt. Půjčka je návratná, proto se do přehledu dotací nepočítá. Investiční dotace je na grafu vyznačena šrafováním a sama tvoří {round(inv_s["castka"] / total_by_year[2019] * 100)}&nbsp;% součtu za rok 2019.</p>
     </details>
 

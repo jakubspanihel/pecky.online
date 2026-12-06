@@ -125,7 +125,7 @@ se usnesení o daném pozemku projednávalo. Formát (od opravy
 5. 9. 2026, funkce `meeting_slug()` a `row_html()` ve skriptu):
 
 ```
-<a href="/jednani/#rada-2026-08-24">Jednání rady č. 30</a>
+<a href="/jednani/2026-08-24-rada/">Jednání rady č. 30</a>
 ```
 
 Cíl `#rada-YYYY-MM-DD` / `#zastupitelstvo-YYYY-MM-DD` je trvalý hash

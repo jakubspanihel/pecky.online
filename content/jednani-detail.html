@@ -1,0 +1,30 @@
+  <!-- stranka-jednani: generováno z content/jednani-detail.html, needitovat -->
+  <!-- vyskakovací okno bez hlavičky a patičky jako detail osoby; chování „Zavřít“ je v assets/common.js -->
+  <a class="overlay-close" href="/jednani/" aria-label="Zavřít a vrátit se zpět">Zavřít</a>
+  <section class="panel active" id="panel-jednani-strana" data-typ="{{JEDNANI_TYP}}">
+    <style>
+      #panel-jednani-strana{--lc-h:0px;}
+      #jednani-results .meeting-list{border-top:0; display:flex; flex-direction:column; gap:12px;}
+      #jednani-results .meeting-row{border:0; border-radius:var(--radius-xl); background:rgba(255,255,255,0.5); box-shadow:var(--shadow-banner); overflow:hidden;}
+      #jednani-results .meeting-row--expanded{background:var(--white);}
+      #jednani-results .agenda-permalink{color:inherit; text-decoration:none;}
+      #jednani-results .agenda-permalink:hover{color:var(--cyan-deep); text-decoration:underline;}
+      #jednani-results .agenda-item{scroll-margin-top:calc(var(--nav-h,0px) + var(--title-h,0px) + var(--lc-h,0px) + 64px);}
+      #jednani-results .agenda-item--flash{background:var(--burgundy-a035);}
+      #jednani-results .meeting-row-main{padding:var(--space-8) var(--space-9); cursor:default;}
+      #jednani-results .meeting-row{scroll-margin-top:calc(var(--nav-h,0px) + var(--title-h,0px) + var(--lc-h,0px) + 48px);}
+      .starsi-text{white-space:pre-wrap; max-height:420px; overflow:auto; font-size:13px; line-height:1.45; background:rgba(255,255,255,0.5); border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin:6px 0 12px;}
+    </style>
+    <div class="j-split" id="j-split">
+      <div id="jednani-results">
+      {{JEDNANI_STATICKY}}
+      </div>
+    </div>
+    <nav class="j-sousedi" aria-label="Další jednání">{{JEDNANI_SOUSEDI}}</nav>
+  </section>
+
+<script src="/assets/jednani-detail.js"></script>
+<script>
+  jednaniStranka('{{JEDNANI_ID}}');
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('a.overlay-close').click(); });
+</script>

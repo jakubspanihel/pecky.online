@@ -1050,6 +1050,18 @@
   body:has(#panel-osoba){padding-top:0; background:var(--material-deep);}
   body:has(#panel-osoba) main{max-width:760px; padding-top:72px;}
   a.overlay-close:has(~ #panel-osoba){text-decoration:none;}
+  /* samostatná stránka jednání (/jednani/<id>/): vyskakovací okno jako vizitka osoby, ale s šířkou běžné stránky */
+  /* barva celé stránky podle typu jednání, stejná jako karta (.meeting-row--rada / --zm / --other) */
+  body:has(#panel-jednani-strana){padding-top:0; background:var(--line);}
+  body:has(#panel-jednani-strana[data-typ="rada"]){background:var(--burgundy);}
+  body:has(#panel-jednani-strana[data-typ="zm"]){background:var(--cyan);}
+  body:has(#panel-jednani-strana[data-typ="rada"]) a.overlay-close{background:var(--white); color:var(--burgundy);}
+  body:has(#panel-jednani-strana[data-typ="rada"]) a.overlay-close:hover{background:var(--material);}
+  body:has(#panel-jednani-strana) main{padding-top:72px;}
+  a.overlay-close:has(~ #panel-jednani-strana){text-decoration:none;}
+  .j-sousedi{display:flex; justify-content:space-between; gap:var(--space-8); flex-wrap:wrap; margin:var(--space-9) 0 var(--space-5); font-size:var(--fs-9);}
+  .j-sousedi .j-soused--dalsi{margin-left:auto; text-align:right;}
+  body:has(#panel-jednani-strana:is([data-typ="rada"], [data-typ="zm"])) .j-sousedi a{color:var(--white);}
   .person-detail.person-detail--page{border:0; background:none; padding:0;}
   @media (min-width:601px){.person-detail--page .detail-bio{padding-left:calc(96px + var(--space-5)); max-width:none;}}
   .person-detail .detail-head--page{justify-content:flex-start; align-items:center; flex-wrap:nowrap;}

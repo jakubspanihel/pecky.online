@@ -530,7 +530,7 @@ def row_html(r, cache):
         chip = ' <span class="tag" style="margin-left:4px;">PLÁNOVÁNO</span>' if is_future else ''
         slug = meeting_slug(r['typ'], r['date'])
         meeting_link = (f'<br><span class="pozemek-jednani-meta">{prefix}'
-                         f'<a href="/jednani/#{slug}">{esc(meeting_label)}</a>{chip}</span>')
+                         f'<a href="/jednani/{slug[-10:]}-{slug[:-11]}/">{esc(meeting_label)}</a>{chip}</span>')
     return (f'        <tr><td>{fmt_date(r["date"])}</td><td>{parc_html}</td><td>{kat}</td>'
             f'<td>{item_link}{note} <span class="tag" style="margin-left:4px;">{n_esc}</span>{meeting_link}</td>'
             f'<td style="white-space:nowrap;">{price}</td></tr>')

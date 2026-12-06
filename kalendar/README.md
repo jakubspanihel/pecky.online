@@ -481,7 +481,7 @@ zplošťuje svá specifika na tahle pole, detaily zůstávají dostupné přes
   "time": "16:30",
   "all_day": false,
   "category": "zastupitelstvo",
-  "link": "/jednani/#zastupitelstvo-2026-09-16",
+  "link": "/jednani/2026-09-16-zastupitelstvo/",
   "description": "23 bodů programu",
   "place": null,
   "organizer": "mesto-pecky",

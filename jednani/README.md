@@ -94,15 +94,49 @@ z toho přenáší jen snímek archivu, a to rovnou do `jednani/`
 zachycuje odkazy i na usnesení jiných jednání (revokace apod.).
 `names` u hlasování: jmenovitě u zastupitelstva, `null` u rady (web uvádí jen počty).
 
-## Rychlost načítání stránky
+## Načítání: seznam, stránka jednání a hledání (odvozená data)
 
-- Seznam jednání vykresluje jen záhlaví řádků. Obsah detailu skládá
-  `jDetailHtml()` / `jStarsiDetailHtml()` až při rozbalení (`jFillDetail(row)`).
-  Kód, který čte nebo upravuje obsah `.meeting-row-detail`, musí nejdřív
-  zavolat `jFillDetail`.
-- Usnesení se k bodům programu párují nejdřív přesnou shodou textu
-  (`jTextClean`), podobnost `jTextSim` se počítá jen u zbytku.
-- `pecky-jednani.json` se stahuje jednou; stránka ho předá do `jLoadRefs()`.
+Zdrojem pravdy zůstává šest souborů (`pecky-jednani.json`, `vybory.json`, `komise.json`,
+`skolska-rada.json`, `starsi-jednani.json`, `noviny-jednani.json`). Z nich `_jednani_slozky()`
+v `scripts/build.py` při každém buildu odvozuje (soubory se zapisují jen při změně obsahu,
+**needitovat**):
+
+- `jednani/<RRRR-MM-DD-typ>/data.json` — jedno jednání: `id`, `legacy_id` (staré id
+  `typ-RRRR-MM-DD`), `zdroj_dat`, původní záznam beze změny v `meeting`, témata (`temata`),
+  začátky bodů v přepisu (`prepis_zacatky`), `zruseno` (čísla usnesení tohoto jednání, která
+  později někdo revokoval), `vybor_odkazy` (u bodů Rady/ZM o zápise z jednání výboru jednání
+  výboru od minulého zasedání) a `sousedi` (předchozí a další jednání stejného typu).
+- `jednani/seznam/jednani-RRRR.json` — záznamy pro karty v seznamu (bez programu a usnesení)
+  po letech, `jednani/seznam/index.json` (přehled let), `jednani/seznam/hledani-RRRR.json`
+  (program, usnesení a texty pro fulltext) a `jednani/seznam/odkazy.json` (typ, číslo a datum
+  Rady a ZM pro zmínky „ZM 6/2026“ v `jLoadRefs()`).
+- `jednani/<RRRR-MM-DD-typ>/index.html` — **stránka jednání** (viz níže).
+
+Typ v názvu složky: `rada`, `zastupitelstvo`, `financni-vybor`, `kontrolni-vybor`,
+`sportovni-komise`, `kulturni-komise`, `stavebni-komise`, `pracovni-skupina`, `sbor`,
+`skolska-rada`. Dvojice datum + typ je jedinečná (build při kolizi skončí chybou).
+
+**Seznam `/jednani/`** (`content/jednani.html`) stáhne `index.json` a všechny roční soubory
+(asi 70 KB gzip), vykreslí nejnovější rok a starší roky přidává při rolování (`jDalsiRok()`,
+`IntersectionObserver`). Karta je odkaz na stránku jednání; klik kamkoli do karty ji otevře.
+Texty pro hledání (`hledani-RRRR.json`, asi 1 MB gzip) se stahují až při prvním hledání
+(`jNactiHledani()`). Hash `#rada`, `#zastupitelstvo`, `#hledat=…` dál nastavuje filtr a hledání.
+
+**Stránka jednání** `/jednani/<id>/` je vyskakovací okno jako detail osoby (šablona
+`content/jednani-detail.html`, bez hlavičky a patičky, `a.overlay-close` vrací o krok zpět).
+V HTML je titulek, popis, témata a program pro vyhledávače; obsah vykreslí `jednaniStranka()`
+z `data.json` ve stejné složce. Bod programu má adresu `#bod-N`. Zápis do adresy při otevírání
+bodů dělá `history.replaceState` (`jHashBodu()`).
+Odkazy ve tvaru `/jednani/#rada-2026-11-30` (i `…-bod-7`, `…-video`) z cizích stránek
+přesměruje seznam na novou adresu (`jRouteHash()`); nový odkaz se tvoří jako
+`/jednani/2026-11-30-rada/`, v JS přes `jUrlJednani(id)`, ve skriptech z id
+`typ-RRRR-MM-DD` jako `/jednani/{id[-10:]}-{id[:-11]}/`.
+
+**Sdílený kód** vykreslení detailu a ovládání bodů (klávesy ←/→, swipe, přepis, přehrávač)
+je v `assets/jednani-detail.js`; používá ho stránka jednání a seznam (formátování karet).
+Usnesení se k bodům programu párují nejdřív přesnou shodou textu (`jTextClean`), podobnost
+`jTextSim` se počítá jen u zbytku; děje se to jen pro jednání, jehož stránka je otevřená
+(`jPripravJednani()`).
 
 ## Časové značky videa (`agenda[].video_ts`, `video_url`)
 
@@ -586,42 +620,16 @@ anonymizačních bloků █). Normalizovaná pole (`date_iso`, `number`) jsou v�
 vedle `*_raw` originálu. Assemble fáze programově ověřuje, že každý text
 usnesení je (modulo whitespace) obsažen v surovém HTML.
 
-## Permalinky na jednotlivá jednání (`jSlugForMeeting()`)
+## Adresy jednání a odkazy na ně (`jSlugForMeeting()`, `jUrlJednani()`)
 
-Doplněno 31. 8. 2026 — každý řádek v tabulce má trvalý odkaz tvaru
-`#rada-YYYY-MM-DD` / `#zastupitelstvo-YYYY-MM-DD`; obecné `#rada` /
-`#zastupitelstvo` filtrují celou tabulku jen na daný typ jednání. Slug se
-počítá za běhu z `type` + `date` (`content/jednani.html`, funkce
-`jSlugForMeeting()`) — **není to pole uložené v JSON ani krok, který by bylo
-potřeba dělat ručně.** Jakmile přibude nové jednání do `pecky-jednani.json`
-(viz `automation-kontrola-usneseni-cz.md`, krok 5) a web se přegeneruje
-(`python3 scripts/build.py`), permalink pro něj funguje sám od sebe — u
-kolizí data (dvě jednání týž den) je typ součástí slugu, takže nekoliduje.
+Každé jednání má stránku `/jednani/<RRRR-MM-DD-typ>/` (viz „Načítání“ výše). Starý tvar
+`#typ-RRRR-MM-DD` (`jSlugForMeeting()`) zůstává jako `legacy_id` v datech, klíč pro témata
+(`J_SHRNUTI`) a začátky bodů v přepisu (`J_PREPISY`) a v odkazu na obrázek pro sociální sítě
+(`/jednani/insta.html#typ-RRRR-MM-DD`). Odkaz na konkrétní jednání nikdy nezapíná filtr typu;
+filtr zapínají jen odkazy `#rada`, `#zastupitelstvo` apod. na seznamu.
 
-Odkazem je přímo název jednání (datum + „Jednání rady/zastupitelstva č. N")
-v hlavičce řádku — žádný zvláštní „#" vedle textu. Rozkliknutí řádku
-(kliknutím na název i kdekoli jinde v hlavičce) vždy nastaví URL na
-permalink daného jednání přes `history.replaceState`, jako by uživatel
-proklikl přímo tento odkaz, včetně scrollu na řádek — ale bez těžšího
-resetu filtrů, protože řádek je už viditelný na místě (`jToggleRow()`).
-Ctrl/Cmd/Shift/prostřední klik na název se nechává prohlížeči beze změny
-(otevření v nové kartě). Teprve příchod zvenčí (přímý odkaz, historie
-zpět/vpřed) spustí těžší `jGotoMeetingBySlug()` — reset filtrů, dohledání
-řádku a scroll. Odkaz na konkrétní jednání (i na jeho bod nebo video) filtr
-typu nikdy nezapíná, zůstane „Vše“; filtr zapínají jen odkazy `#rada`,
-`#zastupitelstvo` apod.
-
-**V seznamu smí být rozbalený vždy jen jeden řádek** — `jToggleRow()` před
-rozbalením nového řádku sbalí všechny ostatní (`jCollapseRow()`). Netýká se
-`jGotoMeetingBySlug()`: ten pracuje na čerstvě vykresleném seznamu
-(`jRunSearch()` znovu sestaví celé HTML), kde je jinak rozbalených řádků
-vždy nula.
-
-Výpis dělí **nadpisy po měsících** („Listopad 2025“, u letošního roku jen „Listopad“; bez počtu jednání,
-`jNadpisMesice()`, CSS třída `j-year`).
-Lišta hledání se **nelepí** (odjede s obsahem; v poli je „Hledat v zápisech z jednání“).
-Doskok na jednání (odkaz i kliknutí na řádek) počítá s přilepeným menu a nadpisem měsíce, aby byl
-vidět celý název jednání (`scroll-margin-top` u `.meeting-row` v `content/jednani.html`, na počítači i mobilu).
+Seznam dělí **nadpisy po měsících** („Listopad 2025“, u letošního roku jen „Listopad“, bez počtu
+jednání, `jNadpisMesice()`, CSS třída `j-year`). Lišta hledání se **nelepí** (odjede s obsahem).
 
 ## Fotky u avatarů účastníků (od 31. 8. 2026)
 

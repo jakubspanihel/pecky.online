@@ -174,7 +174,40 @@ Doplňují se při etapách.
   filtr `#rada` s doplňováním let při rolování, hledání, revokační štítky.
   Neověřeno: mobil a pomalá síť.
 
-- Zjištění pro Etapu 3: detail jednání dnes potřebuje data z jiných jednání.
+### Etapa 3 – hotovo (6. 12. 2026), rozhodnutí: karta otevře stránku, vyskakovací okno, přepsat odkazy všude, HTML s titulkem a programem
+
+- Stránka jednání `/jednani/<RRRR-MM-DD-typ>/` (841 stránek): šablona
+  `content/jednani-detail.html`, generuje `build_jednani_stranky()` v `scripts/build.py`
+  (titulek, popis, témata a program v HTML, odkazy na předchozí a další jednání stejného
+  typu, vše v sitemapě). Vyskakovací okno jako detail osoby (`a.overlay-close`, krok zpět).
+- Sdílený kód detailu přesunutý z `content/jednani.html` do `assets/jednani-detail.js`
+  (vykreslení programu a usnesení, ovládání bodů, klávesy ←/→, swipe, přepis, přehrávač);
+  `jednaniStranka(id)` načte `data.json` a vykreslí stránku. Bod programu má adresu `#bod-N`.
+- `data.json` navíc obsahuje `vybor_odkazy` (odkazy bodů Rady/ZM na jednání výborů, dřív se
+  skládaly v prohlížeči z celého archivu; 27 jednání, 34 bodů, shoduje se s produkcí)
+  a `sousedi`.
+- Seznam `/jednani/`: karta je odkaz na stránku jednání, klik kamkoli do karty ji otevře,
+  rozbalování a lepicí záhlaví v seznamu zrušené. Starý hash `#rada-2026-11-30`
+  (i `…-bod-7`, `…-video`) se přesměruje na novou adresu (`jRouteHash()`).
+- `jLinkRefs()` tvoří nové adresy a `jLoadRefs()` bere data z `jednani/seznam/odkazy.json`
+  místo 5 MB `pecky-jednani.json` (týká se i Usnesení a dalších stránek).
+- Odkazy přepsané všude, kde je tvoří kód nebo obsah: `content/*.html`, `kalendar/udalosti.json`,
+  `voda/*.json`, `lide/sources.json`, generátory (`build.py`, `update-kalendar.py`,
+  `update-prostory.py`, `update-pozemky.py`, `update-dotace.py`), dokumentace a `CLAUDE.md`
+  (1 069 odkazů + generátory). Zbývají jen odkazy typu filtru (`/jednani/#rada`).
+- **Neudělané:** PečkyBot. Jeho indexy (`peckybot/index.json`, `scripts/build_peckybot_index.py`,
+  `scripts/peckybot_sources.py`), worker (`peckybot/worker/src/tools.ts`) a testy dál používají
+  starý tvar `/jednani/#typ-RRRR-MM-DD`; funguje přes přesměrování. Worker se nasazuje zvlášť,
+  proto je vhodné ho měnit s indexem najednou.
+- Změna chování: tlačítka Video a Audio na kartě v seznamu (u jednání bez bloku „Stručně“) otevírají
+  záznam přímo, přehrávač v kartě už není (je na stránce jednání).
+- Ověřeno v prohlížeči: stránka ZM 25. 11. 2026 s `#bod-3`, komise, finanční výbor, ZM s revokacemi
+  a odkazy na výbory, starší jednání z úřední desky a z novin, jednání bez zápisu; přesměrování hashe;
+  klik na kartu; tlačítko Zavřít (zpět na seznam); hledání s odkazy na stránky; mobilní šířka;
+  klávesy ←/→/↓ a šipky v hlavičce programu (hash `#bod-N` se mění přes `replaceState`).
+  Neověřeno: swipe, audio přehrávač, přepis, pomalá síť.
+
+- Zjištění pro Etapu 3 (původní poznámka): detail jednání dnes potřebuje data z jiných jednání.
   `resByNumber` (jRevokeTargets → `_revokedBy`, zrušená usnesení) a
   `jLinkVyborItems()` (body Rady/ZM „zápis z jednání výboru“ odkazují na
   jednání výborů) pracují přes celý archiv. Při stránce jednání je

@@ -122,7 +122,7 @@ def build_jednani_events():
             'time': time_val,
             'all_day': time_val is None,
             'category': cat,
-            'link': f'/jednani/#{cat}-{m["date"]}',
+            'link': f'/jednani/{m["date"]}-{cat}/',
             'description': f'{agenda_n} bodů programu' if agenda_n else None,
             'place': m.get('venue'),
             'organizer': 'mesto-pecky',
@@ -169,7 +169,7 @@ def build_vybory_events():
                 'time': m.get('time'),
                 'all_day': m.get('time') is None,
                 'category': 'vybor',
-                'link': f'/jednani/#{m["id"]}',
+                'link': f'/jednani/{m["id"][-10:]}-{m["id"][:-11]}/',   # id „typ-RRRR-MM-DD“ -> složka „RRRR-MM-DD-typ“
                 'description': f'{agenda_n} {body} programu' if agenda_n else None,
                 'place': m.get('venue'),
                 'organizer': poradatel,

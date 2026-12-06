@@ -22,8 +22,8 @@ Přijímané tvary odkazu:
 
 | Tvar | Příklad | Význam |
 |---|---|---|
-| Web | `https://pecky.online/jednani/#rada-2026-10-12` | datum + typ z hashe |
-| Web | `…/jednani/#zastupitelstvo-2026-10-07` | zastupitelstvo |
+| Web | `https://pecky.online/jednani/2026-10-12-rada/` | datum + typ z hashe |
+| Web | `…/jednani/2026-10-07-zastupitelstvo/` | zastupitelstvo |
 | Web | `…/jednani/#<id>` | komise/výbory/ŠR, např. `kontrolni-vybor-2026-08-28` |
 | usneseni.cz | `https://mesto-pecky.usneseni.cz/verejne/<uuid>/zapis/` | `uuid` z URL (i z `…/usneseni/`) |
 | Zkratka | „RM 36/2026“, „ZM 6/2026“ | typ + číslo + rok |
@@ -299,7 +299,7 @@ Platí `CLAUDE.md` → Konvence:
 - **Žádná vymyšlená data.** Každý údaj musí být v záznamu. Co chybí,
   se přizná („důvodová zpráva k bodu není“), nedomýšlí se.
 - **Zmínky jednání jako odkazy** při použití na webu: „RM 36/2026“ →
-  `/jednani/#rada-2026-10-12`, usnesení „UR-323-36/26“ → odkaz na
+  `/jednani/2026-10-12-rada/`, usnesení „UR-323-36/26“ → odkaz na
   jednání, na kterém bylo přijato. V chatové odpovědi stačí prostý text.
 - **Soukromí:** údaje zakryté ve zdroji (`███…`, jména soukromých osob
   v nájmech) nerekonstruovat ani nehádat; psát „nájemkyně“, „nájemce“.

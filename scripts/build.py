@@ -600,7 +600,7 @@ def _dash_jednani(dnes):
     VYBOR_SLUG.update(KOMISE_SLUG)
     vybory = vybory + komise
     def slug(m):
-        return f'{VYBOR_SLUG.get(m["type"]) or m["type"].lower()}-{m["date"]}'
+        return f'{m["date"]}-{VYBOR_SLUG.get(m["type"]) or m["type"].lower()}'
     def nazev(m):
         return m['type'] if m.get('number') is None else f'{m["type"]} {m["number"]}/{m["year"]}'
 
@@ -614,7 +614,7 @@ def _dash_jednani(dnes):
         posledni_vybory.sort(key=lambda m: m['date'], reverse=True)
         out.append('  <h4>Kdy naposledy jednali</h4>\n  <ul class="dash-list">')
         for m in posledni_vybory:
-            out.append(f'    <li><span><a href="/jednani/#{slug(m)}">{esc(nazev(m))}</a></span>'
+            out.append(f'    <li><span><a href="/jednani/{slug(m)}/">{esc(nazev(m))}</a></span>'
                        f'<span class="rel-date" data-date="{m["date"]}">{esc(iso_to_cz(m["date"]))}</span></li>')
         out.append('  </ul>')
     return _dash_card('Výbory a komise', '/jednani/', 'Všechna jednání', '\n'.join(out), 'jednani', tag='h2')
@@ -990,7 +990,7 @@ def _dash_zastupitelstvo(dnes):
     for i, m in enumerate(zm):
         den = ['Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota', 'Neděle'][_date.fromisoformat(m['date']).weekday()]
         kdy = f'{den}, {iso_to_cz(m["date"])}' + (f' v {m["time"]}' if m.get('time') else '')
-        odkaz = f'/jednani/#zastupitelstvo-{m["date"]}'
+        odkaz = f'/jednani/{m["date"]}-zastupitelstvo/'
         dny = (_date.fromisoformat(m['date']) - _date.fromisoformat(dnes)).days
         # výchozí text z doby buildu; common.js ho v prohlížeči přepočítá
         za = _zm_kdy(dny, _date.fromisoformat(m['date']).weekday())
@@ -1329,7 +1329,7 @@ def _odkazy_na_jednani(html, jednani):
         m = next((m for m in jednani if m['type'] == t and kde(m)), None)
         if not m:
             return x.group(0)
-        return f'<a href="/jednani/#{"rada" if t == "Rada" else "zastupitelstvo"}-{m["date"]}">{x.group(0)}</a>'
+        return f'<a href="/jednani/{m["date"]}-{"rada" if t == "Rada" else "zastupitelstvo"}/">{x.group(0)}</a>'
 
     return re.sub(r'\b(?:(?P<ur>U[RZ])-\d+-(?P<uc>\d{1,2})/(?P<ur_rok>\d{2})|(?P<druh>ZM|RM) (?:(?P<cislo>\d{1,2})/(?P<rok>20\d\d)|(?P<den>\d{1,2})\. (?P<mes>\d{1,2})\. (?P<r>20\d\d)))\b',
                   nahrad, html)
@@ -1472,6 +1472,73 @@ def _jednani_hledani(m, zruseno):
     return out or None
 
 
+# (id, legacy_id, zdroj, záznam, HTML témat) všech jednání po posledním _jednani_slozky(); čte je build stránek jednání
+JEDNANI_ZAZNAMY = []
+# vazby na jiná jednání (sousedi, vybor_odkazy) podle id jednání po posledním _jednani_slozky()
+JEDNANI_SOUVISEJICI = {}
+# bod programu Rady/ZM o zápisu z jednání výboru (stejné pravidlo jako J_VYBOR_ITEM_RE dřív v content/jednani.html)
+JEDNANI_VYBOR_BOD_RE = re.compile(r'(zápis|zpráv|informac)[\s\S]*?(finančního|kontrolního) výboru', re.I)
+JEDNANI_SOUSED_POLE = ('date', 'type', 'number', 'year', 'bodies', 'doc_title')
+
+
+def _jednani_souvisejici(vsechna, ids):
+    """Vazby na jiná jednání, které prohlížeč dřív skládal z celého archivu (do data.json jednání):
+    - `sousedi`: předchozí a další jednání stejného typu (id + údaje pro název),
+    - `vybor_odkazy`: u bodů Rady a ZM o zápise z jednání výboru {číslo bodu: {label, meetings: [{id, date}]}}
+      — jednání výboru od minulého zasedání téhož orgánu, jinak poslední předchozí."""
+    zaznamy = [{'id': jid, 'zdroj': zdroj, 'm': m} for (zdroj, m), (jid, _) in zip(vsechna, ids)]
+    podle_typu = {}
+    for z in zaznamy:
+        podle_typu.setdefault(z['m']['type'], []).append(z)
+    for seznam in podle_typu.values():
+        seznam.sort(key=lambda z: z['m']['date'])   # stabilní
+    out = {}
+
+    def soused(z):
+        m = z['m']
+        s = {'id': z['id']}
+        s.update({k: m[k] for k in JEDNANI_SOUSED_POLE if m.get(k) is not None})
+        return s
+
+    def nova(z):
+        return z['zdroj'] not in ('starsi-jednani', 'noviny-jednani')
+
+    for typ, seznam in podle_typu.items():
+        for i, z in enumerate(seznam):
+            r = {}
+            if i:
+                r['sousedi'] = {'predchozi': soused(seznam[i - 1])}
+            if i + 1 < len(seznam):
+                r.setdefault('sousedi', {})['dalsi'] = soused(seznam[i + 1])
+            out[z['id']] = r
+    vybory = {'finančního': [z for z in podle_typu.get('Finanční výbor', []) if nova(z)],
+              'kontrolního': [z for z in podle_typu.get('Kontrolní výbor', []) if nova(z)]}
+    for typ in ('Rada', 'Zastupitelstvo'):
+        seznam = [z for z in podle_typu.get(typ, []) if nova(z)]
+        for i, z in enumerate(seznam):
+            prev = seznam[i - 1]['m'] if i else None
+            odkazy = {}
+            for a in z['m'].get('agenda') or []:
+                hit = JEDNANI_VYBOR_BOD_RE.search(a.get('t') or '')
+                if not hit:
+                    continue
+                kdo = hit.group(2).lower()
+                vs = vybory[kdo]
+                datum = z['m']['date']
+                od = [v for v in vs if v['m']['date'] < datum and prev and v['m']['date'] > prev['date']]
+                label = f'Zveřejněná jednání {kdo} výboru od minulého zasedání {"rady" if typ == "Rada" else "zastupitelstva"}:'
+                if not od:
+                    predchozi = [v for v in vs if v['m']['date'] < datum]
+                    if not predchozi:
+                        continue
+                    od = [predchozi[-1]]
+                    label = f'Poslední předchozí zveřejněné jednání {kdo} výboru:'
+                odkazy[str(a.get('n'))] = {'label': label, 'meetings': [{'id': v['id'], 'date': v['m']['date']} for v in od]}
+            if odkazy:
+                out.setdefault(z['id'], {})['vybor_odkazy'] = odkazy
+    return out
+
+
 def _jednani_slozky():
     """Odvozená data sekce Jednání (generuje build, needitovat):
     - jednani/<RRRR-MM-DD-typ>/data.json — celý záznam jednání beze změny v poli `meeting`
@@ -1487,9 +1554,13 @@ def _jednani_slozky():
     zacatky = json.loads(read('jednani/prepisy/body/zacatky.json')) if (ROOT / 'jednani/prepisy/body/zacatky.json').exists() else {}
     vsechna = [(zdroj, m) for zdroj in JEDNANI_ZDROJE for m in json.loads(read(f'jednani/{zdroj}.json'))['meetings']]
     zruseno = _jednani_zruseni(vsechna)
+    ids = [_jednani_id(zdroj, m) for zdroj, m in vsechna]
+    souvisejici = _jednani_souvisejici(vsechna, ids)
+    JEDNANI_SOUVISEJICI.clear()
+    JEDNANI_SOUVISEJICI.update(souvisejici)
     po_letech, hledani, videna, zapsano = {}, {}, {}, 0
-    for zdroj, m in vsechna:
-        jid, legacy = _jednani_id(zdroj, m)
+    JEDNANI_ZAZNAMY.clear()
+    for (zdroj, m), (jid, legacy) in zip(vsechna, ids):
         if jid in videna:
             raise SystemExit(f'Duplicitní id jednání {jid} ({videna[jid]} a {zdroj})')
         videna[jid] = zdroj
@@ -1502,7 +1573,9 @@ def _jednani_slozky():
         zr = {r['n'].upper(): zruseno[id(r)] for r in m.get('resolutions') or [] if r.get('n') and id(r) in zruseno}
         if zr:
             obal['zruseno'] = zr
+        obal.update(souvisejici.get(jid, {}))
         obal['meeting'] = m
+        JEDNANI_ZAZNAMY.append((jid, legacy, zdroj, m, t or ''))
         zapsano += _zapis_json_pokud_zmeneno(ROOT / 'jednani' / jid / 'data.json', obal)
         po_letech.setdefault(m['date'][:4], []).append(_jednani_zaznam_seznamu(jid, legacy, zdroj, m, bool(t)))
         h = _jednani_hledani(m, zruseno)
@@ -1517,6 +1590,11 @@ def _jednani_slozky():
             {'rok': int(rok), 'meetings': sorted(hledani.get(rok, []), key=lambda z: z['id'], reverse=True)})
         roky.append({'rok': int(rok), 'pocet': len(zaznamy), 'soubor': f'jednani-{rok}.json'})
     zapsano += _zapis_json_pokud_zmeneno(ROOT / 'jednani' / 'seznam' / 'index.json', {'celkem': len(videna), 'roky': roky})
+    # čísla a data Rady a ZM pro zmínky „ZM 6/2026“, „RM 14. 11. 2022“ v textech webu (jLoadRefs v assets/helpers.js)
+    zapsano += _zapis_json_pokud_zmeneno(
+        ROOT / 'jednani' / 'seznam' / 'odkazy.json',
+        {'meetings': [{'type': m['type'], 'number': m.get('number'), 'date': m['date']}
+                      for zdroj, m in vsechna if zdroj == 'pecky-jednani' and m['type'] in ('Rada', 'Zastupitelstvo')]})
     # složky jednání, která už ve zdrojích nejsou
     for slozka in (ROOT / 'jednani').iterdir():
         if slozka.is_dir() and JEDNANI_SLOZKA_RE.match(slozka.name) and slozka.name not in videna:
@@ -1630,7 +1708,7 @@ def _dash_shrnuti(druh):
             upozorneni = f'<p class="zaznam-upozorneni">{upozorneni}</p>'
         nazev = f'{"Zastupitelstvo" if zm else "Rada města"} {m["number"]}/{m["year"]}'
         # hlavní tlačítko i klik na plochu karty vedou na detail jednání
-        detail = f'/jednani/#{kdo}-{m["date"]}'
+        detail = f'/jednani/{m["date"]}-{kdo}/'
         cta = f'<a class="banner-cta" href="{detail}">Detail jednání</a>' + _zaznam_video_cta(m)
         avatary = _rada_avatary(m, people, aff, zm, odkazy=False)   # na kartě na Domů nejsou avatary odkazy
         # odkaz přes celou plochu karty; pro klávesnici a čtečky stačí tlačítko „Detail jednání“
@@ -1687,7 +1765,7 @@ def render_noviny_zastupitelstvo():
         d = date.fromisoformat(c['zm'])
         rozdil = (dnes - d).days
         kdy = f'{den[d.weekday()].capitalize()}, {iso_to_cz(c["zm"])}' + (f' v {m["time"]}' if m.get('time') else '')
-        akce = [f'<a class="banner-cta" href="/jednani/#zastupitelstvo-{c["zm"]}">Zastupitelstvo č. {m["number"]}/{m["year"]}</a>']
+        akce = [f'<a class="banner-cta" href="/jednani/{c["zm"]}-zastupitelstvo/">Zastupitelstvo č. {m["number"]}/{m["year"]}</a>']
         out.append(
             f'<section class="nzm-item" id="zm-{c["zm"]}" aria-labelledby="nzm-h-{c["zm"]}">\n'
             f'  <h3 class="nzm-title" id="nzm-h-{c["zm"]}">Pečecké noviny <a href="{pdf}">{cislo}</a>, strana {c["page"]}</h3>\n'
@@ -1739,7 +1817,7 @@ def _dash_zm_po(meetings, dnes):
         nazev = f'Zastupitelstvo {m["number"]}/{m["year"]}'
         out.append(
             f'    <li data-date="{m["date"]}" data-od="{od.isoformat()}" data-do="{do.isoformat()}" hidden>'
-            f'<a class="dash-zmpo-link dash-zmpo-link--slate" href="/jednani/#zastupitelstvo-{m["date"]}">'
+            f'<a class="dash-zmpo-link dash-zmpo-link--slate" href="/jednani/{m["date"]}-zastupitelstvo/">'
             f'<span class="zmpo-text"><strong>{esc(nazev)}</strong> <span class="zmpo-kdy">{_zm_po_kdy((d0 - dm).days)}</span>'
             f' · <span class="zmpo-stav">{stav}</span></span>'
             f'<span class="zmpo-sipka" aria-hidden="true">→</span></a></li>')
@@ -2272,6 +2350,110 @@ def build_osoby(stav_rows):
     return written, indexed
 
 
+JEDNANI_ZNACKA = '<!-- stranka-jednani:'
+
+
+def _jednani_datum_cz(iso):
+    r, m, d = iso.split('-')
+    return f'{int(d)}. {int(m)}. {r}'
+
+
+def _jednani_karta_nazev(m):
+    """Název jednání jako na kartě (jKartaNazev v assets/jednani-detail.js)."""
+    if not m.get('number'):
+        return m.get('type') or ''
+    bodies = m.get('bodies') or []
+    if len(bodies) > 1:
+        telesa = ' a '.join(b[:1].lower() + b[1:] for b in bodies if b != m['type'])
+        return f'{m["type"]} a {telesa} č. {m["number"]}'
+    jmeno = 'Rada města' if m['type'] == 'Rada' else m['type']
+    return f'{jmeno} {m["number"]}/{m.get("year") or m["date"][:4]}'
+
+
+def _jednani_nazev(zdroj, m):
+    return m['doc_title'] if zdroj in ('starsi-jednani', 'noviny-jednani') and m.get('doc_title') else _jednani_karta_nazev(m)
+
+
+def _jednani_stranka_popis(zdroj, m, temata):
+    nazev, datum = _jednani_nazev(zdroj, m), _jednani_datum_cz(m['date'])
+    polozky = [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', x)).strip() for x in re.findall(r'<p>(.*?)</p>', temata, re.S)]
+    if polozky:
+        popis = f'{nazev}, {datum}: ' + ' '.join(polozky[:2])
+    elif zdroj in ('starsi-jednani', 'noviny-jednani'):
+        popis = f'{nazev}: znění dokumentu z jednání ze dne {datum}.'
+    else:
+        popis = f'{nazev}, {datum}: program, usnesení a výsledky hlasování.'
+    return popis if len(popis) <= 300 else popis[:297].rstrip() + '…'
+
+
+def _jednani_stranka_staticky(zdroj, m, temata):
+    """Obsah stránky jednání, který je v HTML už po buildu (pro vyhledávače a než se načte data.json)."""
+    nazev, datum = _jednani_nazev(zdroj, m), _jednani_datum_cz(m['date'])
+    out = [f'<h2 class="display">{esc(nazev)}</h2>', f'<p class="lede">{esc(datum)}</p>']
+    if temata:
+        out.append('<ul>' + temata.replace('<p>', '<li>').replace('</p>', '</li>') + '</ul>')
+    body = [a.get('t') for a in m.get('agenda') or [] if a.get('t')]
+    if body:
+        out.append('<h3>Program</h3><ol>' + ''.join(f'<li>{esc(t)}</li>' for t in body) + '</ol>')
+    out.append('<h3 class="search-status"><span class="spinner" aria-hidden="true"></span>Načítám jednání…</h3>')
+    return '\n      '.join(out)
+
+
+def _jednani_sousedi_html(sousedi, zdroj_podle_id):
+    out = []
+    if sousedi.get('predchozi'):
+        s = sousedi['predchozi']
+        out.append(f'<a class="j-soused j-soused--predchozi" href="/jednani/{s["id"]}/" rel="prev">← {esc(_jednani_nazev(zdroj_podle_id.get(s["id"], ""), s))} ({esc(_jednani_datum_cz(s["date"]))})</a>')
+    if sousedi.get('dalsi'):
+        s = sousedi['dalsi']
+        out.append(f'<a class="j-soused j-soused--dalsi" href="/jednani/{s["id"]}/" rel="next">{esc(_jednani_nazev(zdroj_podle_id.get(s["id"], ""), s))} ({esc(_jednani_datum_cz(s["date"]))}) →</a>')
+    return ''.join(out)
+
+
+def build_jednani_stranky(stav_rows):
+    """Samostatná stránka každého jednání: /jednani/<RRRR-MM-DD-typ>/ ze šablony content/jednani-detail.html
+    (vyskakovací okno jako vizitka osoby). Obsah vykresluje assets/jednani-detail.js z data.json ve stejné složce;
+    v HTML je navíc titulek, popis, témata a program pro vyhledávače. Vrací (written, indexed) jako build_osoby."""
+    zmena = lastmod_map(stav_rows).get('/jednani/')
+    zaklad = (read('templates/page.html')
+              .replace('{{NAV}}', '')    # bez hlavičky a patičky, jako vyskakovací okno
+              .replace('{{CONTENT}}', read('content/jednani-detail.html'))
+              .replace('{{FOOTER}}', '')
+              .replace('{{SITE_DOMAIN}}', SITE_DOMAIN)
+              .replace('{{GA_MEASUREMENT_ID}}', GA_MEASUREMENT_ID)
+              .replace('{{SITE_BASE_PATH}}', SITE_BASE_PATH)
+              .replace('{{HEAD_SCRIPTS}}', '<script src="/assets/helpers.js"></script>'))
+    zdroj_podle_id = {z[0]: z[2] for z in JEDNANI_ZAZNAMY}
+    written, indexed, soubory = [], [], set()
+    for jid, legacy, zdroj, m, temata in JEDNANI_ZAZNAMY:
+        path = f'/jednani/{jid}/'
+        nazev = _jednani_nazev(zdroj, m)
+        titulek = f'{nazev} ({_jednani_datum_cz(m["date"])}) — Do Peček . cz'
+        html = (zaklad.replace('{{TITLE}}', esc(titulek))
+                .replace('{{DESCRIPTION}}', esc(_jednani_stranka_popis(zdroj, m, temata)))
+                .replace('{{PATH}}', path)
+                .replace('{{JEDNANI_STATICKY}}', _jednani_stranka_staticky(zdroj, m, temata))
+                .replace('{{JEDNANI_SOUSEDI}}', _jednani_sousedi_html(JEDNANI_SOUVISEJICI.get(jid, {}).get('sousedi', {}), zdroj_podle_id))
+                .replace('{{JEDNANI_ID}}', jid)
+                .replace('{{JEDNANI_TYP}}', {'Rada': 'rada', 'Zastupitelstvo': 'zm'}.get(m['type'], 'other')))   # barva stránky jako karta (jRowTypeClass)
+        out = ROOT / 'jednani' / jid / 'index.html'
+        out.parent.mkdir(parents=True, exist_ok=True)
+        text = apply_base_path(nbsp_html(html))
+        if not out.exists() or out.read_text(encoding='utf-8') != text:
+            out.write_text(text, encoding='utf-8')
+        soubory.add(out)
+        written.append((f'jednani:{jid}', out, path))
+        if zmena:
+            indexed.append((jid, out, path, zmena['iso']))
+    # stránky jednání, která ve zdrojích už nejsou (poznají se podle značky generátoru)
+    for slozka in (ROOT / 'jednani').iterdir():
+        f = slozka / 'index.html'
+        if slozka.is_dir() and JEDNANI_SLOZKA_RE.match(slozka.name) and f.exists() and f not in soubory \
+                and JEDNANI_ZNACKA in f.read_text(encoding='utf-8'):
+            f.unlink()
+    return written, indexed
+
+
 def build_sitemap(written, stav_rows, extra_indexed=None):
     """Vygeneruje sitemapu s datem poslední obsahové změny sekce.
 
@@ -2356,6 +2538,16 @@ def check_js_syntax(html, label):
     return ok
 
 
+def check_js_soubor(cesta):
+    """Syntaxe samostatného skriptu (assets/*.js), který se nevkládá do stránky přímo."""
+    result = __import__('subprocess').run(['node', '-e', f'new Function({read(cesta)!r})'], capture_output=True, text=True)
+    if result.returncode != 0:
+        print(f'  CHYBA JS syntaxe ({cesta}): {result.stderr.strip()[:300]}')
+        return False
+    print(f'  OK  {cesta}')
+    return True
+
+
 def validate(written):
     all_ok = True
     for slug, out_path, path in written:
@@ -2392,17 +2584,19 @@ if __name__ == '__main__':
     stav_rows = parse_stav_sekci()
     written, extra_written, extra_indexed = build_all(stav_rows)
     osoby, osoby_indexed = build_osoby(stav_rows)
-    build_sitemap(written, stav_rows, extra_indexed + osoby_indexed)
+    jednani_stranky, jednani_indexed = build_jednani_stranky(stav_rows)
+    build_sitemap(written, stav_rows, extra_indexed + osoby_indexed + jednani_indexed)
     indexed_slugs = {slug for slug, *_ in extra_indexed}
     hidden_count = len([e for e in extra_written if e[0] not in indexed_slugs])
     print(f'Vygenerováno {len(written)} stránek '
           f'(+ {len(extra_written)} podstránek z EXTRA_PAGES, '
           f'z toho {hidden_count} neprolinkovaných) '
           f'+ {len(osoby)} stránek osob ({len(osoby_indexed)} v sitemapě) '
+          f'+ {len(jednani_stranky)} stránek jednání ({len(jednani_indexed)} v sitemapě) '
           f'+ sitemap.xml + robots.txt.')
     if '--no-check' not in sys.argv:
         print('Validace (tag balance + JS syntax + údaje ze zápisu k bodům):')
-        ok = validate(written + extra_written + osoby[:1]) and check_ucast_bodu()
+        ok = validate(written + extra_written + osoby[:1] + jednani_stranky[:1]) and check_js_soubor('assets/jednani-detail.js') and check_ucast_bodu()
         if not ok:
             print('NĚKTERÉ STRÁNKY MAJÍ CHYBU — viz výš.')
             sys.exit(1)

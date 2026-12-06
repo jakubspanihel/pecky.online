@@ -14,6 +14,7 @@ Dokumentace neuvádí jinak. Tabulka je řazená podle URL:
 | Domů | `/` | `domu/README.md` |
 | Dotace od města | `/dotace/` | `dotace/README.md` (+ `dotace.json`, generátor `dotace/update-dotace.py`) |
 | Jednání | `/jednani/` | `jednani/README.md` (+ `SPEC.md`, `automation-kontrola-usneseni-cz.md`, `automation-katastr-parcely.md`) |
+| Stránka jednání | `/jednani/<RRRR-MM-DD-typ>/` | `jednani/README.md` → „Načítání: seznam, stránka jednání a hledání“ (šablona `content/jednani-detail.html`, skript `assets/jednani-detail.js`; generuje build) |
 | Docházka zastupitelů | `/jednani/absence.html` | |
 | Jednání pro sociální sítě | `/jednani/insta.html` | |
 | Nejdelší body jednání | `/jednani/nejdelsi.html` | |
@@ -99,9 +100,12 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   zkratky) doplňuje build automaticky — ve zdrojích psát běžné mezery;
   pravidla a implementace v `TYPOGRAFIE.md`.
 - **Zmínky jednání jsou vždy odkazy** přímo v textu věty: „ZM 6/2026“,
-  „RM 35/2026“, komise, výbory, školská rada → `/jednani/#<id>` (zastupitelstvo
-  `#zastupitelstvo-RRRR-MM-DD`, rada `#rada-RRRR-MM-DD`, ostatní id z
-  `jednani/komise.json` / `vybory.json` / `skolska-rada.json`). Platí i pro
+  „RM 35/2026“, komise, výbory, školská rada → `/jednani/<RRRR-MM-DD-typ>/`
+  (zastupitelstvo `/jednani/RRRR-MM-DD-zastupitelstvo/`, rada
+  `/jednani/RRRR-MM-DD-rada/`, ostatní typ z id v `jednani/komise.json` /
+  `vybory.json` / `skolska-rada.json`, např. `2026-02-10-sportovni-komise`;
+  bod programu `…/#bod-7`; starý tvar `/jednani/#rada-RRRR-MM-DD` už jen
+  přesměrovává). Platí i pro
   „RM 14. 11. 2022“ (datumový zápis), usnesení „UR-288-32/26“ / „UZ-35-6/26“
   (→ jednání, na kterém bylo přijato) a pro „Pečecké noviny 12/2018[, s. 3]“
   → PDF `/noviny/Data/PN%20RRRR/<slug>.pdf[#page=N]` (slug z `noviny/issues.json`,

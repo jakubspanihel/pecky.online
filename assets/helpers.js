@@ -280,12 +280,12 @@ function pcLoadSources(){
 // pcLoadSources); co se nenajde, zůstane prostým textem.
 const J_REFS = {meet: {}, dates: {}, issues: {}};   // meet['ZM 6/2026'] = ISO; dates['RM 2022-11-14'] = true
 let J_REFS_LOADING = null;
-// jednani = nepovinný Promise s už načítaným pecky-jednani.json (stránka Jednání), ať se nestahuje dvakrát
+// jednani = nepovinný Promise s údaji {meetings: [{type, number, date}]} (jinak se stáhne jednani/seznam/odkazy.json)
 function jLoadRefs(jednani){
   if (!J_REFS_LOADING) {
     const pre = {Zastupitelstvo: 'ZM', Rada: 'RM'};
     J_REFS_LOADING = Promise.all([
-      jednani || fetch('/jednani/pecky-jednani.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      jednani || fetch('/jednani/seznam/odkazy.json').then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('/noviny/issues.json').then(r => r.ok ? r.json() : null).catch(() => null)
     ]).then(([jed, nov]) => {
       ((jed && jed.meetings) || []).forEach(m => {
@@ -305,7 +305,7 @@ function jLoadRefs(jednani){
 const J_REF_RE = /\b(?:(ZM|RM) (?:(\d{1,2})\/(20\d\d)|(\d{1,2})\. (\d{1,2})\. (20\d\d))|Pečecké noviny (\d{1,2})\/((?:19|20)\d\d)(?:, (?:s|str)\. (\d+))?|(U[RZ])-\d+-(\d{1,2})\/(\d{2}))/g;
 function jLinkRefs(html){
   return (html || '').replace(J_REF_RE, (all, kind, n, y, d, mo, y2, issue, iy, page, ures, un, uy) => {
-    const meetHref = iso => `${jWithBase('/jednani/')}#${kind === 'ZM' || ures === 'UZ' ? 'zastupitelstvo' : 'rada'}-${iso}`;
+    const meetHref = iso => `${jWithBase('/jednani/')}${iso}-${kind === 'ZM' || ures === 'UZ' ? 'zastupitelstvo' : 'rada'}/`;
     if (ures) {
       // usnesení UR-288-32/26 / UZ-35-6/26 -> jednání, na kterém bylo přijato
       kind = ures === 'UZ' ? 'ZM' : 'RM';
