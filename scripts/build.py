@@ -1415,7 +1415,8 @@ def _jednani_zaznam_seznamu(jid, legacy, zdroj, m, ma_temata):
     if res:
         z['n_usneseni'] = len(res)
         z['n_prijato'] = sum(1 for r in res if r.get('adopted'))
-        z['n_bez_vysledku'] = sum(1 for r in res if r.get('adopted') is None and 'adopted' in r)
+        # zápis hlasování neuvádí (adopted chybí nebo null) — štítek „N usnesení v zápisu“ u výborů a komisí
+        z['n_bez_vysledku'] = sum(1 for r in res if r.get('adopted') is None)
     if m.get('agenda'):
         z['n_bodu'] = len(m['agenda'])
     if m.get('text'):
@@ -1425,36 +1426,95 @@ def _jednani_zaznam_seznamu(jid, legacy, zdroj, m, ma_temata):
     return z
 
 
+# „Rada města revokuje usnesení UR-228-24/26“ → cílové číslo (stejné pravidlo jako jRevokeTargets v assets/helpers.js)
+JEDNANI_REVOKE_RE = re.compile(
+    r'revokuje\s+(?:své\s+)?(?:usnesení\s+)?(?:č(?:íslo|\.)?\s*)?((?:UZ|UR)-\d+-\d+/\d{2,4})', re.I)
+# pole usnesení, která potřebuje zobrazení nálezu ve fulltextu (bez jmenovitých hlasování a důvodových zpráv)
+JEDNANI_HLEDANI_USNESENI = ('n', 'item', 'text', 'pro', 'proti', 'zdrzel', 'adopted', 'url')
+
+
+def _jednani_zruseni(vsechna):
+    """Které usnesení bylo revokováno jakým: {id(usnesení): číslo revokujícího}. Totéž co dříve
+    počítal prohlížeč (content/jednani.html, „druhý průchod“): jednání od nejnovějšího, číslo
+    cílového usnesení se hledá i bez století v letopočtu."""
+    seznam = sorted(vsechna, key=lambda x: x[1]['date'], reverse=True)   # stabilní, jako sort() v JS
+    podle_cisla = {}
+    for _, m in seznam:
+        for r in m.get('resolutions') or []:
+            if r.get('n'):
+                podle_cisla[r['n'].upper()] = r
+    zruseno = {}
+    for _, m in seznam:
+        for r in m.get('resolutions') or []:
+            for cil in JEDNANI_REVOKE_RE.findall(r.get('text') or ''):
+                cil = cil.upper()
+                hit = podle_cisla.get(cil) or podle_cisla.get(re.sub(r'/(\d\d)(\d\d)$', r'/\2', cil))
+                if hit is not None and hit is not r:
+                    zruseno[id(hit)] = r.get('n')
+    return zruseno
+
+
+def _jednani_hledani(m, zruseno):
+    """Záznam pro fulltext jednoho jednání (jednani/seznam/hledani-RRRR.json); None, není-li v čem hledat."""
+    out = {}
+    if m.get('agenda'):
+        out['agenda'] = [{'n': a.get('n'), 't': a.get('t')} for a in m['agenda']]
+    if m.get('resolutions'):
+        res = []
+        for r in m['resolutions']:
+            z = {k: r[k] for k in JEDNANI_HLEDANI_USNESENI if k in r}
+            if id(r) in zruseno:
+                z['revoked_by'] = zruseno[id(r)]
+            res.append(z)
+        out['resolutions'] = res
+    if m.get('text'):
+        out['text'] = m['text']
+    return out or None
+
+
 def _jednani_slozky():
     """Odvozená data sekce Jednání (generuje build, needitovat):
     - jednani/<RRRR-MM-DD-typ>/data.json — celý záznam jednání beze změny v poli `meeting`
-      (+ `id`, `legacy_id`, `zdroj_dat`, `temata` z detail-shrnuti.json, `prepis_zacatky`),
+      (+ `id`, `legacy_id`, `zdroj_dat`, `temata` z detail-shrnuti.json, `prepis_zacatky`,
+      `zruseno` = čísla usnesení tohoto jednání, která později někdo revokoval),
     - jednani/seznam/jednani-<RRRR>.json — záznamy pro sbalené karty po letech (bez agendy,
       usnesení a textů),
+    - jednani/seznam/hledani-<RRRR>.json — program, usnesení a texty pro fulltext (načítá se
+      až při hledání),
     - jednani/seznam/index.json — přehled let.
     Zdrojem pravdy zůstává dnešních 6 souborů (viz JEDNANI_ZDROJE); sjednocení až později."""
     temata = json.loads(read('jednani/detail-shrnuti.json'))
     zacatky = json.loads(read('jednani/prepisy/body/zacatky.json')) if (ROOT / 'jednani/prepisy/body/zacatky.json').exists() else {}
-    po_letech, videna, zapsano = {}, {}, 0
-    for zdroj in JEDNANI_ZDROJE:
-        for m in json.loads(read(f'jednani/{zdroj}.json'))['meetings']:
-            jid, legacy = _jednani_id(zdroj, m)
-            if jid in videna:
-                raise SystemExit(f'Duplicitní id jednání {jid} ({videna[jid]} a {zdroj})')
-            videna[jid] = zdroj
-            t = (temata.get(legacy) or {}).get('temata')
-            obal = {'id': jid, 'legacy_id': legacy, 'zdroj_dat': zdroj}
-            if t:
-                obal['temata'] = t
-            if legacy in zacatky:
-                obal['prepis_zacatky'] = zacatky[legacy]
-            obal['meeting'] = m
-            zapsano += _zapis_json_pokud_zmeneno(ROOT / 'jednani' / jid / 'data.json', obal)
-            po_letech.setdefault(m['date'][:4], []).append(_jednani_zaznam_seznamu(jid, legacy, zdroj, m, bool(t)))
+    vsechna = [(zdroj, m) for zdroj in JEDNANI_ZDROJE for m in json.loads(read(f'jednani/{zdroj}.json'))['meetings']]
+    zruseno = _jednani_zruseni(vsechna)
+    po_letech, hledani, videna, zapsano = {}, {}, {}, 0
+    for zdroj, m in vsechna:
+        jid, legacy = _jednani_id(zdroj, m)
+        if jid in videna:
+            raise SystemExit(f'Duplicitní id jednání {jid} ({videna[jid]} a {zdroj})')
+        videna[jid] = zdroj
+        t = (temata.get(legacy) or {}).get('temata')
+        obal = {'id': jid, 'legacy_id': legacy, 'zdroj_dat': zdroj}
+        if t:
+            obal['temata'] = t
+        if legacy in zacatky:
+            obal['prepis_zacatky'] = zacatky[legacy]
+        zr = {r['n'].upper(): zruseno[id(r)] for r in m.get('resolutions') or [] if r.get('n') and id(r) in zruseno}
+        if zr:
+            obal['zruseno'] = zr
+        obal['meeting'] = m
+        zapsano += _zapis_json_pokud_zmeneno(ROOT / 'jednani' / jid / 'data.json', obal)
+        po_letech.setdefault(m['date'][:4], []).append(_jednani_zaznam_seznamu(jid, legacy, zdroj, m, bool(t)))
+        h = _jednani_hledani(m, zruseno)
+        if h:
+            hledani.setdefault(m['date'][:4], []).append({'id': jid, **h})
     roky = []
     for rok in sorted(po_letech, reverse=True):
         zaznamy = sorted(po_letech[rok], key=lambda z: (z['date'], z['id']), reverse=True)
         zapsano += _zapis_json_pokud_zmeneno(ROOT / 'jednani' / 'seznam' / f'jednani-{rok}.json', {'rok': int(rok), 'meetings': zaznamy})
+        zapsano += _zapis_json_pokud_zmeneno(
+            ROOT / 'jednani' / 'seznam' / f'hledani-{rok}.json',
+            {'rok': int(rok), 'meetings': sorted(hledani.get(rok, []), key=lambda z: z['id'], reverse=True)})
         roky.append({'rok': int(rok), 'pocet': len(zaznamy), 'soubor': f'jednani-{rok}.json'})
     zapsano += _zapis_json_pokud_zmeneno(ROOT / 'jednani' / 'seznam' / 'index.json', {'celkem': len(videna), 'roky': roky})
     # složky jednání, která už ve zdrojích nejsou
@@ -1465,9 +1525,10 @@ def _jednani_slozky():
                 slozka.rmdir()
             except OSError:
                 pass
-    for stary in (ROOT / 'jednani' / 'seznam').glob('jednani-*.json'):
-        if stary.stem[len('jednani-'):] not in po_letech:
-            stary.unlink()
+    for predpona in ('jednani-', 'hledani-'):
+        for stary in (ROOT / 'jednani' / 'seznam').glob(f'{predpona}*.json'):
+            if stary.stem[len(predpona):] not in po_letech:
+                stary.unlink()
     return len(videna), zapsano
 
 

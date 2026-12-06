@@ -183,33 +183,45 @@
   }
 
 
+  // Seznam jednání: malé roční soubory z jednani/seznam/ (jen údaje pro sbalenou kartu). Program a usnesení
+  // jednoho jednání se dočtou z jednani/<id>/data.json až při rozbalení karty (jNactiDetail), text pro
+  // fulltext z jednani/seznam/hledani-RRRR.json až při prvním hledání (jNactiHledani).
+  // Záznam v seznamu má `id` = nové id (RRRR-MM-DD-typ), v prohlížeči se z něj stane `_id`; `id` zůstane
+  // původní (legacy_id), jak ho znají starší části stránky (data-uuid, odkazy, parcely starších jednání).
+  const J_ZDROJE_STARSI = ['starsi-jednani', 'noviny-jednani'];
   async function loadJednani(){
     const statusEl = document.getElementById('jednani-status');
     if (JEDNANI_DB) return JEDNANI_DB;
     if (JEDNANI_LOADING) return JEDNANI_LOADING;
     JEDNANI_LOADING = (async () => {
       try {
-        const peckyReq = fetch('/jednani/pecky-jednani.json').then(r => {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
-        });
-        const [data, parcelRes, peopleRes, termRes, vyboryRes, komiseRes, srRes, starsiRes, novinyRes, parcStarsiRes, affRes, terminyRes, shrnutiRes, prepisyRes] = await Promise.all([
-          peckyReq,
+        const indexRes = await fetch('/jednani/seznam/index.json');
+        if (!indexRes.ok) throw new Error('HTTP ' + indexRes.status);
+        const index = await indexRes.json();
+        const [roky, parcelRes, peopleRes, termRes, parcStarsiRes, affRes, terminyRes, prepisyRes] = await Promise.all([
+          Promise.all(index.roky.map(r => fetch('/jednani/seznam/' + r.soubor).then(x => {
+            if (!x.ok) throw new Error('HTTP ' + x.status);
+            return x.json();
+          }))),
           fetch('/jednani/parcely-odkazy.json').catch(() => null),
           fetch('/lide/people.json').catch(() => null),
           fetch('/jednani/volebni-obdobi.json').catch(() => null),
-          fetch('/jednani/vybory.json').catch(() => null),
-          fetch('/jednani/komise.json').catch(() => null),
-          fetch('/jednani/skolska-rada.json').catch(() => null),
-          fetch('/jednani/starsi-jednani.json').catch(() => null),
-          fetch('/jednani/noviny-jednani.json').catch(() => null),
           fetch('/jednani/parcely-starsi.json').catch(() => null),
           fetch('/lide/affiliations.json').catch(() => null),
           fetch('/usneseni/terminy.json').catch(() => null),
-          fetch('/jednani/detail-shrnuti.json').catch(() => null),
-          fetch('/jednani/prepisy/body/zacatky.json').catch(() => null),
-          jLoadRefs(peckyReq.catch(() => null))
+          fetch('/jednani/prepisy/body/zacatky.json').catch(() => null)
         ]);
+        const meetings = [];
+        roky.forEach(f => f.meetings.forEach(e => {
+          const m = Object.assign({}, e, {id: e.legacy_id, _id: e.id});
+          m._starsi = J_ZDROJE_STARSI.includes(e.zdroj_dat);
+          m._noviny = e.zdroj_dat === 'noviny-jednani';
+          m._arch = m._starsi && !m._noviny && (m.source || '').startsWith('archiv zápisů');
+          meetings.push(m);
+        }));
+        meetings.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        const data = {meetings, index};
+        await jLoadRefs(Promise.resolve({meetings}));
         if (parcelRes && parcelRes.ok) {
           try { PARCEL_URLS = (await parcelRes.json()).parcely || {}; } catch (e) { PARCEL_URLS = {}; }
         }
@@ -226,9 +238,6 @@
         if (prepisyRes && prepisyRes.ok) {
           try { J_PREPISY = await prepisyRes.json(); } catch (e) { J_PREPISY = {}; }
         }
-        if (shrnutiRes && shrnutiRes.ok) {
-          try { J_SHRNUTI = await shrnutiRes.json(); } catch (e) { J_SHRNUTI = {}; }
-        }
         if (terminyRes && terminyRes.ok) {
           try { J_TERMINY = (await terminyRes.json()).terminy || {}; } catch (e) { J_TERMINY = {}; }
         }
@@ -238,132 +247,6 @@
         if (termRes && termRes.ok) {
           try { TERM_BOUNDARIES = (await termRes.json()).obdobi || []; } catch (e) { TERM_BOUNDARIES = []; }
         }
-        // jednání výborů se přimíchají do jednoho chronologického seznamu
-        // (nejnovější první, stejně jako pecky-jednani.json); bez souboru
-        // stránka funguje dál jen s Radou a ZM
-        data._vyboryCount = 0;
-        if (vyboryRes && vyboryRes.ok) {
-          try {
-            const vybory = (await vyboryRes.json()).meetings || [];
-            data._vyboryCount = vybory.length;
-            data.meetings = data.meetings.concat(vybory)
-              .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-          } catch (e) { /* bez výborů */ }
-        }
-        // komise RM: totéž — bez souboru stránka funguje dál
-        data._komiseCount = 0;
-        if (komiseRes && komiseRes.ok) {
-          try {
-            const komise = (await komiseRes.json()).meetings || [];
-            data._komiseCount = komise.length;
-            data.meetings = data.meetings.concat(komise)
-              .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-          } catch (e) { /* bez komisí */ }
-        }
-        // školská rada ZŠ Pečky (jednani/skolska-rada.json) se řadí mezi komise
-        data._skolskaRadaCount = 0;
-        if (srRes && srRes.ok) {
-          try {
-            const sr = (await srRes.json()).meetings || [];
-            data._skolskaRadaCount = sr.length;
-            data.meetings = data.meetings.concat(sr)
-              .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-          } catch (e) { /* bez školské rady */ }
-        }
-        // starší jednání z úřední desky (jednani/starsi-jednani.json): zápisy Rady 2015–2016
-        // a usnesení ZM 2015–4/2021, tedy před začátkem archivu usneseni.cz. Mají jen
-        // text dokumentu (bez bodů programu, usnesení po jedné a hlasování), proto
-        // prázdné `agenda` / `resolutions`, `_starsi` pro vlastní vykreslení a hledání
-        data._starsiCount = 0;
-        if (starsiRes && starsiRes.ok) {
-          try {
-            const st = (await starsiRes.json()).meetings || [];
-            st.forEach(m => {
-              m._starsi = true;
-              m._arch = (m.source || '').startsWith('archiv zápisů');
-              m.agenda = [];
-              m.resolutions = [];
-              m._textNorm = jNorm((m.doc_title || '') + ' ' + (m.text || ''));
-            });
-            data._starsiCount = st.length;
-            data.meetings = data.meetings.concat(st)
-              .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-          } catch (e) { /* bez starších jednání */ }
-        }
-        // jednání přetištěná v Pečeckých novinách 2001–6/2015 (jednani/noviny-jednani.json):
-        // stejný tvar jako starší jednání z úřední desky, štítek „z novin“
-        data._novinyCount = 0;
-        if (novinyRes && novinyRes.ok) {
-          try {
-            const nv = (await novinyRes.json()).meetings || [];
-            nv.forEach(m => {
-              m._starsi = true;
-              m._noviny = true;
-              m.agenda = [];
-              m.resolutions = [];
-              m._textNorm = jNorm((m.doc_title || '') + ' ' + (m.text || ''));
-            });
-            data._novinyCount = nv.length;
-            data.meetings = data.meetings.concat(nv)
-              .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-          } catch (e) { /* bez jednání z novin */ }
-        }
-        const years = new Set();
-        const resByNumber = {};
-        data.meetings.forEach(m => {
-          m.resolutions.forEach(r => {
-            r._norm = jNorm([r.n, r.item, r.text].filter(Boolean).join(' '));
-            r._outcome = jClassifyOutcome(r.text);
-            if (r.n) resByNumber[r.n.toUpperCase()] = r;
-          });
-          m.agenda.forEach(a => { a._norm = jNorm(a.t); a._res = []; });
-          if (jIsVybor(m)) {
-            // usnesení výborů většinou nemají číslo ani vlastní „item“ — vypisují
-            // se samostatným blokem pod programem, ne párováním k bodům; štítek
-            // bere výsledek hlasování ze zápisu (adopted), ne jen sloveso
-            // adopted: null = zápis hlasování neuvádí → štítek jen podle slovesa
-            m.resolutions.forEach(r => {
-              if (r.adopted === false) r._outcome = {label: 'Neschváleno', cls: 'zamitnuto'};
-              else if (!r._outcome && r.adopted === true) r._outcome = {label: 'Přijato', cls: 'hotovo'};
-            });
-            m._unmatchedRes = [];
-            years.add(m.year);
-            return;
-          }
-          // spárovat usnesení s body programu, ze kterých vzešla (fuzzy shoda textu)
-          const unmatched = [];
-          m.resolutions.forEach(r => {
-            // přesná shoda textu je nejčastější a levná — fuzzy porovnání jen když chybí
-            const item = jTextClean(r.item);
-            const exact = item && m.agenda.find(a => jTextClean(a.t) === item);
-            if (exact) { exact._res.push(r); return; }
-            let best = null, bestScore = 0;
-            m.agenda.forEach(a => {
-              const score = jTextSim(a.t, r.item);
-              if (score > bestScore) { bestScore = score; best = a; }
-            });
-            if (best && bestScore >= 0.5) best._res.push(r);
-            else unmatched.push(r);
-          });
-          m._unmatchedRes = unmatched;
-          years.add(m.year);
-        });
-        // druhý průchod: napárovat revokující usnesení na revokovaná (podle čísla v textu)
-        data.meetings.forEach(m => {
-          m.resolutions.forEach(r => {
-            jRevokeTargets(r.text).forEach(target => {
-              let hit = resByNumber[target];
-              if (!hit) {
-                // starší usnesení někdy uvádí číslo s celým letopočtem (.../2022 místo .../22)
-                const norm = target.replace(/\/(\d\d)(\d\d)$/, '/$2');
-                hit = resByNumber[norm];
-              }
-              if (hit && hit !== r) hit._revokedBy = r.n;
-            });
-          });
-        });
-        jLinkVyborItems(data.meetings);
-        data._years = Array.from(years).sort((a, b) => b - a);
         JEDNANI_DB = data;
         jRunSearch();
         return data;
@@ -376,33 +259,135 @@
     return JEDNANI_LOADING;
   }
 
+  // Doplní jednání o program, usnesení a odvozená pole (dřív se to dělalo pro celý archiv při načtení stránky):
+  // normalizovaný text pro hledání, výsledek usnesení, párování usnesení s body programu, revokace.
+  // Revokace počítá build (`zruseno` v data.json), protože revokující usnesení bývá v jiném jednání.
+  function jPripravJednani(m, zruseno){
+    m.agenda = m.agenda || [];
+    m.resolutions = m.resolutions || [];
+    if (m._starsi) {   // starší jednání mají jen text dokumentu, bez bodů programu a usnesení po jednom
+      m._textNorm = jNorm((m.doc_title || '') + ' ' + (m.text || ''));
+      return;
+    }
+    m.resolutions.forEach(r => {
+      r._norm = jNorm([r.n, r.item, r.text].filter(Boolean).join(' '));
+      r._outcome = jClassifyOutcome(r.text);
+      const z = r.n && zruseno[r.n.toUpperCase()];
+      if (z) r._revokedBy = z;
+    });
+    m.agenda.forEach(a => { a._norm = jNorm(a.t); a._res = []; });
+    if (jIsVybor(m)) {
+      // usnesení výborů většinou nemají číslo ani vlastní „item“ — vypisují
+      // se samostatným blokem pod programem, ne párováním k bodům; štítek
+      // bere výsledek hlasování ze zápisu (adopted), ne jen sloveso
+      // adopted: null = zápis hlasování neuvádí → štítek jen podle slovesa
+      m.resolutions.forEach(r => {
+        if (r.adopted === false) r._outcome = {label: 'Neschváleno', cls: 'zamitnuto'};
+        else if (!r._outcome && r.adopted === true) r._outcome = {label: 'Přijato', cls: 'hotovo'};
+      });
+      m._unmatchedRes = [];
+      return;
+    }
+    // spárovat usnesení s body programu, ze kterých vzešla (fuzzy shoda textu)
+    const unmatched = [];
+    m.resolutions.forEach(r => {
+      // přesná shoda textu je nejčastější a levná — fuzzy porovnání jen když chybí
+      const item = jTextClean(r.item);
+      const exact = item && m.agenda.find(a => jTextClean(a.t) === item);
+      if (exact) { exact._res.push(r); return; }
+      let best = null, bestScore = 0;
+      m.agenda.forEach(a => {
+        const score = jTextSim(a.t, r.item);
+        if (score > bestScore) { bestScore = score; best = a; }
+      });
+      if (best && bestScore >= 0.5) best._res.push(r);
+      else unmatched.push(r);
+    });
+    m._unmatchedRes = unmatched;
+    jLinkVyborItems(m);
+  }
+
+  // Detail jednání (jednani/<id>/data.json) se stáhne jednou, při prvním rozbalení karty
+  function jNactiDetail(m){
+    if (!m._detail) {
+      m._detail = (async () => {
+        const res = await fetch('/jednani/' + m._id + '/data.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const obal = await res.json();
+        Object.assign(m, obal.meeting);   // původní záznam přebije zkrácené údaje ze seznamu (úplná účast, odkazy)
+        if (obal.temata) J_SHRNUTI[jSlugForMeeting(m)] = {temata: obal.temata};
+        jPripravJednani(m, obal.zruseno || {});
+      })().catch(e => { m._detail = null; throw e; });
+    }
+    return m._detail;
+  }
+
+  // Fulltext: program, usnesení a texty všech let (jednani/seznam/hledani-RRRR.json, asi 1 MB po stažení),
+  // stahují se až při prvním hledání
+  let J_HLEDANI_HOTOVO = false, J_HLEDANI_LOADING = null;
+  function jNactiHledani(){
+    if (!J_HLEDANI_LOADING) {
+      J_HLEDANI_LOADING = (async () => {
+        const soubory = await Promise.all(JEDNANI_DB.index.roky.map(r =>
+          fetch('/jednani/seznam/hledani-' + r.rok + '.json').then(x => {
+            if (!x.ok) throw new Error('HTTP ' + x.status);
+            return x.json();
+          })));
+        const podleId = new Map(JEDNANI_DB.meetings.map(m => [m._id, m]));
+        soubory.forEach(f => f.meetings.forEach(h => {
+          const m = podleId.get(h.id);
+          if (!m) return;
+          const hl = {text: h.text || '', textNorm: '', agenda: [], resolutions: []};
+          if (m._starsi) hl.textNorm = jNorm((m.doc_title || '') + ' ' + hl.text);
+          hl.agenda = (h.agenda || []).map(a => Object.assign({_norm: jNorm(a.t)}, a));
+          hl.resolutions = (h.resolutions || []).map(r => {
+            r._norm = jNorm([r.n, r.item, r.text].filter(Boolean).join(' '));
+            r._outcome = jClassifyOutcome(r.text);
+            if (r.revoked_by) r._revokedBy = r.revoked_by;
+            if (jIsVybor(m)) {
+              if (r.adopted === false) r._outcome = {label: 'Neschváleno', cls: 'zamitnuto'};
+              else if (!r._outcome && r.adopted === true) r._outcome = {label: 'Přijato', cls: 'hotovo'};
+            }
+            return r;
+          });
+          m._hledani = hl;
+        }));
+        J_HLEDANI_HOTOVO = true;
+      })().catch(e => { J_HLEDANI_LOADING = null; throw e; });
+    }
+    return J_HLEDANI_LOADING;
+  }
+
   // Body Rady/ZM typu „Zápis/Zpráva z jednání Kontrolního výboru“ neuvádějí,
   // kterého jednání výboru se týkají (ani usnesení k nim) — proto se nepáruje
   // na jedno konkrétní, ale vypíší se fakticky všechna jednání daného výboru
   // od minulého zasedání téhož orgánu; když žádné nebylo, poslední předchozí.
   const J_VYBOR_ITEM_RE = /(zápis|zpráv|informac)[^]*?(finančního|kontrolního) výboru/i;
-  function jLinkVyborItems(meetings){
-    const byType = t => meetings.filter(m => m.type === t && !m._starsi).sort((a, b) => a.date.localeCompare(b.date));
-    const vybory = {'finančního': byType('Finanční výbor'), 'kontrolního': byType('Kontrolní výbor')};
-    ['Rada', 'Zastupitelstvo'].forEach(t => {
-      const list = byType(t);
-      list.forEach((m, i) => {
-        const prev = list[i - 1];
-        m.agenda.forEach(a => {
-          const hit = J_VYBOR_ITEM_RE.exec(a.t || '');
-          if (!hit) return;
-          const vs = vybory[hit[2].toLowerCase()];
-          let since = prev ? vs.filter(v => v.date < m.date && v.date > prev.date) : [];
-          let label = `Zveřejněná jednání ${hit[2].toLowerCase()} výboru od minulého zasedání ${t === 'Rada' ? 'rady' : 'zastupitelstva'}:`;
-          if (!since.length) {
-            const last = vs.filter(v => v.date < m.date).pop();
-            if (!last) return;
-            since = [last];
-            label = `Poslední předchozí zveřejněné jednání ${hit[2].toLowerCase()} výboru:`;
-          }
-          a._vyborLinks = {label, meetings: since};
-        });
-      });
+  // (počítá se pro jedno jednání při jeho rozbalení; stačí k tomu záznamy ze seznamu, ne jejich obsah)
+  const J_PODLE_TYPU = {};
+  function jJednaniTypu(t){   // jednání daného typu (bez starších z úřední desky a novin), od nejstaršího
+    if (!J_PODLE_TYPU[t]) J_PODLE_TYPU[t] = JEDNANI_DB.meetings.filter(m => m.type === t && !m._starsi).sort((a, b) => a.date.localeCompare(b.date));
+    return J_PODLE_TYPU[t];
+  }
+  function jLinkVyborItems(m){
+    const t = m.type;
+    if (m._starsi || (t !== 'Rada' && t !== 'Zastupitelstvo')) return;
+    const vybory = {'finančního': jJednaniTypu('Finanční výbor'), 'kontrolního': jJednaniTypu('Kontrolní výbor')};
+    const list = jJednaniTypu(t);
+    const prev = list[list.findIndex(x => x === m) - 1];
+    m.agenda.forEach(a => {
+      const hit = J_VYBOR_ITEM_RE.exec(a.t || '');
+      if (!hit) return;
+      const vs = vybory[hit[2].toLowerCase()];
+      let since = prev ? vs.filter(v => v.date < m.date && v.date > prev.date) : [];
+      let label = `Zveřejněná jednání ${hit[2].toLowerCase()} výboru od minulého zasedání ${t === 'Rada' ? 'rady' : 'zastupitelstva'}:`;
+      if (!since.length) {
+        const last = vs.filter(v => v.date < m.date).pop();
+        if (!last) return;
+        since = [last];
+        label = `Poslední předchozí zveřejněné jednání ${hit[2].toLowerCase()} výboru:`;
+      }
+      a._vyborLinks = {label, meetings: since};
     });
   }
 
@@ -769,11 +754,22 @@
           </div>`;
   }
 
+  // Obsah rozbalené karty: nejdřív se stáhne data.json jednání (jNactiDetail), do té doby je v kartě stav načítání.
+  // Vrací Promise, která skončí, až je detail vykreslený (na ni čeká doskok na bod programu).
   function jFillDetail(row){
+    if (row._fill) return row._fill;
     const detail = row.querySelector('.meeting-row-detail');
-    if (detail.firstElementChild) return;
+    if (detail.firstElementChild) return Promise.resolve();
     const m = JEDNANI_DB.meetings.find(x => (x.uuid || x.id) === row.dataset.uuid);
-    if (m) detail.innerHTML = jDetailHtml(m);
+    if (!m) return Promise.resolve();
+    detail.innerHTML = '<h3 class="search-status"><span class="spinner" aria-hidden="true"></span>Načítám jednání…</h3>';
+    row._fill = jNactiDetail(m).then(() => {
+      detail.innerHTML = jDetailHtml(m);
+    }).catch(e => {
+      detail.innerHTML = '<p class="lede">Jednání se nepodařilo načíst (' + jEscapeHtml(e.message) + '). Zkuste stránku obnovit.</p>';
+      row._fill = null;
+    }).then(jNaplanujLepky);
+    return row._fill;
   }
 
   // Přilepený název rozbaleného jednání. Nadpis v záhlaví se sám přilepit nemůže (CSS sticky drží prvek jen
@@ -849,12 +845,13 @@
   function jPrijatoUsneseni(n){
     return `${n >= 2 && n <= 4 ? 'přijata' : 'přijato'} ${n} usnesení`;
   }
+  // počty bere ze seznamu (n_usneseni, n_prijato, n_bez_vysledku), ne z usnesení — ta se stahují až s detailem
   function jPocetUsneseni(m){
-    const r = m.resolutions || [];
-    if (!r.length) return '';
-    if (!jIsVybor(m)) return jPrijatoUsneseni(r.length);
-    if (r.some(x => x.adopted == null)) return `${r.length} usnesení v zápisu`;
-    return jPrijatoUsneseni(r.filter(x => x.adopted).length);
+    const n = m.n_usneseni || 0;
+    if (!n) return '';
+    if (!jIsVybor(m)) return jPrijatoUsneseni(n);
+    if (m.n_bez_vysledku) return `${n} usnesení v zápisu`;
+    return jPrijatoUsneseni(m.n_prijato || 0);
   }
 
   // zvukový záznam: jen přímý odkaz na mp3 (u starších jednání je v links.audio jen zástupná adresa bez souboru)
@@ -897,9 +894,9 @@
       const noMinutesHtml = chybiZapis ? `<span class="no-minutes-warning">Zápis zatím není <span class="zapis-odhad">(bývá do týdne)</span></span>` : '';
       const slug = jSlugForMeeting(m);
       // s blokem „Stručně“ jsou délka a počet usnesení pod jeho body (jDetailPanelyHtml), jinak pod avatary
-      const souhrnHtml = (J_SHRNUTI[slug] || {}).temata ? '' : jSouhrnHtml(m);
+      const souhrnHtml = m.ma_temata ? '' : jSouhrnHtml(m);
       // tlačítka Video / Audio jsou pod body „Stručně“ (jDetailPanelyHtml), bez bloku „Stručně“ v záhlaví
-      const upozorneniHtml = noMinutesHtml + ((J_SHRNUTI[slug] || {}).temata ? '' : jZaznamyHtml(m));
+      const upozorneniHtml = noMinutesHtml + (m.ma_temata ? '' : jZaznamyHtml(m));
       return `
       ${dividerHtml}
       <div class="meeting-row${jRowTypeClass(m)}${future ? ' meeting-row--future' : ''}${isToday ? ' meeting-row--today' : ''}" data-uuid="${m.uuid || m.id}" data-slug="${slug}">
@@ -953,22 +950,20 @@
     }
   }
 
-  function jAttachAccordionHandlers(){
-    document.querySelectorAll('#jednani-results .meeting-row-main').forEach(el => {
-      el.addEventListener('click', (e) => {
-        if (e.target.closest('a, .ustav-btn')) return; // odkazy v záhlaví dělají jen svoje (permalink má handler níž)
-        jToggleRow(el.parentElement);
-      });
-    });
-    document.querySelectorAll('#jednani-results .meeting-permalink').forEach(link => {
-      link.addEventListener('click', (e) => {
-        // prostřední tlačítko / Ctrl / Cmd / Shift klik nechat prohlížeči (otevření v nové kartě)
-        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        jToggleRow(link.closest('.meeting-row'));
-      });
-    });
-  }
+  // rozbalování karet: jeden posluchač na celém výpisu, protože se karty starších let přidávají za běhu
+  document.getElementById('jednani-results').addEventListener('click', (e) => {
+    const link = e.target.closest('.meeting-permalink');
+    if (link) {
+      // prostřední tlačítko / Ctrl / Cmd / Shift klik nechat prohlížeči (otevření v nové kartě)
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      jToggleRow(link.closest('.meeting-row'));
+      return;
+    }
+    const main = e.target.closest('.meeting-row-main');
+    if (!main || e.target.closest('a, .ustav-btn')) return;   // odkazy v záhlaví dělají jen svoje
+    jToggleRow(main.parentElement);
+  });
 
   async function jGotoMeetingByAttr(attr, value){
     const navlink = document.querySelector('.navlink[data-panel="jednani"]');
@@ -976,11 +971,12 @@
     jApplyTypeFilter('', {updateHash: false});
     document.getElementById('jednani-search').value = '';
     await loadJednani();
-    const target = JEDNANI_DB.meetings.find(m => attr === 'data-uuid' ? (m.uuid || m.id) === value : jSlugForMeeting(m) === value);
     jRunSearch();
-    const row = document.querySelector('#jednani-results .meeting-row[' + attr + '="' + value + '"]');
+    const najdiRadek = () => document.querySelector('#jednani-results .meeting-row[' + attr + '="' + value + '"]');
+    while (!najdiRadek() && jDalsiRok());   // starší roky se do výpisu přidávají postupně; tady se dorenderují až k cíli
+    const row = najdiRadek();
     if (!row) return;
-    jFillDetail(row);
+    await jFillDetail(row);
     const detail = row.querySelector('.meeting-row-detail');
     const toggle = row.querySelector('.meeting-toggle');
     detail.removeAttribute('hidden');
@@ -1005,7 +1001,7 @@
     if (h.kind === 'doc') {
       // úryvek: první řádek textu, ve kterém jsou všechna hledaná slova (jinak první se shodou)
       const hl = hHledac(rawQuery, 2);
-      const lines = (m.text || '').split(/\n+/).map(l => l.trim()).filter(Boolean);
+      const lines = ((m._hledani && m._hledani.text) || m.text || '').split(/\n+/).map(l => l.trim()).filter(Boolean);
       let at = lines.findIndex(l => hl.test(jNorm(l)));
       if (at < 0) at = lines.findIndex(l => { const n = jNorm(l); return hl.vzory.some(v => v.test(n)); });
       const snippet = (at >= 0 ? lines.slice(at, at + 3).join(' ') : lines.slice(0, 2).join(' ')).slice(0, 420);
@@ -1069,6 +1065,53 @@
     return J_MESICE_NADPIS[mesic - 1] + (rok === new Date().getFullYear() ? '' : ' ' + rok);
   }
 
+  // Výpis bez hledání: měsíce se vykreslují po letech. Nejnovější rok hned, starší (jejich data jsou už
+  // načtená) se přidávají, jakmile se čtenář blíží ke konci výpisu — menší DOM, rychlejší první zobrazení.
+  let jSeznam = null;   // {mesice: [[RRRR-MM, [jednání]]…] od nejnovějšího, dalsi: index prvního nevykresleného měsíce}
+  const jObserver = new IntersectionObserver(zaznamy => {
+    if (zaznamy.some(z => z.isIntersecting)) jDalsiRok();
+  }, {rootMargin: '1500px 0px'});
+  function jVykresliSeznam(meetings){
+    const resultsEl = document.getElementById('jednani-results');
+    const po = new Map();
+    meetings.forEach(m => {
+      const k = m.date.slice(0, 7);
+      if (!po.has(k)) po.set(k, []);
+      po.get(k).push(m);
+    });
+    const mesice = [...po.keys()].sort().reverse().map(k => [k, po.get(k)]);
+    jSeznam = {mesice, dalsi: 0};
+    resultsEl.innerHTML = '';
+    if (!mesice.length) { resultsEl.innerHTML = jRenderMeetingList([]); return; }
+    jDalsiRok();
+  }
+  // vykreslí další kalendářní rok výpisu (vrací false, když už není co)
+  function jDalsiRok(){
+    const s = jSeznam;
+    const sentinel = document.getElementById('j-sentinel');
+    if (sentinel) { jObserver.unobserve(sentinel); sentinel.remove(); }
+    if (!s || s.dalsi >= s.mesice.length) return false;
+    const rok = s.mesice[s.dalsi][0].slice(0, 4);
+    let html = '';
+    while (s.dalsi < s.mesice.length && s.mesice[s.dalsi][0].slice(0, 4) === rok) {
+      const [k, ms] = s.mesice[s.dalsi];
+      const pred = s.dalsi ? s.mesice[s.dalsi - 1][1] : null;
+      html += `<h3 class="display j-year">${jNadpisMesice(k)}</h3>${jRenderMeetingList(ms, pred && pred[pred.length - 1])}`;
+      s.dalsi++;
+    }
+    const resultsEl = document.getElementById('jednani-results');
+    resultsEl.insertAdjacentHTML('beforeend', html);
+    if (s.dalsi < s.mesice.length) {
+      const z = document.createElement('div');
+      z.id = 'j-sentinel';
+      z.setAttribute('aria-hidden', 'true');
+      resultsEl.appendChild(z);
+      jObserver.observe(z);
+    }
+    jNaplanujLepky();
+    return true;
+  }
+
   function jRunSearch(){
     if (!JEDNANI_DB) return;
     const rawQuery = document.getElementById('jednani-search').value;
@@ -1082,28 +1125,32 @@
     if (!words.length) {
       statusEl.textContent = '';
       statusEl.hidden = true;
-      const poMesicich = {};
-      meetings.forEach(m => { (poMesicich[m.date.slice(0, 7)] = poMesicich[m.date.slice(0, 7)] || []).push(m); });
-      const mesice = Object.keys(poMesicich).sort().reverse();
-      resultsEl.innerHTML = mesice.length
-        ? mesice.map((k, i) => `<h3 class="display j-year">${jNadpisMesice(k)}</h3>${jRenderMeetingList(poMesicich[k], i ? poMesicich[mesice[i - 1]][poMesicich[mesice[i - 1]].length - 1] : null)}`).join('')
-        : jRenderMeetingList([]);
-      jAttachAccordionHandlers();
-      jNaplanujLepky();
+      jVykresliSeznam(meetings);
+      return;
+    }
+    jSeznam = null;   // výpis měsíců se přestane doplňovat, dokud se hledání nesmaže
+    if (!J_HLEDANI_HOTOVO) {
+      // text usnesení se stahuje až při prvním hledání (asi 1 MB); po stažení se hledání spustí znovu
+      statusEl.innerHTML = '<span class="spinner" aria-hidden="true"></span>Načítám texty jednání…';
+      jNactiHledani().then(jRunSearch).catch(e => {
+        statusEl.textContent = 'Texty jednání se nepodařilo načíst (' + e.message + '). Zkuste stránku obnovit.';
+      });
       return;
     }
 
     const hits = [];
     meetings.forEach(m => {
+      const hl = m._hledani;
+      if (!hl) return;
       if (m._starsi) {
-        if (hledac.test(m._textNorm)) hits.push({ m, kind: 'doc' });
+        if (hledac.test(hl.textNorm)) hits.push({ m, kind: 'doc' });
         return;
       }
-      const resItemTexts = new Set(m.resolutions.map(r => r.item));
-      m.resolutions.forEach(r => {
+      const resItemTexts = new Set(hl.resolutions.map(r => r.item));
+      hl.resolutions.forEach(r => {
         if (hledac.test(r._norm)) hits.push({ m, r, kind: 'res' });
       });
-      m.agenda.forEach(a => {
+      hl.agenda.forEach(a => {
         if (!resItemTexts.has(a.t) && hledac.test(a._norm)) {
           hits.push({ m, a, kind: 'agenda' });
         }
@@ -1335,7 +1382,10 @@
         history.replaceState(null, '', '#' + otevrene.dataset.slug);
         return;
       }
-      const radky = [...document.querySelectorAll('#jednani-results .meeting-row')];
+      let radky = [...document.querySelectorAll('#jednani-results .meeting-row')];
+      if (e.key === 'ArrowDown' && radky.indexOf(otevrene) === radky.length - 1 && jDalsiRok()) {   // poslední vykreslená karta: doplní se další rok
+        radky = [...document.querySelectorAll('#jednani-results .meeting-row')];
+      }
       const cil = radky[radky.indexOf(otevrene) + (e.key === 'ArrowDown' ? 1 : -1)];
       e.preventDefault();
       if (cil) jToggleRow(cil);

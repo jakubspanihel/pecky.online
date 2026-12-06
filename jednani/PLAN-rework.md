@@ -143,6 +143,37 @@ Doplňují se při etapách.
   žádné duplicitní id, `legacy_id` odpovídá `jSlugForMeeting()` ve všech
   841 případech (staré hashe jdou převést čistě podle pravidla
   `typ-RRRR-MM-DD` → `RRRR-MM-DD-typ`, bez tabulky).
+### Etapa 2 – hotovo (4. 12. 2026), rozhodnutí: starší roky se doplňují postupně při rolování
+
+- `content/jednani.html`: seznam se skládá z `jednani/seznam/jednani-RRRR.json`
+  (všechny roky se stáhnou najednou, 70 KB gzip). Vykreslí se nejnovější rok,
+  další roky se přidávají, když se čtenář blíží ke konci výpisu
+  (`IntersectionObserver`, `jDalsiRok()`). Odkaz na starší jednání, filtr typu
+  a hledání fungují hned, protože data všech let jsou načtená. Posluchač
+  rozbalování karet je jeden pro celý výpis (`.meeting-row-main`, permalink).
+- Detail: při rozbalení karty se stáhne `jednani/<id>/data.json`
+  (`jNactiDetail()`), do té doby je v kartě stav načítání. Párování usnesení
+  k bodům, výsledky a odkazy na jednání výborů se dopočítávají pro jedno jednání
+  (`jPripravJednani()`, `jLinkVyborItems(m)`), ne pro celý archiv.
+- Revokace počítá build (Python, stejné pravidlo jako `jRevokeTargets`):
+  `zruseno` v `data.json` (35 revokovaných usnesení, shoduje se se starým výpočtem
+  v prohlížeči).
+- Fulltext: `jednani/seznam/hledani-RRRR.json` (program, usnesení, texty;
+  4,4 MB, 942 KB gzip) se stahuje až při prvním hledání. Výsledky shodné s produkcí
+  (hledání „tělocvična“ 88 shod v 76 jednáních, „obchvat“ 38 shod v 36 jednáních).
+- Karta nad seznamem bere počty usnesení z polí `n_usneseni`, `n_prijato`,
+  `n_bez_vysledku` (`jPocetUsneseni()`), příznak `ma_temata` z `seznam`.
+- Naměřeno (lokálně, stránka bez hashe): 64 karet (2026) místo 841, 2 490 prvků
+  DOM místo 22 245, JS heap 7 MB místo 31 MB. Při otevření se přenese
+  ~70 KB seznamu + ~97 KB malých souborů (lidé, funkce, termíny, parcely)
+  místo ~1,4 MB. Pozn.: stránka už nestahuje `pecky-jednani.json`,
+  `starsi-jednani.json`, `noviny-jednani.json`, `komise.json`, `vybory.json`,
+  `skolska-rada.json` ani `detail-shrnuti.json`.
+- Ověřeno v prohlížeči: rozbalení (ZM, komise, výbor, starší jednání z úřední
+  desky), odkaz na bod programu (`#…-bod-3`), odkaz na jednání z roku 2016,
+  filtr `#rada` s doplňováním let při rolování, hledání, revokační štítky.
+  Neověřeno: mobil a pomalá síť.
+
 - Zjištění pro Etapu 3: detail jednání dnes potřebuje data z jiných jednání.
   `resByNumber` (jRevokeTargets → `_revokedBy`, zrušená usnesení) a
   `jLinkVyborItems()` (body Rady/ZM „zápis z jednání výboru“ odkazují na
