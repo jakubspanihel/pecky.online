@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+6. prosince 2026 (denní běh Na oběd). U Marka: přepsáno denní menu na 5. 12. 2026 (`naobed/data/u-marka-pecky/2026-12.json`, `menu.json`). Siňorita (nejnovější lístek 3. 12.) a U Stříkačky (24. 11.) bez nového menu, označeno jako zkontrolované. Školní jídelna už má jídelníček do 7. 12., beze změny. README.md → „Stav sekcí“: řádek Na oběd.
+
 5. prosince 2026 (denní běh Na oběd). Školní jídelna: doplněn jídelníček na 7.–11. 12. 2026 (`naobed/data/skolni-jidelna-pecky/2026-12.json`). U Marka, Siňorita a U Stříkačky přeskočeny — Chrome se připojil, ale Facebook se nevykreslil (jen úvodní logo, screenshoty vypršely), `menu.json` beze změny. README.md → „Stav sekcí“: řádek Na oběd.
 
 4. prosince 2026 (denní běh Na oběd). U Marka: nové menu na 4. 12. 2026 (`naobed/data/u-marka-pecky/2026-12.json`, `naobed/menu.json`). Siňorita (nejnovější lístek 3. 12.) a U Stříkačky (24. 11.) bez nového menu, označeno jako zkontrolováno. Školní jídelna už měla dnešní jídelníček. Přegenerována stránka `/naobed/`.
