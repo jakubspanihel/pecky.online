@@ -58,7 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Na oběd](naobed/README.md) | denně | 6. 12. 2026 | 6. 12. 2026 | U Marka: denní menu na 5. 12. 2026 |
+| [Na oběd](naobed/README.md) | denně | 7. 12. 2026 | 7. 12. 2026 | U Marka: denní menu na 7. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 4. 12. 2026 | 4. 12. 2026 | zápis a usnesení RM 43/2026 a ZM 9/2026 (10 usnesení, 3 nepřijaté návrhy), pozvánka RM 44/2026 (7. 12. 2026), časové značky videa ZM 9/2026, shrnutí RM 43, ZM 9 a RM 44 |
 | [Tělocvična](telocvicna/README.md) | týdně | 4. 12. 2026 | 4. 12. 2026 | RM 43/2026: zateplení střechy školní kuchyně (informace vedení města, bez usnesení) |
 | [Prostory](prostory/README.md) | odvozená | 4. 12. 2026 | 4. 12. 2026 | Část ochozu vodárenské věže: dodatek č. 23 s Vantage Towers (UR-371-43/26), nájem do 31. 12. 2027 za 150 000 Kč + DPH ročně |
