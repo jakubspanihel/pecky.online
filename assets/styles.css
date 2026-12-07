@@ -1266,6 +1266,7 @@
   .meeting-chipy, .meeting-upozorneni{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3);}
   .meeting-rel{display:inline-block; font-size:var(--fs-7); font-weight:var(--fw-bold);}
   /* stáří začíná řádek nad názvem, proto velké první písmeno („Dnes, 15:00“) */
+  .meeting-row .meeting-rel.meeting-rel--budouci{padding:0 var(--space-2); border-radius:var(--radius-xs); background:var(--yellow); color:var(--ink);}
   .meeting-rel::first-letter, .banner.zaznam-karta .zaznam-chipy .tag:is(.fut-chip, .rel-chip)::first-letter{text-transform:uppercase;}
   .meeting-datum{font-size:var(--fs-7);}
   .meeting-chipy > .meeting-rel + .meeting-datum::before, .u-count > .meeting-rel + .meeting-datum::before{content:"·"; margin-right:var(--space-3);}

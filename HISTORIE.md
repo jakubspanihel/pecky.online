@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+7. prosince 2026 (kontrola zhlédnutí YouTube na vyžádání). Všech 35 záznamů zastupitelstva znovu přečteno v Chrome: 10 669 zhlédnutí, stejně jako v dnešním běhu Sociální sítě (+102 proti 30. 11.). V playlistu „Zasedání ZM“ není video, které by na stránce chybělo. `content/youtube.html` a „Stav sekcí“ beze změny.
+
 7. prosince 2026 (denní běh Sociální sítě). Všech 53 účtů v O webu → Sociální sítě přečteno v Chrome; `content/owebu.html` má nové počty a data posledních příspěvků a tři účty jsou posunuté podle počtu sledujících (ZŠ Pečky při ZŠ Kolín, Pečky srdcem, Základní škola Pečky). Bez data zůstává Asia&Wok Pečky. U Instagramu streetpeopleofpecky je nejnovější viditelný příspěvek z 22. 8. 2026, na webu ponechán dřívější údaj 27. 8. 2026. `content/youtube.html`: 35 záznamů zastupitelstva, 10 669 zhlédnutí (+102, nejvíc ZM 9/2026 +79). Monitoring Facebooku města: listopad dokončen (25 příspěvků, nově ohlédnutí za začátkem adventu), prosinec založen se 3 příspěvky (celkem 2 131); v `analyza.py` opravena věta o mediánu reakcí (10 před volbami, 9 po nich). `scripts/build.py`: lastmod podstránek YouTube a Facebook města; `README.md` → „Stav sekcí“: řádky O webu a Jednání. Akce pro Kalendář se v tomto běhu nehledají.
 
 7. prosince 2026 (denní běh Na oběd). U Marka: přepsáno denní menu na 7. 12. 2026 (`naobed/data/u-marka-pecky/2026-12.json`, `menu.json`). Siňorita (nejnovější lístek 3. 12.) a U Stříkačky (24. 11.) bez nového menu a bez dnešního oznámení, označeno jako zkontrolované. Školní jídelna už má dnešní jídelníček. README.md → „Stav sekcí“: řádek Na oběd.
@@ -12,7 +14,11 @@ je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
 6. prosince 2026 (denní běh Na oběd). U Marka: přepsáno denní menu na 5. 12. 2026 (`naobed/data/u-marka-pecky/2026-12.json`, `menu.json`). Siňorita (nejnovější lístek 3. 12.) a U Stříkačky (24. 11.) bez nového menu, označeno jako zkontrolované. Školní jídelna už má jídelníček do 7. 12., beze změny. README.md → „Stav sekcí“: řádek Na oběd.
 
+5. prosince 2026 (Nové akce ze sociálních sítí, NEÚPLNÉ). Chrome se při běhu opakovaně zasekávalo (jedno volání vypršelo po 300 s), proběhla jen část průchodu: Události na Facebooku u Města Pečky, Městské knihovny, Kulturního střediska, TJ Sokol Pečky a Vzdělávacího centra (žádná nadcházející událost; datum kontroly „events“ v `kalendar/nove-akce-stav.json` posunuto na 5. 12.). Pečecké služby a Siňorita nemají záložku Události (dvakrát načteno bez ní). Aktuality města (pecky.cz) projity na všech 3 stranách, všechny akce už v Kalendáři, beze změny. Čtení příspěvků na Facebooku se nepodařilo (feed se nevykreslil), příspěvky, fotky, Instagram ani sportovní hala nebyly projity; po lhůtě zůstává asi 76 ze 81 zdrojů. Žádné akce ani změny provozu nezapsány.
+
 5. prosince 2026 (denní běh Na oběd). Školní jídelna: doplněn jídelníček na 7.–11. 12. 2026 (`naobed/data/skolni-jidelna-pecky/2026-12.json`). U Marka, Siňorita a U Stříkačky přeskočeny — Chrome se připojil, ale Facebook se nevykreslil (jen úvodní logo, screenshoty vypršely), `menu.json` beze změny. README.md → „Stav sekcí“: řádek Na oběd.
+
+4. prosince 2026 (plakát z facebookové skupiny Máme rádi Pečky). Příspěvek „Už se to blíží“ (4. 12.) nese plakát Mikulášského průvodu ve Velkých Chvalovicích (6. 12., sraz u hřiště v 16:30). Akce už v `kalendar/akce.json` byla; přibyl doklad v `evidence`, termín objednání mikulášských balíčků se podle příspěvku („Dnes a zítra poslední šance“) posunul ze 4. 12. na 5. 12. (záznam v `changes`), `meta.updated` na 4. 12. Přegenerován kalendář a Google kalendář, build prošel. Ostatní řádky „Stav sekcí“ beze změny.
 
 4. prosince 2026 (denní běh Na oběd). U Marka: nové menu na 4. 12. 2026 (`naobed/data/u-marka-pecky/2026-12.json`, `naobed/menu.json`). Siňorita (nejnovější lístek 3. 12.) a U Stříkačky (24. 11.) bez nového menu, označeno jako zkontrolováno. Školní jídelna už měla dnešní jídelníček. Přegenerována stránka `/naobed/`.
 
