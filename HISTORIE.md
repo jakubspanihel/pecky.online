@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+7. prosince 2026 (Na oběd, opakovaný běh). Zkontrolovány jen Siňorita a U Stříkačky: v archivu fotografií je nejnovější lístek z 3. 12., resp. 24. 11., a dnešní oznámení k obědu se v posledních příspěvcích nenašlo. U Marka a školní jídelna už dnešní menu měly (přeskočeno). Data, stránka `/naobed/` ani „Stav sekcí“ se neměnily.
+
 7. prosince 2026 (kontrola zhlédnutí YouTube na vyžádání). Všech 35 záznamů zastupitelstva znovu přečteno v Chrome: 10 669 zhlédnutí, stejně jako v dnešním běhu Sociální sítě (+102 proti 30. 11.). V playlistu „Zasedání ZM“ není video, které by na stránce chybělo. `content/youtube.html` a „Stav sekcí“ beze změny.
 
 7. prosince 2026 (denní běh Sociální sítě). Všech 53 účtů v O webu → Sociální sítě přečteno v Chrome; `content/owebu.html` má nové počty a data posledních příspěvků a tři účty jsou posunuté podle počtu sledujících (ZŠ Pečky při ZŠ Kolín, Pečky srdcem, Základní škola Pečky). Bez data zůstává Asia&Wok Pečky. U Instagramu streetpeopleofpecky je nejnovější viditelný příspěvek z 22. 8. 2026, na webu ponechán dřívější údaj 27. 8. 2026. `content/youtube.html`: 35 záznamů zastupitelstva, 10 669 zhlédnutí (+102, nejvíc ZM 9/2026 +79). Monitoring Facebooku města: listopad dokončen (25 příspěvků, nově ohlédnutí za začátkem adventu), prosinec založen se 3 příspěvky (celkem 2 131); v `analyza.py` opravena věta o mediánu reakcí (10 před volbami, 9 po nich). `scripts/build.py`: lastmod podstránek YouTube a Facebook města; `README.md` → „Stav sekcí“: řádky O webu a Jednání. Akce pro Kalendář se v tomto běhu nehledají.
