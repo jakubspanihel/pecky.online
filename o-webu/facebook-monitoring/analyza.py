@@ -198,7 +198,7 @@ def render_analysis(months):
         <li><strong>Obsah:</strong> před volbami tvoří větší podíl akce, krizová komunikace (covid, Ukrajina), zdraví a sociální služby a životní prostředí. Po volbách tvoří větší podíl stavby, ztráty a nálezy a sdílení z profilů organizací.</li>
         <li><strong>Forma:</strong> příspěvky jsou delší, ale častěji bez textu nebo jen technické ({len(krit)} změn úvodní fotky, žádná před volbami).</li>
         <li><strong>Sdílení:</strong> v obou obdobích nejčastěji z profilu Pečeckých služeb, po volbách přibylo sdílení z profilu Kulturního střediska.</li>
-        <li><strong>Reakce:</strong> medián reakcí na příspěvek je v obou obdobích stejný (10). Průměr po volbách vzrostl kvůli několika příspěvkům s mimořádným ohlasem.</li>
+        <li><strong>Reakce:</strong> medián reakcí na příspěvek je v obou obdobích podobný (10 před volbami, 9 po nich). Průměr po volbách vzrostl kvůli několika příspěvkům s mimořádným ohlasem.</li>
       </ul>
       <p class="meta-note">Pokles počtu příspěvků nemusí znamenat pokles komunikace města: část informací může jít jinými kanály (web města, mobilní aplikace, profily organizací). Počty reakcí jsou snímky k datu sběru.</p>
     </section>
