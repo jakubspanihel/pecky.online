@@ -58,12 +58,12 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Kalendář](kalendar/README.md) | týdně | 7. 12. 2026 | 7. 12. 2026 | rezervace sportovní haly k 7. 12.: nové tréninky 19. a 22. 12., potvrzené termíny 21. 12. a 4. 1., zrušené rezervace o svátcích |
 | [Na oběd](naobed/README.md) | denně | 7. 12. 2026 | 7. 12. 2026 | U Marka: denní menu na 7. 12. 2026 |
 | [O webu](o-webu/README.md) | týdně | 7. 12. 2026 | 7. 12. 2026 | Sociální sítě: nové počty sledujících a data posledních příspěvků; Facebook města Pečky: listopad dokončen (25 příspěvků), prosinec založen se 3 příspěvky (stav k 7. 12. 2026) |
 | [Jednání](jednani/README.md) | týdně | 4. 12. 2026 | 7. 12. 2026 | zhlédnutí záznamů zastupitelstva na YouTube k 7. 12. 2026 (celkem 10 669) |
 | [Tělocvična](telocvicna/README.md) | týdně | 4. 12. 2026 | 4. 12. 2026 | RM 43/2026: zateplení střechy školní kuchyně (informace vedení města, bez usnesení) |
 | [Prostory](prostory/README.md) | odvozená | 4. 12. 2026 | 4. 12. 2026 | Část ochozu vodárenské věže: dodatek č. 23 s Vantage Towers (UR-371-43/26), nájem do 31. 12. 2027 za 150 000 Kč + DPH ročně |
-| [Kalendář](kalendar/README.md) | týdně | 4. 12. 2026 | 4. 12. 2026 | Mikulášský průvod ve Velkých Chvalovicích: termín objednání balíčků posunut na 5. 12. |
 | [Voda](voda/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | v Úpravně vody přibyly dvě události podle strojových přepisů zastupitelstva: pokles vydatnosti zdroje v Tatcích (16. 9. 2026) a dokupování 120–140 m³ vody denně, přivaděč (25. 11. 2026) |
 | [Obchvat](obchvat/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | do časové osy přibyl řádek ze zastupitelstva 25. 11. 2026 (projekce se posouvá k žádosti o stavební povolení, pracovní výbor s krajem; podle strojového přepisu) |
 | [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | banner nad záložkami přepsán po ustavujícím zasedání (ZM 8/2026, 4. 11. 2026): starosta Paluska, místostarostové Fejfar a Trčková |
