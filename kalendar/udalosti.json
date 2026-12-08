@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_from": "jednani/pecky-jednani.json (303 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4048 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (186 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (451 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
+  "generated_from": "jednani/pecky-jednani.json (303 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4050 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (186 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (451 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
   "updated": "2026-12-08"
  },
  "org_sources": {
@@ -208,6 +208,11 @@
    }
   ],
   "mesto-pecky": [
+   {
+    "name": "Oficiální web města Pečky",
+    "url": "http://pecky.cz",
+    "n": 2
+   },
    {
     "name": "Facebook — Město Pečky",
     "url": "https://www.facebook.com/mestopecky",
@@ -57426,6 +57431,30 @@
    "source_ref": "kurz-2026-12-22-tanec-hlavaci-uterek"
   },
   {
+   "id": "akce-2026-12-23-parkhala-pecky-zavreno",
+   "title": "Vánoční provozní doba – ParkHala Pečky [zavřeno]",
+   "date": "2026-12-23",
+   "date_end": "2026-12-26",
+   "time": null,
+   "all_day": true,
+   "category": "akce",
+   "link": "https://pecky.cz/default/report/508117_vanocni-provozni-doba-parkhala-pecky",
+   "description": "Sportovní hala ParkHala je od 23. do 26. 12. 2026 uzavřena.",
+   "place": "Hala",
+   "organizer": "mesto-pecky",
+   "organizer_name": "Město Pečky",
+   "image": null,
+   "note": "Aktualita města z 8. 12. 2026 a plakát „PARKHALA PEČKY – Vánoční provozní doba – ZAVŘENO“.",
+   "zdroje": [
+    [
+     "pecky-cz",
+     "https://pecky.cz/default/report/508117_vanocni-provozni-doba-parkhala-pecky",
+     "Aktualita města: Vánoční provozní doba – ParkHala Pečky"
+    ]
+   ],
+   "source_ref": "akce-2026-12-23-parkhala-pecky-zavreno"
+  },
+  {
    "id": "akce-2026-12-23-vanocni-prazdniny",
    "title": "Vánoční prázdniny",
    "date": "2026-12-23",
@@ -57852,6 +57881,30 @@
    "image": null,
    "note": null,
    "source_ref": "hala-2026-12-30-1530-afk-pecky-u6"
+  },
+  {
+   "id": "akce-2026-12-31-parkhala-pecky-zavreno",
+   "title": "Vánoční provozní doba – ParkHala Pečky [zavřeno]",
+   "date": "2026-12-31",
+   "date_end": "2027-01-01",
+   "time": null,
+   "all_day": true,
+   "category": "akce",
+   "link": "https://pecky.cz/default/report/508117_vanocni-provozni-doba-parkhala-pecky",
+   "description": "Sportovní hala ParkHala je od 31. 12. 2026 do 1. 1. 2027 uzavřena.",
+   "place": "Hala",
+   "organizer": "mesto-pecky",
+   "organizer_name": "Město Pečky",
+   "image": null,
+   "note": "Aktualita města z 8. 12. 2026 a plakát „PARKHALA PEČKY – Vánoční provozní doba – ZAVŘENO“.",
+   "zdroje": [
+    [
+     "pecky-cz",
+     "https://pecky.cz/default/report/508117_vanocni-provozni-doba-parkhala-pecky",
+     "Aktualita města: Vánoční provozní doba – ParkHala Pečky"
+    ]
+   ],
+   "source_ref": "akce-2026-12-31-parkhala-pecky-zavreno"
   },
   {
    "id": "kurz-2026-12-31-cviceni-na-zidli",
