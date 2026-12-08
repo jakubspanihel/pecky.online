@@ -55,6 +55,8 @@
       #jednani-results .meeting-list{border-top:0; display:flex; flex-direction:column; gap:12px;}
       #jednani-results .meeting-row{border:0; border-radius:var(--radius-xl); background:rgba(255,255,255,0.5); box-shadow:var(--shadow-banner); overflow:hidden;}
       #jednani-results .meeting-row--expanded{background:var(--white);}
+      /* na stránce jednání obsah neleží v kartě: bez pozadí a stínu, barvu dává stránka */
+      #panel-jednani-strana #jednani-results .meeting-row.meeting-row{background:none; box-shadow:none;}
       #jednani-results .agenda-permalink{color:inherit; text-decoration:none;}
       #jednani-results .agenda-permalink:hover{color:var(--cyan-deep); text-decoration:underline;}
       #jednani-results .agenda-item{scroll-margin-top:calc(var(--nav-h,0px) + var(--title-h,0px) + var(--lc-h,0px) + 64px);}
