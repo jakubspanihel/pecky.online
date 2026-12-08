@@ -58,20 +58,20 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Na oběd](naobed/README.md) | denně | 4. 12. 2026 | 4. 12. 2026 | U Marka: nové menu na 4. 12. 2026 |
-| [Jednání](jednani/README.md) | týdně | 4. 12. 2026 | 4. 12. 2026 | zápis a usnesení RM 43/2026 a ZM 9/2026 (10 usnesení, 3 nepřijaté návrhy), pozvánka RM 44/2026 (7. 12. 2026), časové značky videa ZM 9/2026, shrnutí RM 43, ZM 9 a RM 44 |
+| [Na oběd](naobed/README.md) | denně | 8. 12. 2026 | 8. 12. 2026 | U Marka a Siňorita: denní menu na 8. 12. 2026 |
+| [Kalendář](kalendar/README.md) | týdně | 7. 12. 2026 | 7. 12. 2026 | rezervace sportovní haly k 7. 12.: nové tréninky 19. a 22. 12., potvrzené termíny 21. 12. a 4. 1., zrušené rezervace o svátcích |
+| [O webu](o-webu/README.md) | týdně | 7. 12. 2026 | 7. 12. 2026 | Sociální sítě: nové počty sledujících a data posledních příspěvků; Facebook města Pečky: listopad dokončen (25 příspěvků), prosinec založen se 3 příspěvky (stav k 7. 12. 2026) |
+| [Jednání](jednani/README.md) | týdně | 4. 12. 2026 | 7. 12. 2026 | zhlédnutí záznamů zastupitelstva na YouTube k 7. 12. 2026 (celkem 10 669) |
 | [Tělocvična](telocvicna/README.md) | týdně | 4. 12. 2026 | 4. 12. 2026 | RM 43/2026: zateplení střechy školní kuchyně (informace vedení města, bez usnesení) |
 | [Prostory](prostory/README.md) | odvozená | 4. 12. 2026 | 4. 12. 2026 | Část ochozu vodárenské věže: dodatek č. 23 s Vantage Towers (UR-371-43/26), nájem do 31. 12. 2027 za 150 000 Kč + DPH ročně |
 | [Voda](voda/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | v Úpravně vody přibyly dvě události podle strojových přepisů zastupitelstva: pokles vydatnosti zdroje v Tatcích (16. 9. 2026) a dokupování 120–140 m³ vody denně, přivaděč (25. 11. 2026) |
 | [Obchvat](obchvat/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | do časové osy přibyl řádek ze zastupitelstva 25. 11. 2026 (projekce se posouvá k žádosti o stavební povolení, pracovní výbor s krajem; podle strojového přepisu) |
 | [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | banner nad záložkami přepsán po ustavujícím zasedání (ZM 8/2026, 4. 11. 2026): starosta Paluska, místostarostové Fejfar a Trčková |
 | [Usnesení](usneseni/README.md) | odvozená | 2. 12. 2026 | 2. 12. 2026 | karty usnesení jdou ovládat šipkami: ↓/↑ další/předchozí karta, →/← rozbalí/sbalí celý text |
-| [Kalendář](kalendar/README.md) | týdně | 1. 12. 2026 | 1. 12. 2026 | prosincový program komunitního centra Pramínek (18 termínů do ledna 2027) a změny rezervací sportovní haly |
 | [Pečecké noviny](noviny/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | v úvodu stránky vede text „Vydává město Pečky“ na podstránku Redakce Pečeckých novin |
 | [Lidé](lide/README.md) | na vyžádání | 30. 11. 2026 | 30. 11. 2026 | nový profil Niny Vlčkové (referentka odboru investic a rozvoje) s poznámkou, že možná jde o Ninu Husovou, což není ověřené |
 | [Domů](domu/README.md) | odvozená | — | 30. 11. 2026 | v kartách posledních jednání je datum nad názvem, stáří i datum jsou obyčejný text; u dnešního jednání je i čas, stav zápisu a „minulý týden“ |
 | [Volby 2018](volby/2018/README.md) | uzavřené | — | 30. 11. 2026 | karta kandidátky Ivety Minaříkové (dnes Dvořáková) má fotku a odkaz na profil |
-| [O webu](o-webu/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | Sociální sítě: nové počty sledujících a data posledních příspěvků, dva dvojmo uvedené účty zůstávají jen jednou; Facebook města Pečky: listopad doplněn o 8 příspěvků (stav k 30. 11. 2026) |
 | [Smlouvy](smlouvy/README.md) | týdně | 28. 11. 2026 | 24. 11. 2026 | souhrn skupiny přepsán na 189 smluv / 105,7 mil. Kč (Hlídač státu už počítá smlouvu z 12. 11. 2026 — dotace Středočeského kraje na bezplatné stravování, MŠ Mašinka, 72 420 Kč); úřad beze změny (51 smluv / 34,8 mil. Kč) |
 | [Dotace od města](dotace/README.md) | na vyžádání | 25. 10. 2026 | 20. 11. 2026 | nová stránka `/dotace/`: sloupcový graf dotací po letech 2016–2026 a příjemcích (77 smluv, 17,94 mil. Kč), investiční akce Sokola 2019 a tabulka dodatků ke smlouvám |
 | [Plán](plan/README.md) | na vyžádání | 25. 10. 2026 | 25. 10. 2026 | projity všechny dokumenty strategického plánu na pecky.cz: nový výklad plnění plánu (Excel 2020: 197 z 339 úkolů 2016–2020 splněno), čísla 697 úkolů / 558,5 mil. Kč po aktualizaci 2020, tabulka dalších položek Akčního plánu 2024–2026 a srovnání částek |

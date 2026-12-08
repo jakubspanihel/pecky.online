@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -4480,7 +4480,7 @@
    "place": "Hřiště ve Velkých Chvalovicích (Hospůdka na hřišti)",
    "organizer": "hospudka-na-hristi-velke-chvalovice",
    "organizer_name": null,
-   "description": "Sraz a odchod průvodu od hřiště v 16:30, průvod půjde po vesnici. S sebou světýlka nebo lampiony (prodávají se i na místě). Děti dostanou jmenovitě mikulášský balíček za 150 Kč, který je nutné objednat předem do 4. 12. (platba v hospůdce nebo QR kódem). Kotlíkový guláš od vítěze Chvalovického kotlíku, občerstvení z grilu a horké nápoje, vstupné dobrovolné.",
+   "description": "Sraz a odchod průvodu od hřiště v 16:30, průvod půjde po vesnici. S sebou světýlka nebo lampiony (prodávají se i na místě). Děti dostanou jmenovitě mikulášský balíček za 150 Kč, který je nutné objednat předem do 5. 12. (platba v hospůdce nebo QR kódem). Kotlíkový guláš od vítěze Chvalovického kotlíku, občerstvení z grilu a horké nápoje, vstupné dobrovolné.",
    "note": "Událost na Facebooku uvádí jen „Pečky“ a čas 16:00; plakát pořadatele (Hospůdka na hřišti Velké Chvalovice, příspěvek z 13. 11. 2026) uvádí sraz u hřiště ve 16:30, proto čas i místo vychází z plakátu.",
    "evidence": [
     {
@@ -4506,9 +4506,23 @@
      "label": "Příspěvek s plakátem Mikulášský průvod (Facebook, skupina Máme rádi Pečky)",
      "published": "2026-11-30",
      "retrieved": "2026-11-30"
+    },
+    {
+     "source": "facebook-mame-radi-pecky",
+     "kind": "prispevek",
+     "url": "https://www.facebook.com/groups/514789833279969/?multi_permalinks=1874152747343664",
+     "label": "Příspěvek „Už se to blíží“ s plakátem Mikulášský průvod (Facebook, skupina Máme rádi Pečky)",
+     "published": "2026-12-04",
+     "retrieved": "2026-12-04"
     }
    ],
-   "added": "2026-11-13"
+   "added": "2026-11-13",
+   "changes": [
+    {
+     "date": "2026-12-04",
+     "text": "Termín objednání mikulášských balíčků posunut z 4. 12. na 5. 12. 2026 podle příspěvku ve skupině Máme rádi Pečky z 4. 12. („Dnes a zítra poslední šance objednat balíčky pro děti“)."
+    }
+   ]
   },
   {
    "id": "akce-2026-11-13-andelske-tvoreni",

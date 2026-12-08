@@ -207,6 +207,21 @@ Doplňují se při etapách.
   klávesy ←/→/↓ a šipky v hlavičce programu (hash `#bod-N` se mění přes `replaceState`).
   Neověřeno: swipe, audio přehrávač, přepis, pomalá síť.
 
+### Etapa 4 – odložena (8. 12. 2026)
+
+Rozhodnutí: nejdřív sloučit Etapy 1–3 do `main`, Etapu 4 udělat později po částech.
+Zdrojem pravdy zůstává šest souborů v `jednani/` (`JEDNANI_ZDROJE` v `scripts/build.py`);
+složky jednání, roční seznamy a stránky z nich při každém buildu skládá build. Kontroly
+a skripty tedy píšou data tam, kam dosud, a po zápisu stačí `python3 scripts/build.py`.
+
+Co zbývá:
+- Čtecí stránky, které dál stahují `pecky-jednani.json` (Usnesení, Úkoly, obrázek usnesení,
+  Docházka, Odpracováno, Nejdelší body, YouTube).
+- PečkyBot na nové adresy jednání (indexy, worker, testy).
+- Přepnutí zdroje pravdy: asi 20 skriptů v `jednani/scripts/`, `usneseni/`,
+  `kalendar/scripts/`, `scripts/`, skilly `DoPecek-jednani-check`, `-komise-check`,
+  `-vybory-check` a dokumentace; potom smazat staré velké soubory.
+
 - Zjištění pro Etapu 3 (původní poznámka): detail jednání dnes potřebuje data z jiných jednání.
   `resByNumber` (jRevokeTargets → `_revokedBy`, zrušená usnesení) a
   `jLinkVyborItems()` (body Rady/ZM „zápis z jednání výboru“ odkazují na

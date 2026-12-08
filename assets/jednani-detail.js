@@ -384,7 +384,9 @@ function jKartaChipy(m){
   const stari = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, mo - 1, d)) / 86400000);
   let text = stari <= 0 ? relBudouci(m.date) || 'plánováno' : stari <= 14 ? relDatum(m.date) : '';
   if (stari === 0 && m.time) text += `, ${jEscapeHtml(m.time)}`;   // čas jen v den konání: „Dnes, 15:00“
-  const rel = text ? `<span class="meeting-rel">${text}</span>` : '';
+  // budoucí jednání (ne dnešní): žlutě podbarvené „Bude se konat za 3 dny“
+  const budouci = stari < 0 && text;
+  const rel = text ? `<span class="meeting-rel${budouci ? ' meeting-rel--budouci' : ''}">${budouci ? 'Bude se konat ' : ''}${text}</span>` : '';
   const den = stari <= 7 ? J_DNY[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()] + ' ' : '';
   return `<span class="meeting-chipy">${rel}<span class="meeting-datum">${den}${d}. ${J_MESICE[mo - 1]} ${y}</span>${jUstavujiciTag(m)}</span>`;
 }
