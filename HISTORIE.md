@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+8. prosince 2026 (úprava patičky). V patičce přibyl odkaz na Facebook PečkyBota vedle Instagramu. Věta o sestavení s pomocí AI se přesunula pod „já jsem PečkyBot.“ a má nové znění (`assets/footer.html`, `assets/styles.css`; stránky přegenerovány).
+
 8. prosince 2026 (kontrola Jednání). Na usneseni.cz nic nového: RM 44/2026 (7. 12.) má jen pozvánku. U 8 usnesení přibylo datum ukončení (`usneseni/terminy-stazene.json`, `usneseni/terminy.json`): UZ-89-9/26, UZ-94-9/26, UR-366-42/26, UR-368-42/26, UR-345-41/26, UR-349-41/26, UR-324-36/26, UR-281-31/26. YouTube, přepisy, archiv, kalendář, docházka, Prostory a Tělocvična: zkontrolováno, beze změny. Zvuk ZM 25. 11. 2026 napárován se záznamem: `audio_offset` 0 v `jednani/pecky-jednani.json` (jeden úsek, 69 kotev).
 
 8. prosince 2026 (kontrola úřední desky). Přibyly 4 dokumenty (`o-webu/uredni-deska-monitoring/2026.txt`, `prilohy-2026.txt`, `prilohy-manifest.json`, `content/udmonitoring.html`): záměr pronájmu v čp. 184, rozpočtové opatření č. 11/2026, návrh rozpočtu 2027 se střednědobým výhledem a návrh rozpočtu DSO Pečecký region. Záměr (31 m², rada 7. 12. 2026) zapsán do Prostor (`prostory/prostory.json`) k vinotéce; záznamy „Vinotéka“ a „Prostor v přízemí, 31 m²“ sloučeny, zdůvodnění je v poznámce u prostoru. Usnesení UR-384-44/26 zatím v datech Jednání není, proto je událost vedená jen s odkazem na desku. Pozemky a Tělocvična: zkontrolováno, beze změny.
