@@ -58,7 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Kalendář](kalendar/README.md) | týdně | 8. 12. 2026 | 8. 12. 2026 | nová akce: šipkový turnaj DartsCup.cz ve Velkých Chvalovicích 9. 12. od 18:30 |
+| [Kalendář](kalendar/README.md) | týdně | 8. 12. 2026 | 8. 12. 2026 | nová akce: Silvestr v hospůdce na hřišti ve Velkých Chvalovicích 31. 12. od 17:00 |
 | [Na oběd](naobed/README.md) | denně | 8. 12. 2026 | 8. 12. 2026 | U Marka a Siňorita: denní menu na 8. 12. 2026 |
 | [O webu](o-webu/README.md) | týdně | 7. 12. 2026 | 7. 12. 2026 | Sociální sítě: nové počty sledujících a data posledních příspěvků; Facebook města Pečky: listopad dokončen (25 příspěvků), prosinec založen se 3 příspěvky (stav k 7. 12. 2026) |
 | [Jednání](jednani/README.md) | týdně | 4. 12. 2026 | 7. 12. 2026 | zhlédnutí záznamů zastupitelstva na YouTube k 7. 12. 2026 (celkem 10 669) |
