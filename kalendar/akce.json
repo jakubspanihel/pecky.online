@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-12-04",
+  "updated": "2026-12-08",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -29688,6 +29688,30 @@
     }
    ],
    "added": "2026-09-21"
+  },
+  {
+   "id": "akce-2026-12-09-sipkovy-turnaj-dartscup",
+   "title": "Šipkový turnaj DartsCup.cz",
+   "date": "2026-12-09",
+   "date_end": null,
+   "time": "18:30",
+   "category": "akce",
+   "place": "Hřiště, Ke hřišti 193, Velké Chvalovice",
+   "organizer": null,
+   "organizer_name": "DartsCup.cz",
+   "description": "8. turnaj série DartsCup ve Velkých Chvalovicích. Hraje se soft tip na automatech Cyberdine.",
+   "note": "Plakát uvádí „Zveme vás na turnaj“, „09.12.2026 18:30 - VELKÉ CHVALOVICE NA HŘIŠTI“, „Ke hřišti 193 Velké Chvalovice 28911“ a logo DartsCup.cz. Text příspěvku (7. 12. 2026) zve „na 8. turnaj DartsCup ve Velkých Chvalovicích“. Pořadatele plakát výslovně nejmenuje, je odvozen z loga.",
+   "evidence": [
+    {
+     "source": "facebook-group-mame-radi-pecky",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=29879343544983306&set=a.441397949204589",
+     "label": "Plakát Zveme vás na turnaj (příspěvek sdílený ve skupině Máme rádi Pečky)",
+     "published": "2026-12-07",
+     "retrieved": "2026-12-08"
+    }
+   ],
+   "added": "2026-12-08"
   },
   {
    "id": "kurz-2026-12-09-badminton-dospeli-st",
