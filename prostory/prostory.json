@@ -1,5 +1,5 @@
 {
-  "meta": {"stav_k": "2026-12-04", "zdroj": "jednani/pecky-jednani.json (usnesení rady města)", "poznamka": "Událost = usnesení rady (pole n). Datum a odkaz na jednání dopočítá update-prostory.py. Pole pozn je ručně přepsané z textu usnesení; jména fyzických osob nikdy neuvádět."},
+  "meta": {"stav_k": "2026-12-08", "zdroj": "jednani/pecky-jednani.json (usnesení rady města)", "poznamka": "Událost = usnesení rady (pole n). Datum a odkaz na jednání dopočítá update-prostory.py. Pole pozn je ručně přepsané z textu usnesení; jména fyzických osob nikdy neuvádět."},
   "typy": {"zamer": "záměr pronájmu", "zamer_vyp": "záměr výpůjčky", "smlouva": "smlouva", "vypujcka": "výpůjčka", "dodatek": "dodatek", "ukonceni": "ukončení", "podnajem": "podnájem"},
   "premises": [
     {
@@ -24,14 +24,19 @@
     {
       "id": "ds-vinoteka",
       "budova": "Dům služeb, J. A. Komenského čp. 184",
-      "nazev": "Vinotéka",
-      "plocha": "neuvedeno",
+      "nazev": "Vinotéka (prostor v přízemí)",
+      "plocha": "31 m²",
       "forma": "pronájem",
-      "stav": "ukonceno",
-      "stav_text": "smlouva ukončena dohodou k 31. 12. 2026",
-      "podminky": "nový záměr v usneseních zatím není",
+      "stav": "zamer",
+      "stav_text": "záměr pronájmu na desce od 8. do 24. 12. 2026",
+      "podminky": "min. nájemné 4 500 Kč + zálohy na služby 1 200 Kč měsíčně; na dobu neurčitou, výpovědní doba 3 měsíce",
+      "poznamka_stav": "Usnesení o ukončení smlouvy vinotéky (UR-325-36/26) plochu neuvádí. Záznam je spojen s prostorem o 31 m² podle toho, že smlouva z 16. 2. 2022 navazuje na usnesení UR-53-5/22 a nový záměr uvádí stejnou plochu ve stejném domě. Termín pro nabídky záměr neuvádí.",
       "events": [
-        {"n": "UR-325-36/26", "typ": "ukonceni", "pozn": "ukončení smlouvy o nájmu prostoru sloužícího podnikání z 16. 2. 2022 včetně dodatku č. 1 z 1. 12. 2022 dohodou k 31. 12. 2026 (výpověď doručena 2. 10. 2026, tj. o měsíc kratší než 3měsíční lhůta); nájemkyně fyzická osoba (jméno v usnesení začerněno)"}
+        {"deska": "508357", "typ": "zamer", "pozn": "31 m², min. nájemné 4 500 Kč + zálohy na služby 1 200 Kč/měsíc; na dobu neurčitou, výpovědní doba 3 měsíce (rada 7. 12. 2026, UR-384-44/26)"},
+        {"n": "UR-325-36/26", "typ": "ukonceni", "pozn": "ukončení smlouvy o nájmu prostoru sloužícího podnikání z 16. 2. 2022 včetně dodatku č. 1 z 1. 12. 2022 dohodou k 31. 12. 2026 (výpověď doručena 2. 10. 2026, tj. o měsíc kratší než 3měsíční lhůta); nájemkyně fyzická osoba (jméno v usnesení začerněno)"},
+        {"n": "UR-53-5/22", "typ": "smlouva", "pozn": "od 1. 3. 2022 na dobu neurčitou, min. nájemné 3 000 Kč + služby 1 200 Kč/měsíc"},
+        {"n": "UR-16-2/22", "typ": "zamer", "pozn": "min. nájemné 3 000 Kč + služby 1 200 Kč/měsíc, výpovědní doba 3 měsíce", "deska": "as4u:152016"},
+        {"deska": "as4u:93034", "typ": "zamer", "pozn": "31 m² v přízemí; 3 000 Kč + služby 1 200 Kč/měsíc; od 1. 7. 2018 na dobu neurčitou (rada 14. 5. 2018)"}
       ]
     },
     {
@@ -147,23 +152,6 @@
       "events": [
         {"n": "UR-113-11/25", "typ": "dodatek", "pozn": "dodatek č. 2 ke smlouvě z 6. 8. 2018: od 1. 4. 2025 úprava úhrad za služby a převod elektroměru na nájemce"},
         {"deska": "as4u:93979", "typ": "zamer", "pozn": "ordinace obvodního lékaře s možností rehabilitace v přízemí, 104,5 m²; 900 Kč/m²/rok (7 838 Kč/měsíc) + služby 4 500 Kč/měsíc; od 1. 8. 2018 (rada 11. 6. 2018)"}
-      ]
-    },
-    {
-      "id": "ds-31",
-      "budova": "Dům služeb, J. A. Komenského čp. 184",
-      "nazev": "Prostor v přízemí",
-      "plocha": "31 m²",
-      "forma": "pronájem",
-      "stav": "pronajato",
-      "stav_text": "pronajato od 1. 3. 2022",
-      "najemce": "fyzická osoba (jméno v usnesení začerněno)",
-      "podminky": "min. 3 000 Kč + služby 1 200 Kč měsíčně; na dobu neurčitou",
-      "poznamka_stav": "Pozdější změna smlouvy v usneseních není. Usnesení o ukončení kadeřnictví (6/2026) neuvádí, zda jde o tento prostor.",
-      "events": [
-        {"n": "UR-53-5/22", "typ": "smlouva", "pozn": "od 1. 3. 2022 na dobu neurčitou, min. nájemné 3 000 Kč + služby 1 200 Kč/měsíc"},
-        {"n": "UR-16-2/22", "typ": "zamer", "pozn": "min. nájemné 3 000 Kč + služby 1 200 Kč/měsíc, výpovědní doba 3 měsíce", "deska": "as4u:152016"},
-        {"deska": "as4u:93034", "typ": "zamer", "pozn": "31 m² v přízemí; 3 000 Kč + služby 1 200 Kč/měsíc; od 1. 7. 2018 na dobu neurčitou (rada 14. 5. 2018)"}
       ]
     },
     {

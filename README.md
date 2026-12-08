@@ -58,16 +58,16 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Jednání](jednani/README.md) | týdně | 8. 12. 2026 | 8. 12. 2026 | ZM 25. 11. 2026: u bodů a v textovém přepisu přibyly odkazy do zvukového záznamu |
+| [Usnesení](usneseni/README.md) | odvozená | 8. 12. 2026 | 8. 12. 2026 | Úkoly z usnesení: 8 usnesení má nově datum ukončení (2.–8. 12. 2026) |
+| [Prostory](prostory/README.md) | odvozená | 8. 12. 2026 | 8. 12. 2026 | Dům služeb čp. 184: záměr pronájmu vinotéky (31 m², min. 4 500 Kč + služby 1 200 Kč měsíčně), na desce do 24. 12. 2026; dva záznamy téhož prostoru sloučeny |
+| [O webu](o-webu/README.md) | týdně | 8. 12. 2026 | 8. 12. 2026 | Úřední deska: 4 nové dokumenty (záměr pronájmu v Domě služeb, návrh rozpočtu města 2027, rozpočtové opatření 11/2026, rozpočet DSO Pečecký region) |
 | [Kalendář](kalendar/README.md) | týdně | 8. 12. 2026 | 8. 12. 2026 | uzavření sportovní haly ParkHala 23.–26. 12. 2026 a 31. 12. 2026 – 1. 1. 2027 |
 | [Na oběd](naobed/README.md) | denně | 8. 12. 2026 | 8. 12. 2026 | U Marka a Siňorita: denní menu na 8. 12. 2026 |
-| [O webu](o-webu/README.md) | týdně | 7. 12. 2026 | 7. 12. 2026 | Sociální sítě: nové počty sledujících a data posledních příspěvků; Facebook města Pečky: listopad dokončen (25 příspěvků), prosinec založen se 3 příspěvky (stav k 7. 12. 2026) |
-| [Jednání](jednani/README.md) | týdně | 4. 12. 2026 | 7. 12. 2026 | zhlédnutí záznamů zastupitelstva na YouTube k 7. 12. 2026 (celkem 10 669) |
-| [Tělocvična](telocvicna/README.md) | týdně | 4. 12. 2026 | 4. 12. 2026 | RM 43/2026: zateplení střechy školní kuchyně (informace vedení města, bez usnesení) |
-| [Prostory](prostory/README.md) | odvozená | 4. 12. 2026 | 4. 12. 2026 | Část ochozu vodárenské věže: dodatek č. 23 s Vantage Towers (UR-371-43/26), nájem do 31. 12. 2027 za 150 000 Kč + DPH ročně |
+| [Tělocvična](telocvicna/README.md) | týdně | 8. 12. 2026 | 4. 12. 2026 | RM 43/2026: zateplení střechy školní kuchyně (informace vedení města, bez usnesení) |
 | [Voda](voda/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | v Úpravně vody přibyly dvě události podle strojových přepisů zastupitelstva: pokles vydatnosti zdroje v Tatcích (16. 9. 2026) a dokupování 120–140 m³ vody denně, přivaděč (25. 11. 2026) |
 | [Obchvat](obchvat/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | do časové osy přibyl řádek ze zastupitelstva 25. 11. 2026 (projekce se posouvá k žádosti o stavební povolení, pracovní výbor s krajem; podle strojového přepisu) |
 | [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | banner nad záložkami přepsán po ustavujícím zasedání (ZM 8/2026, 4. 11. 2026): starosta Paluska, místostarostové Fejfar a Trčková |
-| [Usnesení](usneseni/README.md) | odvozená | 2. 12. 2026 | 2. 12. 2026 | karty usnesení jdou ovládat šipkami: ↓/↑ další/předchozí karta, →/← rozbalí/sbalí celý text |
 | [Pečecké noviny](noviny/README.md) | týdně | 30. 11. 2026 | 30. 11. 2026 | v úvodu stránky vede text „Vydává město Pečky“ na podstránku Redakce Pečeckých novin |
 | [Lidé](lide/README.md) | na vyžádání | 30. 11. 2026 | 30. 11. 2026 | nový profil Niny Vlčkové (referentka odboru investic a rozvoje) s poznámkou, že možná jde o Ninu Husovou, což není ověřené |
 | [Domů](domu/README.md) | odvozená | — | 30. 11. 2026 | v kartách posledních jednání je datum nad názvem, stáří i datum jsou obyčejný text; u dnešního jednání je i čas, stav zápisu a „minulý týden“ |
