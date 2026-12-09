@@ -22,20 +22,21 @@ Přijímané tvary odkazu:
 
 | Tvar | Příklad | Význam |
 |---|---|---|
-| Web | `https://pecky.online/jednani/2026-10-12-rada/` | datum + typ z hashe |
+| Web | `https://pecky.online/jednani/2026-10-12-rada/` | datum + typ z adresy |
 | Web | `…/jednani/2026-10-07-zastupitelstvo/` | zastupitelstvo |
-| Web | `…/jednani/#<id>` | komise/výbory/ŠR, např. `kontrolni-vybor-2026-08-28` |
+| Web | `…/jednani/2026-08-28-kontrolni-vybor/` | komise/výbory/ŠR |
 | usneseni.cz | `https://mesto-pecky.usneseni.cz/verejne/<uuid>/zapis/` | `uuid` z URL (i z `…/usneseni/`) |
 | Zkratka | „RM 36/2026“, „ZM 6/2026“ | typ + číslo + rok |
 
 Odkaz se převede na záznam takto:
 
 1. **Rada a Zastupitelstvo:** `jednani/pecky-jednani.json` → `meetings[]`,
-   hledat podle `uuid`, nebo `type` + `date` (`#rada-RRRR-MM-DD` →
+   hledat podle `uuid`, nebo `type` + `date` (`/jednani/RRRR-MM-DD-rada/` →
    `type: "Rada"`), nebo `type` + `number` + `year`.
 2. **Komise, výbory, školská rada:** `jednani/komise.json`,
    `vybory.json`, `skolska-rada.json` → `meetings[]`, hledat podle `id`
-   (shoduje se s hashem v URL).
+   (`<typ>-RRRR-MM-DD`; v adrese je datum
+   před typem: `/jednani/RRRR-MM-DD-<typ>/`).
 3. **Starší jednání (do 2021):** `jednani/starsi-jednani.json` — záznam
    nemá agendu, jen `text` usnesení (často z OCR). Shrnout z něj, přiznat
    omezenou přesnost.
@@ -67,10 +68,10 @@ jednani/shrnuti/{datum}-{typ}.md
 ```
 
 Název **začíná datem** (`RRRR-MM-DD`), typ jednání je suffix — soubory se
-tak v adresáři řadí chronologicky. `{typ}` je část hashe jednání na webu
+tak v adresáři řadí chronologicky. `{typ}` je část adresy jednání na webu
 bez data: `rada`, `zastupitelstvo`, `financni-vybor`, `kontrolni-vybor`,
 `sportovni-komise`, `kulturni-komise`, `stavebni-komise`, `skolska-rada` …
-(hash `kontrolni-vybor-2026-08-28` → `2026-08-28-kontrolni-vybor.md`).
+(`/jednani/2026-08-28-kontrolni-vybor/` → `2026-08-28-kontrolni-vybor.md`).
 Příklad: `jednani/shrnuti/2026-10-12-rada.md`. Soubor se commituje (na
 rozdíl od `jednani/Data/`).
 
@@ -82,7 +83,7 @@ rozdíl od `jednani/Data/`).
 2. **…**
 
 ## Shrnutí
-Hlavička jednou větou.
+Hlavička: jedna až několik vět, nejvýš 250 znaků (§5).
 
 - **Štítek (UR-323-36/26):** text.
 - **…**
@@ -153,9 +154,16 @@ usnesení) — a pak to ve výstupu uvést.
    nepatří**, jen se zmíní délka diskuse, pokud je výrazná.
 3. Ke každému věcnému bodu přiřadit usnesení (`resolutions[]` podle
    `item`) a výsledek hlasování.
-4. Vybrat **nejdůležitější témata** (§4).
-5. Napsat **Shrnutí** (§5).
-6. Zkontrolovat výstup proti §7.
+4. Má-li zastupitelstvo textový přepis záznamu, projít ho a doplnit, co
+   v datech chybí (§5 → „Doplnění z přepisu záznamu“).
+5. Vybrat **nejdůležitější témata** (§4).
+6. Napsat **Shrnutí** (§5).
+7. Zmínky o tělocvičně, vodě a obchvatu promítnout do jejich sekcí (§5 →
+   „Promítnutí do tématických sekcí“).
+8. Nejisté údaje z přepisu a rozpory zapsat do `jednani/k-overeni.md` a
+   ve výpisu běhu na soubor odkázat (§5 → „Soubor k ověření“).
+9. Zkontrolovat výstup proti §7, uložit (§1b) a spustit
+   `python3 scripts/build.py`.
 
 ## 4. Výstup 1: Nejdůležitější témata
 
@@ -187,8 +195,9 @@ Shrnutí (§5).
   - **Jen pozvánka nebo chybí zápis:** žádný výsledek; napsat návrh nebo
     věc, o kterou jde („Navrženy odměny vedení města“).
   - Výsledek se ověří v `resolutions[]` (znění a hlasování), nestačí
-    název bodu. Když pro konkrétní titulek v datech nic není, bod se
-    vypustí, i kdyby jich pak bylo méně než 5.
+    název bodu. Když pro konkrétní titulek nic není v datech ani
+    v přepisu záznamu (§5), bod se vypustí, i kdyby jich pak bylo méně
+    než 5.
   Nesmí tvrdit víc, než je v záznamu: doporučení zastupitelstvu není
   schválení, u jednání jen s pozvánkou se nepíše výsledek.
 - **Popis** název neopakuje, jen ho doplňuje.
@@ -266,13 +275,15 @@ Přepis je strojový (titulky YouTube), proto:
 - Soukromé a osobní věci řečníků do shrnutí nepatří.
 - Poznámka na konci to uvede: „… a ze strojového přepisu záznamu, který
   obsahuje chyby; údaje z něj je třeba ověřit ve videu“.
-- V „Nejdůležitějších tématech“ se přepis použije jen k doplnění popisu
-  nebo výsledku; témata bez opory v usnesení ani oznámeném výsledku se
-  nepřidávají.
+- V „Nejdůležitějších tématech“ může být i téma bez usnesení, popisuje-li
+  konkrétní zjištění nebo stav, který v přepisu jednoznačně zazněl (§4 →
+  „Bez usnesení“). Nepíše se jako rozhodnutí („Schváleno…“) a nejisté
+  údaje do tématu nepatří. V bloku Shrnutí je takový bod označený „bez
+  usnesení, z přepisu“.
 - **Soubor „k ověření“.** Údaje převzaté z přepisu, které jsou nejisté
   (čísla řečená „tuším“, nejasný řečník, částky, data), se zapíší do
   `jednani/k-overeni.md` pod nadpis jednání, který odkazuje na detail jednání
-  (`/jednani/#<id>`); u každého údaje se uvede důvod, proč ho ověřit. Po každém stažení nového
+  (`/jednani/RRRR-MM-DD-<typ>/`); u každého údaje se uvede důvod, proč ho ověřit. Po každém stažení nového
   jednání se v závěru běhu do chatu vypíše odkaz na tento soubor
   ([k-overeni.md](jednani/k-overeni.md)).
 - **Volby a odměny.** Kdykoli shrnutí zmiňuje volby (účast, mandáty, hlasy), údaje se ověří proti sekci Volby (`/volby/<rok>/`) nebo zdroji volby.gov.cz; výše odměn a jiné částky se ověří proti zápisu a usnesením. Rozpory se uvedou v `jednani/k-overeni.md`.
@@ -331,7 +342,7 @@ Platí `CLAUDE.md` → Konvence:
 ## 8. Vzorový výstup
 
 Rada města 36/2026 (12. 10. 2026) — viz záznam
-`#rada-2026-10-12`.
+`/jednani/2026-10-12-rada/`.
 
 > **Nejdůležitější témata**
 > 1. **K tělocvičně přizván znalec z ČVUT** — Proběhl i kontrolní den; bez usnesení.

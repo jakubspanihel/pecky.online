@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+8. prosince 2026 (Jednání: sjednocení instrukcí pro shrnutí). `jednani/INSTRUKCE-shrnuti-schuzky.md`: vzor souboru uvádí hlavičku do 250 znaků místo jedné věty; témata bez usnesení z přepisu jsou povolená, popisují-li jednoznačné zjištění; postup v §3 doplněn o přepis, promítnutí do sekcí Tělocvična, Voda a Obchvat a soubor k ověření. Hotová shrnutí se neměnila.
+
 8. prosince 2026 (úprava patičky). V patičce přibyl odkaz na Facebook PečkyBota vedle Instagramu. Věta o sestavení s pomocí AI se přesunula pod „já jsem PečkyBot.“ a má nové znění (`assets/footer.html`, `assets/styles.css`; stránky přegenerovány).
 
 8. prosince 2026 (kontrola Jednání). Na usneseni.cz nic nového: RM 44/2026 (7. 12.) má jen pozvánku. U 8 usnesení přibylo datum ukončení (`usneseni/terminy-stazene.json`, `usneseni/terminy.json`): UZ-89-9/26, UZ-94-9/26, UR-366-42/26, UR-368-42/26, UR-345-41/26, UR-349-41/26, UR-324-36/26, UR-281-31/26. YouTube, přepisy, archiv, kalendář, docházka, Prostory a Tělocvična: zkontrolováno, beze změny. Zvuk ZM 25. 11. 2026 napárován se záznamem: `audio_offset` 0 v `jednani/pecky-jednani.json` (jeden úsek, 69 kotev).

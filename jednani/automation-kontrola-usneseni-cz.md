@@ -661,7 +661,7 @@ Pro každé jednání, které tento běh nově přidal do `pecky-jednani.json`
 (nebo u kterého doplnil zápis/usnesení), vypracuj shrnutí podle
 [`INSTRUKCE-shrnuti-schuzky.md`](INSTRUKCE-shrnuti-schuzky.md): bloky
 **Nejdůležitější témata** a **Shrnutí**. Vstupem je odkaz na to jednání
-(`/jednani/#rada-RRRR-MM-DD`, resp. `#zastupitelstvo-…`). Dělej to až
+(`/jednani/RRRR-MM-DD-rada/`, resp. `…-zastupitelstvo/`). Dělej to až
 po krocích 4–8e, kdy jsou data kompletní. Jednání jen s Pozvánkou (bez
 zápisu) se shrnuje jen podle programu a výslovně se uvede, že zápis
 chybí. Výstup ulož **do nového souboru** `jednani/shrnuti/{datum}-{typ}.md`
