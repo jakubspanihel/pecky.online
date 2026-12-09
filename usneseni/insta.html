@@ -170,7 +170,7 @@
   </style>
 
 <script>
-  // ===== Usnesení: karta s jedním usnesením z jednani/pecky-jednani.json (rada i zastupitelstvo, od 4/2021) =====
+  // ===== Usnesení: karta s jedním usnesením z usneseni/seznam/usneseni-RRRR.json (rada i zastupitelstvo, od 4/2021) =====
   ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, ev => ev.preventDefault()));
   const JI = {data: {}, ids: [], id: '', druh: 'rada'};
   const JI_NEDULEZITA = /^\s*schválení\s+(programu|ověřovatel)/i;     // jako v seznamu Usnesení („Skrýt nedůležité“)
@@ -363,8 +363,7 @@
     JI_KRESTNI.push(...kr);
   }).catch(() => {})
     .then(() => fetch('/usneseni/terminy.json').then(r => r.json()).then(d => { JI_TERM = d.terminy || {}; }).catch(() => {}))
-    .then(() => fetch('/jednani/pecky-jednani.json'))
-    .then(r => r.json())
+    .then(() => jNactiJednaniUsneseni())
     .then(db => {
       const vse = [], byN = {};
       db.meetings.filter(m => m.type === 'Rada' || m.type === 'Zastupitelstvo').forEach(m => (m.resolutions || []).forEach(r => {

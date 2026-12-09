@@ -108,9 +108,8 @@
       }).join('');
     }
     try {
-      const [res, tRes] = await Promise.all([fetch('/jednani/pecky-jednani.json'), fetch('/usneseni/terminy.json')]);
-      if (!res.ok || !tRes.ok) throw new Error('HTTP');
-      const data = await res.json();
+      const [data, tRes] = await Promise.all([jNactiJednaniUsneseni(), fetch('/usneseni/terminy.json')]);
+      if (!tRes.ok) throw new Error('HTTP');
       const T = (await tRes.json()).terminy || {};
       data.meetings.forEach(m => {
         if (m.type !== 'Rada' && m.type !== 'Zastupitelstvo') return;

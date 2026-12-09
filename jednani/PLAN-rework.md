@@ -207,6 +207,21 @@ Doplňují se při etapách.
   klávesy ←/→/↓ a šipky v hlavičce programu (hash `#bod-N` se mění přes `replaceState`).
   Neověřeno: swipe, audio přehrávač, přepis, pomalá síť.
 
+### Etapa 4a – hotovo (9. 12. 2026)
+
+Zjištění: `pecky-jednani.json` při otevření stahují jen tři stránky (Usnesení, Úkoly z usnesení,
+obrázek usnesení). Docházka, Odpracováno, Nejdelší body a YouTube jsou statické snímky.
+Rozhodnutí: jedna sdílená sada souborů.
+- Build (`_usneseni_seznam()`) vytváří `usneseni/seznam/usneseni-RRRR.json` + `index.json`
+  (jednání Rady a ZM od 2021, 441 KB gzip místo 812 KB). Důvodové zprávy jsou nahrazené příznakem
+  `true` a Usnesení je při rozbalení bodu dočítá z `jednani/<id>/data.json`.
+- Tři stránky načítají data přes `jNactiJednaniUsneseni()` v `assets/helpers.js`.
+- Ověřeno proti produkci: Usnesení 3 004 usnesení, 35 revokací, 108 bodů pro rozpočtová opatření
+  a shodný text vykreslených karet i po rozbalení 40 karet; Úkoly 6 + 253; obrázek usnesení
+  stejný text.
+- Lokální `scripts/serve.py` je jednovláknový a při 7 ročních souborech občas přeruší spojení;
+  na ověření stačí vícevláknový server (`ThreadingHTTPServer`).
+
 ### Etapa 4 – odložena (8. 12. 2026)
 
 Rozhodnutí: nejdřív sloučit Etapy 1–3 do `main`, Etapu 4 udělat později po částech.
@@ -215,8 +230,6 @@ složky jednání, roční seznamy a stránky z nich při každém buildu sklád
 a skripty tedy píšou data tam, kam dosud, a po zápisu stačí `python3 scripts/build.py`.
 
 Co zbývá:
-- Čtecí stránky, které dál stahují `pecky-jednani.json` (Usnesení, Úkoly, obrázek usnesení,
-  Docházka, Odpracováno, Nejdelší body, YouTube).
 - PečkyBot na nové adresy jednání (indexy, worker, testy).
 - Přepnutí zdroje pravdy: asi 20 skriptů v `jednani/scripts/`, `usneseni/`,
   `kalendar/scripts/`, `scripts/`, skilly `DoPecek-jednani-check`, `-komise-check`,

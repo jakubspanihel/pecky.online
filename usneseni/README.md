@@ -36,10 +36,13 @@ Stránka je od 8. 11. 2026 zveřejněná: v hlavním menu (za Jednáním, `asset
 Podstránka `/usneseni/insta.html` zůstává nástrojová (noindex, mimo sitemapu).
 
 ## Data
-Žádný vlastní datový soubor. Stránka za běhu načítá `jednani/pecky-jednani.json`
-(zdroj [mesto-pecky.usneseni.cz/verejne](https://mesto-pecky.usneseni.cz/verejne/),
-`meetings[].resolutions`, jen Rada a Zastupitelstvo, od 12. 4. 2021). Aktualizuje
-se tedy sama s kontrolou Jednání (`jednani/automation-kontrola-usneseni-cz.md`).
+Žádný vlastní zdrojový soubor. Stránka za běhu načítá roční soubory `usneseni/seznam/usneseni-RRRR.json`
+(celé záznamy jednání z `jednani/pecky-jednani.json`, jen Rada a Zastupitelstvo, od 12. 4. 2021;
+zdroj [mesto-pecky.usneseni.cz/verejne](https://mesto-pecky.usneseni.cz/verejne/)), které při každém buildu
+vytváří `_usneseni_seznam()` v `scripts/build.py` (**needitovat**). U bodů programu je místo důvodové zprávy
+jen příznak `true`; text stránka stáhne z `jednani/<RRRR-MM-DD-typ>/data.json`, až když čtenář bod rozbalí.
+Aktualizuje se tedy sama s kontrolou Jednání (`jednani/automation-kontrola-usneseni-cz.md`) a následným buildem.
+Stejné soubory čtou Úkoly z usnesení a obrázek usnesení (`jNactiJednaniUsneseni()` v `assets/helpers.js`).
 Usnesení výborů a komisí tu nejsou (nejsou na usneseni.cz). Starší usnesení
 (před 4/2021, z úřední desky a novin) jsou jen jako text dokumentů v Jednání.
 
@@ -178,7 +181,7 @@ Nástrojová stránka jako ostatní „insta“ (`content/usneseni-insta.html`, 
 bez hlavičky a patičky, noindex, mimo sitemapu). Karta s jedním usnesením (rada = bordó, zastupitelstvo =
 modrá): datum, nadpis = úvod věty („Rada města schvaluje“), pod ním zbytek textu, štítek výsledku s hlasy. Listování tlačítky ‹ ›
 a swipem; přepínač Rada / Zastupitelstvo, velikost písma, formát 1:1 / 4:5 / 3:4, Uložit / Sdílet.
-Data bere za běhu z `jednani/pecky-jednani.json`; přeskakuje „Schválení programu“ a „Schválení ověřovatelů“
+Data bere za běhu z `usneseni/seznam/usneseni-RRRR.json`; přeskakuje „Schválení programu“ a „Schválení ověřovatelů“
 (mimo odkaz přímo na ně). Text na kartě jde upravit kliknutím. Nad štítkem výsledku je řádek „Zodpovídá · Termín“ z `usneseni/terminy.json` (bez záznamu se nezobrazí). U zastupitelstva s jmény, u rady jen s počty. Data jsou v `usneseni/hlasovani.json`, generuje je
 `python3 usneseni/update-hlasovani.py` z archivu `jednani/archive/` (zápisy zastupitelstva,
 jména verbatim). Rada jména neuvádí, tam jsou jen počty. Jednání novější než snímek archivu (ZM 5/2026 – 7/2026, 18 usnesení) mají jména
@@ -213,7 +216,7 @@ při ověření Cloudflare se zastaví a neobchází).
 Podstránka (`content/usneseni-ukoly.html`, v `EXTRA_PAGES` jako `usneseni-ukoly`; odkaz v řádku „Související“ na `/usneseni/`,
 v sitemapě, bez položky v menu). Tabulka Úkol · Termín · Stav, seskupená podle odpovědné osoby (skupiny od největší,
 „Bez určené osoby“ na konci). Úkol = usnesení rady nebo zastupitelstva, v jehož textu je „ukládá“ nebo „pověřuje“ (regex `UKOL_RE` v `content/usneseni-ukoly.html`);
-jiná usnesení s termínem tu nejsou. Data za běhu: `jednani/pecky-jednani.json` + `usneseni/terminy.json`.
+jiná usnesení s termínem tu nejsou. Data za běhu: `usneseni/seznam/usneseni-RRRR.json` + `usneseni/terminy.json`.
 Stav: **Ukončeno** (vyplněné `u`, s datem), **Po termínu** (bez `u`, termín už uplynul; neznamená „nesplněno“, jen že zdroj
 ukončení neuvádí), jinak **Otevřeno**; u budoucího termínu chip s relativním údajem. V rámci osoby jdou nahoře po termínu,
 pak otevřené podle termínu, nakonec ukončené od nejnovějšího. Hledání a pod ním dvě sticky záložky: **TODO** (neukončené, seskupené podle osoby) a **Naposledy ukončené** (jeden seznam od nejnovějšího data ukončení, s řádkem „Zodpovídá“); počty v záložkách respektují hledání. Číslo usnesení pod textem vede na detail na usneseni.cz (nová karta). Stav se mění s obnovou
@@ -229,7 +232,7 @@ k jednomu bodu má stejnou délku bodu).
 Box se rozbaluje a sbaluje plynule (`uBodAnimuj()`, 280 ms; při omezení pohybu a po načtení z adresy hned) a nemá
 levý rámeček ani odsazení.
 Přepínač ukáže (`.u-bod` je mimo `.info-toggle-text`) důvodovou zprávu k bodu (`agenda[].duvodova_zprava` v
-`jednani/pecky-jednani.json`).
+`jednani/<RRRR-MM-DD-typ>/data.json`, stahuje se při rozbalení, `uBodObsah()`).
 **Předkládá:** v kartě stojí nad nadpisem (`jOsobaHtml()` v `.u-title`): avatar 40 px z
 `lide/people.json` (bez fotky iniciály, `jAvatarHtml()`), vedle něj „Předkládá:“ a na novém řádku jméno. Jméno
 vybírá `uKdoPredklada()`: u nepřijatého návrhu `predkladatel` ze záznamu o něm, jinak `predkladatel` bodu programu
@@ -249,7 +252,7 @@ Při přidání nového rozpočtového opatření doplnit shrnutí do JSON, poku
 Vedle přijatých usnesení výpis ukazuje i návrhy, které při hlasování neprošly (štítek „Nepřijato“).
 - Zdroj: archiv usneseni.cz, hlasování s výsledkem „Návrh nebyl přijat“ a bez čísla usnesení.
   `update-hlasovani.py` je ukládá do `neprijata.json` (rada i zastupitelstvo, u většiny se jmény).
-  Hlasování z jednání novějších než archiv načítá stránka z pole `rejected_vote` u bodu v `jednani/pecky-jednani.json`.
+  Hlasování z jednání novějších než archiv načítá stránka z pole `rejected_vote` u bodu v `usneseni/seznam/usneseni-RRRR.json`.
   Je-li totéž hlasování v obou zdrojích (stejné jednání, bod i počty hlasů), vznikne jedna karta: z archivu, s textem
   z `rejected_vote`.
 - Zdroj neuvádí znění návrhu: karta ukazuje název bodu programu, předkladatele a hlasování

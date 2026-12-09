@@ -162,7 +162,7 @@
   </section>
 
 <script>
-  // ===== Usnesení: seznam všech přijatých usnesení (data z jednani/pecky-jednani.json) =====
+  // ===== Usnesení: seznam všech přijatých usnesení (data z usneseni/seznam/usneseni-RRRR.json) =====
   const U_TYPE_ABBR = {'Rada': 'RM', 'Zastupitelstvo': 'ZM'};
   const U_TYPE_HASH = {'Rada': 'rada', 'Zastupitelstvo': 'zastupitelstvo'};
   let U_ALL = null;        // všechna usnesení, nejnovější první
@@ -266,8 +266,29 @@
     const a = uBodProgramu(r);
     return (r._nepr && r.predkladatel) || (a && a.predkladatel) || null;
   }
-  // důvodová zpráva k bodu
-  const uBodObsah = r => `<p>${uLinked(uAgenda(r).duvodova_zprava, uSlova())}</p>`;
+  // důvodová zpráva k bodu: v seznamu usnesení je u bodu jen příznak, text se stáhne z jednani/<id>/data.json
+  // (jednou za jednání) až při rozbalení bodu
+  const U_JEDNANI_PLNE = {};   // id jednání -> Promise se záznamem jednání včetně důvodových zpráv
+  function uJednaniPlne(m){
+    const id = m.date + '-' + (m.type === 'Rada' ? 'rada' : 'zastupitelstvo');
+    if (!U_JEDNANI_PLNE[id]) {
+      U_JEDNANI_PLNE[id] = fetch('/jednani/' + id + '/data.json').then(x => {
+        if (!x.ok) throw new Error('HTTP ' + x.status);
+        return x.json();
+      }).then(o => o.meeting).catch(e => { delete U_JEDNANI_PLNE[id]; throw e; });
+    }
+    return U_JEDNANI_PLNE[id];
+  }
+  async function uBodObsah(r){
+    const a = uBodProgramu(r), mm = await uJednaniPlne(r._m);
+    const plny = (mm.agenda || []).find(x => x.n === a.n && x.t === a.t) || (mm.agenda || []).find(x => String(x.n) === String(a.n));
+    return `<p>${uLinked((plny && plny.duvodova_zprava) || '', uSlova())}</p>`;
+  }
+  function uBodNaplni(bod, karta){
+    bod.innerHTML = '<p class="search-status"><span class="spinner" aria-hidden="true"></span>Načítám text bodu…</p>';
+    uBodObsah(U_BY_ID[karta.id.toUpperCase()]).then(html => { bod.innerHTML = html; })
+      .catch(() => { bod.innerHTML = '<p>Text bodu se nepodařilo načíst. Zkuste stránku obnovit.</p>'; });
+  }
   // „Rozbalit vše“ / „Sbalit vše“ s ikonou (expand all / collapse all)
   const U_VSE_IKONA = d => `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const U_VSE_HTML = [
@@ -278,7 +299,7 @@
     const btn = karta && karta.querySelector('.u-bod-btn');
     if (!btn) return;
     const bod = karta.querySelector('.u-bod');
-    if (open && bod && !bod.innerHTML) bod.innerHTML = uBodObsah(U_BY_ID[karta.id.toUpperCase()]);
+    if (open && bod && !bod.innerHTML) uBodNaplni(bod, karta);
     karta.querySelectorAll('.u-vic').forEach(box => { if (animovat) uBodAnimuj(box, open); else box.hidden = !open; });
     karta.querySelectorAll('.u-mm').forEach(box => { box.hidden = !open; });
     if (!open) {   // sbalená karta zavře přepis i přehrávač
@@ -508,7 +529,7 @@
     const statusEl = document.getElementById('usneseni-status');
     try {
       const [res, parcelRes, votesRes, shrnRes, neprRes, termRes, peopleRes, affRes, obdobiRes] = await Promise.all([
-        fetch('/jednani/pecky-jednani.json'),
+        jNactiJednaniUsneseni(),
         fetch('/jednani/parcely-odkazy.json').catch(() => null),
         fetch('/usneseni/hlasovani.json').catch(() => null),
         fetch('/usneseni/rozpocet-shrnuti.json').catch(() => null),
@@ -519,7 +540,6 @@
         fetch('/jednani/volebni-obdobi.json').catch(() => null),
         jLoadRefs()
       ]);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
       if (parcelRes && parcelRes.ok) {
         try { PARCEL_URLS = (await parcelRes.json()).parcely || {}; } catch (e) { PARCEL_URLS = {}; }
       }
@@ -545,7 +565,7 @@
         const prRes = await fetch('/jednani/prepisy/body/zacatky.json');
         if (prRes.ok) J_PREPISY = await prRes.json();
       } catch (e) { J_PREPISY = {}; }
-      const data = await res.json();
+      const data = res;
       const byNumber = {};
       const all = [];
       // nepřijaté návrhy: archiv usneseni.cz (usneseni/neprijata.json) + hlasování z jednání novějších než archiv (rejected_vote)

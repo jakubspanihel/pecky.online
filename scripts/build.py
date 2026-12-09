@@ -1539,6 +1539,31 @@ def _jednani_souvisejici(vsechna, ids):
     return out
 
 
+def _usneseni_seznam(meetings):
+    """Jednání Rady a ZM z usneseni.cz po letech pro stránky Usnesení, Úkoly z usnesení a obrázek usnesení
+    (usneseni/seznam/usneseni-RRRR.json + index.json). Záznam jednání je celý, jen u bodů programu je místo
+    textu důvodové zprávy (`duvodova_zprava`, asi polovina objemu) příznak `true`; text si Usnesení stáhne
+    z jednani/<id>/data.json, až když čtenář bod rozbalí.
+    Pořadí jednání zůstává jako ve zdroji (nejnovější první), roky jdou od nejnovějšího."""
+    po_letech = {}
+    for m in meetings:
+        z = dict(m)
+        if z.get('agenda'):
+            z['agenda'] = [{**{k: v for k, v in a.items() if k != 'duvodova_zprava'}, **({'duvodova_zprava': True} if a.get('duvodova_zprava') else {})}
+                           for a in z['agenda']]
+        po_letech.setdefault(m['date'][:4], []).append(z)
+    zapsano, roky = 0, []
+    for rok in sorted(po_letech, reverse=True):
+        soubor = f'usneseni-{rok}.json'
+        zapsano += _zapis_json_pokud_zmeneno(ROOT / 'usneseni' / 'seznam' / soubor, {'rok': int(rok), 'meetings': po_letech[rok]})
+        roky.append({'rok': int(rok), 'pocet': len(po_letech[rok]), 'soubor': soubor})
+    zapsano += _zapis_json_pokud_zmeneno(ROOT / 'usneseni' / 'seznam' / 'index.json', {'roky': roky})
+    for stary in (ROOT / 'usneseni' / 'seznam').glob('usneseni-*.json'):
+        if stary.stem[len('usneseni-'):] not in po_letech:
+            stary.unlink()
+    return zapsano
+
+
 def _jednani_slozky():
     """Odvozená data sekce Jednání (generuje build, needitovat):
     - jednani/<RRRR-MM-DD-typ>/data.json — celý záznam jednání beze změny v poli `meeting`
@@ -1590,6 +1615,7 @@ def _jednani_slozky():
             {'rok': int(rok), 'meetings': sorted(hledani.get(rok, []), key=lambda z: z['id'], reverse=True)})
         roky.append({'rok': int(rok), 'pocet': len(zaznamy), 'soubor': f'jednani-{rok}.json'})
     zapsano += _zapis_json_pokud_zmeneno(ROOT / 'jednani' / 'seznam' / 'index.json', {'celkem': len(videna), 'roky': roky})
+    zapsano += _usneseni_seznam([m for zdroj, m in vsechna if zdroj == 'pecky-jednani'])
     # čísla a data Rady a ZM pro zmínky „ZM 6/2026“, „RM 14. 11. 2022“ v textech webu (jLoadRefs v assets/helpers.js)
     zapsano += _zapis_json_pokud_zmeneno(
         ROOT / 'jednani' / 'seznam' / 'odkazy.json',

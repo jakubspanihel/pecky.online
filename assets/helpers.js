@@ -281,6 +281,14 @@ function pcLoadSources(){
 const J_REFS = {meet: {}, dates: {}, issues: {}};   // meet['ZM 6/2026'] = ISO; dates['RM 2022-11-14'] = true
 let J_REFS_LOADING = null;
 // jednani = nepovinný Promise s údaji {meetings: [{type, number, date}]} (jinak se stáhne jednani/seznam/odkazy.json)
+// Jednání Rady a zastupitelstva s usneseními pro Usnesení, Úkoly a obrázek usnesení: roční soubory
+// usneseni/seznam/usneseni-RRRR.json (generuje build; bez důvodových zpráv). Vrací {meetings} nejnovější první.
+async function jNactiJednaniUsneseni(){
+  const get = url => fetch(url).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  const index = await get('/usneseni/seznam/index.json');
+  const roky = await Promise.all(index.roky.map(r => get('/usneseni/seznam/' + r.soubor)));
+  return {meetings: roky.flatMap(f => f.meetings)};
+}
 function jLoadRefs(jednani){
   if (!J_REFS_LOADING) {
     const pre = {Zastupitelstvo: 'ZM', Rada: 'RM'};
