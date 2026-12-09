@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+9. prosince 2026 (denní kontrola Na oběd). U Marka: nové denní menu na 9. 12. 2026 (`naobed/data/u-marka-pecky/2026-12.json`, `naobed/menu.json`). Siňorita (poslední lístek 8. 12.) a U Stříkačky (poslední lístek 24. 11.) bez nového menu, jen označeno jako zkontrolované. Školní jídelna už měla jídelníček na dnešek.
+
 9. prosince 2026 (Kalendář, událost na Facebooku). Odkaz na událost Spolku železničních modelářů „Letos naposledy na vláčky do Peček!“ (29. 12. 9:00 – 30. 12. 15:00, Žerotínova 281) ukázal, že výstava 29.–30. 12. už v Kalendáři je, ale s chybným popisem otevírací doby převzatým z víkendových výstav („sobota 9–17, neděle 9–15“). `kalendar/akce.json`: u záznamu `akce-2026-12-29-vystava-modelovych-kolejist` opraveno na úterý 29. 12. 9–17 a středu 30. 12. 9–15, doplněno vstupné (dítě 100, dospělý 150, rodina 400 Kč, jen hotově) a další náplň, doklad z Facebooku vložen na první místo, záznam v `changes`. `kalendar/udalosti.json`, `kalendar.ics`, `posledni-pridane.json` přegenerovány a Google Kalendář synchronizován (1 událost upravena). `README.md` → „Stav sekcí“: řádek Kalendář.
 
 8. prosince 2026 (Jednání: sjednocení instrukcí pro shrnutí). `jednani/INSTRUKCE-shrnuti-schuzky.md`: vzor souboru uvádí hlavičku do 250 znaků místo jedné věty; témata bez usnesení z přepisu jsou povolená, popisují-li jednoznačné zjištění; postup v §3 doplněn o přepis, promítnutí do sekcí Tělocvična, Voda a Obchvat a soubor k ověření. Hotová shrnutí se neměnila.
