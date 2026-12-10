@@ -58,12 +58,12 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Kalendář](kalendar/README.md) | týdně | 9. 12. 2026 | 9. 12. 2026 | Výstava modelových kolejišť 29.–30. 12. 2026: opraveny otevírací dny (úterý 9–17, středa 9–15) a doplněno vstupné |
+| [Kalendář](kalendar/README.md) | týdně | 9. 12. 2026 | 9. 12. 2026 | Nedělní vánoční dílna Vzdělávacího centra 13. 12. a změny rezervací haly (Fotbal Kostelní Lhota 12. 12., potvrzený florbal 21. a 28. 12., zrušené AFK 28. a 30. 12.) |
+| [Na oběd](naobed/README.md) | denně | 9. 12. 2026 | 9. 12. 2026 | U Marka: denní menu na 9. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 8. 12. 2026 | 8. 12. 2026 | ZM 25. 11. 2026: u bodů a v textovém přepisu přibyly odkazy do zvukového záznamu |
 | [Usnesení](usneseni/README.md) | odvozená | 8. 12. 2026 | 8. 12. 2026 | Úkoly z usnesení: 8 usnesení má nově datum ukončení (2.–8. 12. 2026) |
 | [Prostory](prostory/README.md) | odvozená | 8. 12. 2026 | 8. 12. 2026 | Dům služeb čp. 184: záměr pronájmu vinotéky (31 m², min. 4 500 Kč + služby 1 200 Kč měsíčně), na desce do 24. 12. 2026; dva záznamy téhož prostoru sloučeny |
 | [O webu](o-webu/README.md) | týdně | 8. 12. 2026 | 8. 12. 2026 | Úřední deska: 4 nové dokumenty (záměr pronájmu v Domě služeb, návrh rozpočtu města 2027, rozpočtové opatření 11/2026, rozpočet DSO Pečecký region) |
-| [Na oběd](naobed/README.md) | denně | 8. 12. 2026 | 8. 12. 2026 | U Marka a Siňorita: denní menu na 8. 12. 2026 |
 | [Tělocvična](telocvicna/README.md) | týdně | 8. 12. 2026 | 4. 12. 2026 | RM 43/2026: zateplení střechy školní kuchyně (informace vedení města, bez usnesení) |
 | [Voda](voda/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | v Úpravně vody přibyly dvě události podle strojových přepisů zastupitelstva: pokles vydatnosti zdroje v Tatcích (16. 9. 2026) a dokupování 120–140 m³ vody denně, přivaděč (25. 11. 2026) |
 | [Obchvat](obchvat/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | do časové osy přibyl řádek ze zastupitelstva 25. 11. 2026 (projekce se posouvá k žádosti o stavební povolení, pracovní výbor s krajem; podle strojového přepisu) |

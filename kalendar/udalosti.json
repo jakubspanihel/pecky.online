@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_from": "jednani/pecky-jednani.json (303 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4050 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (186 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (451 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
+  "generated_from": "jednani/pecky-jednani.json (303 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4051 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (186 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (449 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
   "updated": "2026-12-09"
  },
  "org_sources": {
@@ -52770,6 +52770,24 @@
    "source_ref": "sberny-dvur-2026-12-12"
   },
   {
+   "id": "hala-2026-12-12-1000-fotbal-kostelni-lhota",
+   "title": "Fotbal Kostelní Lhota",
+   "date": "2026-12-12",
+   "date_end": null,
+   "time": "10:00",
+   "time_end": "11:30",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2026-12-12-1000-fotbal-kostelni-lhota"
+  },
+  {
    "id": "hala-2026-12-12-1200-afk-pecky",
    "title": "AFK Pečky",
    "date": "2026-12-12",
@@ -53047,6 +53065,30 @@
     ]
    ],
    "source_ref": "kurz-2026-12-13-tanecni-dospeli"
+  },
+  {
+   "id": "akce-2026-12-13-nedelni-vanocni-dilna-vzc",
+   "title": "Nedělní vánoční dílna",
+   "date": "2026-12-13",
+   "date_end": null,
+   "time": "16:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/vzcentrum/photos",
+   "description": "Nedělní vánoční tvoření pro rodiče s dětmi. Trvání 16:00–17:30. Přihlášení do pátečního večera na telefonu 724 811 636.",
+   "place": "Vzdělávací centrum Pečky, Tř. Jana Švermy 141, Pečky",
+   "organizer": "vzdelavaci-centrum-pecky",
+   "organizer_name": "Vzdělávací centrum",
+   "image": null,
+   "note": "Plakát ve fotkách Facebooku Vzdělávacího centra (neděle 13. 12. 2026, 16:00–17:30). Místo převzato z předchozích dílen centra.",
+   "zdroje": [
+    [
+     "facebook-vzdelavaci-centrum-pecky",
+     "https://www.facebook.com/vzcentrum/photos",
+     "Plakát Nedělní vánoční (Facebook Vzdělávací centrum Pečky, fotky)"
+    ]
+   ],
+   "source_ref": "akce-2026-12-13-nedelni-vanocni-dilna-vzc"
   },
   {
    "id": "hala-2026-12-13-1700-volejbal",
@@ -56786,7 +56828,7 @@
   },
   {
    "id": "hala-2026-12-21-2000-florbal-charisma-pecky",
-   "title": "Florbal Charisma Pečky (nepotvrzeno)",
+   "title": "Florbal Charisma Pečky",
    "date": "2026-12-21",
    "date_end": null,
    "time": "20:00",
@@ -57701,7 +57743,7 @@
   },
   {
    "id": "hala-2026-12-28-1230-florbal-charisma-turnaj",
-   "title": "Florbal Charisma - turnaj (nepotvrzeno)",
+   "title": "Florbal Charisma - turnaj",
    "date": "2026-12-28",
    "date_end": null,
    "time": "12:30",
@@ -57743,42 +57785,6 @@
     ]
    ],
    "source_ref": "kurz-2026-12-28-minigolf-trenink-deti"
-  },
-  {
-   "id": "hala-2026-12-28-1630-afk-pecky-u6",
-   "title": "AFK Pečky U6 (nepotvrzeno)",
-   "date": "2026-12-28",
-   "date_end": null,
-   "time": "16:30",
-   "time_end": "17:30",
-   "all_day": false,
-   "category": "kurz",
-   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
-   "description": "Hala",
-   "place": "Hala",
-   "organizer": "tj-sokol-pecky",
-   "organizer_name": "TJ Sokol Pečky",
-   "image": null,
-   "note": null,
-   "source_ref": "hala-2026-12-28-1630-afk-pecky-u6"
-  },
-  {
-   "id": "hala-2026-12-28-1730-afk-pecky-u8",
-   "title": "AFK Pečky U8 (nepotvrzeno)",
-   "date": "2026-12-28",
-   "date_end": null,
-   "time": "17:30",
-   "time_end": "18:30",
-   "all_day": false,
-   "category": "kurz",
-   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
-   "description": "Hala",
-   "place": "Hala",
-   "organizer": "tj-sokol-pecky",
-   "organizer_name": "TJ Sokol Pečky",
-   "image": null,
-   "note": null,
-   "source_ref": "hala-2026-12-28-1730-afk-pecky-u8"
   },
   {
    "id": "akce-2026-12-29-vystava-modelovych-kolejist",
@@ -57868,24 +57874,6 @@
    "image": null,
    "note": null,
    "source_ref": "sberny-dvur-2026-12-30"
-  },
-  {
-   "id": "hala-2026-12-30-1530-afk-pecky-u6",
-   "title": "AFK Pečky U6 (nepotvrzeno)",
-   "date": "2026-12-30",
-   "date_end": null,
-   "time": "15:30",
-   "time_end": "16:30",
-   "all_day": false,
-   "category": "kurz",
-   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
-   "description": "Hala",
-   "place": "Hala",
-   "organizer": "tj-sokol-pecky",
-   "organizer_name": "TJ Sokol Pečky",
-   "image": null,
-   "note": null,
-   "source_ref": "hala-2026-12-30-1530-afk-pecky-u6"
   },
   {
    "id": "akce-2026-12-31-parkhala-pecky-zavreno",

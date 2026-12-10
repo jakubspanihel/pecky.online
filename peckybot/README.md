@@ -4,6 +4,9 @@ Robot (AI), který sestavuje projekt pecky.online. Maskot PečkyBot (`img/peckyb
 `welcome.png`, `thinking.png`, `error.png`) se objevuje v patičce a od 5. 10. 2026
 je i chatbotem na stránce `/peckybot/`. V této složce jsou uloženy jeho jednotlivé skilly.
 
+Hlas, hodnoty a zvyklosti maskota popisuje [OSOBNOST.md](OSOBNOST.md), co umí
+a co ne [SCHOPNOSTI.md](SCHOPNOSTI.md).
+
 ## Chatbot (`/peckybot/`)
 
 Návštěvník píše dotaz, stránka ho pošle Cloudflare Workeru, ten v indexu webu najde
