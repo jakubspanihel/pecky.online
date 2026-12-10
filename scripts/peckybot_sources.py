@@ -112,12 +112,17 @@ def _hlasy(r):
     return f" (pro {r['pro']}, proti {r.get('proti') or 0}, zdrželo se {r.get('zdrzel') or 0})"
 
 
+def url_jednani(stare_id):
+    """Adresa stránky jednání z id „typ-RRRR-MM-DD“ (složka „RRRR-MM-DD-typ“, viz jednani/README.md)."""
+    return f'/jednani/{stare_id[-10:]}-{stare_id[:-11]}/'
+
+
 def _chunks_orgán(path, popis):
     out = []
     data = _load(path)
     for m in sorted(data['meetings'], key=lambda x: x['date']):
         typ = m['type']
-        url = f"/jednani/#{m['id']}"
+        url = url_jednani(m['id'])
         kdy = datum_tvary(m['date'])
         cas = _cas(m.get('time'), m.get('time_end'))
         pre = f"{typ}, {cz(m['date'])}:"
@@ -504,7 +509,7 @@ def chunks_shrnuti():
         zahlavi = f"Shrnutí jednání: {nazev}. Nejdůležitější témata, o čem se jednalo, co se projednalo."
         kusy = (['Nejdůležitější témata: ' + ' '.join(s['temata'])] if s['temata'] else []) + s['shrnuti']
         for x in _pack(zahlavi, kusy, MAX + 150):
-            out.append({'u': f'/jednani/#{jid}', 't': f'Shrnutí jednání — {nazev}', 'x': x})
+            out.append({'u': url_jednani(jid), 't': f'Shrnutí jednání — {nazev}', 'x': x})
     return out
 
 

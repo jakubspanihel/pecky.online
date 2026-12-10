@@ -40,10 +40,10 @@ const mini: Index = {
   v: 1,
   shard: 100,
   chunks: [
-    { u: "/jednani/#rada-2026-04-13", t: "RM 14/2026 — Schválení programu" },
-    { u: "/jednani/#rada-2026-05-04", t: "RM 17/2026 — Schválení programu" },
+    { u: "/jednani/2026-04-13-rada/", t: "RM 14/2026 — Schválení programu" },
+    { u: "/jednani/2026-05-04-rada/", t: "RM 17/2026 — Schválení programu" },
     { u: "/kalendar/", t: "Kalendář — Koncert v KD" },
-    { u: "/jednani/#zastupitelstvo-2026-08-26", t: "ZM 5/2026 — Pozemek u školy" },
+    { u: "/jednani/2026-08-26-zastupitelstvo/", t: "ZM 5/2026 — Pozemek u školy" },
   ],
   post: {
     progra: [0, 1, 1, 1, 2, 1],
@@ -162,8 +162,8 @@ test("výjimka z penalizace nadpisů-otázek a recency u shodného skóre", () =
   const q: Index = {
     v: 1, shard: 100,
     chunks: [
-      { u: "/jednani/#rada-2024-01-01", t: "RM 1/2024 — Stavba cesty" },
-      { u: "/jednani/#rada-2026-09-01", t: "RM 30/2026 — Stavba cesty" },
+      { u: "/jednani/2024-01-01-rada/", t: "RM 1/2024 — Stavba cesty" },
+      { u: "/jednani/2026-09-01-rada/", t: "RM 30/2026 — Stavba cesty" },
       { u: "/noviny/", t: "Web — Kdo vede noviny — Kdo vede noviny?" },
     ],
     post: { stavba: [0, 1, 1, 1], cesty: [0, 1, 1, 1], noviny: [2, 2], vede: [2, 2] },

@@ -59,7 +59,7 @@ STOPWORDS = {
 }
 
 
-from peckybot_sources import chunks_extra  # noqa: E402
+from peckybot_sources import chunks_extra, url_jednani  # noqa: E402
 
 
 def tokenize(text):
@@ -81,11 +81,11 @@ def clip(text, n):
 
 
 def meeting_ref(m):
-    """('ZM 6/2026', '/jednani/#zastupitelstvo-2026-09-16')"""
+    """('ZM 6/2026', '/jednani/2026-09-16-zastupitelstvo/')"""
     zm = m['type'] == 'Zastupitelstvo'
     short = ('ZM ' if zm else 'RM ') + f"{m['number']}/{m['year']}"
     anchor = ('zastupitelstvo-' if zm else 'rada-') + m['date']
-    return short, f'/jednani/#{anchor}'
+    return short, url_jednani(anchor)
 
 
 def cz_date(iso):
@@ -178,7 +178,7 @@ def chunks_starsi_jednani():
         parts = split_long(text, MAX_CHUNK - 120)
         for i, part in enumerate(parts, 1):
             cast = f' ({i}/{len(parts)})' if len(parts) > 1 else ''
-            out.append({'u': f'/jednani/#{anchor}', 't': f'{kde}{cast}',
+            out.append({'u': url_jednani(anchor), 't': f'{kde}{cast}',
                         'x': clip(f'{kde}{cast}, {cz_date(m["date"])}: {part}', MAX_CHUNK + 90)})
     return out
 
@@ -639,7 +639,7 @@ def is_archiv(chunk):
     if chunk['t'].startswith(('Rada (', 'Zastupitelstvo (')):
         return True
     # zápisy z usneseni.cz (RM/ZM) do roku ARCHIV_DO_ROKU včetně: starší jednání se hledají jen v archivu
-    m = re.match(r'/jednani/#(?:rada|zastupitelstvo)-(\d{4})-', chunk['u'])
+    m = re.match(r'/jednani/(\d{4})-\d{2}-\d{2}-(?:rada|zastupitelstvo)/', chunk['u'])
     return bool(m) and int(m.group(1)) <= ARCHIV_DO_ROKU and not chunk['t'].startswith('Shrnutí')
 
 

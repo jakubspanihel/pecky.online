@@ -111,7 +111,7 @@ test("jednani: nejnovejsi s typem vrátí dvě nejnovější (i s jen pozvánkou
   assert.equal(sr.json.celkem, 1);
 });
 
-test("cti_dokument: celé jednání s usneseními a hlasováním, zdroj /jednani/#id", async () => {
+test("cti_dokument: celé jednání s usneseními a hlasováním, zdroj /jednani/<datum>-<typ>/", async () => {
   const r = await run("cti_dokument", { id: "rada-2026-10-12" });
   assert.equal(r.isError, false);
   assert.equal(r.json.oznaceni, "RM 36/2026");
@@ -121,7 +121,7 @@ test("cti_dokument: celé jednání s usneseními a hlasováním, zdroj /jednani
   assert.equal(typeof r.json.n, "number");
   const ctx = mkCtx();
   await run("cti_dokument", { id: "rada-2026-10-12" }, ctx);
-  assert.deepEqual(ctx.cited[0], { title: "RM 36/2026 (12. 10. 2026) — program a usnesení", url: "/jednani/#rada-2026-10-12" });
+  assert.deepEqual(ctx.cited[0], { title: "RM 36/2026 (12. 10. 2026) — program a usnesení", url: "/jednani/2026-10-12-rada/" });
 });
 
 test("cti_dokument: bod podrobně, neexistující bod a id, neplatné id", async () => {
@@ -361,7 +361,7 @@ test("smyčka: poslední rada → jednani → cti_dokument, zdroj z dokumentu v 
   assert.equal(doc.tool_use_id, "t2");
   assert.match(doc.content, /UR-323-36\/26/);
   assert.ok(r.meta.costMicro < QUESTION_COST_CAP_MICRO);
-  assert.ok(r.sources.some((x) => x.url === "/jednani/#rada-2026-10-12"));
+  assert.ok(r.sources.some((x) => x.url === "/jednani/2026-10-12-rada/"));
   assert.match(bodies[0].system[0].text, /pozvanka/);
   assert.match(bodies[0].tools.find((t: any) => t.name === "jednani").description, /nejnovejsi/);
   assert.ok(bodies[0].tools.some((t: any) => t.name === "cti_dokument"));

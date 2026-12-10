@@ -222,6 +222,16 @@ Rozhodnutí: jedna sdílená sada souborů.
 - Lokální `scripts/serve.py` je jednovláknový a při 7 ročních souborech občas přeruší spojení;
   na ověření stačí vícevláknový server (`ThreadingHTTPServer`).
 
+### Etapa 4b – hotovo (10. 12. 2026)
+
+PečkyBot odkazuje na stránky jednání (`/jednani/RRRR-MM-DD-typ/`) místo starého hashe.
+Id jednání v datech nástrojů (`peckybot/data/jednani/<id>.json`, `typ-RRRR-MM-DD`) se nemění,
+mění se jen adresa: `url_jednani()` v `scripts/peckybot_sources.py` (indexy) a `jednaniUrl()`
+ve `peckybot/worker/src/tools.ts` (nástroje `jednani`, `cti_dokument`). Testy workeru upravené,
+všech 78 prochází, `tsc --noEmit` bez chyb. Indexy (`peckybot/index.json`, `peckybot/archiv/index.json`
+a dávky) přegenerované buildem. Worker se nasazuje zvlášť (`npm run deploy` v `peckybot/worker`),
+do té doby ukazují jeho odpovědi na starý tvar odkazu, který se na seznamu přesměruje.
+
 ### Etapa 4 – odložena (8. 12. 2026)
 
 Rozhodnutí: nejdřív sloučit Etapy 1–3 do `main`, Etapu 4 udělat později po částech.
@@ -230,7 +240,6 @@ složky jednání, roční seznamy a stránky z nich při každém buildu sklád
 a skripty tedy píšou data tam, kam dosud, a po zápisu stačí `python3 scripts/build.py`.
 
 Co zbývá:
-- PečkyBot na nové adresy jednání (indexy, worker, testy).
 - Přepnutí zdroje pravdy: asi 20 skriptů v `jednani/scripts/`, `usneseni/`,
   `kalendar/scripts/`, `scripts/`, skilly `DoPecek-jednani-check`, `-komise-check`,
   `-vybory-check` a dokumentace; potom smazat staré velké soubory.

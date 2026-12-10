@@ -13,12 +13,12 @@ deterministicky. Příklad čtení: `https://pecky.online/peckybot/data/osoby.js
   starší záznamy mají jen rok).
 
 - **jednani.json** — `jednani[]`: všechna jednání (zastupitelstvo, rada, komise, výbory, školská rada,
-  vč. starších z úřední desky): `id` (kotva `/jednani/#id`), `typ` (`zastupitelstvo|rada|komise|vybor|skolska-rada`),
+  vč. starších z úřední desky): `id` (tvar `typ-RRRR-MM-DD`; adresa stránky je `/jednani/RRRR-MM-DD-typ/`, `jednaniUrl()` ve `worker/src/tools.ts`), `typ` (`zastupitelstvo|rada|komise|vybor|skolska-rada`),
   `organ`, `oznaceni` (např. „ZM 5/2026“), `datum`, `body[]` (názvy bodů ≤ 160 znaků; u starších
   jednání z úřední desky prázdné), `dostupne[]` (co je zveřejněno: `pozvanka`, `zapis`, `usneseni`;
   jen `["pozvanka"]` = zápis ještě nevyšel) a `je_posledni: true` u nejnovějšího jednání každého `typu`
   (může být i plánované, tedy jen s pozvánkou).
-- **jednani/<id>.json** — obsah jednoho jednání pro nástroj `cti_dokument` (`id` = kotva `/jednani/#id`
+- **jednani/<id>.json** — obsah jednoho jednání pro nástroj `cti_dokument` (`id` ve tvaru `typ-RRRR-MM-DD`, odkaz `/jednani/RRRR-MM-DD-typ/`
   = `jednani[].id`; 499 souborů, jeden na jednání, každý ≤ 25 kB, dohromady ≈ 2,7 MB; zastaralé se při
   generování mažou): `id`, `oznaceni`, `datum`, `typ`, `cas`, `misto`, `odkazy` (`zapis`, `usneseni`,
   `pozvanka`, `pdf`), `dostupne[]` (jako výše), `poznamka` (u jednání jen s pozvánkou: zápis a usnesení

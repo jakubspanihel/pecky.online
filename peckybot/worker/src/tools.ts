@@ -336,7 +336,7 @@ async function jednaniTool(input: any, ctx: ToolContext) {
     ...(list.length > shown.length ? { zobrazeno: shown.length } : {}),
     jednani: shown.map((j) =>
       clean({
-        n: ctx.cite(`${j.oznaceni ?? j.id} — přehled jednání`, `/jednani/#${j.id}`),
+        n: ctx.cite(`${j.oznaceni ?? j.id} — přehled jednání`, jednaniUrl(j.id)),
         id: j.id,
         oznaceni: j.oznaceni,
         organ: j.organ,
@@ -383,7 +383,7 @@ async function ctiDokumentTool(input: any, ctx: ToolContext) {
   }
   const titulek = `${doc.oznaceni ?? id} (${czd(doc.datum)}) — program a usnesení${bodNum !== undefined ? `, bod ${bodNum}` : ""}`;
   const head = clean({
-    n: ctx.cite(titulek, `/jednani/#${doc.id ?? id}`),
+    n: ctx.cite(titulek, jednaniUrl(doc.id ?? id)),
     id: doc.id ?? id,
     oznaceni: doc.oznaceni,
     datum: doc.datum,
@@ -447,7 +447,7 @@ async function pocetBoduTool(input: any, ctx: ToolContext) {
     jednani_v_rozsahu: r.inScope,
     po_letech: Object.fromEntries(Object.entries(r.perYear).sort(([a], [b]) => a.localeCompare(b))),
     priklady: r.examples.map(({ j, bod }) => ({
-      n: ctx.cite(`${j.oznaceni ?? j.id} — přehled jednání`, `/jednani/#${j.id}`),
+      n: ctx.cite(`${j.oznaceni ?? j.id} — přehled jednání`, jednaniUrl(j.id)),
       datum: j.datum,
       jednani: j.oznaceni ?? j.id,
       bod: short(bod, 160),
@@ -467,6 +467,11 @@ function slugCz(t: string): string {
 }
 
 /** odkaz na detail dokumentu: číslo → pecky.cz/default/report/<číslo>_<slug názvu>, as4u:<id> → starý web */
+/** Adresa stránky jednání z id „typ-RRRR-MM-DD“ (složka „RRRR-MM-DD-typ“); id v datech zůstává ve starém tvaru. */
+export function jednaniUrl(id: string): string {
+  return `/jednani/${id.slice(-10)}-${id.slice(0, -11)}/`;
+}
+
 export function udUrl(id: string, nazev: string): string {
   if (id.startsWith("as4u:"))
     return `https://pecky.as4u.cz/redakce/index.php?lanG=cs&clanek=106922&slozka=106925&detail_claim=${id.slice(5)}`;

@@ -38,7 +38,7 @@ const MAIN: Index = {
 const ARCH: Index = {
   v: 1,
   shard: 100,
-  chunks: [{ u: "/jednani/#rada-2016-01-01", t: "Rada (1. 1. 2016) — rybník a tělocvična a hřbitov" }, ...filler(400)],
+  chunks: [{ u: "/jednani/2016-01-01-rada/", t: "Rada (1. 1. 2016) — rybník a tělocvična a hřbitov" }, ...filler(400)],
   post: { rybnik: [0, 1], telocv: [0, 1], hrbito: [0, 1] },
 };
 

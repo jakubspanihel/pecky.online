@@ -39,7 +39,7 @@ Worker hledá vždy v hlavním rejstříku; archiv stahuje a prohledává (`sear
 
 ### Co je v indexu
 Zdroje, které generuje `scripts/build_peckybot_index.py` (jednání, lidé, sekce) a `scripts/peckybot_sources.py` (ostatní):
-- **jednání** zastupitelstva a rady (`jednani/pecky-jednani.json`): bod programu, důvodová zpráva, usnesení s hlasováním, přehled každého jednání s programem; odkaz `/jednani/#<id>`
+- **jednání** zastupitelstva a rady (`jednani/pecky-jednani.json`): bod programu, důvodová zpráva, usnesení s hlasováním, přehled každého jednání s programem; odkaz `/jednani/RRRR-MM-DD-typ/` (z id `typ-RRRR-MM-DD`)
 - **starší jednání z úřední desky** (`jednani/starsi-jednani.json`, od 8. 10. 2026): zápisy rady 2015–2016 a usnesení zastupitelstva 2015–2021 (72 ze 74, u dvou chybí soubor) po úryvcích (≈ 2 100), tituly „Rada (d. m. rrrr) — zápis/usnesení z úřední desky (i/n)“; **jsou v archivním rejstříku** (`archiv/`), ne v hlavním
 - **lidé** (`lide/people.json`): všech 444 osob; jméno s tituly, funkce, uskupení, dřívější příjmení, bio, e-mail, telefon (ústředna se nezapisuje)
 - **statické texty sekcí** Plán, Tělocvična, Pozemky, Prostory, Pokladna, Smlouvy, Zakázky, Volby 2018/2022/2026, O webu a podstránky Kdo vede Pečecké noviny, Zhlédnutí záznamů zastupitelstva, Odpracované hodiny, Nejdelší body jednání; dělené podle nadpisů
