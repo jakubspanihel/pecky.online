@@ -58,7 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Na oběd](naobed/README.md) | denně | 10. 12. 2026 | 10. 12. 2026 | U Marka a Siňorita: denní menu na 10. 12. 2026 |
+| [Na oběd](naobed/README.md) | denně | 11. 12. 2026 | 11. 12. 2026 | U Marka: denní menu na 11. 12. 2026 |
 | [Kalendář](kalendar/README.md) | týdně | 9. 12. 2026 | 9. 12. 2026 | Nedělní vánoční dílna Vzdělávacího centra 13. 12. a změny rezervací haly (Fotbal Kostelní Lhota 12. 12., potvrzený florbal 21. a 28. 12., zrušené AFK 28. a 30. 12.) |
 | [Jednání](jednani/README.md) | týdně | 8. 12. 2026 | 8. 12. 2026 | ZM 25. 11. 2026: u bodů a v textovém přepisu přibyly odkazy do zvukového záznamu |
 | [Usnesení](usneseni/README.md) | odvozená | 8. 12. 2026 | 8. 12. 2026 | Úkoly z usnesení: 8 usnesení má nově datum ukončení (2.–8. 12. 2026) |
