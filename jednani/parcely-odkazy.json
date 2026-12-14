@@ -1,7 +1,7 @@
 {
  "_comment": "Plochá mapa \"číslo parcely\" -> URL detailu na vdp.cuzk.gov.cz pro obecné prolinkování zmínek \"parc. NNNN\" v textu usnesení a bodů programu kdekoli na webu (jLinkParcely() v content/jednani.html, fetch v loadJednani()). Nahrazuje dřívější katastr-odkazy.json (smazaný 23. 8. 2026 — obsahoval prokázanou chybu u kolidujících čísel, viz AUTOMATION.md). Číslo, u kterého se katastr nepodařilo jednoznačně určit nebo koliduje mezi více katastry, se sem záměrně nepřidává — raději nepodlinkovat, než odkázat na špatnou parcelu. Generuje jednani/scripts/update-pozemky.py.",
- "count": 211,
- "skipped_unknown_katastr": 42,
+ "count": 212,
+ "skipped_unknown_katastr": 41,
  "skipped_collision": [
   {
    "cislo": "2007/2",
@@ -229,6 +229,7 @@
   "554/36": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933177204",
   "554/65": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/62858848010",
   "554/68": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/75572186010",
+  "554/70": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/105407863010",
   "574/2": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1933185204",
   "575": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602610204",
   "632": "https://vdp.cuzk.gov.cz/vdp/ruian/parcely/1602667204",

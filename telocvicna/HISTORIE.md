@@ -551,3 +551,7 @@ Zdroj: strojové přepisy záznamů zastupitelstva (`jednani/prepisy/opravene/`)
 ## Doplněno 4. 12. 2026: zápis RM 43/2026
 
 Bod 3 zápisu RM 43/2026 z 30. 11. 2026 (aktuální informace vedení města): realizace zateplení střechy školní kuchyně. Bez usnesení; zápis neuvádí rozsah, termín ani dopad na cenu. `content/telocvicna.html`: nový řádek 30. 11. 2026 v tabulce „Zastavení stavby v roce 2026“.
+
+## Doplněno 14. 12. 2026: zápis RM 44/2026, Dodatek č. 3 na programu
+
+Do tabulky „Poslední události“ (`content/telocvicna.html`) přibyly tři řádky. RM 44/2026 (7. 12.), bod 3: kontrolní den a žádost o prodloužení termínu dokončení střechy nad školní jídelnou kvůli počasí (bez usnesení, nový termín zápis neuvádí). Pozvánky: RM 45/2026 (14. 12.), bod 8 „informace k Dodatku č. 3 k SoD“, a ZM 10/2026 (16. 12.), bod 12 „Dodatek č. 3 k SoD ze dne 26. 3. 2026“. Obsah a cenu dodatku pozvánky neuvádějí, proto se do tabulky dodatků zatím nic nepřidalo. Po zveřejnění zápisů zkontrolovat.
