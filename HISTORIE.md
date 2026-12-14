@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+14. prosince 2026 (Na oběd, denní běh). U Marka: nové denní menu na 14. 12. 2026 (`naobed/data/u-marka-pecky/2026-12.json`). Siňorita: doplněn lístek na 11. 12. 2026 (`naobed/data/sinorita-pecky/2026-12.json`), lístek na 14. 12. v době běhu na Facebooku nebyl. Hostinec U Stříkačky: bez nového menu (poslední z 24. 11.), `checked` nastaveno. Školní jídelna: doplněny dny 14.–18. 12. (`naobed/data/skolni-jidelna-pecky/2026-12.json`). `naobed/menu.json` aktualizováno.
+
 11. prosince 2026 (Na oběd, denní běh). U Marka: nové denní menu na 11. 12. 2026 (`naobed/data/u-marka-pecky/2026-12.json`, `naobed/menu.json`). Siňorita (poslední lístek 10. 12.) a Hostinec U Stříkačky (24. 11.) bez nového menu, `checked` nastaveno. Školní jídelna už měla 11. 12. (přeskočeno). Chrome: v prvním připojeném prohlížeči („Browser 2“) nešly screenshoty ani stahování, běh proběhl až přes druhý připojený prohlížeč.
 
 10. prosince 2026 (PečkyBot: odkazy na stránky jednání). Indexy PečkyBota (`peckybot/index.json`, `peckybot/archiv/index.json`, dávky) odkazují na `/jednani/RRRR-MM-DD-typ/` místo `/jednani/#typ-RRRR-MM-DD` (`scripts/peckybot_sources.py`, `scripts/build_peckybot_index.py`); worker (`peckybot/worker/src/tools.ts`) skládá stejné adresy v nástrojích `jednani` a `cti_dokument`, testy upravené. Worker je potřeba nasadit zvlášť.
