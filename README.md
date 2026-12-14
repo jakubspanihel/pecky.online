@@ -58,7 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Kalendář](kalendar/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | Program vánočního setkání v Dobřichově 20. 12. a změny rezervací haly (nově Fotbal Kostelní Lhota a AFK-dorost 19. 12., potvrzený volejbal 27. 12., zrušený trénink AFK U6 14. 12.) |
+| [Kalendář](kalendar/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | TJ Sokol Pečky: 7 dětských hodin 21. a 22. 12. označeno jako zrušené (vánoční hodiny v týdnu od 14. 12. jsou poslední v roce) |
 | [Na oběd](naobed/README.md) | denně | 14. 12. 2026 | 14. 12. 2026 | U Marka a Siňorita: denní menu na 14. 12. 2026; školní jídelna: jídelníček na 14.–18. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 8. 12. 2026 | 8. 12. 2026 | ZM 25. 11. 2026: u bodů a v textovém přepisu přibyly odkazy do zvukového záznamu |
 | [Usnesení](usneseni/README.md) | odvozená | 8. 12. 2026 | 8. 12. 2026 | Úkoly z usnesení: 8 usnesení má nově datum ukončení (2.–8. 12. 2026) |
