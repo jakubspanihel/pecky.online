@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -100051,9 +100051,23 @@
    "place": "Fara a kostel v Dobřichově",
    "organizer": "maminky-sobe",
    "organizer_name": null,
-   "description": "Tradiční setkání u kostela v Dobřichově, 13:00–17:00: jarmark, dílničky, vystoupení a Betlémské světlo přivezené skauty.",
-   "note": "Plakát pořadatele výslovně neuvádí; akce je v prosincovém programu Komunitního centra Pramínek.",
+   "description": "Vánoční setkání u kostela v Dobřichově s Betlémským světlem, 13:00–17:00: živý betlém, kovář s dílničkou, vánoční zvyky, sokolník, kůň ve středověku, zbrojnice s výkladem, kouzelník, zpívání, přednáška v kostele a na závěr světelná show. Dílničky pro děti, občerstvení a stánky s vánočním zbožím. Kostel bude po celou dobu otevřený.",
+   "note": "Na Betlémské světlo je potřeba vlastní lucernička. Program a čas podle plakátu Komunitního centra Pramínek z 12. 12. 2026.",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Doplněn program podle samostatného plakátu Komunitního centra Pramínek z 12. 12. 2026 (živý betlém, sokolník, kouzelník, světelná show a další)."
+    }
+   ],
    "evidence": [
+    {
+     "source": "facebook-komunitni-centrum-praminek",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1463642332602789",
+     "label": "Plakát Vánoční setkání u kostela v Dobřichově (Facebook Komunitní centrum Dobřichov Pramínek)",
+     "published": "2026-12-12",
+     "retrieved": "2026-12-14"
+    },
     {
      "source": "facebook-komunitni-centrum-praminek",
      "kind": "plakat",

@@ -58,8 +58,8 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Kalendář](kalendar/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | Program vánočního setkání v Dobřichově 20. 12. a změny rezervací haly (nově Fotbal Kostelní Lhota a AFK-dorost 19. 12., potvrzený volejbal 27. 12., zrušený trénink AFK U6 14. 12.) |
 | [Na oběd](naobed/README.md) | denně | 14. 12. 2026 | 14. 12. 2026 | U Marka: denní menu na 14. 12. 2026; Siňorita: na 11. 12.; školní jídelna: jídelníček na 14.–18. 12. 2026 |
-| [Kalendář](kalendar/README.md) | týdně | 9. 12. 2026 | 9. 12. 2026 | Nedělní vánoční dílna Vzdělávacího centra 13. 12. a změny rezervací haly (Fotbal Kostelní Lhota 12. 12., potvrzený florbal 21. a 28. 12., zrušené AFK 28. a 30. 12.) |
 | [Jednání](jednani/README.md) | týdně | 8. 12. 2026 | 8. 12. 2026 | ZM 25. 11. 2026: u bodů a v textovém přepisu přibyly odkazy do zvukového záznamu |
 | [Usnesení](usneseni/README.md) | odvozená | 8. 12. 2026 | 8. 12. 2026 | Úkoly z usnesení: 8 usnesení má nově datum ukončení (2.–8. 12. 2026) |
 | [Prostory](prostory/README.md) | odvozená | 8. 12. 2026 | 8. 12. 2026 | Dům služeb čp. 184: záměr pronájmu vinotéky (31 m², min. 4 500 Kč + služby 1 200 Kč měsíčně), na desce do 24. 12. 2026; dva záznamy téhož prostoru sloučeny |
