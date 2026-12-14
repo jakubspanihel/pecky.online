@@ -761,6 +761,45 @@ def najdi_podezrele_duplicity(akce):
     return dvojice
 
 
+def vynech_duplicitni_rezervace(hala, akce):
+    """Vynechá rezervace haly, které už pokrývá záznam z akce.json.
+
+    Rezervace se nezobrazuje podruhé, když má záznam z akce.json stejné datum
+    a název (původní pravidlo), nebo když jde o tentýž pravidelný kurz pod
+    mírně jiným názvem: stejné datum, stejný čas začátku a aspoň dvě společná
+    slova názvu po normalizaci bez diakritiky. Příklad: rezervace „Volejbal -
+    žákyně“ a „Volejbal Pečky - přípravka, minivolejbal“ jsou úterní tréninky
+    z webu Volejbal Pečky zapsané v akce.json jako „Volejbal žákyně — skupina
+    2+3 (Volejbal Pečky)“ a „Od přehazované k volejbalu (Volejbal Pečky)“;
+    přesná shoda názvu je proto nezachytila a trénink byl v kalendáři dvakrát.
+    Podobnost se hledá jen mezi kurzy (category „kurz“ na obou stranách):
+    u jednorázových akcí (turnaje, utkání) může podobný název ve stejný čas
+    patřit jiné události, tam dál platí jen přesná shoda data a názvu.
+    Záznam z akce.json má přednost — nese pořadatele a doklad, rezervace je
+    jen další doklad téhož termínu.
+    """
+    def slova(nazev):
+        bez_diakritiky = unicodedata.normalize('NFKD', nazev).encode('ascii', 'ignore').decode().lower()
+        return set(re.findall(r'[a-z0-9]+', bez_diakritiky))
+
+    klic_akci = {(a['date'], a['title'].strip().lower()) for a in akce}
+    kurzy = {}
+    for a in akce:
+        if a.get('category') == 'kurz' and a.get('time'):
+            kurzy.setdefault((a['date'], a['time']), []).append(slova(a['title']))
+    zbyva = []
+    for h in hala:
+        nazev = h['title'].replace(' (nepotvrzeno)', '').strip()
+        if (h['date'], nazev.lower()) in klic_akci:
+            continue
+        if h.get('category') == 'kurz' and any(
+                len(slova(nazev) & slova_kurzu) >= 2
+                for slova_kurzu in kurzy.get((h['date'], h.get('time')), [])):
+            continue
+        zbyva.append(h)
+    return zbyva
+
+
 POSLEDNI_PRIDANE_DNI = 30  # do JSON jde 30 dní, stránka z toho při načtení ukáže jen posledních 7
 
 
@@ -826,11 +865,11 @@ def main():
     sberny = build_provozni_doby_events()
     hala = build_hala_events()
     astro = build_astronomie_events()
-    # Rezervace haly, kterou už pokrývá akce z akce.json (stejné datum a název), se
-    # nezobrazuje podruhé — akce je potvrzená silnějším zdrojem, rezervace je jen doklad.
-    klic_akci = {(a['date'], a['title'].strip().lower()) for a in akce}
-    hala = [h for h in hala
-            if (h['date'], h['title'].replace(' (nepotvrzeno)', '').strip().lower()) not in klic_akci]
+    # Rezervace haly, kterou už pokrývá záznam z akce.json (stejné datum a název,
+    # u kurzů i stejný čas a podobný název), se nezobrazuje podruhé — záznam je
+    # potvrzený silnějším zdrojem, rezervace je jen doklad. Viz
+    # vynech_duplicitni_rezervace() výše.
+    hala = vynech_duplicitni_rezervace(hala, akce)
     events = jednani + vybory + akce + volby + afk + svoz + sberny + hala + astro
     sjednot_mista(events)
     events.sort(key=lambda e: (e['date'], e['time'] or ''))
