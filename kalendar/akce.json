@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -8931,7 +8931,7 @@
   },
   {
    "id": "kurz-2026-10-06-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2026-10-06",
    "time": "16:30",
    "category": "kurz",
@@ -8939,7 +8939,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -8947,10 +8947,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2026-10-06-basketbal-deti",
@@ -11182,7 +11188,7 @@
   },
   {
    "id": "kurz-2026-10-13-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2026-10-13",
    "time": "16:30",
    "category": "kurz",
@@ -11190,7 +11196,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -11198,10 +11204,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2026-10-13-basketbal-deti",
@@ -13453,7 +13465,7 @@
   },
   {
    "id": "kurz-2026-10-20-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2026-10-20",
    "time": "16:30",
    "category": "kurz",
@@ -13461,7 +13473,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -13469,10 +13481,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2026-10-20-basketbal-deti",
@@ -15726,7 +15744,7 @@
   },
   {
    "id": "kurz-2026-10-27-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2026-10-27",
    "time": "16:30",
    "category": "kurz",
@@ -15734,7 +15752,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -15742,10 +15760,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2026-10-27-basketbal-deti",
@@ -17575,7 +17599,7 @@
   },
   {
    "id": "kurz-2026-11-03-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2026-11-03",
    "time": "16:30",
    "category": "kurz",
@@ -17583,7 +17607,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -17591,10 +17615,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2026-11-03-basketbal-deti",
@@ -19839,7 +19869,7 @@
   },
   {
    "id": "kurz-2026-11-10-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2026-11-10",
    "time": "16:30",
    "category": "kurz",
@@ -19847,7 +19877,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -19855,10 +19885,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2026-11-10-basketbal-deti",
@@ -22145,7 +22181,7 @@
   },
   {
    "id": "kurz-2026-11-17-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2026-11-17",
    "time": "16:30",
    "category": "kurz",
@@ -22153,7 +22189,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -22161,10 +22197,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2026-11-17-basketbal-deti",
@@ -24458,7 +24500,7 @@
   },
   {
    "id": "kurz-2026-11-24-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2026-11-24",
    "time": "16:30",
    "category": "kurz",
@@ -24466,7 +24508,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -24474,10 +24516,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2026-11-24-basketbal-deti",
@@ -26783,7 +26831,7 @@
   },
   {
    "id": "kurz-2026-12-01-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2026-12-01",
    "time": "16:30",
    "category": "kurz",
@@ -26791,7 +26839,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -26799,10 +26847,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2026-12-01-basketbal-deti",
@@ -29039,7 +29093,7 @@
   },
   {
    "id": "kurz-2026-12-08-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2026-12-08",
    "time": "16:30",
    "category": "kurz",
@@ -29047,7 +29101,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -29055,10 +29109,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2026-12-08-basketbal-deti",
@@ -31267,7 +31327,7 @@
   },
   {
    "id": "kurz-2026-12-15-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2026-12-15",
    "time": "16:30",
    "category": "kurz",
@@ -31275,7 +31335,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -31283,10 +31343,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2026-12-15-basketbal-deti",
@@ -32551,7 +32617,7 @@
   },
   {
    "id": "akce-2026-12-18-divadlo-pro-dospele",
-   "title": "Divadlo pro dospělé",
+   "title": "[ZRUŠENO!] Divadlo pro dospělé",
    "date": "2026-12-18",
    "time": "19:30",
    "category": "akce",
@@ -32559,7 +32625,7 @@
    "organizer": "kulturni-stredisko-pecky",
    "organizer_name": null,
    "description": null,
-   "note": null,
+   "note": "Kulturní středisko 14. 12. 2026 oznámilo zrušení představení z důvodu nemoci v divadelním souboru.",
    "evidence": [
     {
      "source": "facebook-kspecky",
@@ -32568,6 +32634,20 @@
      "label": "Program KD Pečky 9–12/2026, 2. část (listopad a prosinec)",
      "published": "2026-09-24",
      "retrieved": "2026-09-20"
+    },
+    {
+     "source": "facebook-kspecky",
+     "kind": "prispevek",
+     "url": "https://facebook.com/100065250910978/posts/pfbid0qj3YMkd5uy4Lf96RRVyg5uP8us1wj8A57C12CdhoyEUBvN5aT8sF3pStkzhBLHtHl/",
+     "label": "Příspěvek Kulturního střediska: Divadlo pro dospělé – ZRUŠENO, pátek 18. 12. 2026",
+     "published": "2026-12-14",
+     "retrieved": "2026-12-15"
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-15",
+     "text": "Akce označena jako zrušená podle příspěvku Kulturního střediska ze 14. 12. 2026 (nemoc v divadelním souboru)."
     }
    ],
    "added": "2026-09-20"
@@ -33493,7 +33573,7 @@
   },
   {
    "id": "kurz-2026-12-22-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2026-12-22",
    "time": "16:30",
    "category": "kurz",
@@ -33501,7 +33581,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -33509,10 +33589,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2026-12-22-basketbal-deti",
@@ -34596,7 +34682,7 @@
   },
   {
    "id": "kurz-2027-01-05-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-01-05",
    "time": "16:30",
    "category": "kurz",
@@ -34604,7 +34690,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -34612,10 +34698,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-01-05-basketbal-deti",
@@ -36564,7 +36656,7 @@
   },
   {
    "id": "kurz-2027-01-12-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-01-12",
    "time": "16:30",
    "category": "kurz",
@@ -36572,7 +36664,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -36580,10 +36672,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-01-12-basketbal-deti",
@@ -38586,7 +38684,7 @@
   },
   {
    "id": "kurz-2027-01-19-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-01-19",
    "time": "16:30",
    "category": "kurz",
@@ -38594,7 +38692,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -38602,10 +38700,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-01-19-basketbal-deti",
@@ -40554,7 +40658,7 @@
   },
   {
    "id": "kurz-2027-01-26-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-01-26",
    "time": "16:30",
    "category": "kurz",
@@ -40562,7 +40666,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -40570,10 +40674,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-01-26-basketbal-deti",
@@ -42676,7 +42786,7 @@
   },
   {
    "id": "kurz-2027-02-09-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-02-09",
    "time": "16:30",
    "category": "kurz",
@@ -42684,7 +42794,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -42692,10 +42802,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-02-09-basketbal-deti",
@@ -44698,7 +44814,7 @@
   },
   {
    "id": "kurz-2027-02-16-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-02-16",
    "time": "16:30",
    "category": "kurz",
@@ -44706,7 +44822,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -44714,10 +44830,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-02-16-basketbal-deti",
@@ -46666,7 +46788,7 @@
   },
   {
    "id": "kurz-2027-02-23-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-02-23",
    "time": "16:30",
    "category": "kurz",
@@ -46674,7 +46796,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -46682,10 +46804,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-02-23-basketbal-deti",
@@ -48688,7 +48816,7 @@
   },
   {
    "id": "kurz-2027-03-02-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-03-02",
    "time": "16:30",
    "category": "kurz",
@@ -48696,7 +48824,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -48704,10 +48832,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-03-02-basketbal-deti",
@@ -50656,7 +50790,7 @@
   },
   {
    "id": "kurz-2027-03-09-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-03-09",
    "time": "16:30",
    "category": "kurz",
@@ -50664,7 +50798,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -50672,10 +50806,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-03-09-basketbal-deti",
@@ -52678,7 +52818,7 @@
   },
   {
    "id": "kurz-2027-03-16-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-03-16",
    "time": "16:30",
    "category": "kurz",
@@ -52686,7 +52826,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -52694,10 +52834,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-03-16-basketbal-deti",
@@ -54646,7 +54792,7 @@
   },
   {
    "id": "kurz-2027-03-23-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-03-23",
    "time": "16:30",
    "category": "kurz",
@@ -54654,7 +54800,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -54662,10 +54808,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-03-23-basketbal-deti",
@@ -56416,7 +56568,7 @@
   },
   {
    "id": "kurz-2027-03-30-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-03-30",
    "time": "16:30",
    "category": "kurz",
@@ -56424,7 +56576,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -56432,10 +56584,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-03-30-basketbal-deti",
@@ -58384,7 +58542,7 @@
   },
   {
    "id": "kurz-2027-04-06-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-04-06",
    "time": "16:30",
    "category": "kurz",
@@ -58392,7 +58550,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -58400,10 +58558,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-04-06-basketbal-deti",
@@ -60406,7 +60570,7 @@
   },
   {
    "id": "kurz-2027-04-13-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-04-13",
    "time": "16:30",
    "category": "kurz",
@@ -60414,7 +60578,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -60422,10 +60586,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-04-13-basketbal-deti",
@@ -62374,7 +62544,7 @@
   },
   {
    "id": "kurz-2027-04-20-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-04-20",
    "time": "16:30",
    "category": "kurz",
@@ -62382,7 +62552,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -62390,10 +62560,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-04-20-basketbal-deti",
@@ -64444,7 +64620,7 @@
   },
   {
    "id": "kurz-2027-04-27-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-04-27",
    "time": "16:30",
    "category": "kurz",
@@ -64452,7 +64628,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -64460,10 +64636,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-04-27-basketbal-deti",
@@ -66412,7 +66594,7 @@
   },
   {
    "id": "kurz-2027-05-04-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-05-04",
    "time": "16:30",
    "category": "kurz",
@@ -66420,7 +66602,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -66428,10 +66610,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-05-04-basketbal-deti",
@@ -68434,7 +68622,7 @@
   },
   {
    "id": "kurz-2027-05-11-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-05-11",
    "time": "16:30",
    "category": "kurz",
@@ -68442,7 +68630,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -68450,10 +68638,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-05-11-basketbal-deti",
@@ -70402,7 +70596,7 @@
   },
   {
    "id": "kurz-2027-05-18-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-05-18",
    "time": "16:30",
    "category": "kurz",
@@ -70410,7 +70604,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -70418,10 +70612,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-05-18-basketbal-deti",
@@ -72424,7 +72624,7 @@
   },
   {
    "id": "kurz-2027-05-25-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-05-25",
    "time": "16:30",
    "category": "kurz",
@@ -72432,7 +72632,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -72440,10 +72640,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-05-25-basketbal-deti",
@@ -74392,7 +74598,7 @@
   },
   {
    "id": "kurz-2027-06-01-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-06-01",
    "time": "16:30",
    "category": "kurz",
@@ -74400,7 +74606,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -74408,10 +74614,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-06-01-basketbal-deti",
@@ -76414,7 +76626,7 @@
   },
   {
    "id": "kurz-2027-06-08-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-06-08",
    "time": "16:30",
    "category": "kurz",
@@ -76422,7 +76634,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -76430,10 +76642,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-06-08-basketbal-deti",
@@ -78350,7 +78568,7 @@
   },
   {
    "id": "kurz-2027-06-15-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-06-15",
    "time": "16:30",
    "category": "kurz",
@@ -78358,7 +78576,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -78366,10 +78584,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-06-15-basketbal-deti",
@@ -80340,7 +80564,7 @@
   },
   {
    "id": "kurz-2027-06-22-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-06-22",
    "time": "16:30",
    "category": "kurz",
@@ -80348,7 +80572,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -80356,10 +80580,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-06-22-basketbal-deti",
@@ -82276,7 +82506,7 @@
   },
   {
    "id": "kurz-2027-06-29-volejbal-zakyne-skupina-3-ut",
-   "title": "Volejbal žákyně — skupina 3 (Volejbal Pečky)",
+   "title": "Volejbal žákyně — skupina 2+3 (Volejbal Pečky)",
    "date": "2027-06-29",
    "time": "16:30",
    "category": "kurz",
@@ -82284,7 +82514,7 @@
    "organizer": "volejbal-pecky",
    "organizer_name": null,
    "description": null,
-   "note": "Blok 16:30–18:30. Stránka Tréninky nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
+   "note": "Blok 16:30–18:30, skupina 2+3 (minivolejbal + žákyně) podle stránky Tréninky. Stránka nemá začátek ani konec sezóny; termíny jsou rozepsané od 6. 10. 2026 do konce školního roku 30. 6. 2027 (prázdniny vynechány).",
    "evidence": [
     {
      "source": "web-volejbalpecky-cz",
@@ -82292,10 +82522,16 @@
      "url": "https://volejbalpecky.cz/treninky/",
      "label": "Tréninky (stránka webu Volejbal Pečky) — rozpis skupin",
      "published": null,
-     "retrieved": "2026-10-04"
+     "retrieved": "2026-12-14"
     }
    ],
-   "added": "2026-10-04"
+   "added": "2026-10-04",
+   "changes": [
+    {
+     "date": "2026-12-14",
+     "text": "Název opraven na skupinu 2+3 podle stránky Tréninky na webu Volejbal Pečky (úterý 16:30–18:30 v hale trénují skupiny 2 a 3 společně); dřívější název uváděl jen skupinu 3."
+    }
+   ]
   },
   {
    "id": "kurz-2027-06-29-basketbal-deti",

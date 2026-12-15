@@ -567,8 +567,8 @@ Facebooku/Instagramu (krok 3, skill `DoPecek-kalendar-plakat`).
    sportovní haly (ParkHala)“ níže (čte se jen přes claude-in-chrome, stav
    potvrzeno/nepotvrzeno podle barvy). Starý soubor před přepsáním porovnat
    s novým stavem a do výpisu uvést změny (nové, zrušené a potvrzené
-   rezervace). Rezervace shodná datem a názvem s akcí v `akce.json` se
-   v kalendáři nezobrazí podruhé (viz „Duplicity“ níže).
+   rezervace). Rezervace pokrytá záznamem v `akce.json` se v kalendáři
+   nezobrazí podruhé (viz „Duplicity“ níže).
 3d. **Kontrola odkazů na doklady** (od 21. 10. 2026 na žádost uživatele,
    po nefunkčním odkazu u plakátu „Program KD Pečky 9–12/2026“, který
    visel u 50 akcí): `python3 kalendar/scripts/kontrola-odkazu-dokladu.py`.
@@ -1649,8 +1649,17 @@ seznam místo rozházených poznámek po repu.
   („basket ženy“ 18. 10. 10:30 mezi dvěma zápasy U17 — zařazeno jako `akce`
   ručně). Zápisem je `build_hala_events()` jen převzatá kategorie, rozhodnutí
   se dělá při stažení rezervací.
-  **Duplicity:** rezervace se stejným datem a názvem jako akce v `akce.json` generátor
-  vynechá (akce má přednost, rezervace je jen další doklad v její `evidence`).
+  **Duplicity:** rezervaci, kterou už pokrývá záznam v `akce.json`, generátor
+  vynechá (záznam má přednost, rezervace je jen další doklad v jeho `evidence`).
+  Pokrytí znamená stejné datum a název, u kurzů navíc i stejné datum, stejný
+  čas začátku a podobný název (aspoň dvě společná slova bez diakritiky) —
+  pravidelný trénink totiž nese v rezervačním systému jiný název než u
+  pořadatele (např. „Volejbal - žákyně“ × „Volejbal žákyně — skupina 2+3
+  (Volejbal Pečky)“) a přesná shoda názvu ho nezachytila, takže byl v kalendáři
+  dvakrát. Podobnost se hledá jen mezi kurzy; u jednorázových akcí (turnaje,
+  utkání) platí dál jen přesná shoda data a názvu, protože podobný název ve
+  stejný čas tam může patřit jiné události. Logika je ve funkci
+  `vynech_duplicitni_rezervace()` v `kalendar/scripts/update-kalendar.py`.
   Generátor skládá `id`/`source_ref` jako `hala-RRRR-MM-DD-HHMM-<slug názvu>`
   (stav v něm není), `title` = název + „ (nepotvrzeno)“ u nepotvrzených,
   `place` = Sportovní hala, `organizer` = `tj-sokol-pecky` (výchozí z `meta`; u

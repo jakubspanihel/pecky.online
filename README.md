@@ -58,12 +58,12 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Kalendář](kalendar/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | TJ Sokol Pečky: 7 dětských hodin 21. a 22. 12. označeno jako zrušené (vánoční hodiny v týdnu od 14. 12. jsou poslední v roce) |
+| [Kalendář](kalendar/README.md) | týdně | 15. 12. 2026 | 15. 12. 2026 | Divadlo pro dospělé 18. 12. označeno jako zrušené podle příspěvku Kulturního střediska ze 14. 12. (nemoc v souboru) |
+| [O webu](o-webu/README.md) | týdně | 15. 12. 2026 | 15. 12. 2026 | Sociální sítě: počty a data poslední aktivity denně sledovaných účtů a skupin (TJ Sokol 240, NAŠE PEČKY 565 členů, Pravoslavná obec 446 členů, Western Saloon 70) |
 | [Na oběd](naobed/README.md) | denně | 15. 12. 2026 | 15. 12. 2026 | U Marka a Siňorita: denní menu na 15. 12. 2026 (U Stříkačky bez nového menu, nejnovější lístek z 24. 11.); školní jídelna: jídelníček na 14.–18. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | RM 44/2026: zápis a 11 usnesení; pozvánky RM 45/2026 (14. 12.) a ZM 10/2026 (16. 12.) s odkazem na živý přenos; zhlédnutí záznamů k 14. 12. |
 | [Usnesení](usneseni/README.md) | odvozená | 14. 12. 2026 | 14. 12. 2026 | 11 usnesení RM 44/2026 a doplněné termíny, odpovědné osoby a data ukončení |
 | [Prostory](prostory/README.md) | odvozená | 14. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
-| [O webu](o-webu/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | Úřední deska: 3 nové dokumenty (pozvánka na ZM 16. 12. s odkazem na přenos a dvě výběrová řízení na Odbor stavební); Monitoring Facebooku města: 8 příspěvků z prosince, stav k 14. 12.; sociální sítě: počty sledujících a data posledních příspěvků u 53 účtů (nejvíc přibylo členů ve skupině Pravoslavné obce, 429 → 445) |
 | [Tělocvična](telocvicna/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | RM 44/2026: žádost o prodloužení termínu dokončení střechy nad jídelnou; Dodatek č. 3 na programu RM 45/2026 a ZM 10/2026 |
 | [Voda](voda/README.md) | na vyžádání | 14. 12. 2026 | 14. 12. 2026 | v Úpravně vody přibyla schůzka se starostou Radimi o odběru vody z přivaděče (RM 44/2026) |
 | [Zakázky](zakazky/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | nová zakázka: oprava místní komunikace Přátelství, 1 499 807 Kč; Hlídač uvádí 195 výsledků |
