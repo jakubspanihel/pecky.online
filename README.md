@@ -59,7 +59,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [Kalendář](kalendar/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | TJ Sokol Pečky: 7 dětských hodin 21. a 22. 12. označeno jako zrušené (vánoční hodiny v týdnu od 14. 12. jsou poslední v roce) |
-| [Na oběd](naobed/README.md) | denně | 14. 12. 2026 | 14. 12. 2026 | U Marka a Siňorita: denní menu na 14. 12. 2026; školní jídelna: jídelníček na 14.–18. 12. 2026 |
+| [Na oběd](naobed/README.md) | denně | 15. 12. 2026 | 15. 12. 2026 | U Marka a Siňorita: denní menu na 15. 12. 2026 (U Stříkačky bez nového menu, nejnovější lístek z 24. 11.); školní jídelna: jídelníček na 14.–18. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | RM 44/2026: zápis a 11 usnesení; pozvánky RM 45/2026 (14. 12.) a ZM 10/2026 (16. 12.) s odkazem na živý přenos; zhlédnutí záznamů k 14. 12. |
 | [Usnesení](usneseni/README.md) | odvozená | 14. 12. 2026 | 14. 12. 2026 | 11 usnesení RM 44/2026 a doplněné termíny, odpovědné osoby a data ukončení |
 | [Prostory](prostory/README.md) | odvozená | 14. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
