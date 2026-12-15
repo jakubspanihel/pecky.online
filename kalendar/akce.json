@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -32617,7 +32617,7 @@
   },
   {
    "id": "akce-2026-12-18-divadlo-pro-dospele",
-   "title": "Divadlo pro dospělé",
+   "title": "[ZRUŠENO!] Divadlo pro dospělé",
    "date": "2026-12-18",
    "time": "19:30",
    "category": "akce",
@@ -32625,7 +32625,7 @@
    "organizer": "kulturni-stredisko-pecky",
    "organizer_name": null,
    "description": null,
-   "note": null,
+   "note": "Kulturní středisko 14. 12. 2026 oznámilo zrušení představení z důvodu nemoci v divadelním souboru.",
    "evidence": [
     {
      "source": "facebook-kspecky",
@@ -32634,6 +32634,20 @@
      "label": "Program KD Pečky 9–12/2026, 2. část (listopad a prosinec)",
      "published": "2026-09-24",
      "retrieved": "2026-09-20"
+    },
+    {
+     "source": "facebook-kspecky",
+     "kind": "prispevek",
+     "url": "https://facebook.com/100065250910978/posts/pfbid0qj3YMkd5uy4Lf96RRVyg5uP8us1wj8A57C12CdhoyEUBvN5aT8sF3pStkzhBLHtHl/",
+     "label": "Příspěvek Kulturního střediska: Divadlo pro dospělé – ZRUŠENO, pátek 18. 12. 2026",
+     "published": "2026-12-14",
+     "retrieved": "2026-12-15"
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-15",
+     "text": "Akce označena jako zrušená podle příspěvku Kulturního střediska ze 14. 12. 2026 (nemoc v divadelním souboru)."
     }
    ],
    "added": "2026-09-20"
