@@ -65,6 +65,85 @@ nejnovějšího menu do dočasného souboru, přepíše z ní lístek do záznam
 dne a zapíše ho přes `naobed/scripts/zapis-menu.py` do `naobed/data/` a
 `menu.json`, pak spustí `python3 scripts/build.py`.
 
+## Pilot PečkyBota 15.–21. 12. 2026 — běhy a hlášení
+
+Týdenní pilot převzetí rutiny Na oběd PečkyBotem, schválený uživatelem
+14. 12. 2026, běží všechny dny 15.–21. 12. 2026 včetně víkendu souběžně
+s dosavadní rutinou. Tahle sekce je zápis pravidel pilotu v repu;
+naplánované úkoly PečkyBota se jí řídí a při změně pravidel se upravuje
+sekce i úkoly. Po 21. 12. pilot vyhodnotit a bez dalšího souhlasu
+nerozšiřovat.
+
+Rozsah a časování (Europe/Prague):
+
+- Restaurace U Marka, Siňorita a Hostinec U Stříkačky — denní menu jako
+  fotografie jídelního lístku na Facebooku; školní jídelna textovým
+  jídelníčkem skriptem z repa. Ostatní restaurace na stránce součástí
+  pilotních kontrol nejsou.
+- Hlavní běh denně v 11:00. Opakované kontroly každých 30 minut od 8:30
+  do 14:00, jen pro restaurace, kterým ještě chybí dnešní menu i dnešní
+  `notice`. Mimo pilotní dny a časy se kontrola neprovádí.
+
+Postup běhu:
+
+1. Nejdřív v `naobed/menu.json` zjistit, kterým restauracím chybí menu
+   s dnešním datem (`date`) i dnešní `notice`. Platí pravidlo hotového
+   dne níže.
+2. Jen chybějící restaurace zkontrolovat v prohlížeči v archivu
+   fotografií (`/photos`) jejich facebookové stránky: nejnovější
+   fotografii menu vizuálně přepsat do záznamu dne podle schématu výše
+   a zapsat přes `naobed/scripts/zapis-menu.py`. Fotografie se
+   neukládají. Když dnešní menu ještě nevyšlo, projít poslední příspěvky
+   kvůli oznámení (zavřeno, nevaří se) a případně zapsat `notice`;
+   jinak zapsat jen `--checked`. Nenačtená stránka je mezera, ne důkaz,
+   že menu neexistuje — menu se nikdy nevymýšlí, nečitelné položky se
+   vynechají a uvedou v `poznamka`.
+3. Školní jídelnu aktualizovat v hlavním běhu skriptem
+   `python3 naobed/scripts/update-jidelna.py`. O víkendu jídelna
+   zpravidla nevaří, chybějící víkendové menu není chyba.
+4. Přepisy porovnat s tím, co mezitím zapsala dosavadní rutina na
+   `main`; rozdíly (položky, ceny) zaznamenat do hlášení, na `main` nic
+   nepřepisovat.
+5. Spustit `python3 scripts/build.py`; když validace neprojde,
+   necommitovat a chybu nahlásit. Aktualizovat řádek Na oběd v tabulce
+   Stav sekcí v kořenovém `README.md` a záznam v `HISTORIE.md` podle
+   konvencí repa.
+6. Commitovat jen vlastní změny běhu na větev `peckybot-pilot`.
+   Push ani merge nikdy bez souhlasu uživatele, pokaždé zvlášť. Když
+   větev diverguje nebo jsou v klonu cizí neschválené změny mimo piloty,
+   běh zastavit a nahlásit; sám nerebasovat ani nemergovat. Opakovaná
+   kontrola, která narazí na necommitnuté změny jiného běhu, slot tiše
+   přeskočí a další kontrola je za 30 minut.
+
+Hlášení uživateli:
+
+- Opakovaná kontrola hlásí jen nalezené a zapsané nové menu nebo
+  `notice` (včetně hashe a souborů commitu) a chyby. Kontrola bez
+  nálezu je bez hlášení.
+- Hlavní běh v 11:00 hlásí vždy, i beze změny: které restaurace mají
+  dnešní menu, které chybí a proč (oznámení, mezera, čeká na další
+  kontrolu), stav školní jídelny, rozdíly proti dosavadní rutině
+  a obsah připraveného commitu.
+- Shrnutí ve 14:00 se posílá jen, když některé menu nebo `notice`
+  pořád chybí: které restaurace dnešní menu mají, které chybí a proč.
+
+Hotový den (pravidlo uživatele z 16. 12. 2026): jakmile mají všechny
+tři restaurace dnešní menu nebo dnešní `notice`, další běhy ten den už
+nejsou potřeba.
+
+- Další opakované kontroly se neprovedou a shrnutí ve 14:00 se
+  nepošle. Běh, který najde poslední chybějící menu, v hlášení uvede,
+  že den je hotový a další běhy se ten den už neprovedou.
+- Hlavní běh v 11:00 se přeskočí bez hlášení, ledaže ještě chybí
+  dnešní jídelníček školní jídelny v archivu — pak proběhnou jen kroky
+  pro jídelnu, restaurace se znovu nekontrolují a hlásí se jen výsledek
+  jídelny. O víkendu se dnešek v jídelně nevyžaduje.
+- Jediná výjimka je vyhodnocení pilotu v pondělí 21. 12. 2026 ve
+  14:00: proběhne i při kompletních menu (počet běhů, přesnost přepisů
+  proti dosavadní rutině, mezery, časová náročnost, jestli menu
+  stíhalo poledne), pak se oba naplánované úkoly pilotu vypnou. Další
+  režim rutiny je na rozhodnutí uživatele.
+
 ## Poznámky
 
 - Školní jídelna (`skolni-jidelna-pecky`, v `restaurace.json` s `jidelnicek: true`) nemá fotografii: karta vypisuje
