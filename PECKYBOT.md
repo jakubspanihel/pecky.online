@@ -106,11 +106,13 @@ Schválené týdenní piloty převzetí rutin od Claude in Chrome; po
 - **Kontrola sociálních sítí** denně v 9:00: Instagram a FB skupiny
   strukturovaně, FB stránky po lhůtě přes prohlížeč včetně plakátů,
   Aktuality města. Prázdná záložka Události = mezera, ne „žádná akce“.
-- **Na oběd** denně v 11:00 a opakované kontroly pro restaurace, jejichž
-  menu ještě nevyšlo: U Marka, Siňorita a U Stříkačka vizuálním přepisem
-  FB fotek, školní jídelna skriptem z repa.
+- **Na oběd** hlavní běh denně v 11:00 a opakované kontroly každých
+  30 minut od 8:30 do 14:00 pro restaurace, jejichž menu ještě nevyšlo:
+  U Marka, Siňorita a U Stříkačka vizuálním přepisem FB fotek, školní
+  jídelna skriptem z repa. Běhy, hlášení a pravidlo hotového dne jsou
+  zapsané přímo v `naobed/README.md` (sekce Pilot PečkyBota).
 - Výstupy porovnávat s dosavadní rutinou na `main` a rozdíly hlásit
-  uživateli, i když se nic nezměnilo.
+  uživateli; u Na oběd podle pravidel hlášení v `naobed/README.md`.
 
 ## Zápisy do repa
 
