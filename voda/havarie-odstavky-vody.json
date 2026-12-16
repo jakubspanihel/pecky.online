@@ -3,7 +3,7 @@
   "popis": "Havárie vodovodu, odstávky a omezení dodávky pitné vody v Pečkách a místních částech. Jedna událost = jedna odstávka nebo havárie; opakovaná oznámení téže události jsou sloučena ve `zdroje`.",
   "zdroj": "Facebook města Pečky (facebook.com/mestopecky), příspěvky převzaté z monitoringu Facebooku (o-webu/facebook-monitoring/facebook-mestopecky/); sdílené příspěvky Pečeckých služeb jen s krátkým textem; aktuality Pečeckých služeb (pececkesluzby.cz, typ „Havárie“, včetně archivu).",
   "rozsah_od": "2018-12-01",
-  "rozsah_do": "2026-11-02",
+  "rozsah_do": "2026-12-17",
   "pokryti": "Jen to, co se objevilo na Facebooku města; starší roky (2018–2024) jsou řidší než 2025–2026. Hledání podle klíčových slov, příspěvky bez nich mohly uniknout. Elektřina, plyn a dopravní uzavírky se nezapisují.",
   "pole": {
    "datum": "den odstávky/havárie (ne vždy den publikace příspěvku)",
@@ -1637,6 +1637,60 @@
      "url": "https://pececkesluzby.cz/default/default/20654_aktuality",
      "publikovano": "2026-10-30",
      "popis": "Upozornění na přerušení dodávky pitné vody (Aktuality Pečeckých služeb, typ Oznámení)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-1",
+   "datum": "2026-12-16",
+   "typ": "omezeni",
+   "lokality": [],
+   "dotcene_ulice": [],
+   "misto_poruchy": null,
+   "pricina": "Výrazně zvýšená spotřeba vody, která může souviset s větším únikem ve vodovodní síti (místo zatím nenalezeno)",
+   "od": null,
+   "do": null,
+   "do_odhad": false,
+   "poznamka": "Výzva občanům, aby šetřili vodou, zkontrolovali své nemovitosti a hlásili podmáčená místa.",
+   "skupina": null,
+   "zdroje": [
+    {
+     "id": "ps-2026-12-16",
+     "url": "https://pececkesluzby.cz/default/default/20654_aktuality",
+     "publikovano": "2026-12-16",
+     "popis": "Důležité upozornění – zvýšená spotřeba vody a žádost o součinnost (Aktuality Pečeckých služeb, typ Oznámení)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-1",
+   "datum": "2026-12-17",
+   "typ": "havarie",
+   "lokality": [
+    "pecky-sever"
+   ],
+   "dotcene_ulice": [
+    "od podchodu přes Masarykovo náměstí a část Třídy Jana Švermy až k Policii ČR"
+   ],
+   "misto_poruchy": null,
+   "pricina": "Oprava havarijního stavu na vodovodním řadu",
+   "od": "08:00",
+   "do": "12:00",
+   "do_odhad": true,
+   "poznamka": "Dočasné přerušení dodávky pitné vody, ohlášené 16. 12. 2026.",
+   "skupina": null,
+   "zdroje": [
+    {
+     "id": "510647",
+     "url": "https://pecky.cz/default/report/510647_odstavka-pitne-vody-oprava-havarijniho-stavu",
+     "publikovano": "2026-12-16",
+     "popis": "Odstávka pitné vody – oprava havarijního stavu (Aktuality města, Pečecké služby)"
+    },
+    {
+     "id": "ps-2026-12-16-b",
+     "url": "https://pececkesluzby.cz/default/default/20654_aktuality",
+     "publikovano": "2026-12-16",
+     "popis": "Odstávka pitné vody – oprava havarijního stavu (Aktuality Pečeckých služeb, typ Havárie)"
     }
    ]
   }
