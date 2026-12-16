@@ -410,7 +410,7 @@ Když uživatel dodá další skupinu PDF mimo pecky.cz, postup:
 ## Obrázek pro sociální sítě (`/noviny/insta.html`)
 
 Nástrojová stránka jako `/jednani/insta.html` a `/kalendar/insta.html`: bez hlavičky
-a patičky, noindex, mimo sitemapu, tlačítka Uložit/Sdílet (PNG 1:1, 4:5, 3:4).
+a patičky, noindex, mimo sitemapu, tlačítka Uložit/Sdílet (PNG 3:4, 9:16; výchozí 3:4).
 Obsah je zelený banner Pečeckých novin z Domů (`_dash_noviny()` ve `scripts/build.py`,
 vkládá se přes `{{NOVINY_INSTA}}`), takže se po novém vydání aktualizuje sám při buildu.
 Zdroj: `content/noviny-insta.html`. Odkaz je sdílecí ikona vedle nadpisu „Poslední číslo“
