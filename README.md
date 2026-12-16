@@ -58,7 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Kalendář](kalendar/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | Rezervace sportovní haly aktualizovány: nové termíny basketbalu žen a AFK Pečky, posunutý basketbal 22. 12. |
+| [Kalendář](kalendar/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | K Betlémskému světlu v Dobřichově 20. 12. doplněno vystoupení žáků ZUŠ Pečky od 14:40 do 15:55 |
 | [O webu](o-webu/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | Sociální sítě: počty a data poslední aktivity denně sledovaných účtů (TJ Sokol 246, Městská knihovna 485, Pečecké služby a skupina Máme rádi Pečky 16. 12.) |
 | [Na oběd](naobed/README.md) | denně | 16. 12. 2026 | 16. 12. 2026 | U Marka: denní menu na 16. 12. 2026 (Siňorita a U Stříkačky bez nového menu) |
 | [Usnesení](usneseni/README.md) | odvozená | 15. 12. 2026 | 15. 12. 2026 | U 5 usnesení (RM 44/2026, RM 43/2026, RM 42/2026, ZM 6/2026, RM 26/2025) doplněno datum ukončení 14. 12. 2026 |
