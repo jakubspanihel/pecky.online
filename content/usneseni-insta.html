@@ -244,6 +244,12 @@
       const cs = getComputedStyle(n);
       for (const name of cs) c[i].style.setProperty(name, cs.getPropertyValue(name));
     });
+    // v SVG se text může zalomit jinak než na stránce (jiné metriky písma); pevné výšky zkopírované
+    // z computed stylů by pak způsobily překryv řádků (datum přes číslo jednání), proto se u textových
+    // bloků ruší a layout klonu se přepočítá podle skutečného zalomení
+    clone.querySelectorAll('.ji-hlavicka, .ji-title, .ji-sub, .ji-temata, .ji-temata li, .ji-text, .ji-termin, .ji-vote, .ji-live, .ji-pata, #ji-avatary, .banner-avatars')
+      .forEach(n => { n.style.removeProperty('height'); n.style.removeProperty('min-height'); });
+    clone.querySelectorAll('.ji-title, .ji-sub, .ji-pata').forEach(n => n.style.removeProperty('width'));
     clone.style.position = 'static'; clone.style.margin = '0';
     // fotky se před vložením do SVG zmenší (čtverec 160 px, ořez na střed jako object-fit:cover) a dekódují;
     // velké portréty ve foreignObject Safari často nestihne vykreslit a avatar zůstane prázdný

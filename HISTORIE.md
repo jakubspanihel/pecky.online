@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+16. prosince 2026 (Jednání a Usnesení pro sociální sítě, oprava exportu). Ve staženém PNG z `jednani/insta.html` se datum překrývalo s číslem jednání: text se v SVG exportu zalomí podle jiných metrik písma než na stránce a pevné výšky zkopírované z computed stylů pak způsobí překryv řádků. Export (`jiFramePng()` v `content/jednani-insta.html` i `content/usneseni-insta.html`, stejný postup) nově u textových bloků klonu ruší pevnou výšku (a u titulku, podtitulku a patičky i šířku), takže se layout přepočítá podle skutečného zalomení.
+
 16. prosince 2026 (Insta šablony, úprava na žádost). Ve všech čtyřech šablonách pro sociální sítě (Kalendář, Jednání, Pečecké noviny, Usnesení) zrušeny formáty 1:1 a 4:5; zůstávají jen 3:4 (1080 × 1440) a 9:16 (1080 × 1920). Výchozí formát je u Kalendáře dál 9:16, u Jednání, Novin a Usnesení nově 3:4 místo dosavadního 4:5.
 
 16. prosince 2026 (Jednání pro sociální sítě, úprava na žádost). Karta jednání ve formátu 3:4 (`content/jednani-insta.html`) už nemá bílý rámeček ani zaoblené rohy, barva karty sahá až ke kraji obrázku jako u formátu 9:16; formáty 1:1, 4:5 a 9:16 beze změny.
