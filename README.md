@@ -60,7 +60,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 |---|---|---|---|---|
 | [Kalendář](kalendar/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | Ke zrušenému Divadlu pro dospělé 18. 12. doplněn doklad z Aktualit města z 15. 12. |
 | [O webu](o-webu/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | Sociální sítě: počty a data poslední aktivity denně sledovaných účtů (TJ Sokol 246, Městská knihovna 485, Pečecké služby a skupina Máme rádi Pečky 16. 12.) |
-| [Na oběd](naobed/README.md) | denně | 16. 12. 2026 | 15. 12. 2026 | U Marka a Siňorita: denní menu na 15. 12. 2026 (U Stříkačky bez nového menu, nejnovější lístek z 24. 11.); školní jídelna: jídelníček na 14.–18. 12. 2026 |
+| [Na oběd](naobed/README.md) | denně | 16. 12. 2026 | 16. 12. 2026 | U Marka: denní menu na 16. 12. 2026 (Siňorita a U Stříkačky zatím bez dnešního menu, nejnovější lístky z 15. 12. a 24. 11.); školní jídelna: jídelníček na 14.–18. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | RM 44/2026: zápis a 11 usnesení; pozvánky RM 45/2026 (14. 12.) a ZM 10/2026 (16. 12.) s odkazem na živý přenos; zhlédnutí záznamů k 14. 12. |
 | [Usnesení](usneseni/README.md) | odvozená | 14. 12. 2026 | 14. 12. 2026 | 11 usnesení RM 44/2026 a doplněné termíny, odpovědné osoby a data ukončení |
 | [Prostory](prostory/README.md) | odvozená | 14. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
