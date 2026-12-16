@@ -75,8 +75,6 @@
             <button type="button" class="today-pismo-btn" id="today-pismo" aria-label="Změnit velikost písma" title="Velikost písma">Aa</button>
           </div>
           <div class="today-format" role="group" aria-label="Formát obrázku">
-            <button type="button" class="today-format-btn" data-f="1:1" aria-pressed="false" title="Čtverec, 1080 × 1080 px">1:1</button>
-            <button type="button" class="today-format-btn" data-f="4:5" aria-pressed="false" title="Na výšku, 1080 × 1350 px">4:5</button>
             <button type="button" class="today-format-btn" data-f="3:4" aria-pressed="false" title="Vysoký, 1080 × 1440 px">3:4</button>
             <button type="button" class="today-format-btn" data-f="9:16" aria-pressed="true" title="Story / Reels, 1080 × 1920 px">9:16</button>
           </div>
@@ -91,14 +89,14 @@
   </section>
 
   <style>
-    /* Rám 327 px široký (poměr stran 4:5 jako 1080 × 1350) ve stylu příspěvků z Instagramu: tři barevné varianty se střídají po dnech;
+    /* Rám 327 px široký (výchozí poměr stran 9:16 jako 1080 × 1920) ve stylu příspěvků z Instagramu: tři barevné varianty se střídají po dnech;
        uprostřed obrazovky (vodorovně i svisle; na nízké obrazovce se stránka posouvá) na inkoustovém pozadí; bez hlavičky a patičky. */
     html,body{background:var(--ink); touch-action:manipulation;}
     body{padding-top:0;}   /* bez hlavičky: odsazení pod hlavičku z styles.css by přidalo zbytečný scroll */  /* bez zoomu dvojitým klepnutím */
     main{max-width:none; margin:0; padding:0;}
     #panel-today{position:static; display:flex; align-items:center; justify-content:center; min-height:100vh; min-height:100dvh; box-sizing:border-box; padding:110px 0 190px;}
     /* Dva vzhledy karty podle formátu (atribut data-vzhled na rámu): „novy“ jen pro 9:16 (Story / Reels),
-       „puvodni“ pro 1:1, 4:5 a 3:4 (barevná témata, rámeček, odrážky). */
+       „puvodni“ pro 3:4 (barevná témata, rámeček, odrážky). */
     .today-frame{position:relative; flex:none; --k0:.74; --k:.9; box-sizing:border-box; width:327px; aspect-ratio:var(--pomer,9 / 16); margin:12px; background:var(--ink);}  /* výchozí poměr 9:16 (export 1080 × 1920) */
     .today-frame[data-vzhled="novy"]{padding:0; background:var(--cyan);}
     .today-frame[data-vzhled="puvodni"]{padding:10px;}
@@ -127,7 +125,7 @@
     .today-seznam:focus{outline:1px dashed var(--t-text); outline-offset:4px;}
     .today-pata{display:flex; align-items:center; gap:calc(4px * var(--k0)); font:700 calc(13px * var(--k0))/1 var(--font-body); color:var(--t-text);}
 
-    /* původní vzhled (1:1, 4:5, 3:4) */
+    /* původní vzhled (3:4) */
     .today-frame[data-vzhled="puvodni"] .today-cara{display:none;}
     .today-frame[data-vzhled="puvodni"] .today-hlavicka{display:contents;}
     .today-frame[data-vzhled="puvodni"] .pata-nova{display:none;}
@@ -210,7 +208,7 @@
   let KAL_DNES = KAL_HASH || kalIso(KAL_NOW);   // zobrazený den (#RRRR-MM-DD z odkazu); šipky ho posouvají o den
   let KAL_EVENTS = [];
   let KAL_RUCNE = false;            // true po ruční volbě barvy: pak se barva při změně dne nemění
-  let KAL_TEMA = '';                // barva karty v původním vzhledu (1:1, 4:5, 3:4)
+  let KAL_TEMA = '';                // barva karty v původním vzhledu (3:4)
   const kalNovy = () => KAL_FORMAT === '9:16';   // nový vzhled karty jen pro 9:16
 
   function kalNastavTema(t){
@@ -252,7 +250,7 @@
   });
 
   // formáty obrázku: poměr stran rámu a rozlišení exportu (Instagram)
-  const KAL_FORMATY = {'1:1': [1080, 1080], '4:5': [1080, 1350], '3:4': [1080, 1440], '9:16': [1080, 1920]};
+  const KAL_FORMATY = {'3:4': [1080, 1440], '9:16': [1080, 1920]};
   var KAL_FORMAT = '9:16';
   document.querySelectorAll('.today-format-btn').forEach(b => b.addEventListener('click', () => {
     KAL_FORMAT = b.dataset.f;
@@ -261,7 +259,7 @@
     document.querySelectorAll('.today-format-btn').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     kalVzhled();
   }));
-  // export bloku #Frame do PNG v rozlišení zvoleného formátu (výchozí 1080 × 1350): klon s vloženými vypočtenými styly → SVG foreignObject → canvas
+  // export bloku #Frame do PNG v rozlišení zvoleného formátu (výchozí 1080 × 1920): klon s vloženými vypočtenými styly → SVG foreignObject → canvas
   async function kalFramePng(){
     const orig = document.getElementById('Frame');
     const clone = orig.cloneNode(true);

@@ -58,8 +58,8 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Kalendář](kalendar/README.md) | týdně | 15. 12. 2026 | 15. 12. 2026 | Divadlo pro dospělé 18. 12. označeno jako zrušené podle příspěvku Kulturního střediska ze 14. 12. (nemoc v souboru) |
-| [O webu](o-webu/README.md) | týdně | 15. 12. 2026 | 15. 12. 2026 | Sociální sítě: počty a data poslední aktivity denně sledovaných účtů a skupin (TJ Sokol 240, NAŠE PEČKY 565 členů, Pravoslavná obec 446 členů, Western Saloon 70) |
+| [Kalendář](kalendar/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | Ke zrušenému Divadlu pro dospělé 18. 12. doplněn doklad z Aktualit města z 15. 12. |
+| [O webu](o-webu/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | Sociální sítě: počty a data poslední aktivity denně sledovaných účtů (TJ Sokol 246, Městská knihovna 485, Pečecké služby a skupina Máme rádi Pečky 16. 12.) |
 | [Na oběd](naobed/README.md) | denně | 16. 12. 2026 | 16. 12. 2026 | U Marka: denní menu na 16. 12. 2026 (Siňorita a U Stříkačky bez nového menu) |
 | [Usnesení](usneseni/README.md) | odvozená | 15. 12. 2026 | 15. 12. 2026 | U 5 usnesení (RM 44/2026, RM 43/2026, RM 42/2026, ZM 6/2026, RM 26/2025) doplněno datum ukončení 14. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 15. 12. 2026 | 14. 12. 2026 | RM 44/2026: zápis a 11 usnesení; pozvánky RM 45/2026 (14. 12.) a ZM 10/2026 (16. 12.) s odkazem na živý přenos; zhlédnutí záznamů k 14. 12. |

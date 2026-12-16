@@ -180,7 +180,7 @@ odkaz na něj chybí.
 Nástrojová stránka jako ostatní „insta“ (`content/usneseni-insta.html`, v `EXTRA_PAGES` jako `usneseni-insta`;
 bez hlavičky a patičky, noindex, mimo sitemapu). Karta s jedním usnesením (rada = bordó, zastupitelstvo =
 modrá): datum, nadpis = úvod věty („Rada města schvaluje“), pod ním zbytek textu, štítek výsledku s hlasy. Listování tlačítky ‹ ›
-a swipem; přepínač Rada / Zastupitelstvo, velikost písma, formát 1:1 / 4:5 / 3:4, Uložit / Sdílet.
+a swipem; přepínač Rada / Zastupitelstvo, velikost písma, formát 3:4 / 9:16 (výchozí 3:4), Uložit / Sdílet.
 Data bere za běhu z `usneseni/seznam/usneseni-RRRR.json`; přeskakuje „Schválení programu“ a „Schválení ověřovatelů“
 (mimo odkaz přímo na ně). Text na kartě jde upravit kliknutím. Nad štítkem výsledku je řádek „Zodpovídá · Termín“ z `usneseni/terminy.json` (bez záznamu se nezobrazí). U zastupitelstva s jmény, u rady jen s počty. Data jsou v `usneseni/hlasovani.json`, generuje je
 `python3 usneseni/update-hlasovani.py` z archivu `jednani/archive/` (zápisy zastupitelstva,

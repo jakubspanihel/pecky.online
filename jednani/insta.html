@@ -50,7 +50,7 @@
   <a class="overlay-close" href="/jednani/" aria-label="Zavřít a vrátit se zpět">Zavřít</a>
 
   <section class="panel active" id="panel-today" aria-label="Jednání pro sociální sítě">
-    <div class="today-frame" id="Frame" data-vzhled="puvodni">
+    <div class="today-frame" id="Frame" data-vzhled="puvodni" data-format="3:4">
       <div class="ji-nav">
         <div class="today-format" role="group" aria-label="Druh jednání">
           <button type="button" class="today-format-btn" data-druh="rada" aria-pressed="true">Rada</button>
@@ -78,9 +78,7 @@
         <div class="today-radek">
           <button type="button" class="today-pismo-btn" id="ji-pismo" aria-label="Změnit velikost písma" title="Velikost písma">Aa</button>
           <div class="today-format" role="group" aria-label="Formát obrázku">
-            <button type="button" class="today-format-btn" data-f="1:1" aria-pressed="false" title="Čtverec, 1080 × 1080 px">1:1</button>
-            <button type="button" class="today-format-btn" data-f="4:5" aria-pressed="true" title="Na výšku, 1080 × 1350 px">4:5</button>
-            <button type="button" class="today-format-btn" data-f="3:4" aria-pressed="false" title="Vysoký, 1080 × 1440 px">3:4</button>
+            <button type="button" class="today-format-btn" data-f="3:4" aria-pressed="true" title="Vysoký, 1080 × 1440 px">3:4</button>
             <button type="button" class="today-format-btn" data-f="9:16" aria-pressed="false" title="Story / Reels, 1080 × 1920 px">9:16</button>
           </div>
         </div>
@@ -94,12 +92,12 @@
   </section>
 
   <style>
-    /* Rám 327 px široký (4:5 jako 1080 × 1350), karta v barvě widgetu z Domů: rada = bordó, zastupitelstvo = břidlicová modrá. */
+    /* Rám 327 px široký (3:4 jako 1080 × 1440), karta v barvě widgetu z Domů: rada = bordó, zastupitelstvo = břidlicová modrá. */
     html,body{background:var(--ink); touch-action:manipulation;}
     body{padding-top:0;}   /* bez hlavičky: odsazení pod hlavičku z styles.css by přidalo zbytečný scroll */
     main{max-width:none; margin:0; padding:0;}
     #panel-today{position:static; display:flex; align-items:center; justify-content:center; min-height:100vh; min-height:100dvh; box-sizing:border-box; padding:110px 0 190px;}
-    .today-frame{position:relative; flex:none; --k:.82; box-sizing:border-box; width:327px; aspect-ratio:var(--pomer,4 / 5); margin:12px; padding:10px; background:var(--material);}
+    .today-frame{position:relative; flex:none; --k:.82; box-sizing:border-box; width:327px; aspect-ratio:var(--pomer,3 / 4); margin:12px; padding:10px; background:var(--material);}
     .today-box{position:relative; z-index:1; width:100%; height:100%;}
     .today-box .search-status{margin:0; color:#fff;}
     .ji-card{
@@ -109,6 +107,9 @@
     }
     .ji-card[hidden]{display:none;}
     .ji-card.slate{--banner-from:var(--cyan); --banner-to:var(--cyan); --banner-accent:var(--cyan);}  /* jako .banner--slate na Domů */
+    /* příspěvek 3:4: bez bílého rámečku, barva karty až ke kraji jako u 9:16; ostatní formáty beze změny */
+    .today-frame[data-format="3:4"]{padding:0; background:transparent;}
+    .today-frame[data-format="3:4"] .ji-card{border-radius:0;}
     .ji-title{margin:0; font:600 calc(26px * var(--k))/1.15 var(--font-banner); color:#fff;}
     .ji-sub{margin:4px 0 12px; font:600 calc(14px * var(--k))/1.3 var(--font-body); color:rgba(255,255,255,.9);}
     .ji-card .banner-avatars{margin-bottom:12px;}
@@ -191,8 +192,8 @@
   const JI_ICO_PIN = '<svg class="kal-ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0C3.5 10.3 8 14.5 8 14.5z"/><circle cx="8" cy="6.7" r="1.6"/></svg>';
   const JI_ICO_YT = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4l6.2 3.6z"/></svg>';
   const JI_DNY = ['Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota'];
-  const JI_FORMATY = {'1:1': [1080, 1080], '4:5': [1080, 1350], '3:4': [1080, 1440], '9:16': [1080, 1920]};
-  let JI_FORMAT = '4:5';
+  const JI_FORMATY = {'3:4': [1080, 1440], '9:16': [1080, 1920]};
+  let JI_FORMAT = '3:4';
 
   function jiRender(){
     const m = JI.data[JI.id];
@@ -259,7 +260,7 @@
     f.style.setProperty('--k', k);
     const zmensi = () => { while (t.scrollHeight > t.clientHeight + 1 && k > 0.6) { k = Math.round((k - 0.02) * 100) / 100; f.style.setProperty('--k', k); } };
     zmensi();
-    // ve čtverci (1:1) se ani při nejmenším písmu nevejde všechno: avatary se vynechají a písmo se vrátí
+    // když se ani při nejmenším písmu nevejde všechno, avatary se vynechají a písmo se vrátí
     if (t.scrollHeight > t.clientHeight + 1 && !av.hidden) { av.hidden = true; k = 0.82; f.style.setProperty('--k', k); zmensi(); }
   }
   function jiPosun(o){
@@ -308,6 +309,7 @@
     const [w, h] = JI_FORMATY[JI_FORMAT];
     document.getElementById('Frame').style.setProperty('--pomer', w + ' / ' + h);
     document.getElementById('Frame').dataset.vzhled = JI_FORMAT === '9:16' ? 'novy' : 'puvodni';
+    document.getElementById('Frame').dataset.format = JI_FORMAT;
     jiAvatary();
     jiVejde();
     document.querySelectorAll('.today-format-btn[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
