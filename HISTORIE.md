@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+16. prosince 2026 (Jednání pro sociální sítě, úprava na žádost). Karta jednání ve formátu 3:4 (`content/jednani-insta.html`) už nemá bílý rámeček ani zaoblené rohy, barva karty sahá až ke kraji obrázku jako u formátu 9:16; formáty 1:1, 4:5 a 9:16 beze změny.
+
 16. prosince 2026 (Na oběd, opakovaná kontrola v 8:30, pilot PečkyBota). U Marka, Siňorita ani Hostinec U Stříkačky zatím nemají denní menu na 16. 12. 2026 ani dnešní oznámení (nejnovější lístky 15. 12., 15. 12. a 24. 11.); u všech tří označena kontrola (`checked` v `naobed/menu.json`).
 
 15. prosince 2026 (Nové akce ze sociálních sítí, denní běh; po lhůtě zbývalo 5 zdrojů). Dočteny Události Pečeckých služeb, Siňority a skupiny Máme rádi Pečky (u skupiny jen uplynulé události, žádná nadcházející; u Pečeckých služeb a Siňority se záložka Události opět nevykreslila — mezera) a fotky Pečeckých služeb a skupiny (první dlaždice shodná se značkou, beze změny). Nové akce pro Kalendář žádné nalezeny (projito 5 z 5 zdrojů po lhůtě, ostatní zdroje zkontrolovány dřívějšími běhy dne). Změny provozu žádné. Aktuality města (2 ze 2 stran): beze změny, Bookstart 15. 12., Muzikálový koktejl, koncerty ZUŠ, Betlémy i vánoční uzavření ParkHaly už v Kalendáři jsou. Sportovní hala: přeskočeno (rezervace čtené 14. 12. a znovu při dřívějším průchodu dne; rozsah do 31. 3. 2027 pokrývá 3 měsíce dopředu). `kalendar/nove-akce-stav.json`: data kontrol 3 účtů.
