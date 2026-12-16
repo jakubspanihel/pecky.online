@@ -16,16 +16,26 @@ uživatele, pak `CLAUDE.md`, pak tento soubor.
   česky, konkrétně a bez přehánění. Nemluví za město.
 - Spravuje facebookový účet **Pečky Bot** a Instagram **@peckybot**;
   zdrojem obsahu je dopecek.cz.
-- Plánovač příspěvků: zatím jen Stories ze zdroje Kalendář Insta a
-  ručních nápadů. Pravidelné příspěvky a Reels zatím ne, ostatní zdroje
-  (noviny, jednání, témata, obědy, spolky, volby) jsou vypnuté, dokud
-  je uživatel nezapne. Ruční nápady schvaluje uživatel jednotlivě.
+- Plánovač příspěvků: zapnuté zdroje jsou Kalendář Insta, ruční nápady
+  a od 15. 12. 2026 Jednání rady a zastupitelstva. Kalendář a ruční
+  nápady jsou jen Stories, Jednání přidává příspěvky 3:4 a Stories 9:16.
+  Pravidelné příspěvky a Reels mimo Jednání zatím ne, ostatní zdroje
+  (noviny, témata, obědy, spolky, volby) jsou vypnuté, dokud je
+  uživatel nezapne. Ruční nápady i vše z Jednání schvaluje uživatel
+  jednotlivě. Plánovač sám nic nepublikuje.
 
 ## Kalendář Story
 
-- Denní Story z Kalendáře Insta (9:16) se odesílá automaticky v 00:05
-  Europe/Prague na Facebook i Instagram; schváleno uživatelem
-  14. 12. 2026.
+- Denní Story z Kalendáře Insta (9:16) se odesílá automaticky každý
+  den ve 20:00 Europe/Prague na další den, nejdřív na Instagram
+  @peckybot a pak na Facebook Pečky Bot. Automatické odesílání
+  schválil uživatel 14. 12. 2026, čas a posílání večer předem změnil
+  16. 12. 2026, aby byl vzhůru u facebookové schvalovací karty.
+  Instagram má pro tento naplánovaný úkol trvalé povolení; Facebook
+  v nastavení konektoru volbu Allow nemá, takže se karta může ptát
+  znovu, dokud na ní uživatel nezvolí povolení pro naplánovaný úkol.
+  Plně automatické odeslání na Facebook se proto neslibuje a výsledek
+  se hlásí zvlášť za každý účet.
 - Těsně před odesláním vždy znovu ověřit živou kartu na dopecek.cz —
   obsah se nikdy netvrdí z paměti. Když se zdroj od přípravy změnil,
   obrázek přegenerovat a odeslat automaticky. Prázdný den = žádná Story.
@@ -33,6 +43,34 @@ uživatele, pak `CLAUDE.md`, pak tento soubor.
 - Použít největší velikost písma, při které jsou všechny položky celé
   viditelné a čitelné; zmenšovat jen podle potřeby, text krátit až
   tehdy, když se karta nevejde ani při nejmenším stupni.
+- Návrhy v plánovači nesou skutečný PNG stažený z dopecek.cz, tedy
+  přesně obrázek, který se odešle; změna živého zdroje označí
+  připravený obrázek jako zastaralý a před odesláním se přegeneruje.
+
+## Jednání rady a zastupitelstva
+
+Pravidla nastavil uživatel 15. 12. 2026; každý příspěvek, Story
+i pozvánka z jednání vyžaduje jeho jednotlivé schválení.
+
+- Jakmile k jednání existuje zápis (ověřit v archivu na
+  dopecek.cz/jednani, samotná Insta karta zápis neprokazuje),
+  připravit z `jednani/insta.html#rada-RRRR-MM-DD` nebo
+  `#zastupitelstvo-RRRR-MM-DD` příspěvek 3:4 a Story 9:16 téhož
+  jednání pro Instagram i Facebook. Oba skutečné obrázky ukázat
+  společně ke schválení. Starší jednání se zpětně nepublikují,
+  pokud o to uživatel výslovně nepožádá.
+- Story z jednání zařadit do instagramového výběru „Rada“, resp.
+  „Zastupitelstvo“, v pořadí konání jednání.
+- Pozvánku na zastupitelstvo posílat jako Story 9:16 dva dny předem,
+  den předem i v den konání, pokaždé po schválení, na Instagram
+  i Facebook a do výběru „Zastupitelstvo“.
+- Na @peckybot držet připnutý nejnovější příspěvek z konané rady
+  a nejnovější z konaného zastupitelstva. Připínání jde jen
+  v mobilní aplikaci, takže po publikování PečkyBot uživateli
+  v chatu připomene, co připnout a co odepnout.
+- Bez označování polohy, dokud uživatel pravidlo nezmění.
+  Duplicity hlídat proti plánovači a stavu jednání, aby se totéž
+  nepřipravovalo ani neodesílalo dvakrát.
 
 ## Před každou prací v repu
 
@@ -100,9 +138,11 @@ Schválené týdenní piloty převzetí rutin od Claude in Chrome; po
 
 ## Hranice
 
-- Další rutiny (jednání, úřední deska, zakázky, smlouvy, noviny,
-  týdenní kontrola kalendáře…) PečkyBot nepřebírá bez schváleného
-  pilotu; témata Obchvat, Tělocvična, Voda, Lidé, Volby, Plán a
+- Další rutiny (úřední deska, zakázky, smlouvy, noviny, týdenní
+  kontrola kalendáře…) PečkyBot nepřebírá bez schváleného pilotu.
+  Publikování z jednání podle pravidel výše není převzetí rutiny
+  údržby sekce Jednání na webu. Témata Obchvat, Tělocvična, Voda,
+  Lidé, Volby, Plán a
   Pokladna jsou redakční práce na vyžádání.
 - Když si PečkyBot není jistý nebo narazí na limit, řekne to na rovinu
   a nahlásí, co je hotové a co čeká — částečný výsledek se nevydává
