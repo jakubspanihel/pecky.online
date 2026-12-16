@@ -78,9 +78,7 @@
         <div class="today-radek">
           <button type="button" class="today-pismo-btn" id="ji-pismo" aria-label="Změnit velikost písma" title="Velikost písma">Aa</button>
           <div class="today-format" role="group" aria-label="Formát obrázku">
-            <button type="button" class="today-format-btn" data-f="1:1" aria-pressed="false" title="Čtverec, 1080 × 1080 px">1:1</button>
-            <button type="button" class="today-format-btn" data-f="4:5" aria-pressed="true" title="Na výšku, 1080 × 1350 px">4:5</button>
-            <button type="button" class="today-format-btn" data-f="3:4" aria-pressed="false" title="Vysoký, 1080 × 1440 px">3:4</button>
+            <button type="button" class="today-format-btn" data-f="3:4" aria-pressed="true" title="Vysoký, 1080 × 1440 px">3:4</button>
             <button type="button" class="today-format-btn" data-f="9:16" aria-pressed="false" title="Story / Reels, 1080 × 1920 px">9:16</button>
           </div>
         </div>
@@ -94,12 +92,12 @@
   </section>
 
   <style>
-    /* Rám 327 px široký (4:5 jako 1080 × 1350), karta v barvě widgetu z Domů: rada = bordó, zastupitelstvo = břidlicová modrá. */
+    /* Rám 327 px široký (3:4 jako 1080 × 1440), karta v barvě widgetu z Domů: rada = bordó, zastupitelstvo = břidlicová modrá. */
     html,body{background:var(--ink); touch-action:manipulation;}
     body{padding-top:0;}   /* bez hlavičky: odsazení pod hlavičku z styles.css by přidalo zbytečný scroll */
     main{max-width:none; margin:0; padding:0;}
     #panel-today{position:static; display:flex; align-items:center; justify-content:center; min-height:100vh; min-height:100dvh; box-sizing:border-box; padding:110px 0 190px;}
-    .today-frame{position:relative; flex:none; --k:.82; box-sizing:border-box; width:327px; aspect-ratio:var(--pomer,4 / 5); margin:12px; padding:10px; background:var(--material);}
+    .today-frame{position:relative; flex:none; --k:.82; box-sizing:border-box; width:327px; aspect-ratio:var(--pomer,3 / 4); margin:12px; padding:10px; background:var(--material);}
     .today-box{position:relative; z-index:1; width:100%; height:100%;}
     .today-box .search-status{margin:0; color:#fff;}
     .ji-card{
@@ -177,8 +175,8 @@
   // seznam od nejstaršího po nejnovější; ‹ = předchozí, › = další; nedůležité body se přeskakují
   const jiSeznam = () => JI.ids.filter(x => JI.data[x].druh === JI.druh);
   let JI_TERM = {};      // číslo usnesení -> {z: zodpovídá, t: termín, i: ihned}, usneseni/terminy.json
-  const JI_FORMATY = {'1:1': [1080, 1080], '4:5': [1080, 1350], '3:4': [1080, 1440], '9:16': [1080, 1920]};
-  let JI_FORMAT = '4:5';
+  const JI_FORMATY = {'3:4': [1080, 1440], '9:16': [1080, 1920]};
+  let JI_FORMAT = '3:4';
 
   // Zvýraznění (žlutě) jedné nejdůležitější informace: nejvyšší částka, jinak jméno, počet nebo parcela, jinak datum.
   function jiZvyrazni(text){
