@@ -59,13 +59,13 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [Na oběd](naobed/README.md) | denně | 17. 12. 2026 | 17. 12. 2026 | U Marka: denní menu na 17. 12. 2026 (Siňorita a U Stříkačky zatím bez dnešního menu, nejnovější lístky z 15. 12. a 24. 11.); školní jídelna: doplněny dny 21.–22. 12. 2026 a 4.–8. 1. 2027 |
+| [Jednání](jednani/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | RM 45/2026: zápis a 14 usnesení; pozvánka RM 46/2026 (21. 12.); záznam ZM 10/2026 s časy bodů a textovým přepisem |
+| [Tělocvična](telocvicna/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | Dodatek č. 3: nové termíny opravy střechy nad jídelnou (RM 45/2026) a přijetí na ZM 10/2026 podle záznamu |
+| [Usnesení](usneseni/README.md) | odvozená | 17. 12. 2026 | 17. 12. 2026 | 14 nových usnesení RM 45/2026 s termíny; u 9 starších usnesení doplněno datum ukončení |
 | [Kalendář](kalendar/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | Přibyly 3 akce: zapisování stavů vodoměrů (18.–31. 12.), uzavření Městské knihovny (24. 12. – 3. 1.) a turnaj v prší v Hospodě na Hřišti (23. 1. 2027) |
 | [Voda](voda/README.md) | na vyžádání | 16. 12. 2026 | 16. 12. 2026 | Havárie a odstávky: přibyla výzva kvůli úniku vody (16. 12.) a odstávka v části Peček – sever (17. 12. 8:00–12:00) |
 | [O webu](o-webu/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | Sociální sítě: počty a data poslední aktivity denně sledovaných účtů (TJ Sokol 246, Městská knihovna 485, Pečecké služby a skupina Máme rádi Pečky 16. 12.) |
-| [Usnesení](usneseni/README.md) | odvozená | 15. 12. 2026 | 15. 12. 2026 | U 5 usnesení (RM 44/2026, RM 43/2026, RM 42/2026, ZM 6/2026, RM 26/2025) doplněno datum ukončení 14. 12. 2026 |
-| [Jednání](jednani/README.md) | týdně | 15. 12. 2026 | 14. 12. 2026 | RM 44/2026: zápis a 11 usnesení; pozvánky RM 45/2026 (14. 12.) a ZM 10/2026 (16. 12.) s odkazem na živý přenos; zhlédnutí záznamů k 14. 12. |
-| [Prostory](prostory/README.md) | odvozená | 14. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
-| [Tělocvična](telocvicna/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | RM 44/2026: žádost o prodloužení termínu dokončení střechy nad jídelnou; Dodatek č. 3 na programu RM 45/2026 a ZM 10/2026 |
+| [Prostory](prostory/README.md) | odvozená | 17. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
 | [Zakázky](zakazky/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | nová zakázka: oprava místní komunikace Přátelství, 1 499 807 Kč; Hlídač uvádí 195 výsledků |
 | [Obchvat](obchvat/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | do časové osy přibyl řádek ze zastupitelstva 25. 11. 2026 (projekce se posouvá k žádosti o stavební povolení, pracovní výbor s krajem; podle strojového přepisu) |
 | [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | banner nad záložkami přepsán po ustavujícím zasedání (ZM 8/2026, 4. 11. 2026): starosta Paluska, místostarostové Fejfar a Trčková |
@@ -76,7 +76,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [Smlouvy](smlouvy/README.md) | týdně | 28. 11. 2026 | 24. 11. 2026 | souhrn skupiny přepsán na 189 smluv / 105,7 mil. Kč (Hlídač státu už počítá smlouvu z 12. 11. 2026 — dotace Středočeského kraje na bezplatné stravování, MŠ Mašinka, 72 420 Kč); úřad beze změny (51 smluv / 34,8 mil. Kč) |
 | [Dotace od města](dotace/README.md) | na vyžádání | 25. 10. 2026 | 20. 11. 2026 | nová stránka `/dotace/`: sloupcový graf dotací po letech 2016–2026 a příjemcích (77 smluv, 17,94 mil. Kč), investiční akce Sokola 2019 a tabulka dodatků ke smlouvám |
 | [Plán](plan/README.md) | na vyžádání | 25. 10. 2026 | 25. 10. 2026 | projity všechny dokumenty strategického plánu na pecky.cz: nový výklad plnění plánu (Excel 2020: 197 z 339 úkolů 2016–2020 splněno), čísla 697 úkolů / 558,5 mil. Kč po aktualizaci 2020, tabulka dalších položek Akčního plánu 2024–2026 a srovnání částek |
-| [Pozemky](pozemky/README.md) | odvozená | 14. 12. 2026 | 18. 10. 2026 | fulltextové vyhledávání v tabulkách Nákup/Prodej (`?q=` v URL, Kopírovat odkaz); doplněno 133 bodů ze starších jednání 2013–3/2021 (nákup 95, prodej 44 unikátních obchodů) |
+| [Pozemky](pozemky/README.md) | odvozená | 17. 12. 2026 | 18. 10. 2026 | fulltextové vyhledávání v tabulkách Nákup/Prodej (`?q=` v URL, Kopírovat odkaz); doplněno 133 bodů ze starších jednání 2013–3/2021 (nákup 95, prodej 44 unikátních obchodů) |
 | [Pro přespolní](okolo/README.md) | na vyžádání | 17. 10. 2026 | 17. 10. 2026 | nová stránka `/okolo/` (sekundární menu): SVG mapa devíti obcí správního obvodu Peček s názvy a zvýrazněnou obcí Pečky (hranice z OpenStreetMap, generátor `okolo/update-mapa.py`, data `okolo/mapa.json`) |
 | [Volby](volby/README.md) | odvozená | — | 10. 10. 2026 | graf „Volební účast stoupá“ doplněn o sloupec 2026 (53,68 %, 1 964 lidí), upraven text pod grafem a zdroje |
 | [Volby 2014](volby/2014/README.md) | uzavřené | — | 10. 10. 2026 | nová stránka `/volby/2014/`: výsledky pěti uskupení, tabulka 21 zvolených podle osobních hlasů s funkcemi, tlačítko ročníku v rozcestníku |

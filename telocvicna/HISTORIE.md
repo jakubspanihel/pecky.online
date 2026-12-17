@@ -555,3 +555,7 @@ Bod 3 zápisu RM 43/2026 z 30. 11. 2026 (aktuální informace vedení města): r
 ## Doplněno 14. 12. 2026: zápis RM 44/2026, Dodatek č. 3 na programu
 
 Do tabulky „Poslední události“ (`content/telocvicna.html`) přibyly tři řádky. RM 44/2026 (7. 12.), bod 3: kontrolní den a žádost o prodloužení termínu dokončení střechy nad školní jídelnou kvůli počasí (bez usnesení, nový termín zápis neuvádí). Pozvánky: RM 45/2026 (14. 12.), bod 8 „informace k Dodatku č. 3 k SoD“, a ZM 10/2026 (16. 12.), bod 12 „Dodatek č. 3 k SoD ze dne 26. 3. 2026“. Obsah a cenu dodatku pozvánky neuvádějí, proto se do tabulky dodatků zatím nic nepřidalo. Po zveřejnění zápisů zkontrolovat.
+
+## Doplněno 17. 12. 2026: zápis RM 45/2026 a záznam ZM 10/2026
+
+V tabulce událostí (`content/telocvicna.html`) nahradily dva řádky „plánováno“ skutečný stav. RM 45/2026 (14. 12.), bod 8, podle zápisu: Dodatek č. 3 posouvá dílčí termín opravy střechy nad jídelnou na 15. 1. 2027 (rezerva nejvýše 16 dní, nejzazší termín 1. 2. 2027), cena, rozsah ani celkový termín se nemění; bod 3 zmiňuje zatékání do školní družiny. ZM 10/2026 (16. 12.), bod 12: podle strojového přepisu záznamu byl dodatek přijat; počty hlasů čekají na zápis (`jednani/k-overeni.md`).
