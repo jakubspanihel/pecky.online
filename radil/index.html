@@ -600,6 +600,12 @@
   }
   .flip-back{transform:rotateY(180deg); display:flex}
   .flip-back .inner{display:flex; flex-direction:column; flex:1; width:100%}
+  /* neaktivní strana se v polovině otočení úplně skryje: samotné
+     backface-visibility nestačí, absolutně pozicované ikonky líce
+     jinak prosvítají zrcadlově na rub přes tlačítko „Zpět na hlášku“ */
+  .flip-face{transition:visibility 0s linear .28s}
+  .flip-card:not(.is-flipped) .flip-back,
+  .flip-card.is-flipped .flip-front{visibility:hidden}
   /* ikonky přes kartičku v pravém dolním rohu: kopírovat, sdílet,
      oblíbené a informace; líc si pro ně drží místo dole */
   .card-tools{
@@ -4597,8 +4603,20 @@ function bestAdviceFor(text){
           var hideFace = flipped ? frontFace : backFace;
           showFace.removeAttribute("aria-hidden");
           showFace.removeAttribute("inert");
+          /* nová strana je do poloviny otočení skrytá (visibility),
+             fokus proto přesouváme až po jejím odkrytí */
           var target = showFace.querySelector(".flip-info");
-          if(target) target.focus({preventScroll:true});
+          if(target){
+            var delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300;
+            setTimeout(function(){
+              var active = document.activeElement;
+              if(flipCard.classList.contains("is-flipped") === flipped &&
+                 document.contains(target) &&
+                 (!active || active === document.body || flipCard.contains(active))){
+                target.focus({preventScroll:true});
+              }
+            }, delay);
+          }
           hideFace.setAttribute("aria-hidden", "true");
           hideFace.setAttribute("inert", "");
         });
