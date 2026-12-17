@@ -58,7 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Kalendář](kalendar/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | Rezervace sportovní haly aktualizovány: nové termíny basketbalu žen a AFK Pečky, posunutý basketbal 22. 12. |
+| [Kalendář](kalendar/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | Kontrola sociálních sítí (pilot PečkyBota, NEÚPLNÉ): projito 16 z 54 účtů, nové akce žádné (Muzikálový koktejl 13. 2. 2027 už v Kalendáři je); mezery u Pečeckých služeb, Siňority, skupiny Máme rádi Pečky, Města a knihovny |
 | [O webu](o-webu/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | Sociální sítě: počty a data poslední aktivity denně sledovaných účtů (TJ Sokol 246, Městská knihovna 485, Pečecké služby a skupina Máme rádi Pečky 16. 12.) |
 | [Na oběd](naobed/README.md) | denně | 17. 12. 2026 | 17. 12. 2026 | U Marka: menu na 17. 12. 2026 zapsáno (kontrola v 9:30, pilot PečkyBota); Siňorita a U Stříkačky zatím bez dnešního menu i oznámení, kontroly pokračují; školní jídelna: jídelníček na 14.–18. 12. 2026 |
 | [Usnesení](usneseni/README.md) | odvozená | 15. 12. 2026 | 15. 12. 2026 | U 5 usnesení (RM 44/2026, RM 43/2026, RM 42/2026, ZM 6/2026, RM 26/2025) doplněno datum ukončení 14. 12. 2026 |
