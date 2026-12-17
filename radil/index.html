@@ -5191,27 +5191,38 @@ function bestAdviceFor(text){
         '<b>'+esc(style.label)+'</b>' +
       '</button>';
     }).join("");
-    /* Kontext scény se nezobrazuje rovnou: je na rubu karty
-       a odkrývá ho ikonka informace v rohu lícové strany.
-       Hláška bez kontextu má kartu bez ikonky i rubu. */
+    /* Vysvětlivka ani kontext scény se nezobrazují rovnou: obojí
+       je na rubu karty a odkrývá je ikonka informace v rohu
+       lícové strany. Hláška bez vysvětlení i kontextu má kartu
+       bez ikonky i rubu. */
+    var adviceText = (state.randomStyle === "advice" && item._advice) ?
+      item._advice.advice : "";
+    var hasBack = !!(adviceText || item.note);
     var frontCard =
-      '<div class="hero'+(item.note ? ' flip-face flip-front' : '')+'" style="position:relative">' +
-        cardTools(item, item.note ? "Zobrazit kontext scény" : "") +
+      '<div class="hero'+(hasBack ? ' flip-face flip-front' : '')+'" style="position:relative">' +
+        cardTools(item, hasBack ?
+          (adviceText ? "Zobrazit vysvětlení hlášky" : "Zobrazit kontext scény") : "") +
         '<div class="inner">' +
           '<p class="tag">'+esc(activeStyle.label)+' · '+(item.source ? esc(item.source)+' · ' : '')+esc(item.genre)+' · '+item.year+'</p>' +
           '<blockquote>„'+esc(item.q)+'“</blockquote>' +
           '<div class="meta-row">'+posterImg(item.film, "poster") +
             '<p class="meta"><b>'+esc(item.film)+'</b> ('+item.year+')'+(who ? '<br>'+esc(who) : '')+'</p></div>' +
-          (state.randomStyle === "advice" && item._advice ?
-            '<div class="advice-box"><b>Co ti radí</b><p>'+esc(item._advice.advice)+'</p></div>' : '') +
         '</div></div>';
-    var card = item.note ?
+    var card = hasBack ?
       '<div class="flip-card"><div class="flip-inner">' + frontCard +
         '<div class="hero flip-face flip-back" aria-hidden="true" inert>' +
-          flipInfoButton("Skrýt kontext scény, zpět na hlášku") +
+          flipInfoButton(adviceText ?
+            "Skrýt vysvětlení, zpět na hlášku" : "Skrýt kontext scény, zpět na hlášku") +
           '<div class="inner">' +
-            '<p class="tag">Kontext scény</p>' +
-            '<p class="note-text">'+esc(item.note)+'</p>' +
+            (adviceText ?
+              '<p class="tag">Co ti radí</p>' +
+              '<p class="note-text">'+esc(adviceText)+'</p>' +
+              (item.note ?
+                '<div class="back-section"><p class="back-label">Kontext scény</p>' +
+                '<p class="back-text">'+esc(item.note)+'</p></div>' : '')
+              :
+              '<p class="tag">Kontext scény</p>' +
+              '<p class="note-text">'+esc(item.note)+'</p>') +
             '<div class="back-foot">' +
               '<p class="back-film"><b>'+esc(item.film)+'</b> ('+item.year+')'+
                 (who ? '<br>'+esc(who) : '')+'</p>' +
