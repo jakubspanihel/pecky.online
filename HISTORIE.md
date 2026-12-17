@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+17. prosince 2026 (Na oběd, opakovaná kontrola v 9:30, pilot PečkyBota). U Marka: denní menu na 17. 12. 2026 zapsáno do `naobed/data/u-marka-pecky/2026-12.json` a `naobed/menu.json`; na origin/main v době porovnání menu chybělo. Siňorita a Hostinec U Stříkačky zatím bez dnešního menu i oznámení, kontroly pokračují.
+
 17. prosince 2026 (Na oběd, opakovaná kontrola v 8:30, pilot PečkyBota). U Marka, Siňorita ani Hostinec U Stříkačky zatím nemají denní menu na 17. 12. 2026 ani dnešní oznámení (nejnovější lístky 16. 12., 15. 12. a 24. 11.); u všech tří označena kontrola (`checked` v `naobed/menu.json`). Na origin/main v době porovnání dnešní menu ani oznámení rovněž chybělo.
 
 16. prosince 2026 (Jednání a Usnesení pro sociální sítě, oprava exportu). Ve staženém PNG z `jednani/insta.html` se datum překrývalo s číslem jednání: text se v SVG exportu zalomí podle jiných metrik písma než na stránce a pevné výšky zkopírované z computed stylů pak způsobí překryv řádků. Export (`jiFramePng()` v `content/jednani-insta.html` i `content/usneseni-insta.html`, stejný postup) nově u textových bloků klonu ruší pevnou výšku (a u titulku, podtitulku a patičky i šířku), takže se layout přepočítá podle skutečného zalomení.
