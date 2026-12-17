@@ -234,7 +234,7 @@
   .tile .tile-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
   .tile--poster::before,.tile--poster::after{display:none}
   .poster-note{font-size:12.5px; color:var(--muted); line-height:1.55; margin:16px 2px 0}
-  /* plakát vedle názvu titulu (odpovědi, Radil, detail hlášky) */
+  /* plakát vedle názvu titulu v detailu hlášky; na kartách je na rubu */
   .meta-row{display:flex; align-items:center; gap:14px; margin-top:15px}
   .meta-row .poster{
     flex:none; width:48px; height:72px; border-radius:9px; object-fit:cover; display:block;
@@ -591,8 +591,8 @@
     text-align:center; margin:0 0 20px;
   }
   .random-card-anim{animation:screenIn .24s ease}
-  /* kontext scény není vidět rovnou — je na rubu karty a odkrývá
-     ho ikonka informace v pravém horním rohu lícové strany */
+  /* kontext scény ani plakát nejsou vidět rovnou — jsou na rubu
+     karty a odkrývá je ikonka informace v pravém dolním rohu */
   .flip-card{perspective:1200px}
   .flip-inner{
     display:grid; transform-style:preserve-3d;
@@ -605,13 +605,22 @@
   }
   .flip-back{transform:rotateY(180deg); display:flex}
   .flip-back .inner{display:flex; flex-direction:column; flex:1; width:100%}
-  .flip-front .tag,.flip-back .tag{margin-right:52px}
-  /* ikonky přes kartičku: kopírovat, sdílet, oblíbené, informace */
+  /* ikonky přes kartičku v pravém dolním rohu: kopírovat, sdílet,
+     oblíbené a informace; líc si pro ně drží místo dole */
   .card-tools{
-    position:absolute; top:14px; right:16px; z-index:3;
+    position:absolute; bottom:18px; right:16px; z-index:3;
     display:flex; gap:7px;
   }
-  .hero .card-tools{top:16px; right:30px}
+  .hero .card-tools{right:30px}
+  .hero.flip-front,.match.flip-front{padding-bottom:72px}
+  .hero.flip-front{display:flex; flex-direction:column}
+  .hero.flip-front .inner{flex:1; display:flex; flex-direction:column; width:100%}
+  /* název filmu a přehrání drží u spodku líce, nad řadou ikonek */
+  .front-foot{margin-top:auto; padding-top:18px}
+  .front-foot .meta-row{margin-top:0}
+  .card-play{display:grid; gap:10px; margin-top:14px}
+  .card-play .audio-btn{margin-top:0}
+  .card-play .btn{width:100%}
   .card-tools .flip-info{position:static}
   .tool-btn{
     width:38px; height:38px; display:grid; place-items:center; flex:none;
@@ -623,9 +632,6 @@
   .tool-btn svg{width:19px; height:19px}
   .tool-btn[data-heart][aria-pressed="true"]{background:var(--red); border-color:var(--red); color:#fff}
   .tool-btn[data-heart][aria-pressed="true"] svg path{fill:currentColor}
-  .flip-front .tag{margin-right:186px}
-  .match.flip-front .tag{margin-right:186px}
-  .hero.flip-front .tag{margin-right:186px}
   .quote-tools{
     position:absolute; top:10px; right:10px; z-index:2;
     display:flex; gap:2px;
@@ -639,7 +645,7 @@
   .quote-tool svg{width:19px; height:19px}
   .quote-card{padding-right:128px}
   .flip-info{
-    position:absolute; top:16px; right:30px; z-index:2;
+    position:absolute; bottom:20px; right:30px; z-index:2;
     width:38px; height:38px; display:grid; place-items:center;
     border-radius:50%; border:1px solid rgba(246,243,234,.28);
     background:rgba(246,243,234,.13); color:var(--hero-ink);
@@ -651,9 +657,17 @@
   .flip-back .note-text{
     margin:0; font-size:18.5px; line-height:1.55; color:var(--hero-ink);
   }
+  .hero.flip-back,.match.flip-back{padding-bottom:18px}
+  /* plakát na rubu karty, vedle názvu filmu */
+  .back-poster-row{display:flex; align-items:center; gap:14px; margin:0 0 20px}
+  .back-poster-row .poster{
+    flex:none; width:64px; height:96px; border-radius:11px; object-fit:cover; display:block;
+    background:var(--surface2); box-shadow:0 8px 22px rgba(0,0,0,.35);
+  }
+  .back-poster-row .back-film{font-size:15px}
   .flip-back .back-foot{
     margin-top:auto; padding-top:20px;
-    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    display:flex; align-items:center; justify-content:flex-start; gap:12px;
   }
   .flip-back .back-film{margin:0; font-size:13.5px; color:var(--hero-muted); line-height:1.45; min-width:0}
   .flip-back .back-film b{color:var(--hero-ink)}
@@ -661,14 +675,10 @@
   /* stejný rub s vysvětlením mají i odpovědní karty Problému a Filmů:
      lícová strana nese jen hlášku, vysvětlení odkrývá ikonka informace */
   .match.flip-face{position:relative}
-  .match .flip-info{top:14px; right:16px}
+  .match .flip-info{right:16px}
   .match.flip-front{display:flex; flex-direction:column}
-  .match.flip-front .tag,.match.flip-back .tag{min-height:38px}
   .match.flip-back .tag{margin-top:0; margin-bottom:14px}
-  .match--advice.flip-front .meta-row{margin-bottom:16px}
-  .match--advice.flip-front .advice-box{margin-top:0; margin-bottom:16px}
-  .match--advice.flip-front .audio-btn{margin-top:auto}
-  .match.flip-front .actions{margin-top:auto; padding-top:18px}
+  .match--advice.flip-front .advice-box{margin-top:16px; margin-bottom:0}
   .flip-back .back-section{margin-top:18px}
   .flip-back .back-label{
     margin:0 0 7px; font-size:11.5px; font-weight:800;
@@ -683,9 +693,7 @@
     box-shadow:0 14px 30px rgba(200,16,46,.32);
   }
   .random-next svg{width:20px; height:20px}
-  /* líc karty bez štítku kategorie: nahoře zůstává jen místo
-     pro ikonky v rohu, hláška začíná pod nimi */
-  .hero--random{padding-top:68px}
+  .hero--random{padding-top:26px}
 
   /* detail hlášky — vysouvací panel */
   .scrim{
@@ -4469,7 +4477,8 @@ function bestAdviceFor(text){
     }
     return out;
   }
-  /* ikonky přes kartičku: kopírovat, sdílet, oblíbené (+ informace na rub) */
+  /* ikonky přes kartičku v pravém dolním rohu: kopírovat, sdílet,
+     oblíbené (+ informace na rub) */
   function cardTools(item, infoLabel){
     return '<div class="card-tools">' +
       '<button type="button" class="tool-btn" data-copy="'+item.id+'" aria-label="Kopírovat hlášku">'+COPY_ICON+'</button>' +
@@ -4477,6 +4486,19 @@ function bestAdviceFor(text){
       '<button type="button" class="tool-btn" data-heart="'+item.id+'" aria-pressed="'+(state.favs[item.id]?"true":"false")+'" aria-label="Přidat do oblíbených">'+HEART+'</button>' +
       (infoLabel ? flipInfoButton(infoLabel) : '') +
     '</div>';
+  }
+
+  /* plakát patří na rub karty, vedle názvu filmu */
+  function backPosterRow(item, who){
+    return '<div class="back-poster-row">'+posterImg(item.film, "poster") +
+      '<p class="back-film"><b>'+esc(item.film)+'</b> ('+item.year+')'+
+        (who ? '<br>'+esc(who) : '')+'</p></div>';
+  }
+  /* přehrání uvnitř karty, pod názvem filmu */
+  function cardPlay(item, extra){
+    var play = audioButton(item);
+    if(!play && !extra) return '';
+    return '<div class="card-play">'+play+(extra || '')+'</div>';
   }
 
   function quoteCard(item){
@@ -4557,7 +4579,7 @@ function bestAdviceFor(text){
   /* ---------- karta s vysvětlením na rubu ----------
      Jedno chování pro Radila, Problém i Filmy: vysvětlení hlášky
      není vidět rovnou, je na opačné straně karty a odkrývá ho
-     ikonka informace v pravém horním rohu lícové strany. */
+     ikonka informace v pravém dolním rohu lícové strany. */
   var INFO_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
     '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/>' +
@@ -4664,18 +4686,21 @@ function bestAdviceFor(text){
         '<article class="match match--advice flip-face flip-front">' +
           cardTools(item, "Zobrazit vysvětlení hlášky") +
           (best.crisis ? '<div class="tag"><span>Nejdřív ty</span></div>' : '') +
-          '<blockquote style="margin-top:'+(best.crisis ? '16px' : '46px')+'">„'+esc(item.q)+'“</blockquote>' +
-          '<div class="meta-row">'+posterImg(item.film, "poster") +
-            '<p class="meta"><b>'+esc(item.film)+'</b> ('+item.year+')'+(who ? '<br>'+esc(who) : '')+'</p></div>' +
+          '<blockquote style="margin-top:'+(best.crisis ? '16px' : '0')+'">„'+esc(item.q)+'“</blockquote>' +
           (best.crisis ?
             '<div class="advice-box"><b>Co ti radí</b><p>'+esc(best.advice)+'</p></div>' : '') +
-          audioButton(item) +
+          '<div class="front-foot">' +
+            '<div class="meta-row">' +
+              '<p class="meta"><b>'+esc(item.film)+'</b> ('+item.year+')'+(who ? '<br>'+esc(who) : '')+'</p></div>' +
+            cardPlay(item) +
+          '</div>' +
         '</article>';
       var card =
         '<div class="flip-card"><div class="flip-inner">' + frontCard +
           '<article class="match flip-face flip-back" aria-hidden="true" inert>' +
             flipInfoButton("Skrýt vysvětlení, zpět na hlášku") +
             '<div class="inner">' +
+              backPosterRow(item, who) +
               (best.crisis ?
                 '<p class="tag"><span>Kontext scény</span></p>' +
                 '<p class="note-text">'+esc(item.note || best.advice)+'</p>'
@@ -4686,8 +4711,6 @@ function bestAdviceFor(text){
                   '<div class="back-section"><p class="back-label">Kontext scény</p>' +
                   '<p class="back-text">'+esc(item.note)+'</p></div>' : '')) +
               '<div class="back-foot">' +
-                '<p class="back-film"><b>'+esc(item.film)+'</b> ('+item.year+')'+
-                  (who ? '<br>'+esc(who) : '')+'</p>' +
                 '<button type="button" class="btn btn-ghost back-btn" data-flip>Zpět na hlášku</button>' +
               '</div>' +
             '</div></article>' +
@@ -4718,44 +4741,45 @@ function bestAdviceFor(text){
       }
       var best = ranked[0], item = best.item;
       var who = [item.who, item.actor].filter(Boolean).join(" · ");
-      /* Vysvětlení — kontext scény a slova, která sedí — je na rubu
-         karty za ikonkou informace, stejně jako u Radila.
-         Hláška bez vysvětlení má kartu bez ikonky i rubu. */
+      /* Vysvětlení — kontext scény a slova, která sedí — i plakát
+         jsou na rubu karty za ikonkou informace, stejně jako
+         u Radila; rub má proto každá karta. */
       var whyHtml = best.score.matched.length ?
         '<p class="why">Sedí slova: '+best.score.matched.map(function(w){ return '<span class="w">'+esc(w)+'</span>'; }).join("")+'</p>' : '';
       var hasExplanation = !!(item.note || whyHtml);
       var frontCard =
-        '<article class="match'+(hasExplanation ? ' flip-face flip-front' : '')+'" style="position:relative">' +
-          cardTools(item, hasExplanation ? "Zobrazit vysvětlení hlášky" : "") +
+        '<article class="match flip-face flip-front">' +
+          cardTools(item, hasExplanation ? "Zobrazit vysvětlení hlášky" : "Zobrazit plakát filmu") +
           '<div class="tag"><span>Radil našel</span><span class="conf">'+best.score.confidence+'&nbsp;%</span></div>' +
           '<div class="bar"><i style="width:'+best.score.confidence+'%"></i></div>' +
           '<blockquote>„'+esc(item.q)+'“</blockquote>' +
-          '<div class="meta-row">'+posterImg(item.film, "poster") +
-            '<p class="meta"><b>'+esc(item.film)+'</b> ('+item.year+')'+(who ? '<br>'+esc(who) : '')+'</p></div>' +
-          audioButton(item) +
-          '<div class="actions">' +
-            '<button type="button" class="btn btn-red" data-open="'+item.id+'" style="flex:1">Detail hlášky</button>' +
+          '<div class="front-foot">' +
+            '<div class="meta-row">' +
+              '<p class="meta"><b>'+esc(item.film)+'</b> ('+item.year+')'+(who ? '<br>'+esc(who) : '')+'</p></div>' +
+            cardPlay(item,
+              '<button type="button" class="btn btn-red" data-open="'+item.id+'">Detail hlášky</button>') +
           '</div>' +
         '</article>';
-      var card = hasExplanation ?
+      var card =
         '<div class="flip-card"><div class="flip-inner">' + frontCard +
           '<article class="match flip-face flip-back" aria-hidden="true" inert>' +
-            flipInfoButton("Skrýt vysvětlení, zpět na hlášku") +
+            flipInfoButton(hasExplanation ?
+              "Skrýt vysvětlení, zpět na hlášku" : "Skrýt plakát, zpět na hlášku") +
             '<div class="inner">' +
-              '<p class="tag"><span>'+(item.note ? "Kontext scény" : "Proč tahle hláška")+'</span></p>' +
-              (item.note ? '<p class="note-text">'+esc(item.note)+'</p>' : '') +
-              (whyHtml ?
-                (item.note ?
-                  '<div class="back-section"><p class="back-label">Proč tahle hláška</p>'+whyHtml+'</div>'
-                  : whyHtml) : '') +
+              backPosterRow(item, who) +
+              (hasExplanation ?
+                '<p class="tag"><span>'+(item.note ? "Kontext scény" : "Proč tahle hláška")+'</span></p>' +
+                (item.note ? '<p class="note-text">'+esc(item.note)+'</p>' : '') +
+                (whyHtml ?
+                  (item.note ?
+                    '<div class="back-section"><p class="back-label">Proč tahle hláška</p>'+whyHtml+'</div>'
+                    : whyHtml) : '')
+                : '') +
               '<div class="back-foot">' +
-                '<p class="back-film"><b>'+esc(item.film)+'</b> ('+item.year+')'+
-                  (who ? '<br>'+esc(who) : '')+'</p>' +
                 '<button type="button" class="btn btn-ghost back-btn" data-flip>Zpět na hlášku</button>' +
               '</div>' +
             '</div></article>' +
-        '</div></div>'
-        : frontCard;
+        '</div></div>';
       $("sceneAnswer").innerHTML =
         '<p class="problem-echo">„'+esc(text)+'“</p>' + card;
       bindCards($("sceneAnswer"));
@@ -5131,48 +5155,49 @@ function bestAdviceFor(text){
     state.randomQuoteId = id;
     var item = QUOTES[id];
     var who = [item.who, item.actor].filter(Boolean).join(" · ");
-    /* Vysvětlivka ani kontext scény se nezobrazují rovnou: obojí
-       je na rubu karty a odkrývá je ikonka informace v rohu
-       lícové strany. Hláška bez vysvětlení i kontextu má kartu
-       bez ikonky i rubu. */
+    /* Vysvětlivka, kontext scény i plakát se nezobrazují rovnou:
+       všechno je na rubu karty a odkrývá to ikonka informace
+       v pravém dolním rohu lícové strany; rub má každá karta.
+       Přehrání je uvnitř karty, pod názvem filmu. */
     var adviceText = item._advice ? item._advice.advice : "";
-    var hasBack = !!(adviceText || item.note);
     var frontCard =
-      '<div class="hero hero--random'+(hasBack ? ' flip-face flip-front' : '')+'" style="position:relative">' +
-        cardTools(item, hasBack ?
-          (adviceText ? "Zobrazit vysvětlení hlášky" : "Zobrazit kontext scény") : "") +
+      '<div class="hero hero--random flip-face flip-front" style="position:relative">' +
+        cardTools(item, adviceText ? "Zobrazit vysvětlení hlášky" :
+          item.note ? "Zobrazit kontext scény" : "Zobrazit plakát filmu") +
         '<div class="inner">' +
           '<blockquote>„'+esc(item.q)+'“</blockquote>' +
-          '<div class="meta-row">'+posterImg(item.film, "poster") +
-            '<p class="meta"><b>'+esc(item.film)+'</b> ('+item.year+')'+(who ? '<br>'+esc(who) : '')+'</p></div>' +
+          '<div class="front-foot">' +
+            '<div class="meta-row">' +
+              '<p class="meta"><b>'+esc(item.film)+'</b> ('+item.year+')'+(who ? '<br>'+esc(who) : '')+'</p></div>' +
+            cardPlay(item) +
+          '</div>' +
         '</div></div>';
-    var card = hasBack ?
+    var card =
       '<div class="flip-card"><div class="flip-inner">' + frontCard +
         '<div class="hero flip-face flip-back" aria-hidden="true" inert>' +
           flipInfoButton(adviceText ?
-            "Skrýt vysvětlení, zpět na hlášku" : "Skrýt kontext scény, zpět na hlášku") +
+            "Skrýt vysvětlení, zpět na hlášku" :
+            item.note ? "Skrýt kontext scény, zpět na hlášku" : "Skrýt plakát, zpět na hlášku") +
           '<div class="inner">' +
+            backPosterRow(item, who) +
             (adviceText ?
               '<p class="tag">Co ti radí</p>' +
               '<p class="note-text">'+esc(adviceText)+'</p>' +
               (item.note ?
                 '<div class="back-section"><p class="back-label">Kontext scény</p>' +
                 '<p class="back-text">'+esc(item.note)+'</p></div>' : '')
-              :
+              : item.note ?
               '<p class="tag">Kontext scény</p>' +
-              '<p class="note-text">'+esc(item.note)+'</p>') +
+              '<p class="note-text">'+esc(item.note)+'</p>'
+              : '') +
             '<div class="back-foot">' +
-              '<p class="back-film"><b>'+esc(item.film)+'</b> ('+item.year+')'+
-                (who ? '<br>'+esc(who) : '')+'</p>' +
               '<button type="button" class="btn btn-ghost back-btn" data-flip>Zpět na hlášku</button>' +
             '</div>' +
           '</div></div>' +
-      '</div></div>'
-      : frontCard;
+      '</div></div>';
     $("randomBody").innerHTML =
       '<div class="random-card-anim">' +
         card +
-        audioButton(item, true) +
         '<div class="random-actions">' +
           '<button type="button" class="btn btn-red random-next" id="randomNext">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>' +
