@@ -676,31 +676,16 @@
   }
   .flip-back .back-text{margin:0; font-size:15.5px; line-height:1.55; color:var(--hero-muted)}
   .flip-back .why{margin:0}
-  .random-actions{display:grid; gap:12px; margin-top:20px}
-  .random-style-label{margin:0; font-size:15px; font-weight:800; text-align:center}
-  /* tři kulatá tlačítka vedle sebe: Chytrý · Akční · Punchline */
-  .random-styles{display:flex; justify-content:center; gap:12px}
-  .random-style-btn{
-    flex:none; width:min(106px, calc((100% - 24px) / 3)); aspect-ratio:1;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
-    min-width:0; padding:10px 4px; border:1px solid var(--line); border-radius:50%;
-    background:var(--surface); color:var(--ink); box-shadow:var(--card-shadow);
-    text-align:center; transition:transform .12s ease, background .15s ease, color .15s ease;
+  /* jediné tlačítko pro náhodnou hlášku pod kartou */
+  .random-actions{margin-top:20px}
+  .random-next{
+    width:100%; min-height:58px; font-size:16.5px; font-weight:800;
+    box-shadow:0 14px 30px rgba(200,16,46,.32);
   }
-  .random-style-btn:active{transform:scale(.96)}
-  .random-style-btn:focus-visible{border-radius:50%}
-  .random-style-btn .sico{
-    flex:none; display:grid; place-items:center; color:var(--red);
-  }
-  .random-style-btn .sico svg{width:26px; height:26px}
-  .random-style-btn b{display:block; font-size:clamp(13px,4vw,15px); line-height:1.15}
-  .random-style-btn[aria-pressed="true"]{
-    background:var(--red); border-color:var(--red); color:#fff;
-    box-shadow:0 12px 26px rgba(200,16,46,.28);
-  }
-  .random-style-btn[aria-pressed="true"] .sico{color:#fff}
-  .random-actions .row{display:flex; gap:10px}
-  .random-actions .row .btn{flex:1; min-height:52px}
+  .random-next svg{width:20px; height:20px}
+  /* líc karty bez štítku kategorie: nahoře zůstává jen místo
+     pro ikonky v rohu, hláška začíná pod nimi */
+  .hero--random{padding-top:68px}
 
   /* detail hlášky — vysouvací panel */
   .scrim{
@@ -4391,7 +4376,6 @@ function bestAdviceFor(text){
     filmSort:"az",
     sheetId:null,
     randomQuoteId:null,
-    randomStyle:"punchline",
     quoteLimit:120,
     filmLimit:120
   };
@@ -5139,71 +5123,25 @@ function bestAdviceFor(text){
   renderQuotes();
 
   /* ---------- Radil: plnohodnotná obrazovka ----------
-     Tři kulatá tlačítka vedle sebe: Chytrý, Akční a Punchline.
-     Klepnutí na styl vylosuje další hlášku z jeho výběru a styl
-     zůstane zvýrazněný; opakované klepnutí losuje znovu ve
-     stejném stylu. Chytrý losuje z hlášek, které fungují jako
-     rada, Akční podle žánru titulu a Punchline je krátká
-     úderná hláška s vykřičníkem nebo otazníkem. */
-  var RANDOM_STYLES = [
-    { id:"advice", label:"Chytrý", desc:"hláška, která poradí",
-      icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg>' },
-    { id:"action", label:"Akční", desc:"napětí a dobrodružství",
-      icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>' },
-    { id:"punchline", label:"Punchline", desc:"krátká a úderná",
-      icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg>' }
-  ];
-  function randomStylePool(style){
-    return QUOTES.filter(function(item){
-      if(style === "advice") return !!item._advice;
-      if(style === "action") return ["Akční","Dobrodružný","Krimi","Western","Thriller"].indexOf(item.genre) >= 0;
-      if(style === "punchline"){
-        var text = item.q.trim();
-        return text.length <= 70 && text.split(/\s+/).length >= 2 && /[!?]["”']?$/.test(text);
-      }
-      return true;
-    });
-  }
-  function randomIdFrom(pool, except){
-    if(!pool.length) return randomId(except);
-    var item;
-    do {
-      item = pool[Math.floor(Math.random() * pool.length)];
-    } while(pool.length > 1 && item.id === except);
-    return item.id;
-  }
-  function showRandom(style){
-    if(style) state.randomStyle = style;
-    renderRandom(randomIdFrom(randomStylePool(state.randomStyle), state.randomQuoteId));
+     Jedno tlačítko losuje náhodnou hlášku ze všech, bez kategorií. */
+  function showRandom(){
+    renderRandom(randomId(state.randomQuoteId));
   }
   function renderRandom(id){
     state.randomQuoteId = id;
     var item = QUOTES[id];
     var who = [item.who, item.actor].filter(Boolean).join(" · ");
-    var activeStyle = RANDOM_STYLES.filter(function(style){
-      return style.id === state.randomStyle;
-    })[0] || RANDOM_STYLES[0];
-    var styleButtons = RANDOM_STYLES.map(function(style){
-      return '<button type="button" class="random-style-btn" data-random-style="'+style.id+'" ' +
-        'aria-pressed="'+(state.randomStyle === style.id ? "true" : "false")+'" ' +
-        'aria-label="Další hláška: '+esc(style.label)+' — '+esc(style.desc)+'">' +
-        '<span class="sico">'+style.icon+'</span>' +
-        '<b>'+esc(style.label)+'</b>' +
-      '</button>';
-    }).join("");
     /* Vysvětlivka ani kontext scény se nezobrazují rovnou: obojí
        je na rubu karty a odkrývá je ikonka informace v rohu
        lícové strany. Hláška bez vysvětlení i kontextu má kartu
        bez ikonky i rubu. */
-    var adviceText = (state.randomStyle === "advice" && item._advice) ?
-      item._advice.advice : "";
+    var adviceText = item._advice ? item._advice.advice : "";
     var hasBack = !!(adviceText || item.note);
     var frontCard =
-      '<div class="hero'+(hasBack ? ' flip-face flip-front' : '')+'" style="position:relative">' +
+      '<div class="hero hero--random'+(hasBack ? ' flip-face flip-front' : '')+'" style="position:relative">' +
         cardTools(item, hasBack ?
           (adviceText ? "Zobrazit vysvětlení hlášky" : "Zobrazit kontext scény") : "") +
         '<div class="inner">' +
-          '<p class="tag">'+esc(activeStyle.label)+' · '+(item.source ? esc(item.source)+' · ' : '')+esc(item.genre)+' · '+item.year+'</p>' +
           '<blockquote>„'+esc(item.q)+'“</blockquote>' +
           '<div class="meta-row">'+posterImg(item.film, "poster") +
             '<p class="meta"><b>'+esc(item.film)+'</b> ('+item.year+')'+(who ? '<br>'+esc(who) : '')+'</p></div>' +
@@ -5236,17 +5174,14 @@ function bestAdviceFor(text){
         card +
         audioButton(item, true) +
         '<div class="random-actions">' +
-          '<p class="random-style-label">Další hláška podle stylu</p>' +
-          '<div class="random-styles">'+styleButtons+'</div>' +
+          '<button type="button" class="btn btn-red random-next" id="randomNext">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>' +
+            'Další hláška</button>' +
         '</div>' +
       '</div>';
     bindCards($("randomBody"));
     bindFlipCards($("randomBody"));
-    $("randomBody").querySelectorAll("[data-random-style]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        showRandom(btn.getAttribute("data-random-style"));
-      });
-    });
+    $("randomNext").addEventListener("click", showRandom);
     $("screen-random").scrollTop = 0;
   }
   showRandom();
