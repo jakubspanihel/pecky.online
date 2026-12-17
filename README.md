@@ -58,9 +58,9 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Na oběd](naobed/README.md) | denně | 17. 12. 2026 | 17. 12. 2026 | U Marka: denní menu na 17. 12. 2026 (Siňorita a U Stříkačky zatím bez dnešního menu, nejnovější lístky z 15. 12. a 24. 11.) |
+| [Na oběd](naobed/README.md) | denně | 17. 12. 2026 | 17. 12. 2026 | U Marka: denní menu na 17. 12. 2026 (Siňorita a U Stříkačky zatím bez dnešního menu, nejnovější lístky z 15. 12. a 24. 11.); školní jídelna: doplněny dny 21.–22. 12. 2026 a 4.–8. 1. 2027 |
+| [Kalendář](kalendar/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | Kontrola sociálních sítí (pilot PečkyBota, NEÚPLNÉ): projito 16 z 54 účtů, nové akce žádné (Muzikálový koktejl 13. 2. 2027 už v Kalendáři je); mezery u Pečeckých služeb, Siňority, skupiny Máme rádi Pečky, Města a knihovny |
 | [Voda](voda/README.md) | na vyžádání | 16. 12. 2026 | 16. 12. 2026 | Havárie a odstávky: přibyla výzva kvůli úniku vody (16. 12.) a odstávka v části Peček – sever (17. 12. 8:00–12:00) |
-| [Kalendář](kalendar/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | K Betlémskému světlu v Dobřichově 20. 12. doplněno vystoupení žáků ZUŠ Pečky od 14:40 do 15:55 |
 | [O webu](o-webu/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | Sociální sítě: počty a data poslední aktivity denně sledovaných účtů (TJ Sokol 246, Městská knihovna 485, Pečecké služby a skupina Máme rádi Pečky 16. 12.) |
 | [Usnesení](usneseni/README.md) | odvozená | 15. 12. 2026 | 15. 12. 2026 | U 5 usnesení (RM 44/2026, RM 43/2026, RM 42/2026, ZM 6/2026, RM 26/2025) doplněno datum ukončení 14. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 15. 12. 2026 | 14. 12. 2026 | RM 44/2026: zápis a 11 usnesení; pozvánky RM 45/2026 (14. 12.) a ZM 10/2026 (16. 12.) s odkazem na živý přenos; zhlédnutí záznamů k 14. 12. |
