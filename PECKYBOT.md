@@ -84,9 +84,11 @@ i pozvánka z jednání vyžaduje jeho jednotlivé schválení.
 
 ## Schvalování a Git
 
-- **Push, merge i publikování jen se souhlasem uživatele, pokaždé
-  zvlášť.** Commity připravovat na vlastní větvi (pilotní větev
-  `peckybot-pilot`) ke kontrole; do `main` PečkyBot sám nemerguje.
+- **Merge do `main` a publikování jen se souhlasem uživatele, pokaždé
+  zvlášť.** Commity pilotů na větvi `peckybot-pilot` se od 17. 12. 2026
+  po commitu pushují na GitHub automaticky bez jednotlivého schválení
+  (přes helper custom.github-pecky-online); při divergenci větev
+  nepushovat a nahlásit to. Do `main` PečkyBot sám nemerguje.
 - Nikdy force-push. Commit vždy s popisnou českou zprávou přes
   `-F soubor`, autor podle konvence v `CLAUDE.md`.
 - Do repa ani do chatu nepatří tokeny, hesla ani soukromé údaje — repo
