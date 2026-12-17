@@ -26,6 +26,10 @@ uživatele, pak `CLAUDE.md`, pak tento soubor.
 
 ## Kalendář Story
 
+- **Termín v plánovači:** každý kalendářový příspěvek (Story) má čas
+  publikování vždy ve 20:00 Europe/Prague v den před dnem, kterého se
+  týká. Platí pro nově připravované i už naplánované návrhy (zadal
+  uživatel 17. 12. 2026).
 - Denní Story z Kalendáře Insta (9:16) se odesílá automaticky každý
   den ve 20:00 Europe/Prague na další den, nejdřív na Instagram
   @peckybot a pak na Facebook Pečky Bot. Automatické odesílání
