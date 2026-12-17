@@ -167,8 +167,6 @@
     margin:0; font-family:"Newsreader",serif; font-style:italic; font-weight:600;
     font-size:clamp(25px,7.2vw,31px); line-height:1.22; letter-spacing:-.01em;
   }
-  .hero .meta{margin:16px 0 0; font-size:14.5px; color:var(--hero-muted); line-height:1.45}
-  .hero .meta b{color:var(--hero-ink)}
   .hero .actions{display:flex; gap:10px; margin-top:20px}
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
@@ -240,7 +238,6 @@
     flex:none; width:48px; height:72px; border-radius:9px; object-fit:cover; display:block;
     background:var(--surface2); box-shadow:0 4px 14px rgba(0,0,0,.28);
   }
-  .meta-row .meta{margin:0}
   .sheet .meta-row{margin-top:16px}
   .sheet .meta-row .poster{width:56px; height:84px; border-radius:11px}
   .sheet .meta-row .filmline{margin:0}
@@ -319,8 +316,6 @@
     margin:0; font-family:"Newsreader",serif; font-style:italic; font-weight:600;
     font-size:26px; line-height:1.25;
   }
-  .match .meta{margin:13px 0 0; font-size:14.5px; color:var(--hero-muted); line-height:1.5}
-  .match .meta b{color:var(--hero-ink)}
   .match .why{margin:12px 0 0; font-size:13.5px; color:var(--hero-muted); line-height:1.55}
   .match .why .w{
     display:inline-block; background:rgba(246,243,234,.14); color:var(--hero-ink);
@@ -615,10 +610,10 @@
   .hero.flip-front,.match.flip-front{padding-bottom:72px}
   .hero.flip-front{display:flex; flex-direction:column}
   .hero.flip-front .inner{flex:1; display:flex; flex-direction:column; width:100%}
-  /* název filmu a přehrání drží u spodku líce, nad řadou ikonek */
+  /* přehrání drží u spodku líce, nad řadou ikonek;
+     informace o filmu jsou na rubu karty */
   .front-foot{margin-top:auto; padding-top:18px}
-  .front-foot .meta-row{margin-top:0}
-  .card-play{display:grid; gap:10px; margin-top:14px}
+  .card-play{display:grid; gap:10px}
   .card-play .audio-btn{margin-top:0}
   .card-play .btn{width:100%}
   .card-tools .flip-info{position:static}
@@ -4488,13 +4483,13 @@ function bestAdviceFor(text){
     '</div>';
   }
 
-  /* plakát patří na rub karty, vedle názvu filmu */
+  /* plakát i informace o filmu (název, rok, postava) patří na rub karty */
   function backPosterRow(item, who){
     return '<div class="back-poster-row">'+posterImg(item.film, "poster") +
       '<p class="back-film"><b>'+esc(item.film)+'</b> ('+item.year+')'+
         (who ? '<br>'+esc(who) : '')+'</p></div>';
   }
-  /* přehrání uvnitř karty, pod názvem filmu */
+  /* přehrání uvnitř karty, u spodku líce */
   function cardPlay(item, extra){
     var play = audioButton(item);
     if(!play && !extra) return '';
@@ -4684,14 +4679,12 @@ function bestAdviceFor(text){
          i tehdy nese vysvětlení hlášky. */
       var frontCard =
         '<article class="match match--advice flip-face flip-front">' +
-          cardTools(item, "Zobrazit vysvětlení hlášky") +
+          cardTools(item, "Zobrazit informace o filmu a vysvětlení hlášky") +
           (best.crisis ? '<div class="tag"><span>Nejdřív ty</span></div>' : '') +
           '<blockquote style="margin-top:'+(best.crisis ? '16px' : '0')+'">„'+esc(item.q)+'“</blockquote>' +
           (best.crisis ?
             '<div class="advice-box"><b>Co ti radí</b><p>'+esc(best.advice)+'</p></div>' : '') +
           '<div class="front-foot">' +
-            '<div class="meta-row">' +
-              '<p class="meta"><b>'+esc(item.film)+'</b> ('+item.year+')'+(who ? '<br>'+esc(who) : '')+'</p></div>' +
             cardPlay(item) +
           '</div>' +
         '</article>';
@@ -4749,13 +4742,11 @@ function bestAdviceFor(text){
       var hasExplanation = !!(item.note || whyHtml);
       var frontCard =
         '<article class="match flip-face flip-front">' +
-          cardTools(item, hasExplanation ? "Zobrazit vysvětlení hlášky" : "Zobrazit plakát filmu") +
+          cardTools(item, hasExplanation ? "Zobrazit informace o filmu a vysvětlení hlášky" : "Zobrazit informace o filmu") +
           '<div class="tag"><span>Radil našel</span><span class="conf">'+best.score.confidence+'&nbsp;%</span></div>' +
           '<div class="bar"><i style="width:'+best.score.confidence+'%"></i></div>' +
           '<blockquote>„'+esc(item.q)+'“</blockquote>' +
           '<div class="front-foot">' +
-            '<div class="meta-row">' +
-              '<p class="meta"><b>'+esc(item.film)+'</b> ('+item.year+')'+(who ? '<br>'+esc(who) : '')+'</p></div>' +
             cardPlay(item,
               '<button type="button" class="btn btn-red" data-open="'+item.id+'">Detail hlášky</button>') +
           '</div>' +
@@ -5155,20 +5146,19 @@ function bestAdviceFor(text){
     state.randomQuoteId = id;
     var item = QUOTES[id];
     var who = [item.who, item.actor].filter(Boolean).join(" · ");
-    /* Vysvětlivka, kontext scény i plakát se nezobrazují rovnou:
-       všechno je na rubu karty a odkrývá to ikonka informace
-       v pravém dolním rohu lícové strany; rub má každá karta.
-       Přehrání je uvnitř karty, pod názvem filmu. */
+    /* Vysvětlivka, kontext scény, plakát ani informace o filmu
+       se nezobrazují rovnou: všechno je na rubu karty a odkrývá
+       to ikonka informace v pravém dolním rohu lícové strany;
+       rub má každá karta. Na líci je jen hláška a přehrání
+       uvnitř karty. */
     var adviceText = item._advice ? item._advice.advice : "";
     var frontCard =
       '<div class="hero hero--random flip-face flip-front" style="position:relative">' +
-        cardTools(item, adviceText ? "Zobrazit vysvětlení hlášky" :
-          item.note ? "Zobrazit kontext scény" : "Zobrazit plakát filmu") +
+        cardTools(item, adviceText ? "Zobrazit informace o filmu a vysvětlení hlášky" :
+          item.note ? "Zobrazit informace o filmu a kontext scény" : "Zobrazit informace o filmu") +
         '<div class="inner">' +
           '<blockquote>„'+esc(item.q)+'“</blockquote>' +
           '<div class="front-foot">' +
-            '<div class="meta-row">' +
-              '<p class="meta"><b>'+esc(item.film)+'</b> ('+item.year+')'+(who ? '<br>'+esc(who) : '')+'</p></div>' +
             cardPlay(item) +
           '</div>' +
         '</div></div>';
