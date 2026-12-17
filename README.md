@@ -59,13 +59,13 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [Kalendář](kalendar/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | Kontrola sociálních sítí (pilot PečkyBota, NEÚPLNÉ): projito 16 z 54 účtů, nové akce žádné (Muzikálový koktejl 13. 2. 2027 už v Kalendáři je); mezery u Pečeckých služeb, Siňority, skupiny Máme rádi Pečky, Města a knihovny |
+| [Voda](voda/README.md) | na vyžádání | 16. 12. 2026 | 16. 12. 2026 | Havárie a odstávky: přibyla výzva kvůli úniku vody (16. 12.) a odstávka v části Peček – sever (17. 12. 8:00–12:00) |
 | [O webu](o-webu/README.md) | týdně | 16. 12. 2026 | 16. 12. 2026 | Sociální sítě: počty a data poslední aktivity denně sledovaných účtů (TJ Sokol 246, Městská knihovna 485, Pečecké služby a skupina Máme rádi Pečky 16. 12.) |
 | [Na oběd](naobed/README.md) | denně | 17. 12. 2026 | 17. 12. 2026 | U Marka: menu na 17. 12. 2026 zapsáno (kontrola v 9:30, pilot PečkyBota); Siňorita a U Stříkačky zatím bez dnešního menu i oznámení, kontroly pokračují; školní jídelna: jídelníček na 14.–18. 12. 2026 |
 | [Usnesení](usneseni/README.md) | odvozená | 15. 12. 2026 | 15. 12. 2026 | U 5 usnesení (RM 44/2026, RM 43/2026, RM 42/2026, ZM 6/2026, RM 26/2025) doplněno datum ukončení 14. 12. 2026 |
 | [Jednání](jednani/README.md) | týdně | 15. 12. 2026 | 14. 12. 2026 | RM 44/2026: zápis a 11 usnesení; pozvánky RM 45/2026 (14. 12.) a ZM 10/2026 (16. 12.) s odkazem na živý přenos; zhlédnutí záznamů k 14. 12. |
 | [Prostory](prostory/README.md) | odvozená | 14. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
 | [Tělocvična](telocvicna/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | RM 44/2026: žádost o prodloužení termínu dokončení střechy nad jídelnou; Dodatek č. 3 na programu RM 45/2026 a ZM 10/2026 |
-| [Voda](voda/README.md) | na vyžádání | 14. 12. 2026 | 14. 12. 2026 | v Úpravně vody přibyla schůzka se starostou Radimi o odběru vody z přivaděče (RM 44/2026) |
 | [Zakázky](zakazky/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | nová zakázka: oprava místní komunikace Přátelství, 1 499 807 Kč; Hlídač uvádí 195 výsledků |
 | [Obchvat](obchvat/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | do časové osy přibyl řádek ze zastupitelstva 25. 11. 2026 (projekce se posouvá k žádosti o stavební povolení, pracovní výbor s krajem; podle strojového přepisu) |
 | [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | banner nad záložkami přepsán po ustavujícím zasedání (ZM 8/2026, 4. 11. 2026): starosta Paluska, místostarostové Fejfar a Trčková |
