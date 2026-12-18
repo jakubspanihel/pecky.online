@@ -58,12 +58,12 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [O webu](o-webu/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | Monitoring Facebooku města: prosinec 2026 má 15 příspěvků (stav k 17. 12.) |
+| [O webu](o-webu/README.md) | týdně | 18. 12. 2026 | 18. 12. 2026 | Sociální sítě: denní účty zkontrolovány, Pečecké služby 822 a TJ Sokol 248 sledujících, nová aktivita Města (18. 12.), knihovny (17. 12.) a Vzdělávacího centra (16. 12.) |
+| [Kalendář](kalendar/README.md) | týdně | 18. 12. 2026 | 18. 12. 2026 | Výstava betlémů: doplněny otevírací dny 27., 28. a 31. 12. 2026 13:00–17:00 podle Facebooku města |
 | [Na oběd](naobed/README.md) | denně | 17. 12. 2026 | 17. 12. 2026 | U Marka: denní menu na 17. 12. 2026 (Siňorita a U Stříkačky zatím bez dnešního menu, nejnovější lístky z 15. 12. a 24. 11.); školní jídelna: doplněny dny 21.–22. 12. 2026 a 4.–8. 1. 2027 |
 | [Jednání](jednani/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | RM 45/2026: zápis a 14 usnesení; pozvánka RM 46/2026 (21. 12.); záznam ZM 10/2026 s časy bodů a textovým přepisem |
 | [Tělocvična](telocvicna/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | Dodatek č. 3: nové termíny opravy střechy nad jídelnou (RM 45/2026) a přijetí na ZM 10/2026 podle záznamu |
 | [Usnesení](usneseni/README.md) | odvozená | 17. 12. 2026 | 17. 12. 2026 | 14 nových usnesení RM 45/2026 s termíny; u 9 starších usnesení doplněno datum ukončení |
-| [Kalendář](kalendar/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | Přibyly 3 akce: zapisování stavů vodoměrů (18.–31. 12.), uzavření Městské knihovny (24. 12. – 3. 1.) a turnaj v prší v Hospodě na Hřišti (23. 1. 2027) |
 | [Voda](voda/README.md) | na vyžádání | 16. 12. 2026 | 16. 12. 2026 | Havárie a odstávky: přibyla výzva kvůli úniku vody (16. 12.) a odstávka v části Peček – sever (17. 12. 8:00–12:00) |
 | [Prostory](prostory/README.md) | odvozená | 17. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
 | [Zakázky](zakazky/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | nová zakázka: oprava místní komunikace Přátelství, 1 499 807 Kč; Hlídač uvádí 195 výsledků |

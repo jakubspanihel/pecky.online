@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -23486,8 +23486,8 @@
    "place": "Tř. 5. května 294, Pečky",
    "organizer": null,
    "organizer_name": "Jaroslav Lochman",
-   "description": "Tradiční výstava betlémů. Podrobnosti: betlemy-v-peckach.webnode.cz.",
-   "note": "Podle aktuality města platí termín 18. 11. 12:00 až 31. 12. 2026 18:00; otevírací dny a hodiny aktualita neuvádí (jsou v pozvánce 2026 v příloze).",
+   "description": "Tradiční výstava betlémů. Otevřeno 27., 28. a 31. 12. 2026 vždy 13:00–17:00. Podrobnosti: betlemy-v-peckach.webnode.cz.",
+   "note": "Podle aktuality města platí termín 18. 11. 12:00 až 31. 12. 2026 18:00; otevírací dny a hodiny aktualita neuvádí (jsou v pozvánce 2026 v příloze). Otevření 27., 28. a 31. 12. 2026 13:00–17:00 podle příspěvku Města Pečky na Facebooku z 18. 12. 2026.",
    "evidence": [
     {
      "source": "pecky-cz-aktuality",
@@ -23496,6 +23496,20 @@
      "label": "Aktualita Město Pečky: Výstava – Betlémy v Pečkách",
      "published": "2026-11-18",
      "retrieved": "2026-11-20"
+    },
+    {
+     "source": "facebook-mestopecky",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=1909706000580398",
+     "label": "Plakát Vánoční kultura v Pečkách (Facebook Město Pečky)",
+     "published": "2026-12-18",
+     "retrieved": "2026-12-18"
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "text": "Doplněny otevírací dny výstavy betlémů 27., 28. a 31. 12. 2026 13:00–17:00 podle příspěvku Města Pečky na Facebooku z 18. 12. 2026."
     }
    ],
    "added": "2026-11-20"
