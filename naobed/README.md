@@ -65,6 +65,17 @@ nejnovějšího menu do dočasného souboru, přepíše z ní lístek do záznam
 dne a zapíše ho přes `naobed/scripts/zapis-menu.py` do `naobed/data/` a
 `menu.json`, pak spustí `python3 scripts/build.py`.
 
+Kontroly na Facebooku (v Chrome i jakémkoli jiném prohlížeči) se provádějí
+jen přihlášeně jako Pečky Bot. Před kontrolou se ověří, že je prohlížeč na
+facebook.com přihlášený jako Pečky Bot; nepřihlášený archiv fotografií
+může ukazovat zastaralý nejnovější lístek (18. 12. 2026 tak kontroly
+přehlédly menu Siňority zveřejněné předchozí den). Když přihlášení chybí
+nebo se nezdaří, kontrola se neprovádí nepřihlášeně: běh se označí jako
+neúplný, v hlášení se výslovně upozorní, že je potřeba přihlášení do
+Facebooku, a z nepřihlášeného či neúplného načtení se nikdy neusuzuje, že
+menu neexistuje — správný závěr je „nepodařilo se ověřit“. Přepis lístku se
+dělá jen ze stažené zvětšené fotografie, ne z malého náhledu v archivu.
+
 ## Poznámky
 
 - Školní jídelna (`skolni-jidelna-pecky`, v `restaurace.json` s `jidelnicek: true`) nemá fotografii: karta vypisuje
