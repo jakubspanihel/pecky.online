@@ -59,7 +59,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [O webu](o-webu/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | Monitoring Facebooku města: prosinec 2026 má 15 příspěvků (stav k 17. 12.) |
-| [Na oběd](naobed/README.md) | denně | 17. 12. 2026 | 17. 12. 2026 | U Marka: denní menu na 17. 12. 2026 (Siňorita a U Stříkačky zatím bez dnešního menu, nejnovější lístky z 15. 12. a 24. 11.); školní jídelna: doplněny dny 21.–22. 12. 2026 a 4.–8. 1. 2027 |
+| [Na oběd](naobed/README.md) | denně | 18. 12. 2026 | 18. 12. 2026 | U Marka a Siňorita: denní menu na 18. 12. 2026 (U Stříkačky bez nového menu, nejnovější lístek z 24. 11.); školní jídelna už má dnešek |
 | [Jednání](jednani/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | RM 45/2026: zápis a 14 usnesení; pozvánka RM 46/2026 (21. 12.); záznam ZM 10/2026 s časy bodů a textovým přepisem |
 | [Tělocvična](telocvicna/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | Dodatek č. 3: nové termíny opravy střechy nad jídelnou (RM 45/2026) a přijetí na ZM 10/2026 podle záznamu |
 | [Usnesení](usneseni/README.md) | odvozená | 17. 12. 2026 | 17. 12. 2026 | 14 nových usnesení RM 45/2026 s termíny; u 9 starších usnesení doplněno datum ukončení |
