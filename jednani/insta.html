@@ -277,7 +277,7 @@
   }
   document.getElementById('ji-starsi').addEventListener('click', () => jiPosun(1));
   document.getElementById('ji-novejsi').addEventListener('click', () => jiPosun(-1));
-  // swipe na mobilu: doleva = starší jednání, doprava = novější (převážně vodorovné gesto ≥ 50 px)
+  // swipe na mobilu: doprava = starší jednání, doleva = novější (převážně vodorovné gesto ≥ 50 px)
   (function(){
     const frame = document.getElementById('Frame');
     let sx = 0, sy = 0, st = 0, sledovat = false;
@@ -293,7 +293,7 @@
       if (Date.now() - st > 800 || Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
       const sel = window.getSelection();
       if (sel && !sel.isCollapsed) return;
-      jiPosun(dx < 0 ? 1 : -1);
+      jiPosun(dx < 0 ? -1 : 1);
     }, {passive:true});
     frame.style.touchAction = 'pan-y';
   })();
