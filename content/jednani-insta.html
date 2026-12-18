@@ -19,6 +19,7 @@
             <h3 class="ji-title" id="ji-title"></h3>
             <p class="ji-sub" id="ji-sub"></p>
           </div>
+          <p class="ji-upozorneni" id="ji-upozorneni" hidden><mark>Zápis zatím není k dispozici</mark></p>
           <div id="ji-avatary"></div>
           <ul class="ji-temata" id="ji-temata" contenteditable="true" spellcheck="false" aria-label="Témata jednání, po kliknutí jde upravit"></ul>
           <div class="ji-live" id="ji-live" hidden></div>
@@ -69,6 +70,9 @@
     .ji-temata:focus{outline:1px dashed #fff; outline-offset:4px;}
     .ji-temata li{margin:0 0 7px; padding:0;}
     .ji-temata a{color:#fff;}
+    .ji-upozorneni{margin:0 0 12px;}
+    .ji-upozorneni mark{background:var(--yellow); color:var(--ink); font:600 calc(13.5px * var(--k))/1.3 var(--font-body); padding:2px 6px; border-radius:3px;}
+    .today-frame[data-vzhled="novy"] .ji-upozorneni{margin:12px 14px 0;}
     .ji-temata mark{background:var(--yellow); color:var(--ink); font-weight:600; padding:0 3px; border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
     .ji-sub.ji-meta{display:flex; flex-direction:column; gap:calc(3px * var(--k)); font-weight:600;}
     .ji-sub.ji-meta .banner-meta-item{gap:calc(7px * var(--k));}
@@ -177,6 +181,8 @@
     live.hidden = !cta;
     card.classList.toggle('ji-s-videem', cta !== '' && !(budouci && m.dom.live));
     live.innerHTML = cta ? `<span class="ji-cta">${JI_ICO_YT}${cta}</span>` : '';
+    // žlutý blok jako na Domů: jednání už proběhlo (nebo je dnes), ale zápis zatím není; u pozvánky na budoucí jednání se nezobrazuje
+    document.getElementById('ji-upozorneni').hidden = !(!m.zapis && m.date <= dnes);
     document.getElementById('ji-avatary').innerHTML = m.avatary;
     jiAvatary();
     document.getElementById('ji-temata').innerHTML = budouci && m.dom.temata ? m.dom.temata + '<li>a další...</li>' : m.temata;
@@ -199,7 +205,7 @@
     const m = JI.data[JI.id];
     if (!m) return;
     const pozvanka = m.dom && m.date >= new Date().toISOString().slice(0, 10);
-    if (!pozvanka && document.getElementById('ji-live').hidden) {
+    if (!pozvanka && document.getElementById('ji-live').hidden && document.getElementById('ji-upozorneni').hidden) {
       document.getElementById('Frame').style.setProperty('--k', 0.82);
       document.getElementById('ji-avatary').hidden = false;
       return;
@@ -222,7 +228,7 @@
   }
   document.getElementById('ji-starsi').addEventListener('click', () => jiPosun(1));
   document.getElementById('ji-novejsi').addEventListener('click', () => jiPosun(-1));
-  // swipe na mobilu: doleva = starší jednání, doprava = novější (převážně vodorovné gesto ≥ 50 px)
+  // swipe na mobilu: doprava = starší jednání, doleva = novější (převážně vodorovné gesto ≥ 50 px)
   (function(){
     const frame = document.getElementById('Frame');
     let sx = 0, sy = 0, st = 0, sledovat = false;
@@ -238,7 +244,7 @@
       if (Date.now() - st > 800 || Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
       const sel = window.getSelection();
       if (sel && !sel.isCollapsed) return;
-      jiPosun(dx < 0 ? 1 : -1);
+      jiPosun(dx < 0 ? -1 : 1);
     }, {passive:true});
     frame.style.touchAction = 'pan-y';
   })();
@@ -284,7 +290,7 @@
     // v SVG se text může zalomit jinak než na stránce (jiné metriky písma); pevné výšky zkopírované
     // z computed stylů by pak způsobily překryv řádků (datum přes číslo jednání), proto se u textových
     // bloků ruší a layout klonu se přepočítá podle skutečného zalomení
-    clone.querySelectorAll('.ji-hlavicka, .ji-title, .ji-sub, .ji-temata, .ji-temata li, .ji-text, .ji-termin, .ji-vote, .ji-live, .ji-pata, #ji-avatary, .banner-avatars')
+    clone.querySelectorAll('.ji-hlavicka, .ji-title, .ji-sub, .ji-upozorneni, .ji-temata, .ji-temata li, .ji-text, .ji-termin, .ji-vote, .ji-live, .ji-pata, #ji-avatary, .banner-avatars')
       .forEach(n => { n.style.removeProperty('height'); n.style.removeProperty('min-height'); });
     clone.querySelectorAll('.ji-title, .ji-sub, .ji-pata').forEach(n => n.style.removeProperty('width'));
     clone.style.position = 'static'; clone.style.margin = '0';
