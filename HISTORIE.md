@@ -6,6 +6,8 @@ je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
 18. prosince 2026 (Na oběd, hlavní běh v 11:00, pilot PečkyBota). U Marka: menu na 18. 12. 2026 už zapsáno z kontroly v 8:30; na origin/main v době porovnání dnešní menu stále chybělo (poslední 17. 12.), rozdíl v přepisu tedy porovnat nešlo. Siňorita a Hostinec U Stříkačky: ani v 11:00 dnešní menu ani oznámení o zavření/nevaření v archivu fotek ani v načtené části příspěvků na Facebooku nenalezeno (nejnovější lístky 15. 12. a 24. 11.; timeline se nepřihlášeně dál nenačetla, čistě textové oznámení níže nelze zcela vyloučit), `checked` zůstává 18. 12. 2026, kontroly pokračují po 30 minutách do 14:00. Školní jídelna: dnešek (18. 12.) v archivu byl, skript nové dny nepřidal.
 
+18. prosince 2026 (Insta šablony, směr swipe gest). Ve všech insta kartách se stránkováním (Kalendář, Jednání, Usnesení) je otočený směr swipe gesta na mobilu: doprava nově stránkuje vpřed (další den, starší jednání, další usnesení), doleva zpět. Pečecké noviny Insta swipe stránkování nemají.
+
 18. prosince 2026 (Jednání Insta, žlutý blok bez zápisu). Karta v `jednani/insta.html` nově ukazuje žlutý blok „Zápis zatím není k dispozici“ stejně jako karta na Domů, a to u jednání, které už proběhlo (nebo je dnes) a zatím nemá zápis (`zapis` v `jednani/insta.json`); u pozvánky na budoucí jednání a u jednání se zápisem se nezobrazuje. Platí pro oba formáty 3:4 i 9:16 včetně exportu PNG.
 
 18. prosince 2026 (Na oběd, opakovaná kontrola v 8:30, pilot PečkyBota). U Marka: denní menu na 18. 12. 2026 zapsáno do `naobed/data/u-marka-pecky/2026-12.json` a `naobed/menu.json`; na origin/main v době porovnání dnešní menu chybělo. Siňorita a Hostinec U Stříkačky zatím bez dnešního menu i oznámení, kontroly pokračují.
