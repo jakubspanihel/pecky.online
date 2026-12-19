@@ -117,6 +117,18 @@ Schválené týdenní piloty převzetí rutin od Claude in Chrome; po
   FB fotek, školní jídelna skriptem z repa.
 - Výstupy porovnávat s dosavadní rutinou na `main` a rozdíly hlásit
   uživateli, i když se nic nezměnilo.
+- **Přihlášení do Facebooku (pravidlo uživatele 18. 12. 2026):**
+  kontroly na Facebooku v prohlížeči (cloudové Chrome či jiný
+  prohlížeč) se provádějí jen přihlášeně jako Pečky Bot — přihlášení
+  je uložené v Secure Vault, prohlížeč si ho vyžádá sám. Před
+  kontrolou ověřit, že prohlížeč je na facebook.com přihlášený jako
+  Pečky Bot. Když přihlášení chybí nebo se nezdaří, kontrolu
+  Facebooku neprovádět nepřihlášeně: běh označit jako neúplný,
+  v hlášení do chatu výslovně upozornit, že je potřeba přihlášení do
+  Facebooku, a nikdy z nepřihlášeného/neúplného načtení neusuzovat,
+  že menu/příspěvek/oznámení neexistuje — správný závěr je
+  „nepodařilo se ověřit“. Přepis menu se dělá jen ze zvětšené fotky
+  lístku, ne z náhledu v archivu.
 
 ## Zápisy do repa
 
