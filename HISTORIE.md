@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+19. prosince 2026 (denní běh Na oběd). U Marka: zapsáno denní menu na 19. 12. 2026 (`naobed/data/u-marka-pecky/2026-12.json`, `naobed/menu.json`). Siňorita (nejnovější lístek 18. 12.) a U Stříkačky (nejnovější lístek 24. 11.) bez nového menu a bez dnešního oznámení, označeny jako zkontrolované. Školní jídelna už má jídelníček na 21. 12. Řádek „Na oběd“ ve „Stav sekcí“ přepsán.
+
 18. prosince 2026 (Nové akce ze sociálních sítí, NEÚPLNÉ). Projito 8 denních FB účtů (Města Pečky, KS, knihovna, Pečecké služby, Siňorita, TJ Sokol, VZ centrum, skupina Máme rádi Pečky): události (kromě Pečeckých služeb, kde se záložka nenačetla), příspěvky a fotky u KS, města, knihovny a Pečeckých služeb; Siňorita, TJ Sokol, VZ centrum a skupina bez fotek. Aktuality města: jen strana 1 z 2. Sportovní hala nezkontrolována. Nové akce žádné (přehled „Kam za kulturou“, zrušené Divadlo pro dospělé, uzavření knihovny a výstava betlémů už v Kalendáři jsou). Stavový soubor `kalendar/nove-akce-stav.json` nepřepsán, příští běh začne od stejných nejstarších zdrojů.
 
 18. prosince 2026 (denní běh Na oběd). U Marka a Siňorita: zapsáno denní menu na 18. 12. 2026 (`naobed/data/*/2026-12.json`, `naobed/menu.json`); U Stříkačky bez nového menu (nejnovější lístek 24. 11., žádné dnešní oznámení), označeno jako zkontrolované; školní jídelna už měla dnešek. Řádek „Na oběd“ ve „Stav sekcí“ přepsán.
