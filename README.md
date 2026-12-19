@@ -59,7 +59,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [Na oběd](naobed/README.md) | denně | 19. 12. 2026 | 19. 12. 2026 | U Marka: denní menu na 19. 12. 2026 (Siňorita a U Stříkačky bez dnešního menu, nejnovější lístky z 18. 12. a 24. 11.); školní jídelna má jídelníček na 21. 12. |
-| [Kalendář](kalendar/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Přidán Vánoční koncert v kostele sv. Václava 20. 12. a Divadlo pro dospělé – Dámská šatna 26. 12. podle plakátu Vánoční kultura na Facebooku města |
+| [Kalendář](kalendar/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Muzikálový koktejl 13. 2. 2027 nově odkazuje na oznámení města na pecky.cz |
 | [O webu](o-webu/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Sociální sítě: účty po lhůtě zkontrolovány, TJ Sokol 250 a AFK Pečky na Instagramu 366 sledujících, nová aktivita skupiny Máme rádi Pečky (19. 12.), knihovny (18. 12.) a Siňority (17. 12.) |
 | [Jednání](jednani/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | RM 45/2026: zápis a 14 usnesení; pozvánka RM 46/2026 (21. 12.); záznam ZM 10/2026 s časy bodů a textovým přepisem |
 | [Tělocvična](telocvicna/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | Dodatek č. 3: nové termíny opravy střechy nad jídelnou (RM 45/2026) a přijetí na ZM 10/2026 podle záznamu |
