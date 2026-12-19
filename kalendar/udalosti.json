@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_from": "jednani/pecky-jednani.json (306 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4054 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (186 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (413 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
-  "updated": "2026-12-18"
+  "generated_from": "jednani/pecky-jednani.json (306 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4056 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (186 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (413 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
+  "updated": "2026-12-19"
  },
  "org_sources": {
   "pececke-sluzby": [
@@ -36,6 +36,11 @@
     "name": "Pečecké noviny — měsíčník města Pečky",
     "url": "https://pecky.cz/default/default/21389_pdf-zpravodaje",
     "n": 6
+   },
+   {
+    "name": "Facebook — Město Pečky",
+    "url": "https://www.facebook.com/mestopecky",
+    "n": 2
    },
    {
     "name": "Facebook skupina — Hospůdka na hřišti Velké Chvalovice",
@@ -222,11 +227,6 @@
     "name": "Oficiální web města Pečky",
     "url": "http://pecky.cz",
     "n": 2
-   },
-   {
-    "name": "Facebook — Město Pečky",
-    "url": "https://www.facebook.com/mestopecky",
-    "n": 1
    }
   ],
   "oddil-vodni-turistiky-pecky": [
@@ -38979,7 +38979,8 @@
      "Příspěvek Města Pečky: Potravinová sbírka je zpět!"
     ]
    ],
-   "source_ref": "akce-2026-11-14-potravinova-sbirka-v-tescu-pecky"
+   "source_ref": "akce-2026-11-14-potravinova-sbirka-v-tescu-pecky",
+   "link_sdileno": true
   },
   {
    "id": "sberny-dvur-2026-11-14",
@@ -55988,6 +55989,31 @@
    "source_ref": "kurz-2026-12-20-tanecni-dospeli"
   },
   {
+   "id": "akce-2026-12-20-vanocni-koncert-v-kostele",
+   "title": "Vánoční koncert v kostele sv. Václava",
+   "date": "2026-12-20",
+   "date_end": null,
+   "time": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=1909706000580398",
+   "description": "Vánoční příběh v podání sboru Cantare a žáků Základní umělecké školy Pečky.",
+   "place": "Kostel sv. Václava, Pečky",
+   "organizer": "zus-pecky",
+   "organizer_name": "ZUŠ Pečky",
+   "image": null,
+   "note": "Podle plakátu „Vánoční kultura v Pečkách“ na Facebooku Města Pečky z 18. 12. 2026; pořadatel odvozen z účinkujících uvedených na plakátu.",
+   "zdroje": [
+    [
+     "facebook-mestopecky",
+     "https://www.facebook.com/photo/?fbid=1909706000580398",
+     "Plakát Vánoční kultura v Pečkách (Facebook Město Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2026-12-20-vanocni-koncert-v-kostele",
+   "link_sdileno": true
+  },
+  {
    "id": "hala-2026-12-20-1700-volejbal",
    "title": "Volejbal",
    "date": "2026-12-20",
@@ -57483,6 +57509,30 @@
    "source_ref": "sberny-dvur-2026-12-26"
   },
   {
+   "id": "akce-2026-12-26-divadlo-pro-dospele-damska-satna",
+   "title": "Divadlo pro dospělé – Dámská šatna",
+   "date": "2026-12-26",
+   "date_end": null,
+   "time": "19:30",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=1909706000580398",
+   "description": "Kulturní středisko města Pečky",
+   "place": "Kulturní středisko města Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Podle plakátu „Vánoční kultura v Pečkách“ na Facebooku Města Pečky z 18. 12. 2026; pořadatel odvozen z místa konání a řady Divadlo pro dospělé Kulturního střediska.",
+   "zdroje": [
+    [
+     "facebook-mestopecky",
+     "https://www.facebook.com/photo/?fbid=1909706000580398",
+     "Plakát Vánoční kultura v Pečkách (Facebook Město Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2026-12-26-divadlo-pro-dospele-damska-satna"
+  },
+  {
    "id": "hala-2026-12-27-1700-volejbal",
    "title": "Volejbal",
    "date": "2026-12-27",
@@ -57527,7 +57577,7 @@
    "all_day": false,
    "category": "akce",
    "link": "https://www.facebook.com/photo/?fbid=1472256094959407",
-   "description": "Velký sál Kulturního domu Pečky",
+   "description": "Vstupné 200 Kč.",
    "place": "Velký sál Kulturního domu Pečky",
    "organizer": "kulturni-stredisko-pecky",
    "organizer_name": "Kulturní středisko",
@@ -57538,6 +57588,11 @@
      "facebook-kspecky",
      "https://www.facebook.com/photo/?fbid=1472256094959407",
      "Program KD Pečky 9–12/2026, 2. část (listopad a prosinec)"
+    ],
+    [
+     "facebook-mestopecky",
+     "https://www.facebook.com/photo/?fbid=1909706000580398",
+     "Plakát Vánoční kultura v Pečkách (Facebook Město Pečky)"
     ]
    ],
    "source_ref": "akce-2026-12-27-vanocni-koncert-telegraf-roxor"
