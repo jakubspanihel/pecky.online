@@ -59,11 +59,11 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [Kalendář](kalendar/README.md) | týdně | 20. 12. 2026 | 20. 12. 2026 | Sportovní hala: odebraná rezervace AFK Pečky U8 na 21. 12., která z rezervačního systému zmizela |
+| [O webu](o-webu/README.md) | týdně | 20. 12. 2026 | 20. 12. 2026 | Sociální sítě: Siňorita 624 sledujících, poslední příspěvek ZŠ Pečky 18. 12. a skupiny Máme rádi Pečky 20. 12. 2026 (pilot PečkyBota, běh neúplný kvůli facebookovému rate-limitu) |
 | [Jednání](jednani/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | ZM 10/2026: zápis, 12 usnesení, jmenovité hlasování, zvuk napojený na body a nové shrnutí |
 | [Tělocvična](telocvicna/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Dodatek č. 3 schválen podle zápisu ZM 10/2026; Pečecké noviny 12/2026: práce na hlavní části město předpokládá obnovit v květnu 2027 |
 | [Usnesení](usneseni/README.md) | odvozená | 19. 12. 2026 | 19. 12. 2026 | 12 nových usnesení ZM 10/2026 s termíny a odpovědnými osobami; doplněna data ukončení |
 | [Pečecké noviny](noviny/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | číslo 12/2026 v archivu a článek o 9. zasedání zastupitelstva v přehledu Pečecké noviny vs. DoPeček.cz |
-| [O webu](o-webu/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Úřední deska: dva nové dokumenty (zápis ZM 10/2026, úprava provozu v ulici P. Bezruče); Monitoring Facebooku města: prosinec k 19. 12. (16 příspěvků) |
 | [Na oběd](naobed/README.md) | denně | 20. 12. 2026 | 19. 12. 2026 | Hlavní běh 20. 12. v 11:00 (pilot PečkyBota, NEÚPLNÉ): U Marka ověřeno bez dnešního menu i oznámení (nejnovější lístek 19. 12.); archiv fotek Siňority a U Stříkačky Facebook dočasně zablokoval (rate-limit), dnešní menu se u nich nepodařilo ověřit, oznámení na hlavních záložkách vidět nebylo; školní jídelna má jídelníček na 21. 12. |
 | [Voda](voda/README.md) | na vyžádání | 16. 12. 2026 | 16. 12. 2026 | Havárie a odstávky: přibyla výzva kvůli úniku vody (16. 12.) a odstávka v části Peček – sever (17. 12. 8:00–12:00) |
 | [Prostory](prostory/README.md) | odvozená | 17. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
