@@ -3954,6 +3954,15 @@ function bestAdviceFor(text){
     var ftmp = FILMS[fi]; FILMS[fi] = FILMS[fj]; FILMS[fj] = ftmp;
   }
 
+  /* hlášky pro sekci Hlášky v náhodném pořadí: zamíchají se jednou při
+     načtení, takže pořadí drží při hledání, filtrech i stránkování.
+     Samotné QUOTES se nemíchá — item.id je index do QUOTES. */
+  var QUOTES_SHUFFLED = QUOTES.slice();
+  for(var qi = QUOTES_SHUFFLED.length - 1; qi > 0; qi--){
+    var qj = Math.floor(Math.random() * (qi + 1));
+    var qtmp = QUOTES_SHUFFLED[qi]; QUOTES_SHUFFLED[qi] = QUOTES_SHUFFLED[qj]; QUOTES_SHUFFLED[qj] = qtmp;
+  }
+
   var PALETTE = [
     ["#c8102e","#7d0a1f"],["#1d4e89","#122f55"],["#b97a0c","#7c4f04"],
     ["#1e6b52","#113f30"],["#5b3a8e","#372257"],["#a03d12","#64250a"],
@@ -5070,7 +5079,7 @@ function bestAdviceFor(text){
   }
   function renderQuotes(){
     var q = norm(state.quoteQuery);
-    var list = QUOTES.filter(function(item){
+    var list = QUOTES_SHUFFLED.filter(function(item){
       if(state.favOnly && !state.favs[item.id]) return false;
       if(state.audio === "with" && !item._audio) return false;
       if(state.audio === "without" && item._audio) return false;
