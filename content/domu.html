@@ -56,14 +56,34 @@
       e.preventDefault();
       posun(e.key === 'ArrowRight' ? 1 : -1);
     });
-    pas.addEventListener('click', function(e){
-      var btn = e.target.closest('.zaznam-shrnuti-btn');
-      if (btn) {   // článek se otevře přes celou obrazovku
-        var okno = document.getElementById(btn.getAttribute('aria-controls'));
+    // Článek má vlastní adresu (#shrnuti-rada-RRRR-MM-DD), jde poslat odkazem; „zpět“ ho zavře
+    var zPasu = false;   // okno otevřené tlačítkem (v historii je záznam navíc)
+    function otevri(){
+      var okno = document.getElementById(location.hash.slice(1));
+      document.querySelectorAll('.zaznam-clanek[open]').forEach(function(d){ if (d !== okno) d.close(); });
+      if (okno && okno.classList.contains('zaznam-clanek') && !okno.open) {
         okno.showModal();
         okno.scrollTop = 0;
       }
+    }
+    pas.addEventListener('click', function(e){
+      var a = e.target.closest('.zaznam-clanek-cta');
+      if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      history.pushState(null, '', a.getAttribute('href'));
+      zPasu = true;
+      otevri();
     });
+    document.querySelectorAll('.zaznam-clanek').forEach(function(d){
+      d.addEventListener('close', function(){
+        if (location.hash !== '#' + d.id) return;
+        if (zPasu) { zPasu = false; history.back(); }
+        else history.replaceState(null, '', location.pathname + location.search);
+      });
+    });
+    window.addEventListener('popstate', otevri);
+    window.addEventListener('hashchange', otevri);
+    otevri();
     zpet.addEventListener('click', function(){ posun(-1); });
     dal.addEventListener('click', function(){ posun(1); });
     pas.addEventListener('scroll', function(){

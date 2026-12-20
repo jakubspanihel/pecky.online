@@ -1637,8 +1637,7 @@ def _jednani_slozky():
 
 
 def _zaznam_shrnuti(m, kdo):
-    """MOMENTÁLNĚ NEPOUŽITÁ (28. 11. 2026 zmizela ikona PečkyBota z karet, okno se nedalo otevřít).
-    Celý blok „## Shrnutí“ ze souboru jednani/shrnuti/{datum}-{typ}.md jako okno s článkem PečkyBota
+    """Celý blok „## Shrnutí“ ze souboru jednani/shrnuti/{datum}-{typ}.md jako okno s článkem PečkyBota
     ke kartě proběhlého jednání se zápisem: odstavce, odrážky a závěrečná poznámka kurzívou.
     Zmínky usnesení a jednání se prolinkují už při buildu (_odkazy_na_jednani)."""
     cesta = f'jednani/shrnuti/{m["date"]}-{kdo}.md'
@@ -1735,7 +1734,13 @@ def _dash_shrnuti(druh):
         nazev = f'{"Zastupitelstvo" if zm else "Rada města"} {m["number"]}/{m["year"]}'
         # hlavní tlačítko i klik na plochu karty vedou na detail jednání
         detail = f'/jednani/{m["date"]}-{kdo}/'
-        cta = f'<a class="banner-cta" href="{detail}">Detail jednání</a>' + _zaznam_video_cta(m)
+        cta = f'<a class="banner-cta" href="{detail}">Detail jednání</a>'
+        # „Článek“ (PečkyBot) jen u jednání, které má v souboru shrnutí blok „## Shrnutí“
+        clanek = _zaznam_shrnuti(m, kdo)
+        if clanek:
+            cta += (f'<a class="banner-cta banner-cta--outline zaznam-clanek-cta" href="#shrnuti-{kdo}-{m["date"]}" '
+                    'aria-haspopup="dialog">Článek</a>')
+        cta += _zaznam_video_cta(m)
         avatary = _rada_avatary(m, people, aff, zm, odkazy=False)   # na kartě na Domů nejsou avatary odkazy
         # odkaz přes celou plochu karty; pro klávesnici a čtečky stačí tlačítko „Detail jednání“
         prekryv = f'<a class="zaznam-prekryv" href="{detail}" tabindex="-1" aria-hidden="true"></a>'
@@ -1749,7 +1754,8 @@ def _dash_shrnuti(druh):
             f'<div class="banner-actions">{cta}'
             f'<a class="banner-share" href="/jednani/insta.html#{kdo}-{m["date"]}" title="Obrázek jednání pro sociální sítě" aria-label="Sdílet jednání jako obrázek">'
             '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-            '<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></a></div></div></aside>'))
+            '<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></a></div></div></aside>'
+            + clanek))
     return karty
 
 

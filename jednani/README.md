@@ -868,7 +868,7 @@ Vzniká při přidání každého nového jednání podle
 8f v `automation-kontrola-usneseni-cz.md`; komise a výbory: postupy níže).
 Z nejnovějšího `*-rada.md` build
 (`_dash_shrnuti()`) sestaví kartu rady v pásu jednání na Domů
-(nejdůležitější témata a tlačítko „Detail jednání“; blok Shrnutí se v kartě neukazuje) a všechna shrnutí se při buildu předají PečkyBotovi
+(nejdůležitější témata, tlačítko „Detail jednání“ a tlačítko „Článek“, které otevře okno s blokem Shrnutí) a všechna shrnutí se při buildu předají PečkyBotovi
 (`chunks_shrnuti()` v `scripts/peckybot_sources.py`, pole `shrnuti_jednani` v `peckybot/data/jednani/<id>.json`).
 Existuje od
 15. 10. 2026 (první: `2026-10-12-rada.md`).

@@ -53,9 +53,9 @@ Karty jednání rady a zastupitelstva v pásu na Domů zobrazí i jednání, kte
 (stejný soubor, bez ponechání bodů z pozvánky) a karta se při dalším buildu
 změní na běžnou.
 
-**Celý blok „Shrnutí“ je veřejný**, i když se na stránkách webu nezobrazuje
-(karty na Domů ukazují jen body z „Nejdůležitějších témat“): build ho předá
-PečkyBotovi, který z něj odpovídá. Pravidla textu z §6 (hlavně soukromí) proto
+**Celý blok „Shrnutí“ je veřejný**: na Domů ho otevírá tlačítko „Článek“ na kartě
+jednání (okno „PečkyBot píše článek“) a build ho předá i PečkyBotovi, který z něj
+odpovídá. Pravidla textu z §6 (hlavně soukromí) proto
 platí bez výjimky.
 
 ## 1b. Kam se výstup ukládá

@@ -225,7 +225,7 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   (název začíná datem, např. `2026-10-12-rada.md`). U Rady města z něj build
   sestaví kartu rady v pásu jednání na Domů; v detailu jednání v sekci
   Jednání jsou témata (na široké obrazovce v levém sloupci),
-  blok Shrnutí se na stránkách webu nezobrazuje; build ho předá PečkyBotovi (fulltext a `cti_dokument`). Zařazeno do kroku 8f
+  blok Shrnutí je na Domů pod tlačítkem „Článek“ na kartě jednání; build ho předá i PečkyBotovi (fulltext a `cti_dokument`). Zařazeno do kroku 8f
   `jednani/automation-kontrola-usneseni-cz.md` a do postupů komisí a výborů
   v `jednani/README.md`; do výpisu běhu.
 - Každý běh kontroly končí výpisem provedených změn — u každého dotčeného
