@@ -299,6 +299,13 @@
     clone.querySelectorAll('.ji-hlavicka, .ji-title, .ji-sub, .ji-temata, .ji-temata li, .ji-text, .ji-termin, .ji-vote, .ji-live, .ji-pata, #ji-avatary, .banner-avatars')
       .forEach(n => { n.style.removeProperty('height'); n.style.removeProperty('min-height'); });
     clone.querySelectorAll('.ji-title, .ji-sub, .ji-pata').forEach(n => n.style.removeProperty('width'));
+    // samotné zrušení výšky nestačí: karta je flex sloupec s pevnou výškou, takže se zalomený
+    // nadpis („Zastupitelstvo č. 10/2026“ na dva řádky) v klonu smrštil zpět na výšku jednoho
+    // řádku a datum pod ním překrylo druhý řádek. Hlavička a patička se proto nesmějí
+    // smršťovat; místo uvolní seznam témat, který má overflow:hidden.
+    clone.querySelectorAll('.ji-hlavicka, .ji-title, .ji-sub, .ji-upozorneni, .ji-live, .ji-pata, #ji-avatary')
+      .forEach(n => { n.style.setProperty('flex-shrink', '0'); n.style.removeProperty('max-height'); n.style.removeProperty('flex-basis'); });
+    clone.querySelectorAll('.ji-temata').forEach(n => n.style.setProperty('min-height', '0'));
     clone.style.position = 'static'; clone.style.margin = '0';
     // fotky se před vložením do SVG zmenší (čtverec 160 px, ořez na střed jako object-fit:cover) a dekódují;
     // velké portréty ve foreignObject Safari často nestihne vykreslit a avatar zůstane prázdný

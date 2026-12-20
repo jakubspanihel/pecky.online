@@ -148,6 +148,11 @@
       const cs = getComputedStyle(n);
       for (const name of cs) c[i].style.setProperty(name, cs.getPropertyValue(name));
     });
+    // v SVG se text může zalomit jinak než na stránce (jiné metriky písma); pevné výšky
+    // z computed stylů by pak způsobily překryv řádků (jako datum přes číslo jednání
+    // v Jednání insta), proto se u textových bloků ruší a nesmějí se smršťovat
+    clone.querySelectorAll('.banner-body, .banner-title, .banner-text, .ji-pata')
+      .forEach(n => { n.style.removeProperty('height'); n.style.removeProperty('min-height'); n.style.removeProperty('max-height'); n.style.setProperty('flex-shrink', '0'); });
     clone.style.position = 'static'; clone.style.margin = '0';
     // obálka se před vložením do SVG zmenší (šířka 600 px, poměr stran zachován) a dekóduje
     for (const img of clone.querySelectorAll('img')) {
