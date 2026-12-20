@@ -58,18 +58,18 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Kalendář](kalendar/README.md) | týdně | 20. 12. 2026 | 20. 12. 2026 | Sportovní hala: odebraná rezervace AFK Pečky U8 na 21. 12., která z rezervačního systému zmizela |
+| [Jednání](jednani/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | ZM 10/2026: zápis, 12 usnesení, jmenovité hlasování, zvuk napojený na body a nové shrnutí |
+| [Tělocvična](telocvicna/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Dodatek č. 3 schválen podle zápisu ZM 10/2026; Pečecké noviny 12/2026: práce na hlavní části město předpokládá obnovit v květnu 2027 |
+| [Usnesení](usneseni/README.md) | odvozená | 19. 12. 2026 | 19. 12. 2026 | 12 nových usnesení ZM 10/2026 s termíny a odpovědnými osobami; doplněna data ukončení |
+| [Pečecké noviny](noviny/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | číslo 12/2026 v archivu a článek o 9. zasedání zastupitelstva v přehledu Pečecké noviny vs. DoPeček.cz |
+| [O webu](o-webu/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Úřední deska: dva nové dokumenty (zápis ZM 10/2026, úprava provozu v ulici P. Bezruče); Monitoring Facebooku města: prosinec k 19. 12. (16 příspěvků) |
 | [Na oběd](naobed/README.md) | denně | 20. 12. 2026 | 19. 12. 2026 | Hlavní běh 20. 12. v 11:00 (pilot PečkyBota, NEÚPLNÉ): U Marka ověřeno bez dnešního menu i oznámení (nejnovější lístek 19. 12.); archiv fotek Siňority a U Stříkačky Facebook dočasně zablokoval (rate-limit), dnešní menu se u nich nepodařilo ověřit, oznámení na hlavních záložkách vidět nebylo; školní jídelna má jídelníček na 21. 12. |
-| [Kalendář](kalendar/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Muzikálový koktejl 13. 2. 2027 nově odkazuje na oznámení města na pecky.cz |
-| [O webu](o-webu/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Sociální sítě: účty po lhůtě zkontrolovány, TJ Sokol 250 a AFK Pečky na Instagramu 366 sledujících, nová aktivita skupiny Máme rádi Pečky (19. 12.), knihovny (18. 12.) a Siňority (17. 12.) |
-| [Jednání](jednani/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | RM 45/2026: zápis a 14 usnesení; pozvánka RM 46/2026 (21. 12.); záznam ZM 10/2026 s časy bodů a textovým přepisem |
-| [Tělocvična](telocvicna/README.md) | týdně | 17. 12. 2026 | 17. 12. 2026 | Dodatek č. 3: nové termíny opravy střechy nad jídelnou (RM 45/2026) a přijetí na ZM 10/2026 podle záznamu |
-| [Usnesení](usneseni/README.md) | odvozená | 17. 12. 2026 | 17. 12. 2026 | 14 nových usnesení RM 45/2026 s termíny; u 9 starších usnesení doplněno datum ukončení |
 | [Voda](voda/README.md) | na vyžádání | 16. 12. 2026 | 16. 12. 2026 | Havárie a odstávky: přibyla výzva kvůli úniku vody (16. 12.) a odstávka v části Peček – sever (17. 12. 8:00–12:00) |
 | [Prostory](prostory/README.md) | odvozená | 17. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
-| [Zakázky](zakazky/README.md) | týdně | 14. 12. 2026 | 14. 12. 2026 | nová zakázka: oprava místní komunikace Přátelství, 1 499 807 Kč; Hlídač uvádí 195 výsledků |
+| [Zakázky](zakazky/README.md) | týdně | 19. 12. 2026 | 14. 12. 2026 | nová zakázka: oprava místní komunikace Přátelství, 1 499 807 Kč; Hlídač uvádí 195 výsledků |
 | [Obchvat](obchvat/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | do časové osy přibyl řádek ze zastupitelstva 25. 11. 2026 (projekce se posouvá k žádosti o stavební povolení, pracovní výbor s krajem; podle strojového přepisu) |
 | [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | banner nad záložkami přepsán po ustavujícím zasedání (ZM 8/2026, 4. 11. 2026): starosta Paluska, místostarostové Fejfar a Trčková |
-| [Pečecké noviny](noviny/README.md) | týdně | 14. 12. 2026 | 30. 11. 2026 | v úvodu stránky vede text „Vydává město Pečky“ na podstránku Redakce Pečeckých novin |
 | [Lidé](lide/README.md) | na vyžádání | 30. 11. 2026 | 30. 11. 2026 | nový profil Niny Vlčkové (referentka odboru investic a rozvoje) s poznámkou, že možná jde o Ninu Husovou, což není ověřené |
 | [Domů](domu/README.md) | odvozená | — | 30. 11. 2026 | v kartách posledních jednání je datum nad názvem, stáří i datum jsou obyčejný text; u dnešního jednání je i čas, stav zápisu a „minulý týden“ |
 | [Volby 2018](volby/2018/README.md) | uzavřené | — | 30. 11. 2026 | karta kandidátky Ivety Minaříkové (dnes Dvořáková) má fotku a odkaz na profil |

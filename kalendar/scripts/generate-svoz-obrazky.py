@@ -3,7 +3,9 @@
 Obrázky harmonogramu svozu odpadů k tisku na A4 (na šířku) — po jednom
 pro každou lokalitu, vzhled podle PDF města, jen s barvami webu.
 
-Čte kalendar/svoz-odpadu.json, píše kalendar/svoz/svoz-<lokalita>.svg,
+Pro každý rok z meta.years. Čte kalendar/svoz-odpadu.json, píše
+kalendar/svoz/svoz-<lokalita>[-<rok>].svg (rok 2026 bez přípony, aby
+platily starší odkazy),
 .png (A4 na šířku, 3369 x 2382 px = ~288 dpi; náhled na webu) a .pdf
 (vektorové A4 na šířku; tlačítko „Uložit“). PNG i PDF vykresluje headless
 Google Chrome (na macOS /Applications/Google Chrome.app) — jiný nástroj
@@ -16,6 +18,7 @@ barvy níže odpovídají proměnným --svoz-* v content/svoz.html.
 """
 import datetime
 import html
+import itertools
 import json
 import shutil
 import subprocess
@@ -158,13 +161,13 @@ def svg_lokalita(rok, nazev, kom_id, kom_text, typy):
 
 def main():
     data = json.loads(SRC.read_text(encoding='utf-8'))
-    rok = data['meta']['year']
     typy = {t['id']: t for t in data['types']}
     OUT.mkdir(exist_ok=True)
-    for lid, nazev, kom_id, kom_text in LOKALITY:
-        svg = OUT / f'svoz-{lid}.svg'
+    for rok, (lid, nazev, kom_id, kom_text) in itertools.product(data['meta']['years'], LOKALITY):
+        jmeno = f'svoz-{lid}' if rok == 2026 else f'svoz-{lid}-{rok}'
+        svg = OUT / f'{jmeno}.svg'
         svg.write_text(svg_lokalita(rok, nazev, kom_id, kom_text, typy), encoding='utf-8')
-        png = OUT / f'svoz-{lid}.png'
+        png = OUT / f'{jmeno}.png'
         with tempfile.TemporaryDirectory() as tmp:
             page = Path(tmp) / 'p.html'
             page.write_text(f'<!doctype html><meta charset="utf-8"><style>html,body{{margin:0}}img{{display:block}}</style>'
@@ -173,7 +176,7 @@ def main():
                             f'--window-size={W},{H}', f'--force-device-scale-factor={SCALE}',
                             f'--screenshot={png}', '--allow-file-access-from-files', page.as_uri()],
                            check=True, capture_output=True)
-            pdf = OUT / f'svoz-{lid}.pdf'
+            pdf = OUT / f'{jmeno}.pdf'
             page.write_text('<!doctype html><meta charset="utf-8"><style>@page{size:A4 landscape;margin:0}'
                             'html,body{margin:0}img{display:block;width:297mm;height:210mm}</style>'
                             f'<img src="{svg.as_uri()}">', encoding='utf-8')
