@@ -559,3 +559,11 @@ Do tabulky „Poslední události“ (`content/telocvicna.html`) přibyly tři �
 ## Doplněno 17. 12. 2026: zápis RM 45/2026 a záznam ZM 10/2026
 
 V tabulce událostí (`content/telocvicna.html`) nahradily dva řádky „plánováno“ skutečný stav. RM 45/2026 (14. 12.), bod 8, podle zápisu: Dodatek č. 3 posouvá dílčí termín opravy střechy nad jídelnou na 15. 1. 2027 (rezerva nejvýše 16 dní, nejzazší termín 1. 2. 2027), cena, rozsah ani celkový termín se nemění; bod 3 zmiňuje zatékání do školní družiny. ZM 10/2026 (16. 12.), bod 12: podle strojového přepisu záznamu byl dodatek přijat; počty hlasů čekají na zápis (`jednani/k-overeni.md`).
+
+## Doplněno 19. 12. 2026: Dodatek č. 3 schválen (zápis ZM 10/2026)
+
+Zápis a usnesení ZM 10/2026 potvrdily přijetí Dodatku č. 3 (UZ-105-10/26, 19 pro). Řádek v časové ose přepsán z údaje podle strojového přepisu na ověřený ze zápisu; doplněn důvod nového střednědobého výhledu rozpočtu 2027–2031.
+
+## Doplněno 19. 12. 2026: Pečecké noviny 12/2026
+
+Do časové osy přidán článek odboru investic a rozvoje (s. 6): práce pozastaveny, obnovení hlavní části města předpokládá při příznivém průběhu v květnu 2027.
