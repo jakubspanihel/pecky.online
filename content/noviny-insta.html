@@ -54,10 +54,10 @@
     .today-box .banner-title{font-size:calc(26px * var(--k) / .82);}
     .today-box .banner-text{font-size:calc(15px * var(--k) / .82);}
     .today-box .banner-actions{display:none;}
-    /* 9:16: zelené pozadí přes celý blok (stejný přechod jako banner), banner bez vlastního pozadí a zaoblení */
-    .today-frame[data-vzhled="novy"]{padding:0; background:linear-gradient(135deg,#3F8A55 0%,#2A5E3A 100%);}
+    /* 3:4 i 9:16 bez rámečku: zelené pozadí přes celý blok, banner bez vlastního pozadí a zaoblení */
+    .today-frame{padding:0; background:linear-gradient(135deg,#3F8A55 0%,#2A5E3A 100%);}
     .today-frame[data-vzhled="novy"] .today-box .banner-text{display:none;}   /* počet čísel v archivu se v 9:16 nezobrazuje */
-    .today-frame[data-vzhled="novy"] .today-box .banner{background:transparent; border-radius:0; box-shadow:none;}
+    .today-box .banner{background:transparent; border-radius:0; box-shadow:none;}
     .ji-pata .pata-nova{display:none;}
     .today-frame[data-vzhled="novy"] .ji-pata{font-weight:400;}
     .today-frame[data-vzhled="novy"] .ji-pata .pata-nova{display:inline;}
