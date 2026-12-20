@@ -372,11 +372,31 @@
   }
   .dictate-primary{width:100%; min-height:62px; font-size:16px}
   .dictate-primary svg{width:23px; height:23px}
-  .dictate-primary.is-recording{
-    box-shadow:0 0 0 6px rgba(200,16,46,.18), 0 14px 30px rgba(200,16,46,.35);
+  /* během nahrávání mikrofon nahradí animovaná soundwave ikonka:
+     pět sloupců poskakuje v různém rytmu */
+  .dictate-primary .icon-wave{display:none}
+  .dictate-primary.is-recording .icon-mic{display:none}
+  .dictate-primary.is-recording .icon-wave{display:block}
+  .dictate-primary .wave-bar{
+    transform-box:fill-box; transform-origin:center;
+    animation:waveBar .65s ease-in-out infinite alternate;
   }
-  .dictate-primary.is-recording svg{animation:dictatePulse 1s ease-in-out infinite}
-  @keyframes dictatePulse{0%,100%{opacity:1} 50%{opacity:.45}}
+  .dictate-primary .wave-bar:nth-child(2){animation-duration:.5s; animation-delay:.12s}
+  .dictate-primary .wave-bar:nth-child(3){animation-duration:.75s; animation-delay:.24s}
+  .dictate-primary .wave-bar:nth-child(4){animation-duration:.55s; animation-delay:.06s}
+  .dictate-primary .wave-bar:nth-child(5){animation-duration:.7s; animation-delay:.3s}
+  @keyframes waveBar{from{transform:scaleY(.3)} to{transform:scaleY(1)}}
+  /* celé tlačítko diktování při nahrávání pulsuje (kroužek kolem něj);
+     transform ani stín nemění layout ostatních prvků */
+  .dictate-primary.is-recording{
+    animation:dictateBtnPulse 1.3s ease-in-out infinite;
+  }
+  @keyframes dictateBtnPulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.38), 0 14px 30px rgba(200,16,46,.35)}
+    50%{box-shadow:0 0 0 11px rgba(200,16,46,0), 0 14px 30px rgba(200,16,46,.35)}
+  }
+  /* dokud se nahrává, „Najít“ zmizí a diktování zabere celý řádek */
+  .problem-wrap.is-dictating .problem-actions{display:none}
   /* hlavní akcí je odeslání; diktování je klidnější tlačítko vedle něj,
      při nahrávání zčervená */
   .dictate-primary:not(.is-recording){
@@ -384,8 +404,13 @@
     border:1.5px solid var(--line); box-shadow:var(--card-shadow);
   }
   .problem-wrap.is-dictating textarea.problem-input{border-color:var(--red)}
+  /* Stavová hláška má vždy vlastní řádek pod tlačítky: zabírá celou
+     šířku řádku (text jen zúží padding), takže se nikdy nevejde vedle
+     tlačítek a nemůže je stlačit ani překrýt. max-width by tu flex
+     velikost ořízlo a hláška by se vtlačila na řádek s tlačítky. */
   .problem-status{
-    order:5; margin:12px auto 0; max-width:340px;
+    order:5; flex:0 0 100%; width:100%; margin:12px 0 0;
+    padding:0 max(0px, calc((100% - 340px) / 2));
     color:var(--muted); font-size:13.5px; line-height:1.5;
   }
   .problem-status:empty{display:none}
@@ -782,7 +807,8 @@
           <h2 class="problem-title">Popiš svůj problém</h2>
           <div class="voice-entry">
             <button class="problem-btn dictate-primary" id="dictateBtn" type="button" aria-pressed="false" aria-label="Nadiktuj problém">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>
+              <svg class="icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>
+              <svg class="icon-wave" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="wave-bar" x="2.8" y="8" width="2.4" height="8" rx="1.2"/><rect class="wave-bar" x="6.8" y="5" width="2.4" height="14" rx="1.2"/><rect class="wave-bar" x="10.8" y="3" width="2.4" height="18" rx="1.2"/><rect class="wave-bar" x="14.8" y="6" width="2.4" height="12" rx="1.2"/><rect class="wave-bar" x="18.8" y="8.5" width="2.4" height="7" rx="1.2"/></svg>
               <span id="dictateBtnLabel">Nadiktuj problém</span>
             </button>
           </div>
@@ -807,7 +833,8 @@
           <h2 class="problem-title">Popiš scénu z filmu</h2>
           <div class="voice-entry">
             <button class="problem-btn dictate-primary" id="sceneDictateBtn" type="button" aria-pressed="false" aria-label="Nadiktuj scénu">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>
+              <svg class="icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>
+              <svg class="icon-wave" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="wave-bar" x="2.8" y="8" width="2.4" height="8" rx="1.2"/><rect class="wave-bar" x="6.8" y="5" width="2.4" height="14" rx="1.2"/><rect class="wave-bar" x="10.8" y="3" width="2.4" height="18" rx="1.2"/><rect class="wave-bar" x="14.8" y="6" width="2.4" height="12" rx="1.2"/><rect class="wave-bar" x="18.8" y="8.5" width="2.4" height="7" rx="1.2"/></svg>
               <span id="sceneDictateBtnLabel">Nadiktuj scénu</span>
             </button>
           </div>
