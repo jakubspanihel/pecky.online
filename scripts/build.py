@@ -220,7 +220,7 @@ EXTRA_PAGES = {
         # Data: kalendar/posledni-pridane.json, generuje ho update-kalendar.py.
         False, 'kalendar', '2026-11-06'),
     'svoz': (
-        '/kalendar/svoz.html', 'Svoz odpadů 2026 dle lokalit — Do Peček . cz',
+        '/kalendar/svoz.html', 'Svoz odpadů 2027 dle lokalit — Do Peček . cz',
         'Harmonogram svozu komunálního odpadu, BIO odpadu, plastu a papíru z domácností '
         'v Pečkách a Velkých Chvalovicích — samostatný přehled k vytištění pro Pečky sever '
         'a Velké Chvalovice, Pečky jih a Pečky sídliště.',
@@ -228,7 +228,7 @@ EXTRA_PAGES = {
         # generuje kalendar/scripts/generate-svoz-obrazky.py z kalendar/svoz-odpadu.json).
         # Odkázaná z Kalendáře (řádek "Související") od 19. 10. 2026 — proto má lastmod
         # a jde do sitemapy.
-        True, 'kalendar', '2026-10-19'),
+        True, 'kalendar', '2026-12-20'),
     'usneseni-ukoly': (
         '/usneseni/ukoly.html', 'Úkoly z usnesení — Do Peček . cz',
         'Úkoly, které ukládají usnesení rady a zastupitelstva města Pečky: '

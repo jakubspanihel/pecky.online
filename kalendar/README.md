@@ -1468,10 +1468,12 @@ seznam místo rozházených poznámek po repu.
   `place`, `rule` = text legendy z PDF, `dates[]`); generátor ho rozepíše
   na **jednu celodenní událost na typ a den** (rozhodl uživatel — ne
   sloučeně po dnech). `id`/`source_ref` = `svoz-<typ>-<datum>`.
-- **Zdroj:** `sources.json` → `pecky-cz-harmonogram-svozu-2026` —
-  jednostránkové PDF „Harmonogram svozu odpadů z domácností 2026" na
-  pecky.cz, stažitelné běžným curl. Odkaz u každé události vede přímo na
-  to PDF (`meta.evidence.url`).
+- **Zdroj:** jeden harmonogram na rok, `meta.years` + `meta.evidence.<rok>`;
+  všechny roky jsou v jednom `dates[]`. 2026: `sources.json` →
+  `pecky-cz-harmonogram-svozu-2026`, jednostránkové PDF na pecky.cz. 2027:
+  `pecky-cz-harmonogram-svozu-2027`, Pečecké noviny 12/2026, s. 16
+  (samostatné PDF na pecky.cz k 20. 12. 2026 nebylo). Události odkazují na
+  `/kalendar/svoz.html`.
 - **Pořadatel:** `pececke-sluzby` (Pečecké služby, s.r.o.). **PDF
   pořadatele neuvádí** — zadal ho uživatel 24. 9. 2026, poznamenáno
   v `meta.organizer_note`. Doloží-li se odjinud, doplnit doklad.
@@ -1484,7 +1486,9 @@ seznam místo rozházených poznámek po repu.
 - **Stránka a tiskové obrázky:** `/kalendar/svoz.html` (`content/svoz.html`,
   podstránka `svoz` v `EXTRA_PAGES`, tři karty s náhledem obrázku, legendou a
   tlačítkem Uložit = PDF) a obrázky A4 na šířku
-  `kalendar/svoz/svoz-<sever|jih|sidliste>.png/.svg/.pdf`, generované
+  `kalendar/svoz/svoz-<sever|jih|sidliste>[-<rok>].png/.svg/.pdf` (2026 bez
+  přípony; na stránce je 2027 nahoře a 2026 ve sbaleném bloku — po Novém roce
+  blok 2026 odstranit), generované
   `python3 kalendar/scripts/generate-svoz-obrazky.py` (PNG vykresluje headless
   Chrome). Po změně `svoz-odpadu.json` skript pustit znovu.
 - **Rozsah 2026:** 186 termínů ve 111 dnech, celý rok (rozhodl uživatel,
@@ -1492,12 +1496,17 @@ seznam místo rozházených poznámek po repu.
   papír 12. Nepravidelnosti převzaté z PDF tak, jak jsou: sever navíc
   28. 12. (mimo 14denní rytmus), svoz jede i 6. 4. a 28. 9. (svátky),
   BIO v lednu a únoru jen jednou měsíčně, poslední 1. 12.
+- **Rozsah 2027:** 187 termínů (komunální sever 33, jih 33, sídliště 52,
+  BIO 43, plast 13, papír 13). Podle harmonogramu je plast a papír i 31. 12.
+  2027 (mimo pravidlo prvního pátku), sever navíc 27. 12.
 - **Vytěžení:** termíny jsou v PDF jen **barvou buňky**, text dne je
   u všech dní stejný — ručně přepisovat nemá smysl. Skript
   `kalendar/scripts/extract-svoz-odpadu.py <pdf> <rok>` (potřebuje poppler:
   `pdftotext`, `pdftoppm`) vezme polohy čísel z textové vrstvy, dopočítá
   datum (kontroluje proti dni v týdnu sloupce) a přečte barvu pozadí;
-  zapíše jen `dates[]` do existujících `types[]`. Souřadnice sloupců
+  zapíše jen `dates[]` zadaného roku do existujících `types[]`.
+  Harmonogram z Pečeckých novin (otočená stránka se zdvojenou textovou
+  vrstvou) se čte z mřížky obrázku: `… <pdf> <rok> --mrizka <strana>`. Souřadnice sloupců
   a barvy odpovídají šabloně 2026.
 - **Aktualizace:** jednou ročně, až město vyvěsí harmonogram na další rok —
   nové PDF, nový záznam v `sources.json`, zkontrolovat okem, jestli

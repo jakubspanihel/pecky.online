@@ -21,9 +21,20 @@ jednou ročně). Barvy a sloupce odpovídají šabloně 2026 - u dalšího
 ročníku nejdřív zkontrolovat okem proti PDF (viz kalendar/README.md ->
 "Svoz odpadů").
 
+Harmonogram otištěný v Pečeckých novinách (2027: PN 12/2026, s. 16) je na
+stránce otočený o 90° a jeho textová vrstva je zdvojená, takže polohy čísel
+nejdou použít. Pro něj je režim `--mrizka STRANA`: skript v obrázku stránky
+najde čáry mřížky (10 sloupců dnů v každé polovině, řádek = týden měsíce),
+datum buňky dopočítá z kalendáře a barvu přečte stejně jako výše. Nesedí-li
+počet řádků nebo sloupců s kalendářem, nic nezapíše.
+
+Zapisují se jen termíny zadaného roku, ostatní roky v dates[] zůstávají.
+
 Použití:
     python3 kalendar/scripts/extract-svoz-odpadu.py harmonogram.pdf 2026
+    python3 kalendar/scripts/extract-svoz-odpadu.py "PN 2026-12.pdf" 2027 --mrizka 16
 """
+import calendar
 import collections
 import datetime
 import json
@@ -63,8 +74,100 @@ def typ_podle_barvy(rgb):
     raise SystemExit(f'Neznámá barva buňky {rgb} - zkontroluj legendu PDF')
 
 
-def main():
-    pdf, rok = Path(sys.argv[1]), int(sys.argv[2])
+def skupiny(indexy):
+    """Sousedící indexy (tloušťka čáry) -> středy čar."""
+    out = []
+    for i in indexy:
+        if out and i - out[-1][-1] <= 2:
+            out[-1].append(i)
+        else:
+            out.append([i])
+    return [(g[0] + g[-1]) / 2 for g in out]
+
+
+def z_mrizky(pdf, rok, strana):
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(['pdftoppm', '-r', str(DPI), '-f', str(strana), '-l', str(strana),
+                        '-singlefile', str(pdf), f'{tmp}/p'], check=True)
+        raw = (Path(tmp) / 'p.ppm').read_bytes()
+    hlav = re.match(rb'P6\s+(\d+)\s+(\d+)\s+(\d+)\s', raw)
+    sw, sh, off = int(hlav[1]), int(hlav[2]), hlav.end()
+    W, H = sh, sw                                   # po otočení na šířku
+
+    def px(x, y):                                   # souřadnice otočeného obrázku
+        o = off + (x * sw + (sw - 1 - y)) * 3
+        return tuple(raw[o:o + 3])
+
+    def tmavy(x, y):
+        rgb = px(x, y)                              # neutrální tmavá = čára, ne olivový pruh
+        return max(rgb) < 120 and max(rgb) - min(rgb) < 20
+
+    def fialovy(x, y):
+        r, g, b = px(x, y)
+        return 110 < r < 145 and 85 < g < 115 and 145 < b < 180
+
+    # záhlaví dnů = dva fialové pruhy (levá a pravá polovina)
+    pruh = max(range(H // 3), key=lambda y: sum(fialovy(x, y) for x in range(W)))
+    bloky = []
+    for x in range(W):
+        if any(fialovy(x, y) for y in range(pruh - 4, pruh + 5)):
+            if bloky and x - bloky[-1][1] < 40:
+                bloky[-1][1] = x
+            else:
+                bloky.append([x, x])
+    bloky = [b for b in bloky if b[1] - b[0] > W // 4]
+    if len(bloky) != 2:
+        raise SystemExit(f'Záhlaví: čekány 2 poloviny, nalezeny {len(bloky)}')
+    y0 = pruh
+    while any(fialovy(x, y0) for x in range(bloky[0][0], bloky[0][1], 5)):
+        y0 += 1
+
+    vysledek = collections.defaultdict(set)
+    for (bx0, bx1), mesic0 in zip(bloky, (1, 7)):
+        dny = []                                    # (datum, sloupec, řádek)
+        radek = 0
+        for m in range(mesic0, mesic0 + 6):
+            # před měsícem, který začíná v pondělí, má šablona prázdný řádek
+            if m > mesic0 and datetime.date(rok, m, 1).weekday() == 0:
+                radek += 1
+            for tyden in calendar.monthcalendar(rok, m):
+                for j, wd in enumerate(DEN_SLOUPCE):
+                    if tyden[wd]:
+                        dny.append((datetime.date(rok, m, tyden[wd]), j, radek))
+                radek += 1
+        vyska = int((H - y0) * 0.6)
+        sl = skupiny(x for x in range(bx0 - 3, bx1 + 4)
+                     if sum(tmavy(x, y) for y in range(y0 + 3, y0 + vyska)) > 0.85 * (vyska - 3))
+        if len(sl) < 11:
+            raise SystemExit(f'Sloupce: nalezeno jen {len(sl)} čar')
+        roztec = sorted(b - a for a, b in zip(sl, sl[1:]))[len(sl) // 2]
+        i = next(i for i in range(len(sl) - 10)
+                 if all(abs(sl[i + k + 1] - sl[i + k] - roztec) < 0.12 * roztec for k in range(10)))
+        sl = sl[i:i + 11]
+        st = (int(sl[4]) + 3, int(sl[5]) - 3)       # sloupec středa je vždy bílý
+        rd = skupiny(y for y in range(y0 - 3, H)
+                     if sum(tmavy(x, y) for x in range(*st)) > 0.9 * (st[1] - st[0]))
+        # konec tabulky = první rozteč, která se liší od běžné (pod ní je legenda)
+        krok = sorted(b - a for a, b in zip(rd, rd[1:]))[len(rd) // 2]
+        konec = 1
+        while konec < len(rd) and abs(rd[konec] - rd[konec - 1] - krok) <= 0.15 * krok:
+            konec += 1
+        rd = rd[:konec]
+        kroky = [b - a for a, b in zip(rd, rd[1:])]
+        if len(rd) != radek + 1:
+            raise SystemExit(f'Řádky: čekáno {radek} týdnů, čáry {len(rd)}, rozteče {kroky}')
+        for datum, j, r in dny:
+            x, y = sl[j], rd[r]
+            w, h = sl[j + 1] - x, rd[r + 1] - y
+            barvy = collections.Counter(
+                t for t in (typ_podle_barvy(px(int(x + w * fx), int(y + h * fy)))
+                            for fx in (0.1, 0.9) for fy in (0.2, 0.8)) if t)
+            if barvy:
+                vysledek[barvy.most_common(1)[0][0]].add(datum.isoformat())
+    return vysledek
+
+
+def z_textu(pdf, rok):
     with tempfile.TemporaryDirectory() as tmp:
         bbox = Path(tmp) / 'bbox.html'
         subprocess.run(['pdftotext', '-bbox', str(pdf), str(bbox)], check=True)
@@ -106,10 +209,21 @@ def main():
             if barvy:
                 vysledek[barvy.most_common(1)[0][0]].add(datum.isoformat())
 
+    return vysledek
+
+
+def main():
+    pdf, rok = Path(sys.argv[1]), int(sys.argv[2])
+    if '--mrizka' in sys.argv:
+        vysledek = z_mrizky(pdf, rok, int(sys.argv[sys.argv.index('--mrizka') + 1]))
+    else:
+        vysledek = z_textu(pdf, rok)
     data = json.loads(OUT_JSON.read_text(encoding='utf-8'))
     for typ in data['types']:
-        typ['dates'] = sorted(vysledek.get(typ['id'], ()))
-        print(f'{typ["id"]}: {len(typ["dates"])} termínů')
+        nove = vysledek.get(typ['id'], set())
+        ostatni = [d for d in typ['dates'] if not d.startswith(f'{rok}-')]
+        typ['dates'] = sorted(ostatni + list(nove))
+        print(f'{typ["id"]}: {len(nove)} termínů v roce {rok}')
     OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
