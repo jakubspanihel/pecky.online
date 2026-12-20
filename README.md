@@ -64,7 +64,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [Pečecké noviny](noviny/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | číslo 12/2026 v archivu a článek o 9. zasedání zastupitelstva v přehledu Pečecké noviny vs. DoPeček.cz |
 | [Kalendář](kalendar/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | letní semestr Virtuální univerzity třetího věku v knihovně: 12 přednášek od 11. 2. do 22. 4. 2027 (z Pečeckých novin 12/2026) |
 | [O webu](o-webu/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Úřední deska: dva nové dokumenty (zápis ZM 10/2026, úprava provozu v ulici P. Bezruče); Monitoring Facebooku města: prosinec k 19. 12. (16 příspěvků) |
-| [Na oběd](naobed/README.md) | denně | 20. 12. 2026 | 19. 12. 2026 | U Marka: denní menu na 19. 12. 2026 (Siňorita a U Stříkačky bez dnešního menu, nejnovější lístky z 18. 12. a 24. 11.); školní jídelna má jídelníček na 21. 12. |
+| [Na oběd](naobed/README.md) | denně | 20. 12. 2026 | 19. 12. 2026 | Kontrola 20. 12. v 8:30: U Marka, Siňorita ani U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 19. 12., 18. 12. a 24. 11.); školní jídelna má jídelníček na 21. 12. |
 | [Voda](voda/README.md) | na vyžádání | 16. 12. 2026 | 16. 12. 2026 | Havárie a odstávky: přibyla výzva kvůli úniku vody (16. 12.) a odstávka v části Peček – sever (17. 12. 8:00–12:00) |
 | [Prostory](prostory/README.md) | odvozená | 17. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
 | [Zakázky](zakazky/README.md) | týdně | 19. 12. 2026 | 14. 12. 2026 | nová zakázka: oprava místní komunikace Přátelství, 1 499 807 Kč; Hlídač uvádí 195 výsledků |
