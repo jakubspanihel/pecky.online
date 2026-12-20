@@ -58,7 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Kalendář](kalendar/README.md) | týdně | 20. 12. 2026 | 20. 12. 2026 | Svoz odpadů 2027: termíny podle harmonogramu z Pečeckých novin 12/2026 a obrázky po lokalitách k tisku |
+| [Kalendář](kalendar/README.md) | týdně | 20. 12. 2026 | 20. 12. 2026 | Sportovní hala: odebraná rezervace AFK Pečky U8 na 21. 12., která z rezervačního systému zmizela |
 | [Jednání](jednani/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | ZM 10/2026: zápis, 12 usnesení, jmenovité hlasování, zvuk napojený na body a nové shrnutí |
 | [Tělocvična](telocvicna/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Dodatek č. 3 schválen podle zápisu ZM 10/2026; Pečecké noviny 12/2026: práce na hlavní části město předpokládá obnovit v květnu 2027 |
 | [Usnesení](usneseni/README.md) | odvozená | 19. 12. 2026 | 19. 12. 2026 | 12 nových usnesení ZM 10/2026 s termíny a odpovědnými osobami; doplněna data ukončení |
