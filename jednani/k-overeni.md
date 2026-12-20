@@ -4,10 +4,6 @@ Seznam údajů ve shrnutích zastupitelstev, které pocházejí ze strojového p
 
 Pravidla: `jednani/INSTRUKCE-shrnuti-schuzky.md` → „Doplnění z přepisu záznamu“. Seznam se doplňuje při každém novém shrnutí zastupitelstva z přepisu; každý řádek má tvar „údaj – důvod“.
 
-## [ZM 10/2026 – 16. 12. 2026](/jednani/2026-12-16-zastupitelstvo/)
-Zápis a usnesení nejsou zveřejněny.
-- Dodatek č. 3 k dostavbě tělocvičny byl přijat (uvedeno v sekci Tělocvična) – výsledek jen podle oznámení předsedajícího, který zároveň zmínil technický problém s hlasovacím zařízením; počty hlasů chybí.
-
 ## [ZM 9/2026 – 25. 11. 2026](/jednani/2026-11-25-zastupitelstvo/)
 Zápis a usnesení nejsou zveřejněny, výsledky hlasování jsou jen podle toho, co předsedající oznámil.
 - 56 událostí, 70 přestupků a pokuty 29 400 Kč městské policie – čísla řečená ústně, přepis je u čísel nespolehlivý.
