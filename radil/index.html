@@ -486,6 +486,28 @@
   }
   .scene-unsure b{color:var(--ink); display:block; font-size:16.5px; margin-bottom:5px}
 
+  /* scény: stažení sémantického modelu jen na vyžádání tlačítkem */
+  .scene-model{
+    order:5; flex:0 0 100%; width:100%; margin-top:16px;
+    background:var(--surface); border:1.5px solid var(--line);
+    border-radius:22px; padding:16px 18px 18px;
+    box-shadow:var(--card-shadow);
+  }
+  .scene-model[hidden]{display:none}
+  .scene-model p{margin:0 0 13px; color:var(--muted); font-size:14px; line-height:1.55}
+  .scene-model p b{color:var(--ink)}
+  .scene-model-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    min-height:52px; max-width:100%; padding:10px 20px; border:0; border-radius:999px;
+    background:var(--ink); color:var(--phone);
+    font-size:15.5px; font-weight:800; line-height:1.15; text-align:center;
+    transition:transform .12s ease, opacity .15s ease;
+  }
+  .scene-model-btn:active{transform:scale(.97)}
+  .scene-model-btn:disabled{opacity:.6; cursor:not-allowed}
+  .scene-model-btn:disabled:active{transform:none}
+  .scene-model-btn svg{width:19px; height:19px; flex:none}
+
   /* audio pilot: odkaz na přehrání hlášky u zdroje */
   .audio-btn{
     display:flex; align-items:center; gap:10px; margin-top:16px;
@@ -878,7 +900,14 @@
             </button>
           </div>
           <p class="problem-status" id="sceneDictateStatus" aria-live="polite"></p>
-          <p class="problem-status" id="sceneModelStatus" aria-live="polite">Hledá podle významu popisu, ne jen podle slov. Při prvním hledání se stáhne sémantický model (asi 135&nbsp;MB) a uloží se do prohlížeče.</p>
+          <div class="scene-model" id="sceneModelBox">
+            <p><b>Hledání podle významu</b> potřebuje sémantický model (asi 135&nbsp;MB). Stáhne se jen na tvé vyžádání a pak zůstane uložený v prohlížeči. Bez něj Radil hledá jen podle slov.</p>
+            <button class="scene-model-btn" id="sceneModelBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+              <span id="sceneModelBtnLabel">Stáhnout model do prohlížeče</span>
+            </button>
+          </div>
+          <p class="problem-status" id="sceneModelStatus" aria-live="polite"></p>
           <div class="problem-answer" id="sceneAnswer" hidden aria-live="polite"></div>
         </div>
       </section>
@@ -4764,9 +4793,12 @@ function bestAdviceFor(text){
   /* ---------- scény: hybridní sémantické vyhledávání ----------
      Popis scény se porovnává podle významu, ne jen podle slov:
      vícejazyčný model multilingual-e5-small běží přímo
-     v prohlížeči (Transformers.js, při prvním hledání se stáhne
-     asi 135 MB a zůstane v cache prohlížeče) a převede popis na
-     vektor. Vektory všech hlášek jsou předpočítané ze stejného
+     v prohlížeči (Transformers.js) a převede popis na vektor.
+     Jeho asi 135 MB se do cache prohlížeče stáhne jen na
+     vyžádání tlačítkem na obrazovce Scén — hledání samo
+     stahování nikdy nespustí. Je-li model už v cache
+     z dřívějška, načte se z ní bez stahování; bez modelu se
+     hledá jen podle slov. Vektory všech hlášek jsou předpočítané ze stejného
      modelu z popisu scény a textu hlášky a uložené jako int8
      v assets/scene-embeddings.bin (ve stejném pořadí jako
      QUOTES; při změně databáze je nutné soubor přepočítat,
@@ -4787,9 +4819,48 @@ function bestAdviceFor(text){
     var el = $("sceneModelStatus");
     if(el) el.textContent = msg;
   }
+  /* stažení modelu jen na vyžádání: unknown = zatím nevíme,
+     jestli je v cache; absent = není stažený (čeká se na
+     tlačítko); cached = je v cache, smí se načíst bez
+     stahování; downloading / ready / error */
+  var sceneModelState = "unknown";
+  var sceneModelCheck = null;
+  var SCENE_MODEL_FILES = [
+    "config.json", "tokenizer.json", "tokenizer_config.json",
+    "onnx/model_quantized.onnx"
+  ];
+  function renderSceneModel(){
+    var box = $("sceneModelBox"), btn = $("sceneModelBtn"),
+        label = $("sceneModelBtnLabel");
+    if(!box || !btn || !label) return;
+    box.hidden = sceneModelState === "ready" || sceneModelState === "cached";
+    btn.disabled = sceneModelState === "downloading";
+    if(sceneModelState === "error") label.textContent = "Zkusit stáhnout znovu";
+    else if(sceneModelState !== "downloading")
+      label.textContent = "Stáhnout model do prohlížeče";
+  }
+  /* jen nahlédne do cache prohlížeče (nic nestahuje): když tam
+     model z dřívějška je, hledání ho smí načíst rovnou */
+  async function checkSceneModelCache(){
+    var cached = false;
+    try{
+      if(window.caches){
+        var base = "https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/";
+        var found = await Promise.all(SCENE_MODEL_FILES.map(function(f){
+          return caches.match(base + f);
+        }));
+        cached = found.every(Boolean);
+      }
+    }catch(err){ cached = false; }
+    if(sceneModelState !== "unknown") return;
+    sceneModelState = cached ? "cached" : "absent";
+    renderSceneModel();
+    if(cached) sceneModelStatus("Sémantický model je už stažený v prohlížeči, hledání podle významu je zapnuté.");
+  }
   function loadSemantic(){
     if(semantic.extractor && semantic.vectors) return Promise.resolve(semantic);
     if(semantic.loading) return semantic.loading;
+    var fromCache = sceneModelState === "cached";
     var files = {};
     function progress(data){
       if(!data || !data.file) return;
@@ -4801,13 +4872,18 @@ function bestAdviceFor(text){
       var loaded = 0, total = 0;
       Object.keys(files).forEach(function(k){ loaded += files[k].loaded; total += files[k].total; });
       if(total > 0){
-        sceneModelStatus("Stahuji sémantický model… " +
-          Math.min(100, Math.round(100 * loaded / total)) +
-          " % (jen poprvé, pak zůstává v prohlížeči)");
+        var pct = Math.min(100, Math.round(100 * loaded / total));
+        sceneModelStatus((fromCache ? "Načítám model z prohlížeče… " :
+          "Stahuji sémantický model… ") + pct + " %");
+        if(!fromCache){
+          var label = $("sceneModelBtnLabel");
+          if(label) label.textContent = "Stahuji model… " + pct + " %";
+        }
       }
     }
     semantic.loading = (async function(){
-      sceneModelStatus("Připravuji sémantické hledání…");
+      sceneModelStatus(fromCache ? "Načítám model z prohlížeče…" :
+        "Připravuji stahování modelu…");
       var vectorsPromise = fetch("assets/scene-embeddings.bin").then(function(r){
         if(!r.ok) throw new Error("scene-embeddings " + r.status);
         return r.arrayBuffer();
@@ -4836,11 +4912,14 @@ function bestAdviceFor(text){
         { quantized:true, progress_callback:progress });
       await vectorsPromise;
       semantic.extractor = extractor;
-      sceneModelStatus("");
+      sceneModelState = "ready";
+      renderSceneModel();
       return semantic;
     })().catch(function(err){
       semantic.loading = null;
       semantic.extractor = null;
+      sceneModelState = "error";
+      renderSceneModel();
       throw err;
     });
     return semantic.loading;
@@ -4953,12 +5032,22 @@ function bestAdviceFor(text){
     emptyToast:"Nejdřív napiš nebo nadiktuj popis scény",
     answerHtml: async function(text){
       var ranked, fallback = false;
-      try{
-        ranked = await rankScenesHybrid(text);
-      } catch(err){
+      if(sceneModelState === "unknown" && sceneModelCheck) await sceneModelCheck;
+      if(semantic.extractor || sceneModelState === "cached" ||
+         sceneModelState === "downloading"){
+        /* model je stažený (nebo se právě stahuje na vyžádání),
+           smí se použít; hledání samo nic nestahuje */
+        try{
+          ranked = await rankScenesHybrid(text);
+        } catch(err){
+          fallback = true;
+          sceneModelStatus("Sémantický model se nepodařilo načíst, hledám jen podle slov. Stažení můžeš zkusit tlačítkem výše.");
+          ranked = rankScenesLexical(text);
+        }
+      } else {
         fallback = true;
-        sceneModelStatus("Sémantický model se nepodařilo načíst, hledám jen podle slov. Zkus to později znovu.");
         ranked = rankScenesLexical(text);
+        sceneModelStatus("Model zatím není stažený, takže hledám jen podle slov. Pro hledání podle významu ho stáhni tlačítkem výše.");
       }
       var echo = '<p class="problem-echo">„' + esc(text) + '“</p>';
       if(ranked.length === 0){
@@ -5022,6 +5111,22 @@ function bestAdviceFor(text){
       bindFlipCards($("sceneAnswer"));
     }
   });
+
+  /* stažení modelu výhradně tlačítkem na obrazovce Scén;
+     kontrola cache při načtení stránky nic nestahuje */
+  $("sceneModelBtn").addEventListener("click", async function(){
+    if(sceneModelState === "downloading" || sceneModelState === "ready") return;
+    sceneModelState = "downloading";
+    renderSceneModel();
+    $("sceneModelBtnLabel").textContent = "Stahuji model…";
+    try{
+      await loadSemantic();
+      sceneModelStatus("Model je stažený v prohlížeči. Hledání podle významu je zapnuté.");
+    }catch(err){
+      sceneModelStatus("Model se nepodařilo stáhnout. Zkontroluj připojení a zkus to znovu — mezitím Radil hledá jen podle slov.");
+    }
+  });
+  sceneModelCheck = checkSceneModelCache();
 
   /* ---------- diktování tlačítkem vedle pole ----------
      Klepnutí na „Nadiktuj problém/scénu“ spustí rozpoznávání
