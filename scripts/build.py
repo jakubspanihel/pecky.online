@@ -1693,10 +1693,11 @@ def _zaznam_shrnuti(m, kdo, jen_telo=False):
         return telo
     id_ = f'shrnuti-{kdo}-{m["date"]}'
     # okno přes celou obrazovku; content/domu.html ho po načtení přesune na konec <body>
-    return (f'<dialog class="zaznam-clanek" id="{id_}" aria-label="Článek">'
+    return (f'<dialog class="zaznam-clanek" id="{id_}" aria-labelledby="{id_}-nadpis">'
             '<button type="button" class="zaznam-clanek-zavrit" autofocus>✕ Zavřít</button>'
             '<div class="zaznam-clanek-obsah"><div class="zaznam-clanek-hlava">'
-            '<img src="/img/peckybot/ikona-192.png" alt="" width="96" height="96" loading="lazy"></div>'
+            '<img src="/img/peckybot/ikona-192.png" alt="" width="96" height="96" loading="lazy">'
+            f'<h2 id="{id_}-nadpis">PečkyBot shrnutí <small>(článek od AI)</small></h2></div>'
             f'{telo}</div></dialog>')
 
 

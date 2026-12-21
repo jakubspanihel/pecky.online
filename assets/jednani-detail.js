@@ -431,11 +431,14 @@ function jSouhrnHtml(m){
 // Vedle nich (na úzké pod nimi) je program; pod body „Stručně“ jsou tlačítka na video a audio.
 function jDetailPanelyHtml(m, slug, programHtml){
   const s = J_SHRNUTI[slug] || {};
-  const hlavni = programHtml;
+  // článek (AI) je v pravém sloupci nad Programem, stejná bílá karta s nadpisem a čárou
+  const clanekKarta = s.clanek
+    ? `<div class="jd-karta jd-clanek-karta"><div class="jd-program-hlava"><h4 class="jd-nadpis">PečkyBot shrnutí <span class="jd-nadpis-suffix">(článek od AI)</span></h4></div>${s.clanek}</div>`
+    : '';
+  const hlavni = clanekKarta + programHtml;
   if (!s.temata) return `<div class="jd">${hlavni}</div>`;
   const souhrn = jSouhrnHtml(m), zaznamy = jZaznamyHtml(m);
   return `
-        ${s.clanek ? `<div class="jd-karta jd-clanek-karta">${s.clanek}</div>` : ''}
         <div class="jd jd--sloupce">
         <div class="jd-temata-blok">
         <h4 class="jd-nadpis">Stručně</h4>

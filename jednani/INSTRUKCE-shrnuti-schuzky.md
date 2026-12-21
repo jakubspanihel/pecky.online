@@ -54,7 +54,7 @@ Karty jednání rady a zastupitelstva v pásu na Domů zobrazí i jednání, kte
 dalším buildu změní na běžnou.
 
 **Celý blok „Článek“ je veřejný**: na Domů ho otevírá tlačítko „Článek“ na kartě
-jednání (okno; v detailu jednání je článek přímo v bílé kartě pod názvem) a build ho předá i PečkyBotovi, který z něj
+jednání (okno; v detailu jednání je článek v bílé kartě nad Programem) a build ho předá i PečkyBotovi, který z něj
 odpovídá. Pravidla textu z §6 proto platí a soukromé údaje se
 před publikací hlásí uživateli (§5).
 
@@ -241,7 +241,7 @@ označit jako „bez usnesení“.
 ## 5. Výstup 2: Článek
 
 Zpravodajský článek o jednání pro čtenáře webu (otevírá ho tlačítko „Článek“
-na kartě jednání na Domů; v detailu jednání je článek přímo v bílé kartě pod názvem).
+na kartě jednání na Domů; v detailu jednání je článek v bílé kartě nad Programem; nadpis „PečkyBot shrnutí (článek od AI)“).
 
 **Kdy se článek píše:** až když je k jednání **zveřejněný zápis**
 (`links.minutes`). Jednání jen s pozvánkou (budoucí nebo čerstvě proběhlé
