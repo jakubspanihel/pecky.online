@@ -360,8 +360,13 @@ Platí `CLAUDE.md` → Konvence:
 - **Žádná vymyšlená data.** Každý údaj musí být v záznamu. Co chybí,
   se přizná („důvodová zpráva k bodu není“), nedomýšlí se.
 - **Zmínky jednání jako odkazy** při použití na webu: „RM 36/2026“ →
-  `/jednani/2026-10-12-rada/`, usnesení „UR-323-36/26“ → odkaz na
-  jednání, na kterém bylo přijato. V chatové odpovědi stačí prostý text.
+  `/jednani/2026-10-12-rada/`. V chatové odpovědi stačí prostý text.
+- **Čísla usnesení v článku** se píšou vždy celá („UZ-97-10/26 a UZ-98-10/26“,
+  ne „UZ-97 a UZ-98-10/26“ ani „UR-391 až UR-396-45/26“) a každé usnesení
+  v textu má své číslo v závorce. Build z nich udělá odkaz na detail
+  usnesení v sekci Usnesení (`/usneseni/#UZ-103-10/26`); neúplné číslo
+  zůstane prostým textem. Platí jen pro článek, v ostatních textech webu
+  vede číslo usnesení na jednání (`CLAUDE.md`).
 - **Soukromí:** údaje zakryté ve zdroji (`███…`, jména soukromých osob
   v nájmech) nerekonstruovat ani nehádat; psát „nájemkyně“, „nájemce“.
   Nepravomocně rozhodnuté věci konkrétních zaměstnanců a podobné citlivé
@@ -417,7 +422,8 @@ Zastupitelstvo města 10/2026 (16. 12. 2026) — viz záznam
 > Místostarosta Zdeněk Fejfar řekl, že „ty náklady nám jdou opravdu nahoru“. Martin Jedlička navrhl vozit odpad na sídlišti jen jednou za 14 dní. Alena Švejnohová chce, aby rada zvážila pro příští vyhlášku úlevu pro rodiny s dětmi.
 > Nová tabulka odměn neuvolněných zastupitelů platí od 1. 1. 2027 (UZ-104-10/26; 15 pro, 4 se zdrželi). Podle důvodové zprávy zvyšuje odměny procentuálně stejně jako u uvolněných zastupitelů, navrhuje odměnu pro zastupitele pověřeného řízením městské policie a novou odměnu neuvolněné místostarostky. Částky jsou jen v příloze bodu. Protinávrh Martina Jedličky neprošel (5 : 5 : 9).
 > Dodatek č. 3 ke smlouvě o dostavbě učeben a tělocvičny posouvá dílčí termín opravy střechy nad jídelnou z 31. 12. 2026 na 15. 1. 2027, při čerpání celé rezervy 16 dní na 1. 2. 2027 (UZ-105-10/26; 19 pro). Důvodová zpráva uvádí nepředvídané zjištění po odkrytí střešního pláště a nepříznivé počasí. Cena ani termín dokončení stavby se nemění.
-> Zastupitelé dále schválili čerpání Fondu obnovy vodovodů 5 666 522,19 Kč, z toho 4 462 783 Kč na řad na Bačově, a Fondu obnovy kanalizací 3 352 857,48 Kč na kalolis v čistírně (UZ-97 a UZ-98-10/26). Schválili také rozpočtové opatření č. 12/2026 s novým výdajem 819 tis. Kč na opravy vodovodního majetku (UZ-99-10/26). Strategický plán se prodlužuje do 31. 12. 2027 s akčním plánem na rok 2027 (UZ-100-10/26); nový plán na roky 2028–2037 má být hotový do konce roku 2027.
+> Zastupitelé dále schválili čerpání Fondu obnovy vodovodů 5 666 522,19 Kč, z toho 4 462 783 Kč na řad na Bačově, a Fondu obnovy kanalizací 3 352 857,48 Kč na kalolis v čistírně (UZ-97-10/26 a UZ-98-10/26). Schválili také rozpočtové opatření č. 12/2026 s novým výdajem 819 tis. Kč na opravy vodovodního majetku (UZ-99-10/26).
+> Strategický plán se prodlužuje do 31. 12. 2027 s akčním plánem na rok 2027 (UZ-100-10/26). Tajemnice městského úřadu má zajistit přípravu plánu na roky 2028–2037 a předložit ho zastupitelstvu ke schválení do 31. 12. 2027 (UZ-101-10/26).
 > Starosta informoval o havarijním stavu střechy školní družiny, kam opakovaně zatékalo, o měření úniků pitné vody a o termínech zastupitelstva v roce 2027 (10. 3., 9. 6., 8. 9., 10. 11. a 15. 12.). Informaci o vodném a stočném pro rok 2027 zastupitelé vzali na vědomí; konkrétní ceny zápis neuvádí. Akční plán BESIP 2027–2028 prošel 19 hlasy (UZ-107-10/26).
 > Jednání trvalo 2 h 30 min, přítomno bylo 18 z 21 zastupitelů, během jednání 19. Přijato bylo 12 usnesení, dva protinávrhy neprošly.
 > *Článek vychází ze zápisu, usnesení a strojového přepisu záznamu, který obsahuje chyby; citace a údaje z přepisu je třeba ověřit ve videu.*

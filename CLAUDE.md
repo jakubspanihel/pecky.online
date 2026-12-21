@@ -120,7 +120,7 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   bod programu `…/#bod-7`; starý tvar `/jednani/#rada-RRRR-MM-DD` už jen
   přesměrovává). Platí i pro
   „RM 14. 11. 2022“ (datumový zápis), usnesení „UR-288-32/26“ / „UZ-35-6/26“
-  (→ jednání, na kterém bylo přijato) a pro „Pečecké noviny 12/2018[, s. 3]“
+  (→ jednání, na kterém bylo přijato; výjimka: v článku jednání vede celé číslo usnesení na jeho detail `/usneseni/#UZ-35-6/26`) a pro „Pečecké noviny 12/2018[, s. 3]“
   → PDF `/noviny/Data/PN%20RRRR/<slug>.pdf[#page=N]` (slug z `noviny/issues.json`,
   generuje build). Texty z JSON dat (Lidé: poznámky, bio, zdroj fotky) se
   odkazují v JS přes `jLinkRefs()` v `assets/helpers.js`; ve statickém HTML ručně.

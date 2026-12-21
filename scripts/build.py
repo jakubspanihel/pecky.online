@@ -1313,8 +1313,10 @@ def _zaznam_bod(t):
 
 
 def _odkazy_na_jednani(html, jednani):
-    """Zmínky „UR-345-41/26“ / „UZ-35-6/26“ (jednání, na kterém bylo usnesení přijato),
-    „RM 36/2026“ a „ZM 25. 11. 2026“ -> odkaz na jednání; obdoba jLinkRefs() v helpers.js.
+    """Zmínky „RM 36/2026“ a „ZM 25. 11. 2026“ -> odkaz na jednání; obdoba jLinkRefs() v helpers.js.
+    Zmínky usnesení „UR-345-41/26“ / „UZ-35-6/26“ (jen celé číslo; jednání, na kterém bylo usnesení
+    přijato, se hledá kvůli ověření) -> odkaz na detail usnesení v sekci Usnesení
+    (/usneseni/#UZ-35-6/26); tak je to v článku jednání.
     Co se v datech nenajde, zůstane textem."""
     typ = {'ZM': 'Zastupitelstvo', 'RM': 'Rada', 'UZ': 'Zastupitelstvo', 'UR': 'Rada'}
 
@@ -1329,6 +1331,8 @@ def _odkazy_na_jednani(html, jednani):
         m = next((m for m in jednani if m['type'] == t and kde(m)), None)
         if not m:
             return x.group(0)
+        if x.group('ur'):
+            return f'<a href="/usneseni/#{x.group(0)}">{x.group(0)}</a>'
         return f'<a href="/jednani/{m["date"]}-{"rada" if t == "Rada" else "zastupitelstvo"}/">{x.group(0)}</a>'
 
     return re.sub(r'\b(?:(?P<ur>U[RZ])-\d+-(?P<uc>\d{1,2})/(?P<ur_rok>\d{2})|(?P<druh>ZM|RM) (?:(?P<cislo>\d{1,2})/(?P<rok>20\d\d)|(?P<den>\d{1,2})\. (?P<mes>\d{1,2})\. (?P<r>20\d\d)))\b',
