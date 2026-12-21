@@ -461,6 +461,7 @@ def chunks_absence():
 # ---------------------------------------------------------------- shrnutí jednání (jednani/shrnuti/)
 
 def _md_plain(t):
+    t = re.sub(r'^>\s*(.+?)\s*\([a-z0-9]+\)', r'\1', t)   # citace s avatarem: bez id osoby
     return re.sub(r'\s+', ' ', re.sub(r'\*+|==|^#+\s*', '', t)).strip()
 
 

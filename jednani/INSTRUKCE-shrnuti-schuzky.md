@@ -284,7 +284,13 @@ hlasování se vždy berou ze zápisu.
 4. **Citace:** přímá řeč z podkladů (znění usnesení nebo důvodové zprávy,
    vystoupení z přepisu), doslova, s **celým jménem a funkcí mluvčího**.
    Funkce se ověřuje proti panelu Lidé (`lide/`), ne podle zápisu; nelze-li ji
-   doložit, uvede se jen jméno. **Není-li v podkladech použitelná citace,
+   doložit, uvede se jen jméno. **Vybrané citace (1–4 za článek, ty nejvýstižnější) se v souboru píšou jako
+samostatný odstavec** `> Jméno Příjmení (id-osoby), funkce: „citace“` — web ji
+vykreslí s avatarem mluvčího (`id-osoby` je id v `lide/people.json`, např.
+`paluskam`; funkce je nepovinná). Řádku citace předchází věta, která ji uvede
+(kdo, k čemu), a text se v odstavci před ní ani po ní neopakuje. Mluvčí musí
+být v panelu Lidé a doložený v přepisu; není-li jistý, citace se nepíše.
+Kratší úryvky uvnitř věty zůstávají v odstavci v „…“ (kurzívou). **Není-li v podkladech použitelná citace,
    článek je bez ní** — nic se nevymýšlí ani neparafrázuje do uvozovek.
 5. **Kontext / závěr:** stručné doplnění souvislostí nebo dalšího vývoje
    (termíny, navazující kroky, délka a účast na jednání, informace bez
@@ -323,7 +329,7 @@ hlasování se vždy berou ze zápisu.
 první řádek je titulek celý tučně, druhý je perex, pak jeden řádek na odstavec,
 na konci **jednořádková kurzívní poznámka o podkladech**. **Mezititulek je
 samostatný řádek `### Text`** (prostý text) před prvním odstavcem oddílu;
-jiné nadpisy a odrážky se v článku nepoužívají. Zvýraznění `==…==` se vykreslí tučně a citace v „…“ kurzívou; PečkyBotovi
+jiné nadpisy a odrážky se v článku nepoužívají. Vybraná citace je samostatný řádek `> Jméno (id), funkce: „text“` (viz bod 4). Zvýraznění `==…==` se vykreslí tučně a citace v „…“ kurzívou; PečkyBotovi
 se předá jako čistý text.
 
 **Závěrečná poznámka** (1 věta, kurzívou): z čeho článek vychází (program,
@@ -449,13 +455,20 @@ upozornit, §5).
 > Zastupitelstvo města Pečky schválilo 16. 12. 2026 v Kulturním domě rozpočet na rok 2027 s výdaji 305,9 mil. Kč a příjmy 192,6 mil. Kč. Schodek 113,3 mil. Kč pokryjí úspory z minulých let. Poplatek za odpad stoupne od 1. 1. 2027 z 1 000 na 1 200 Kč ročně.
 > ### Rozpočet na rok 2027
 > Rozpočet je schodkový: příjmy ==192 628 600 Kč==, výdaje ==305 924 000 Kč==, schodek ==113 295 400 Kč== (UZ-103-10/26). Pro hlasovalo ==17 zastupitelů==, proti byli ==Ondřej Schulz== a ==Tadeáš Lebduška==. Rozprava trvala 19 min 35 s. Předseda finančního výboru ==Petr Zedník== uvedl, že úvěr na dostavbu tělocvičny se podle výhledu čerpá až od roku 2028.
-> Schulz v rozpravě uvedl, že podle něj zůstane z rezerv zhruba ==2 %== a metodika doporučuje 10 až 15 %. Řekl: „Za mě je to špatně a já rozpočet nepodpořím.“ Starosta ==Milan Paluska== odpověděl, že za posledních 22 let nezažil zastupitelstvo, které by rozpočet proinvestovalo ze 100 %, a že v rozpočtu nejsou započtené příjmy od developerů. Zastupitel ==Martin Jedlička== dodal, že úvěr 100 mil. Kč se podle plánu bude čerpat až v roce 2028.
-> ==Alena Švejnohová== se ptala na příjmy od developerů a na příspěvek ==828 920 Kč== z Velkých Chvalovic za rozšíření haly. Ten v rozpočtu není, protože je vázaný na vydání stavebního povolení; do rozpočtu přijde rozpočtovým opatřením. Po schválení Švejnohová řekla: „Všichni máme strašně důležitý úkol zachránit tohle město od větších problémů s vodou, než má.“
+> Schulz v rozpravě uvedl, že podle něj zůstane z rezerv zhruba ==2 %== a metodika doporučuje 10 až 15 %.
+> > Ondřej Schulz (schulzo), zastupitel: „Za mě je to špatně a já rozpočet nepodpořím.“
+> Starosta ==Milan Paluska== odpověděl, že za posledních 22 let nezažil zastupitelstvo, které by rozpočet proinvestovalo ze 100 %, a že v rozpočtu nejsou započtené příjmy od developerů. Zastupitel ==Martin Jedlička== dodal, že úvěr 100 mil. Kč se podle plánu bude čerpat až v roce 2028.
+> ==Alena Švejnohová== se ptala na příjmy od developerů a na příspěvek ==828 920 Kč== z Velkých Chvalovic za rozšíření haly. Ten v rozpočtu není, protože je vázaný na vydání stavebního povolení; do rozpočtu přijde rozpočtovým opatřením. Po schválení rozpočtu se ještě vyjádřila.
+> > Alena Švejnohová (svejnohovaa), zastupitelka: „Všichni máme strašně důležitý úkol zachránit tohle město od větších problémů s vodou, než má.“
 > Střednědobý výhled rozpočtu na roky 2027–2031 zastupitelé schválili 18 hlasy, jeden se zdržel (UZ-102-10/26). Podle důvodové zprávy nahrazuje výhled z 17. 12. 2025, hlavně kvůli změně výše a termínů výdajů na dostavbu tělocvičny.
 > ### Poplatek za odpad stoupne na 1 200 Kč
 > Vyhláška o poplatku za odpad zvyšuje sazbu na ==1 200 Kč== za rok a posouvá splatnost z 31. 3. na ==30. 4.== (UZ-106-10/26; 15 pro, 2 proti, 2 se zdrželi). Důvodová zpráva uvádí růst výdajů odpadového hospodářství. Protinávrh ==Ivany Trčkové== na ==1 100 Kč== neprošel (10 : 4 : 5).
-> Starosta řekl: „Není to jenom ve městě Pečky, ono je to celorepublikový trend.“ Uvedl, že v Trutnově poplatek vzrostl ze 700 na 1 200 Kč. V závěrečném slově zazněl výpočet, že město letos doplácí zhruba 500 Kč na občana a bez zvýšení by příští rok doplácelo 600 Kč, tedy asi 3 mil. Kč. Schulz upozornil, že 1 200 Kč je nejvyšší možná sazba a uvažuje se o zvýšení na 1 600 až 1 700 Kč.
-> Místostarosta ==Zdeněk Fejfar== řekl, že „ty náklady nám jdou opravdu nahoru“, a uvedl, že skládkování zdražuje o 100 Kč na tunu. Trčková zdůvodnila protinávrh tlakem na výdaje rodin; 100 Kč rozdílu by podle ní znamenalo zhruba půl milionu korun. Jedlička navrhl vozit odpad na sídlišti jen jednou za 14 dní, Švejnohová slevu pro rodiny s dětmi a ==Jiří Katrnoška== úlevu pro seniory od 75 let.
+> Starosta ke zvýšení poplatku uvedl následující.
+> > Milan Paluska (paluskam), starosta: „Není to jenom ve městě Pečky, ono je to celorepublikový trend.“
+> Podle něj v Trutnově poplatek vzrostl ze 700 na 1 200 Kč. V závěrečném slově zazněl výpočet, že město letos doplácí zhruba 500 Kč na občana a bez zvýšení by příští rok doplácelo 600 Kč, tedy asi 3 mil. Kč. Schulz upozornil, že 1 200 Kč je nejvyšší možná sazba a uvažuje se o zvýšení na 1 600 až 1 700 Kč.
+> Místostarosta ==Zdeněk Fejfar== zdůraznil růst nákladů.
+> > Zdeněk Fejfar (fejfarz), místostarosta: „ty náklady nám jdou opravdu nahoru“
+> Podle něj skládkování zdražuje o 100 Kč na tunu. Trčková zdůvodnila protinávrh tlakem na výdaje rodin; 100 Kč rozdílu by podle ní znamenalo zhruba půl milionu korun. Jedlička navrhl vozit odpad na sídlišti jen jednou za 14 dní, Švejnohová slevu pro rodiny s dětmi a ==Jiří Katrnoška== úlevu pro seniory od 75 let.
 > ### Odměny zastupitelů od ledna 2027
 > Nová tabulka odměn neuvolněných zastupitelů platí od ==1. 1. 2027== (UZ-104-10/26; 15 pro, 4 se zdrželi). Podle důvodové zprávy zvyšuje odměny procentuálně stejně jako u uvolněných zastupitelů, navrhuje odměnu pro zastupitele pověřeného řízením městské policie a novou odměnu neuvolněné místostarostky. Starosta uvedl, že růst činí zhruba 5 %, příplatek za vedení městské policie je ==2 000 Kč== podle zákona a místostarostka Trčková pracuje na radnici víc hodin, než v minulém období druhý místostarosta. Částky jsou jen v příloze bodu.
 > Protinávrh Martina Jedličky, podle kterého by odměnu dostali i předsedové komisí a výborů, neprošel (5 : 5 : 9). Rada se na návrhu neshodla a nechala ho na zastupitelstvu. Jedlička uvedl, že tabulku poslal pozdě kvůli problémům s připojením po kybernetickém útoku.

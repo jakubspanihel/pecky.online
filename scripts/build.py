@@ -1665,6 +1665,23 @@ def _zaznam_shrnuti(m, kdo, jen_telo=False):
         return _odkaz_parcely(_odkazy_na_jednani(t, jednani))
 
     jednani = json.loads(read('jednani/pecky-jednani.json'))['meetings']
+    lide = {x['id']: x for x in json.loads(read('lide/people.json'))['people']}
+
+    def citat(t):
+        # vybraná citace jako samostatný odstavec s avatarem: `> Jméno (id-osoby)[, funkce]: „text“`
+        k = re.match(r'^>\s*(.+?)\s*\(([a-z0-9]+)\)(?:,\s*([^:]+?))?\s*:\s*(„.+“)\s*$', t)
+        if not k:
+            return None
+        jmeno, pid, funkce, text = k.groups()
+        o = lide.get(pid)
+        foto = ((o or {}).get('photos') or [{}])[0].get('url')
+        av = _avatar_html(jmeno, pid if o else None, foto if o else None)
+        kdo_html = f'<a href="/lide/{esc(pid)}.html">{esc(jmeno)}</a>' if o else esc(jmeno)
+        if funkce:
+            kdo_html += f', {esc(funkce)}'
+        return (f'<blockquote class="zaznam-clanek-citat">{av}<div><p>{esc(text)}</p>'
+                f'<footer>{kdo_html}</footer></div></blockquote>')
+
     out, body = [], []
     radky = [l.strip() for l in blok.group(1).split('\n') if l.strip()]
     # nový tvar článku: 1. řádek celý tučně = titulek, 2. řádek = perex (starší „Shrnutí“ ho nemá)
@@ -1676,6 +1693,14 @@ def _zaznam_shrnuti(m, kdo, jen_telo=False):
             out.append(f'<p class="zaznam-clanek-perex">{radek(radky[0])}</p>')
             radky = radky[1:]
     for odstavec in radky + ['']:
+        if odstavec.startswith('>'):   # vybraná citace s avatarem mluvčího
+            if body:
+                out.append(f'<ul>{"".join(body)}</ul>')
+                body = []
+            c = citat(odstavec)
+            if c:
+                out.append(c)
+            continue
         if odstavec.startswith('### '):   # mezititulek (oddíl článku), jen prostý text
             if body:
                 out.append(f'<ul>{"".join(body)}</ul>')
