@@ -55,8 +55,8 @@ dalším buildu změní na běžnou.
 
 **Celý blok „Článek“ je veřejný**: na Domů ho otevírá tlačítko „Článek“ na kartě
 jednání (okno „PečkyBot píše článek“) a build ho předá i PečkyBotovi, který z něj
-odpovídá. Pravidla textu z §6 (hlavně soukromí) proto
-platí bez výjimky.
+odpovídá. Pravidla textu z §6 proto platí a soukromé údaje se
+před publikací hlásí uživateli (§5).
 
 ## 1b. Kam se výstup ukládá
 
@@ -122,7 +122,7 @@ doplňuje nebo přepisuje (viz níže).
 
 Žádné jiné značky (bez nadpisu `#`, tabulek, odkazů `[]()`); jedinou výjimkou je
 zvýraznění `==text==` v „Nejdůležitějších tématech“ (žlutý podklad v banneru na
-Domů). Co a jak zvýraznit, určuje pravidlo výše; kromě čísel lze označit
+Domů) a v článku (§5). Co a jak zvýraznit, určuje pravidlo výše; kromě čísel lze označit
 i jiný zásadní údaj (např. výsledek hlasování), vždy ale jen jeden na bod.
 Build sám nic nezvýrazňuje, zobrazí jen `==…==`. Zmínky
 „RM 36/2026“, „UR-…/26“ web odkáže sám. Při doplnění zápisu k již
@@ -259,6 +259,13 @@ nebo iDNES.cz). **Úkol:** na základě podkladů napsat objektivní zpravodajsk
 usnesení, hlasování, přítomnost) a textový přepis záznamu z videa, pokud je
 dostupný (viz „Doplnění z přepisu záznamu“ níže). Nic jiného.
 
+**Přepis u zastupitelstva:** jednotlivé body zastupitelstva je vhodné
+doplnit o detaily z přepisu (kdo co navrhl nebo namítl, odpovědi vedení,
+dotazy občanů, ústní informace). U bodů, které mají v zápise **krátký nebo
+žádný text** (informace vedení města, diskuse občanů, zprávy výborů, kontrola
+plnění usnesení, různé), je **přepis primárním zdrojem**. Usnesení a výsledky
+hlasování se vždy berou ze zápisu.
+
 **Struktura článku:**
 
 1. **Titulek:** úderný a výstižný, bez otazníků a bulvárních frází,
@@ -286,18 +293,32 @@ dostupný (viz „Doplnění z přepisu záznamu“ níže). Nic jiného.
 - **Přísný zákaz halucinací:** jen fakta z podkladů. Žádné domýšlené
   detaily, čísla ani citace; co v podkladech chybí, se buď přizná
   („důvodová zpráva k bodu není“), nebo vynechá.
-- **Rozsah přibližně 3 000 znaků včetně mezer.** Raději víc detailů než míň:
-  u každého zařazeného bodu uvést konkrétní údaje (částky, termíny, hlasování,
-  hlavní důvod z důvodové zprávy, kdo co navrhl nebo namítl). Nedůležité body
-  se vynechají (§4 → „Co téma zvedá nahoru“), zařazené se rozepíšou.
+- **Rozsah podle potřeby, nejvýš 10 000 znaků včetně mezer.** Délku
+  se nenavyšuje uměle: krátké jednání má krátký článek. Raději víc detailů
+  než míň: u každého zařazeného bodu uvést konkrétní údaje (částky, termíny,
+  hlasování, hlavní důvod z důvodové zprávy, kdo co navrhl nebo namítl, u
+  zastupitelstva i podrobnosti z přepisu). Nedůležité body se vynechají
+  (§4 → „Co téma zvedá nahoru“), zařazené se rozepíšou.
+- **Zvýraznění důležitých informací** `==text==` (žlutý podklad): částky,
+  data a termíny, jména, výsledek hlasování a další údaj, na kterém bod
+  stojí. Střídmě, nejvýš dvě až tři zvýraznění na odstavec, každé
+  zpravidla 1–5 slov (číslo i slova, která k němu patří, např.
+  „==schodek 113,3 mil. Kč==“). Zvýrazněný text nesmí obsahovat odkaz na
+  usnesení. Titulek a perex se nezvýrazňují.
   Úplný přehled bodů a usnesení je v programu jednání.
 - Ostatní pravidla textu viz §6 (bez „my“, konkrétní časové údaje, soukromí,
   zmínky jednání jako odkazy).
+- **Jména občanů a soukromé okolnosti** smějí v článku být, pokud k věci
+  patří. **Ve výpisu běhu na ně vždy upozornit:** vypsat jména soukromých
+  osob a soukromé okolnosti (zdraví, rodinné poměry apod.), které článek
+  obsahuje, aby je uživatel mohl před publikací posoudit. Údaje zakryté
+  ve zdroji (`███…`) se i tak nerekonstruují.
 
 **Formát v souboru** (bez nové značky, web i PečkyBot čtou běžný text):
 první řádek je titulek celý tučně, druhý je perex, pak jeden řádek na odstavec,
 na konci **jednořádková kurzívní poznámka o podkladech**. Odrážky a nadpisy
-`#` se v článku nepoužívají.
+`#` se v článku nepoužívají. Zvýraznění `==…==` se vykreslí žlutě; PečkyBotovi
+se předá jako čistý text.
 
 **Závěrečná poznámka** (1 věta, kurzívou): z čeho článek vychází (program,
 důvodové zprávy, usnesení, případně přepis záznamu), že zápis z diskuse nebyl
@@ -308,21 +329,23 @@ přepis (`jednani/prepisy/opravene/{datum}-zastupitelstvo.txt`, viz
 `README.md` → „Přepisy záznamů zastupitelstva“), lze jím článek doplnit.
 Přepis je strojový (titulky YouTube), proto:
 
-- Doplňuje, nenahrazuje: fakta o usneseních a hlasování se berou ze zápisu
-  a `resolutions[]`; z přepisu jen to, co v datech chybí (průběh diskuse,
-  vystoupení občanů, odpovědi vedení, ústní informace starosty, oznámení
-  dalších termínů, čísla uvedená jen ústně).
-- **Bez zápisu** (jen pozvánka) jde o jediný zdroj výsledků: výsledek bodu
-  („přijat“, „nebyl přijat“) lze uvést, jen když ho předsedající v přepisu
-  výslovně oznámí; počty hlasů a čísla usnesení se neuvádějí a hlavička
-  přizná, že zápis ani usnesení nejsou zveřejněny.
+- Doplňuje: fakta o usneseních a hlasování se berou ze zápisu
+  a `resolutions[]`; z přepisu to, co v datech chybí nebo je tam jen stručně
+  (průběh diskuse, vystoupení zastupitelů a občanů, odpovědi vedení, ústní
+  informace starosty, oznámení dalších termínů, čísla uvedená jen ústně).
+  U bodů s krátkým nebo žádným zápisem je přepis primárním zdrojem (§5
+  výše); řečníka, který z přepisu není jednoznačný, nejmenovat („vedení
+  města“, „zástupce“).
+- Článek se bez zápisu nepíše (§5 → „Kdy se článek píše“), takže výsledek
+  bodu s usnesením se nikdy neodvozuje z přepisu.
 - Jména, čísla a citace z přepisu se přebírají jen tam, kde jsou jednoznačné
   (jména se ověří proti `lide/`); sporná místa se vynechají, ne domýšlejí.
   Citace z přepisu jen tehdy, když je znění i řečník jisté; strojový přepis
   obsahuje chyby, proto se jinak dává přednost citaci ze zápisu nebo usnesení.
 - Vystoupení se popisují neutrálně (kdo co navrhl nebo namítl, jak
   odpovědělo vedení), bez hodnocení a bez spekulací o motivech.
-- Soukromé a osobní věci řečníků do článku nepatří.
+- Soukromé a osobní věci řečníků a občanů smějí být v článku, pokud
+  k věci patří; platí upozornění ve výpisu běhu (§5).
 - Poznámka na konci to uvede: „… a ze strojového přepisu záznamu, který
   obsahuje chyby; údaje z něj je třeba ověřit ve videu“.
 - V „Nejdůležitějších tématech“ může být i téma bez usnesení, popisuje-li
@@ -367,11 +390,11 @@ Platí `CLAUDE.md` → Konvence:
   usnesení v sekci Usnesení (`/usneseni/#UZ-103-10/26`); neúplné číslo
   zůstane prostým textem. Platí jen pro článek, v ostatních textech webu
   vede číslo usnesení na jednání (`CLAUDE.md`).
-- **Soukromí:** údaje zakryté ve zdroji (`███…`, jména soukromých osob
-  v nájmech) nerekonstruovat ani nehádat; psát „nájemkyně“, „nájemce“.
-  Nepravomocně rozhodnuté věci konkrétních zaměstnanců a podobné citlivé
-  detaily do článku nedávat (stejně jako v datech, viz README sekce
-  Komise).
+- **Soukromí:** údaje zakryté ve zdroji (`███…`) nerekonstruovat ani
+  nehádat; psát „nájemkyně“, „nájemce“. Jména občanů a soukromé okolnosti
+  jsou v článku povolené (§5), ale vždy se hlásí ve výpisu běhu. Nepravomocně
+  rozhodnuté věci konkrétních zaměstnanců se do článku nedávají (stejně jako
+  v datech, viz README sekce Komise).
 - **Nehodnotit.** Článek popisuje, co se projednalo a jak se
   hlasovalo, bez vlastního názoru a bez politických soudů.
 - **Datum a budoucí termíny:** budoucí datum na webu má vždy chip
@@ -380,8 +403,9 @@ Platí `CLAUDE.md` → Konvence:
 ## 7. Kontrola před odevzdáním
 
 - Článek má titulek (tučný první řádek) do 70 znaků, perex do 3 vět, odstavce do 3–4 vět
-  a rozsah kolem 3 000 znaků včetně mezer; žádné odrážky ani hodnotící přídavná jména
-  (mimo citace).
+  a rozsah nejvýš 10 000 znaků včetně mezer; žádné odrážky ani hodnotící přídavná jména
+  (mimo citace). Důležité údaje jsou zvýrazněné `==…==`, střídmě (§5).
+- Jména občanů a soukromé okolnosti v článku jsou vypsané ve výpisu běhu.
 - Každá citace je v podkladech doslova, s celým jménem a ověřenou funkcí; bez citace
   v podkladech je článek bez citace.
 - Témat je 5 až 6, pokud je jednání má (§4), název má nejvýš 40 znaků, popis nejvýš
@@ -402,7 +426,9 @@ Platí `CLAUDE.md` → Konvence:
 
 Zastupitelstvo města 10/2026 (16. 12. 2026) — viz záznam
 `/jednani/2026-12-16-zastupitelstvo/`; soubor je
-`jednani/shrnuti/2026-12-16-zastupitelstvo.md`.
+`jednani/shrnuti/2026-12-16-zastupitelstvo.md`. Vzor ukazuje i zvýraznění
+`==…==`, údaje z přepisu a jména občanů (ve výpisu běhu na ně uživatele
+upozornit, §5).
 
 > **Nejdůležitější témata**
 > 1. **Schválen rozpočet 2027 se schodkem** — Výdaje ==305,9 mil. Kč== proti příjmům 192,6 mil. Kč.
@@ -415,17 +441,29 @@ Zastupitelstvo města 10/2026 (16. 12. 2026) — viz záznam
 > **Článek**
 > **Zastupitelé schválili schodkový rozpočet 2027 a dražší odpad**
 > Zastupitelstvo města Pečky schválilo 16. 12. 2026 v Kulturním domě rozpočet na rok 2027 s výdaji 305,9 mil. Kč a příjmy 192,6 mil. Kč. Schodek 113,3 mil. Kč pokryjí úspory z minulých let. Poplatek za odpad stoupne od 1. 1. 2027 z 1 000 na 1 200 Kč ročně.
-> Rozpočet je schodkový (UZ-103-10/26). Pro hlasovalo 17 zastupitelů, proti byli Ondřej Schulz a Tadeáš Lebduška. Rozprava trvala 19 min 35 s.
-> Schulz uvedl, že podle něj zůstane z rezerv zhruba 2 % a metodika doporučuje 10 až 15 %. Řekl: „Za mě je to špatně a já rozpočet nepodpořím.“ Zastupitel Martin Jedlička oponoval, že úvěr 100 mil. Kč se podle plánu bude čerpat až v roce 2028 a že řada projektů se rozkládá do více let.
+> Rozpočet je schodkový: příjmy ==192 628 600 Kč==, výdaje ==305 924 000 Kč==, schodek ==113 295 400 Kč== (UZ-103-10/26). Pro hlasovalo ==17 zastupitelů==, proti byli ==Ondřej Schulz== a ==Tadeáš Lebduška==. Rozprava trvala 19 min 35 s. Předseda finančního výboru ==Petr Zedník== uvedl, že úvěr na dostavbu tělocvičny se podle výhledu čerpá až od roku 2028.
+> Schulz v rozpravě uvedl, že podle něj zůstane z rezerv zhruba ==2 %== a metodika doporučuje 10 až 15 %. Řekl: „Za mě je to špatně a já rozpočet nepodpořím.“ Starosta ==Milan Paluska== odpověděl, že za posledních 22 let nezažil zastupitelstvo, které by rozpočet proinvestovalo ze 100 %, a že v rozpočtu nejsou započtené příjmy od developerů. Zastupitel ==Martin Jedlička== dodal, že úvěr 100 mil. Kč se podle plánu bude čerpat až v roce 2028.
+> ==Alena Švejnohová== se ptala na příjmy od developerů a na příspěvek ==828 920 Kč== z Velkých Chvalovic za rozšíření haly. Ten v rozpočtu není, protože je vázaný na vydání stavebního povolení; do rozpočtu přijde rozpočtovým opatřením. Po schválení Švejnohová řekla: „Všichni máme strašně důležitý úkol zachránit tohle město od větších problémů s vodou, než má.“
 > Střednědobý výhled rozpočtu na roky 2027–2031 zastupitelé schválili 18 hlasy, jeden se zdržel (UZ-102-10/26). Podle důvodové zprávy nahrazuje výhled z 17. 12. 2025, hlavně kvůli změně výše a termínů výdajů na dostavbu tělocvičny.
-> Vyhláška o poplatku za odpad zvyšuje sazbu na 1 200 Kč za rok a posouvá splatnost z 31. 3. na 30. 4. (UZ-106-10/26; 15 pro, 2 proti, 2 se zdrželi). Důvodová zpráva uvádí růst výdajů odpadového hospodářství. Protinávrh Ivany Trčkové na 1 100 Kč neprošel (10 : 4 : 5).
-> Místostarosta Zdeněk Fejfar řekl, že „ty náklady nám jdou opravdu nahoru“. Martin Jedlička navrhl vozit odpad na sídlišti jen jednou za 14 dní. Alena Švejnohová chce, aby rada zvážila pro příští vyhlášku úlevu pro rodiny s dětmi.
-> Nová tabulka odměn neuvolněných zastupitelů platí od 1. 1. 2027 (UZ-104-10/26; 15 pro, 4 se zdrželi). Podle důvodové zprávy zvyšuje odměny procentuálně stejně jako u uvolněných zastupitelů, navrhuje odměnu pro zastupitele pověřeného řízením městské policie a novou odměnu neuvolněné místostarostky. Částky jsou jen v příloze bodu. Protinávrh Martina Jedličky neprošel (5 : 5 : 9).
-> Dodatek č. 3 ke smlouvě o dostavbě učeben a tělocvičny posouvá dílčí termín opravy střechy nad jídelnou z 31. 12. 2026 na 15. 1. 2027, při čerpání celé rezervy 16 dní na 1. 2. 2027 (UZ-105-10/26; 19 pro). Důvodová zpráva uvádí nepředvídané zjištění po odkrytí střešního pláště a nepříznivé počasí. Cena ani termín dokončení stavby se nemění.
-> Zastupitelé dále schválili čerpání Fondu obnovy vodovodů 5 666 522,19 Kč, z toho 4 462 783 Kč na řad na Bačově, a Fondu obnovy kanalizací 3 352 857,48 Kč na kalolis v čistírně (UZ-97-10/26 a UZ-98-10/26). Schválili také rozpočtové opatření č. 12/2026 s novým výdajem 819 tis. Kč na opravy vodovodního majetku (UZ-99-10/26).
-> Strategický plán se prodlužuje do 31. 12. 2027 s akčním plánem na rok 2027 (UZ-100-10/26). Tajemnice městského úřadu má zajistit přípravu plánu na roky 2028–2037 a předložit ho zastupitelstvu ke schválení do 31. 12. 2027 (UZ-101-10/26).
-> Starosta informoval o havarijním stavu střechy školní družiny, kam opakovaně zatékalo, o měření úniků pitné vody a o termínech zastupitelstva v roce 2027 (10. 3., 9. 6., 8. 9., 10. 11. a 15. 12.). Informaci o vodném a stočném pro rok 2027 zastupitelé vzali na vědomí; konkrétní ceny zápis neuvádí. Akční plán BESIP 2027–2028 prošel 19 hlasy (UZ-107-10/26).
-> Jednání trvalo 2 h 30 min, přítomno bylo 18 z 21 zastupitelů, během jednání 19. Přijato bylo 12 usnesení, dva protinávrhy neprošly.
+> Vyhláška o poplatku za odpad zvyšuje sazbu na ==1 200 Kč== za rok a posouvá splatnost z 31. 3. na ==30. 4.== (UZ-106-10/26; 15 pro, 2 proti, 2 se zdrželi). Důvodová zpráva uvádí růst výdajů odpadového hospodářství. Protinávrh ==Ivany Trčkové== na ==1 100 Kč== neprošel (10 : 4 : 5).
+> Starosta řekl: „Není to jenom ve městě Pečky, ono je to celorepublikový trend.“ Uvedl, že v Trutnově poplatek vzrostl ze 700 na 1 200 Kč. V závěrečném slově zazněl výpočet, že město letos doplácí zhruba 500 Kč na občana a bez zvýšení by příští rok doplácelo 600 Kč, tedy asi 3 mil. Kč. Schulz upozornil, že 1 200 Kč je nejvyšší možná sazba a uvažuje se o zvýšení na 1 600 až 1 700 Kč.
+> Místostarosta ==Zdeněk Fejfar== řekl, že „ty náklady nám jdou opravdu nahoru“, a uvedl, že skládkování zdražuje o 100 Kč na tunu. Trčková zdůvodnila protinávrh tlakem na výdaje rodin; 100 Kč rozdílu by podle ní znamenalo zhruba půl milionu korun. Jedlička navrhl vozit odpad na sídlišti jen jednou za 14 dní, Švejnohová slevu pro rodiny s dětmi a ==Jiří Katrnoška== úlevu pro seniory od 75 let.
+> Nová tabulka odměn neuvolněných zastupitelů platí od ==1. 1. 2027== (UZ-104-10/26; 15 pro, 4 se zdrželi). Podle důvodové zprávy zvyšuje odměny procentuálně stejně jako u uvolněných zastupitelů, navrhuje odměnu pro zastupitele pověřeného řízením městské policie a novou odměnu neuvolněné místostarostky. Starosta uvedl, že růst činí zhruba 5 %, příplatek za vedení městské policie je ==2 000 Kč== podle zákona a místostarostka Trčková pracuje na radnici víc hodin, než v minulém období druhý místostarosta. Částky jsou jen v příloze bodu.
+> Protinávrh Martina Jedličky, podle kterého by odměnu dostali i předsedové komisí a výborů, neprošel (5 : 5 : 9). Rada se na návrhu neshodla a nechala ho na zastupitelstvu. Jedlička uvedl, že tabulku poslal pozdě kvůli problémům s připojením po kybernetickém útoku.
+> Dodatek č. 3 ke smlouvě o dostavbě učeben a tělocvičny posouvá dílčí termín opravy střechy nad jídelnou z 31. 12. 2026 na ==15. 1. 2027==, při čerpání celé rezervy 16 dní na ==1. 2. 2027== (UZ-105-10/26; 19 pro). Důvodová zpráva uvádí nepředvídané zjištění po odkrytí střešního pláště a nepříznivé počasí. Starosta uvedl, že parotěsnou fólii nešlo za mrazu nalepit hořákem. Cena ani termín dokončení stavby se nemění.
+> Starosta dále informoval, že se projektuje odlehčení konstrukce tělocvičny; objednávku má docent a soudní znalec. Návrh řešení má být do ==30. 3.== a pak má následovat položkový výkaz výměr k ocenění. Podle projektanta se nezmění vnější plášť budovy. Družina je kvůli zatékání mimo provoz a děti jsou rozdělené do tříd; opravu přes Vánoce hradí zhotovitel z pojistky.
+> Strategický plán se prodlužuje do ==31. 12. 2027== s akčním plánem na rok 2027 (UZ-100-10/26). Tajemnice městského úřadu má zajistit přípravu plánu na roky 2028–2037 a předložit ho zastupitelstvu do 31. 12. 2027 (UZ-101-10/26). Švejnohová se ptala, jak se zastupitelé zapojí do harmonogramu na leden a únor (pracovní skupiny, veřejný dotazník, externí zpracovatel). ==Michala Dekiská== odpověděla, že do komisí plánují oslovit zastupitele, příspěvkové a další organizace a že dotazník je připravený a půjde zastupitelům k připomínkám.
+> Starosta informoval o měření úniků pitné vody, které proběhlo dvakrát. Našlo velký únik v areálu bývalé Tony a poruchu u radnice. Poděkoval jednateli Pečeckých služeb ==Michalu Pavlasovi==, který hladinu sleduje i o víkendech, a uvedl, že úniky chtějí zastavit do Vánoc. Voda se dál nakupuje od obce Radim.
+> Zastupitelé schválili čerpání Fondu obnovy vodovodů ==5 666 522,19 Kč==, z toho 4 462 783 Kč na řad na Bačově, a Fondu obnovy kanalizací ==3 352 857,48 Kč== na kalolis v čistírně (UZ-97-10/26 a UZ-98-10/26). Fond se tvoří z pachtovného, které město jako majitel vodovodu stanovuje provozovateli. V částce je 818 883 Kč, o které opravy přesáhly podíl Pečeckých služeb. Rozpočtové opatření č. 12/2026 přidává na opravy vodovodního majetku ==819 tis. Kč== (UZ-99-10/26).
+> K vodnému a stočnému pro rok 2027 zastupitelé dostali informaci; cenu neschvalují, stanovila ji valná hromada Pečeckých služeb 7. 12. Konkrétní ceny zápis neuvádí. Na dotaz Švejnohové zaznělo, že zlevnění se příští rok nečeká: vodu od Radimi bude třeba kupovat, dokud se nenajde jiný zdroj, a v ceně je už zhruba milion korun na opravy.
+> Akční plán BESIP 2027–2028 prošel 19 hlasy (UZ-107-10/26). Schulz upozornil na křižovatku Sladkovského, Hálkovy třídy a ulice Jana Švermy, kde se za 22 měsíců stalo 10 nebo 11 nehod, a navrhl doplnit značení. Starosta uvedl, že město požádalo dopravní odbor v Kolíně o povolení dalších opatření, případně na náklady města, a o výsledku chce informovat na dalším zasedání. Katrnoška doporučil firmu Sedos a starosta slíbil, že o schůzku požádá a Katrnošku přizve.
+> Kontrolní výbor podle předsedkyně Švejnohové našel u dvou usnesení rady nedodržené termíny a navrhl je včas posouvat. Požádal také o podklady k porovnání dodavatelů plynu z rady 14. 9. 2026. Žádné usnesení nepřijal.
+> Tajemnice ==Pavlína Nepovímová== při kontrole plnění usnesení uvedla dva nesplněné úkoly. Hlídání úroků u úvěru na tělocvičnu má převzít finanční výbor, který určí odpovědnou osobu. Transformace DSO Pečecký region čeká na 15 obcí, které se zatím nepodařilo sehnat; splnění se čeká v prvním čtvrtletí 2027.
+> V diskusi občanů zazněl dotaz na opravu přivaděče v Tatcích. Vedení města uvedlo, že ji chce zahájit v příštím roce; projekt je hotový a čeká na souhlasy vlastníků pozemků. Zhotovitel má být vybrán v první třetině roku. Dopad na cenu vody neodhadlo.
+> Schulz se ptal na technologii opravy. Vedení města popsalo vložení plastového rukávu do stávajícího potrubí s jámami zhruba po 250 m a nabídlo schůzku s projektantem.
+> Katrnoška vyzval ke zřízení sportovní komise a pozval na 47. Pečeckou desítku ==13. 3. 2027==. ==Hana Kuprová== pozvala na Pečecký pohár ==9. 1. 2027==; výtěžek půjde ==Adamovi Syrůčkovi==, bývalému žákovi základní školy, kterého autoimunitní onemocnění upoutalo na invalidní vozík. ==Lukáš Hanzelín== pozval na městský ples ==23. 1. 2027==.
+> Další dotaz z veřejnosti se týkal výsadby stromu ==Lenky Třískové==; tazatelkou byla bývalá členka zastupitelstva Vosecká. Strom je vysazený a lavička s cedulkou se podle starosty osadí na jaře.
+> Jednání trvalo 2 h 30 min, přítomno bylo 18 z 21 zastupitelů, během jednání 19. Přijato bylo 12 usnesení, dva protinávrhy neprošly. Hlasování v aplikaci se několikrát zdrželo kvůli přetíženému serveru.
 > *Článek vychází ze zápisu, usnesení a strojového přepisu záznamu, který obsahuje chyby; citace a údaje z přepisu je třeba ověřit ve videu.*
 
 ## 9. Zobrazení na webu: banner „Z poslední Rady města“

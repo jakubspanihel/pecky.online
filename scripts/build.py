@@ -1658,7 +1658,8 @@ def _zaznam_shrnuti(m, kdo):
         return ''
 
     def radek(t):
-        t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', esc(t.replace('==', '')))
+        # `==text==` = zvýraznění důležitého údaje (žlutě, viz .zaznam-clanek-text mark)
+        t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', _zvyrazni(esc(t)))
         return _odkaz_parcely(_odkazy_na_jednani(t, jednani))
 
     jednani = json.loads(read('jednani/pecky-jednani.json'))['meetings']

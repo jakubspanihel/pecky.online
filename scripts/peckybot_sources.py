@@ -461,7 +461,7 @@ def chunks_absence():
 # ---------------------------------------------------------------- shrnutí jednání (jednani/shrnuti/)
 
 def _md_plain(t):
-    return re.sub(r'\s+', ' ', re.sub(r'\*+', '', t)).strip()
+    return re.sub(r'\s+', ' ', re.sub(r'\*+|==', '', t)).strip()
 
 
 def shrnuti_jednani(jid):
