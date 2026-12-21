@@ -6,17 +6,12 @@
 5. **Nové odměny neuvolněných zastupitelů** — Platí od 1. 1. 2027, jiný návrh neprošel.
 6. **Plán rozvoje města se prodlužuje** — Do konce roku 2027, nový plán se má připravit.
 
-## Shrnutí
-Zastupitelstvo města 10/2026 jednalo 16. 12. 2026 v Kulturním domě 2 h 30 min. Přítomno bylo 18 z 21 členů (během jednání 19). Přijalo 12 usnesení, dva protinávrhy neprošly.
-
-- **Informace vedení města (bez usnesení):** zatékání do školní družiny kvůli havarijnímu stavu střechy, měření úniku pitné vody a termíny zastupitelstva v roce 2027 (10. 3., 9. 6., 8. 9., 10. 11. a 15. 12.).
-- **Fondy obnovy (UZ-97 a UZ-98-10/26):** z Fondu obnovy vodovodů 5 666 522,19 Kč, hlavně na řad na Bačově; z Fondu obnovy kanalizací 3 352 857,48 Kč na modernizaci kalolisu v čistírně.
-- **Rozpočtové opatření č. 12/2026 (UZ-99-10/26):** nový výdaj 819 tisíc Kč na opravy vodovodního majetku, hrazený z fondu obnovy vodovodů.
-- **Strategický plán (UZ-100 a UZ-101-10/26):** plán 2016–2026 prodloužen do 31. 12. 2027 s akčním plánem na rok 2027; tajemnice má připravit plán na roky 2028–2037.
-- **Rozpočet (UZ-102 a UZ-103-10/26):** střednědobý výhled 2027–2031 (18 pro, 1 se zdržel) a rozpočet 2027: příjmy 192 628 600 Kč, výdaje 305 924 000 Kč, financování z úspor minulých let 113 295 400 Kč (17 : 2).
-- **Odměny neuvolněných zastupitelů (UZ-104-10/26):** nová tabulka od 1. 1. 2027 přijata 15 hlasy, 4 se zdrželi. Protinávrh zastupitele Jedličky neprošel (5 pro, 5 proti, 9 se zdrželo).
-- **Tělocvična (UZ-105-10/26):** dodatek č. 3 posouvá dílčí termín opravy střechy nad jídelnou na 15. 1. 2027, nejzazší termín je 1. 2. 2027. Cena ani termín dokončení stavby se nemění; všech 19 hlasů pro.
-- **Odpady (UZ-106-10/26):** nová vyhláška s poplatkem 1 200 Kč místo 1 000 Kč a splatností do 30. 4. (15 pro, 2 proti, 2 se zdrželi). Protinávrh na 1 100 Kč neprošel (10 pro, 4 proti, 5 se zdrželo).
-- **Voda a doprava:** informace o ceně vodného a stočného v roce 2027 (bez usnesení) a akční plán BESIP na roky 2027–2028 (UZ-107-10/26).
-
-*Shrnutí vychází ze zápisu a usnesení; diskuse z videa nebyla čtena.*
+## Článek
+**Zastupitelé schválili schodkový rozpočet 2027 a dražší odpad**
+Zastupitelstvo města Pečky schválilo 16. 12. 2026 v Kulturním domě rozpočet na rok 2027 s výdaji 305,9 mil. Kč a příjmy 192,6 mil. Kč. Schodek 113,3 mil. Kč pokryjí úspory z minulých let. Poplatek za odpad stoupne od 1. 1. 2027 z 1 000 na 1 200 Kč ročně.
+Pro rozpočet hlasovalo 17 zastupitelů, proti byli Ondřej Schulz a Tadeáš Lebduška (UZ-103-10/26). Schulz v rozpravě uvedl, že podle něj zůstane z rezerv zhruba 2 %, a řekl: „Za mě je to špatně a já rozpočet nepodpořím.“ Rozprava o rozpočtu trvala 19 min 35 s.
+Vyhláška o poplatku za odpad zvyšuje sazbu na 1 200 Kč a posouvá splatnost z 31. 3. na 30. 4. (UZ-106-10/26; 15 pro, 2 proti, 2 se zdrželi). Protinávrh na 1 100 Kč neprošel (10 : 4 : 5). Místostarosta Zdeněk Fejfar řekl, že „ty náklady nám jdou opravdu nahoru“.
+Nová tabulka odměn neuvolněných zastupitelů platí od 1. 1. 2027 (UZ-104-10/26; 15 pro, 4 se zdrželi). Protinávrh Martina Jedličky neprošel (5 : 5 : 9).
+Zastupitelé schválili také čerpání fondů obnovy vodovodů (5 666 522,19 Kč) a kanalizací (3 352 857,48 Kč), prodloužení strategického plánu do konce roku 2027 a dodatek č. 3 ke stavbě tělocvičny, který posouvá dílčí termín opravy střechy nad jídelnou na 15. 1. 2027. Cena ani termín dokončení stavby se nemění.
+Jednání trvalo 2 h 30 min, přítomno bylo 18 z 21 zastupitelů, během jednání 19. Přijato bylo 12 usnesení.
+*Článek vychází ze zápisu, usnesení a strojového přepisu záznamu, který obsahuje chyby; citace a údaje z přepisu je třeba ověřit ve videu.*
