@@ -186,6 +186,23 @@ Zdroj mimo sociální sítě, ale čte se ve stejném běhu a stejným Chrome:
 4. Do výpisu vlastní řádek „Aktuality města“ (i „zkontrolováno, beze
    změny“).
 
+### 5c. Místní skupina ČKA Pečky
+
+Zdroj mimo sociální sítě, čte se ve stejném běhu:
+`https://www.krestanskaakademie.cz/pecky/` (id `cka-pecky` v `sources.json`).
+Stránka obsahuje oddíl „Program <rok>“ s přednáškami a koncerty České
+křesťanské akademie v Kulturním středisku Pečky (nejnovější nahoře).
+
+1. **Průchod.** Přečti oddíl s aktuálním rokem (`get_page_text`), porovnej
+   každý řádek (datum, čas, název, přednášející, místo) s `kalendar/akce.json`.
+2. **Zápis.** Chybějící akce přidej jako `akce-RRRR-MM-DD-cka-…`, pořadatel
+   `kulturni-stredisko-pecky`, název „ČKA – přednáška: …“ (koncert „ČKA – …“),
+   místo „Přednáškový sál Kulturního domu Pečky“ / „Velký sál Kulturního domu
+   Pečky“; u existujících jen doplň doklad `cka-pecky`. Konkrétnější doklad
+   (plakát KD, Pečecké noviny) má při rozporu v termínu přednost; rozpor
+   zapiš do `note`.
+3. Do výpisu vlastní řádek „ČKA Pečky“ (i „zkontrolováno, beze změny“).
+
 ### 6. Zápis, build a kontrola
 
 1. Nalezené akce zapiš podle `kalendar/automation-plakat-akce.md`
