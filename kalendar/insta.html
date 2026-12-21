@@ -96,10 +96,11 @@
     main{max-width:none; margin:0; padding:0;}
     #panel-today{position:static; display:flex; align-items:center; justify-content:center; min-height:100vh; min-height:100dvh; box-sizing:border-box; padding:110px 0 190px;}
     /* Dva vzhledy karty podle formátu (atribut data-vzhled na rámu): „novy“ jen pro 9:16 (Story / Reels),
-       „puvodni“ pro 3:4 (barevná témata, rámeček, odrážky). */
+       „puvodni“ pro 3:4 (barevná témata, odrážky, bez rámečku). */
     .today-frame{position:relative; flex:none; --k0:.74; --k:.9; box-sizing:border-box; width:327px; aspect-ratio:var(--pomer,9 / 16); margin:12px; background:var(--ink);}  /* výchozí poměr 9:16 (export 1080 × 1920) */
     .today-frame[data-vzhled="novy"]{padding:0; background:var(--cyan);}
-    .today-frame[data-vzhled="puvodni"]{padding:10px;}
+    .today-frame[data-vzhled="puvodni"]{padding:0;}   /* 3:4 bez rámečku, barva karty až ke kraji */
+    .today-frame[data-vzhled="puvodni"] .today-card{border-radius:0;}
     /* pozadí rámu kontrastuje s barvou karty (všechno barvy projektu) – původní vzhled */
     .today-frame.t-yellow{background:var(--burgundy);}
     .today-frame.t-white{background:var(--cyan);}
@@ -271,6 +272,13 @@
       const cs = getComputedStyle(n), t = c[i];
       for (const name of cs) t.style.setProperty(name, cs.getPropertyValue(name));
     });
+    // v SVG se text může zalomit jinak než na stránce (jiné metriky písma); pevné výšky
+    // z computed stylů a smršťování ve flex sloupci by pak způsobily překryv řádků
+    // (jako datum přes číslo jednání v Jednání insta), proto se u hlavičky a patičky ruší
+    clone.querySelectorAll('.today-hlavicka, .today-den, .today-datum, .today-pata')
+      .forEach(n => { n.style.removeProperty('height'); n.style.removeProperty('min-height'); n.style.removeProperty('max-height'); n.style.removeProperty('flex-basis'); n.style.setProperty('flex-shrink', '0'); });
+    clone.querySelectorAll('.today-den, .today-datum, .today-pata').forEach(n => n.style.removeProperty('width'));
+    clone.querySelectorAll('.today-seznam').forEach(n => { n.style.removeProperty('height'); n.style.setProperty('min-height', '0'); });
     clone.style.position = 'static'; clone.style.margin = '0';
     for (const img of clone.querySelectorAll('img')) {
       const blob = await (await fetch(img.src)).blob();
