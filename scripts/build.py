@@ -1676,6 +1676,12 @@ def _zaznam_shrnuti(m, kdo, jen_telo=False):
             out.append(f'<p class="zaznam-clanek-perex">{radek(radky[0])}</p>')
             radky = radky[1:]
     for odstavec in radky + ['']:
+        if odstavec.startswith('### '):   # mezititulek (oddíl článku), jen prostý text
+            if body:
+                out.append(f'<ul>{"".join(body)}</ul>')
+                body = []
+            out.append(f'<h4 class="zaznam-clanek-nadpis">{esc(odstavec[4:].strip())}</h4>')
+            continue
         if odstavec.startswith('- '):
             body.append(f'<li>{radek(odstavec[2:])}</li>')
             continue
