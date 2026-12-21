@@ -1360,6 +1360,9 @@ def _jednani_detail_json():
             pol = _temata_z_programu(m)
         if pol:
             out[jid] = {'temata': ''.join(_zaznam_bod(t) for t in pol)}
+        clanek = _zaznam_shrnuti(m, typ) if md else ''
+        if clanek:   # okno s článkem PečkyBota (tlačítko „Článek“ v detailu jednání)
+            out.setdefault(jid, {})['clanek'] = clanek
     (ROOT / 'jednani' / 'detail-shrnuti.json').write_text(
         json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
@@ -1567,7 +1570,7 @@ def _usneseni_seznam(meetings):
 def _jednani_slozky():
     """Odvozená data sekce Jednání (generuje build, needitovat):
     - jednani/<RRRR-MM-DD-typ>/data.json — celý záznam jednání beze změny v poli `meeting`
-      (+ `id`, `legacy_id`, `zdroj_dat`, `temata` z detail-shrnuti.json, `prepis_zacatky`,
+      (+ `id`, `legacy_id`, `zdroj_dat`, `temata` a `clanek` z detail-shrnuti.json, `prepis_zacatky`,
       `zruseno` = čísla usnesení tohoto jednání, která později někdo revokoval),
     - jednani/seznam/jednani-<RRRR>.json — záznamy pro sbalené karty po letech (bez agendy,
       usnesení a textů),
@@ -1593,6 +1596,9 @@ def _jednani_slozky():
         obal = {'id': jid, 'legacy_id': legacy, 'zdroj_dat': zdroj}
         if t:
             obal['temata'] = t
+        clanek = (temata.get(legacy) or {}).get('clanek')
+        if clanek:
+            obal['clanek'] = clanek
         if legacy in zacatky:
             obal['prepis_zacatky'] = zacatky[legacy]
         zr = {r['n'].upper(): zruseno[id(r)] for r in m.get('resolutions') or [] if r.get('n') and id(r) in zruseno}

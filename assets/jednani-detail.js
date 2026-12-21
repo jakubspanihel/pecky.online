@@ -5,7 +5,7 @@
 let JEDNANI_DB = null;
 let PARCEL_STARSI = {};   // {id jednání: {číslo: URL}} — jednani/parcely-starsi.json (katastr určený u každé zmínky)
 let J_TERMINY = {};       // číslo usnesení -> {z: zodpovídá, t: termín, i: ihned, u: ukončeno}, usneseni/terminy.json
-let J_SHRNUTI = {};   // id jednání -> {temata} (HTML z buildu), jednani/detail-shrnuti.json
+let J_SHRNUTI = {};   // id jednání -> {temata, clanek} (HTML z buildu), jednani/detail-shrnuti.json
 let TERM_BOUNDARIES = [];  // hranice volebních období, z jednani/volebni-obdobi.json
 
 function jFormatDateZeroPad(iso){
@@ -433,7 +433,7 @@ function jDetailPanelyHtml(m, slug, programHtml){
   const s = J_SHRNUTI[slug] || {};
   const hlavni = programHtml;
   if (!s.temata) return `<div class="jd">${hlavni}</div>`;
-  const souhrn = jSouhrnHtml(m), zaznamy = jZaznamyHtml(m);
+  const souhrn = jSouhrnHtml(m), zaznamy = jZaznamyHtml(m, !!s.clanek);
   return `
         <div class="jd jd--sloupce">
         <div class="jd-temata-blok">
@@ -531,7 +531,7 @@ function jPocetUsneseni(m){
 // plná ikona reproduktoru (sound) u časů v přepisu
 // kulatá tlačítka (CTA) se záznamem jednání: Video na YouTube (u budoucího zastupitelstva Živé vysílání) a Audio.
 // Všechna vedou na YouTube, resp. na mp3; video se na webu nepřehrává
-function jZaznamyHtml(m){
+function jZaznamyHtml(m, clanek){
   const future = jIsFutureMeeting(m.date);
   const videoUrl = m.links.youtube || m.links.livestream || '';   // po skončení přenosu je záznam na stejné URL jako živé vysílání
   const yt = '<img src="/img/favicons/youtube-com.png" alt="" width="16" height="16" loading="lazy">';
@@ -541,11 +541,33 @@ function jZaznamyHtml(m){
   const videoHtml = !future && videoUrl
     ? `<a class="meeting-cta" href="${videoUrl}" target="_blank" rel="noopener">${yt}Video na YouTube${J_OUTLINK_ICON}</a>`
     : '';
+  const clanekHtml = clanek
+    ? '<a class="meeting-cta meeting-clanek" href="#clanek" role="button" aria-haspopup="dialog">Článek</a>'
+    : '';
   const audioUrl = jAudioUrl(m);
   const audioHtml = audioUrl
     ? `<a class="meeting-cta meeting-audio" href="${jEscapeHtml(audioUrl)}" target="_blank" rel="noopener" title="Zvukový záznam jednání (mp3)">${J_ZVUK}Audio</a>`
     : '';
-  return livestreamHtml + videoHtml + audioHtml;
+  return clanekHtml + livestreamHtml + videoHtml + audioHtml;
+}
+
+// okno s článkem PečkyBota (tlačítko „Článek“): přesune se do <body>, ať nepřebírá styly stránky;
+// bez změny adresy, protože hash patří bodům programu (#bod-N)
+function jClanekOkno(box, html){
+  if (!html) return;
+  document.querySelectorAll('dialog.zaznam-clanek').forEach(d => d.remove());
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  const okno = tmp.firstElementChild;
+  document.body.appendChild(okno);
+  okno.querySelector('.zaznam-clanek-zavrit').addEventListener('click', () => okno.close());
+  box.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('.meeting-clanek');
+    if (!a) return;
+    e.preventDefault();
+    okno.showModal();
+    okno.scrollTop = 0;
+  });
 }
 
 // rozbalí/sbalí detail bodu (důvodová zpráva, usnesení). Rozbalený smí být jen jeden bod a ostatní
@@ -895,11 +917,12 @@ async function jednaniStranka(id){
     m._noviny = obal.zdroj_dat === 'noviny-jednani';
     m._arch = m._starsi && !m._noviny && (m.source || '').startsWith('archiv zápisů');
     const slug = jSlugForMeeting(m);
-    if (obal.temata) { J_SHRNUTI[slug] = {temata: obal.temata}; m.ma_temata = true; }
+    if (obal.temata) { J_SHRNUTI[slug] = {temata: obal.temata, clanek: obal.clanek || ''}; m.ma_temata = true; }
     if (obal.prepis_zacatky) J_PREPISY[slug] = obal.prepis_zacatky;
     jPripravJednani(m, obal.zruseno || {}, obal.vybor_odkazy || {});
     JEDNANI_DB = {meetings: [m]};
     box.innerHTML = jStrankaHtml(m);
+    jClanekOkno(box, (J_SHRNUTI[slug] || {}).clanek);
     jNaplanujLepky();
     jBodZHashe();
     window.addEventListener('hashchange', jBodZHashe);

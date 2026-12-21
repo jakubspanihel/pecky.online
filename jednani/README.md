@@ -893,6 +893,7 @@ Skládá `jDetailPanelyHtml()` v `content/jednani.html`, styly `.jd…` v `asset
   a zastupitelstvo bez zápisu a bez souboru shrnutí mají první 3 věcné body z pozvánky. Od šířky 900 px
   stojí v levém sloupci o šířce 380 px, stejně jako výpis bodů v kartě na Domů (karta 420 px minus
   odsazení; při změně šířky té karty upravit i `.jd--sloupce`). Na užší obrazovce jsou nad ostatním obsahem.
+- **Tlačítko „Článek“** je pod tématy v řadě s tlačítky Video a Audio (první z nich), jen u jednání se souborem shrnutí s blokem „## Shrnutí“. Otevře okno „PečkyBot píše článek“ (HTML okna skládá `_zaznam_shrnuti()` při buildu do `jednani/detail-shrnuti.json` → `data.json` jednání, pole `clanek`; `jClanekOkno()` v `assets/jednani-detail.js`). Okno nemění adresu, hash patří bodům programu.
 - **Program jednání** je v pravém sloupci (na úzké obrazovce pod tématy): seznam bodů s usneseními,
   u výborů a komisí i hosté, shrnutí ze zápisu a usnesení. Délka bodu je bez popisku (význam v nápovědě po
   najetí myší), stojí na prvním řádku bodu u rozbalovací ikony na všech šířkách; odkaz na video je pod názvem.
