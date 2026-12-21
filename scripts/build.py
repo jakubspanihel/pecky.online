@@ -1666,6 +1666,18 @@ def _zaznam_shrnuti(m, kdo, jen_telo=False):
 
     jednani = json.loads(read('jednani/pecky-jednani.json'))['meetings']
     lide = {x['id']: x for x in json.loads(read('lide/people.json'))['people']}
+    afil = json.loads(read('lide/affiliations.json'))['affiliations']
+
+    def uskupeni(pid):
+        # uskupení, za které osoba k datu jednání zasedala/kandidovala (stejně jako pcPartyIdAt() v assets/helpers.js)
+        mine = [a for a in afil if a['person_id'] == pid]
+        mand = next((a for a in mine if a['role_type'] == 'zastupitel' and a.get('list_org') is not None
+                     and a['from'] <= m['date'] and (not a.get('to') or a['to'] > m['date'])), None)
+        if mand:
+            return mand['list_org']
+        kand = sorted((a for a in mine if a['role_type'] == 'kandidatka' and a['from'] <= m['date']),
+                      key=lambda a: a['from'], reverse=True)
+        return kand[0]['organization_id'] if kand else None
 
     def citat(t):
         # vybraná citace jako samostatný odstavec s avatarem: `> Jméno (id-osoby)[, funkce]: „text“`
@@ -1679,7 +1691,9 @@ def _zaznam_shrnuti(m, kdo, jen_telo=False):
         kdo_html = f'<a href="/lide/{esc(pid)}.html">{esc(jmeno)}</a>' if o else esc(jmeno)
         if funkce:
             kdo_html += f', {esc(funkce)}'
-        return (f'<blockquote class="zaznam-clanek-citat">{av}<div><p>{esc(text)}</p>'
+        org = uskupeni(pid) if o else None
+        ring = f' style="--ring:var(--org-{esc(org)});"' if org else ''   # obrys avataru v barvě uskupení
+        return (f'<blockquote class="zaznam-clanek-citat"{ring}>{av}<div><p>{esc(text)}</p>'
                 f'<footer>{kdo_html}</footer></div></blockquote>')
 
     out, body = [], []

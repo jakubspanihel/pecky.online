@@ -287,7 +287,7 @@ hlasování se vždy berou ze zápisu.
    doložit, uvede se jen jméno. **Vybrané citace (1–4 za článek, ty nejvýstižnější) se v souboru píšou jako
 samostatný odstavec** `> Jméno Příjmení (id-osoby), funkce: „citace“` — web ji
 vykreslí s avatarem mluvčího (`id-osoby` je id v `lide/people.json`, např.
-`paluskam`; funkce je nepovinná). Řádku citace předchází věta, která ji uvede
+`paluskam`; funkce je nepovinná). Obrys avataru má barvu uskupení, za které mluvčí k datu jednání zasedal nebo kandidoval (build ho určí z `lide/affiliations.json`, stejně jako `pcPartyIdAt()`); bez uskupení zůstane neutrální. Řádku citace předchází věta, která ji uvede
 (kdo, k čemu), a text se v odstavci před ní ani po ní neopakuje. Mluvčí musí
 být v panelu Lidé a doložený v přepisu; není-li jistý, citace se nepíše.
 Kratší úryvky uvnitř věty zůstávají v odstavci v „…“ (kurzívou). **Není-li v podkladech použitelná citace,
