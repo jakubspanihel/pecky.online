@@ -1643,13 +1643,13 @@ def _jednani_slozky():
 
 
 def _zaznam_shrnuti(m, kdo):
-    """Celý blok „## Shrnutí“ ze souboru jednani/shrnuti/{datum}-{typ}.md jako okno s článkem PečkyBota
+    """Celý blok „## Článek“ (starší soubory „## Shrnutí“) ze souboru jednani/shrnuti/{datum}-{typ}.md jako okno s článkem PečkyBota
     ke kartě proběhlého jednání se zápisem: odstavce, odrážky a závěrečná poznámka kurzívou.
     Zmínky usnesení a jednání se prolinkují už při buildu (_odkazy_na_jednani)."""
     cesta = f'jednani/shrnuti/{m["date"]}-{kdo}.md'
     if not (ROOT / cesta).exists():
         return ''
-    blok = re.search(r'^##\s+Shrnutí\s*\n(.*?)(?=^##\s|\Z)', read(cesta), re.S | re.M)
+    blok = re.search(r'^##\s+(?:Článek|Shrnutí)\s*\n(.*?)(?=^##\s|\Z)', read(cesta), re.S | re.M)
     if not blok:
         return ''
 
@@ -1659,7 +1659,16 @@ def _zaznam_shrnuti(m, kdo):
 
     jednani = json.loads(read('jednani/pecky-jednani.json'))['meetings']
     out, body = [], []
-    for odstavec in [l.strip() for l in blok.group(1).split('\n') if l.strip()] + ['']:
+    radky = [l.strip() for l in blok.group(1).split('\n') if l.strip()]
+    # nový tvar článku: 1. řádek celý tučně = titulek, 2. řádek = perex (starší „Shrnutí“ ho nemá)
+    titulek = re.match(r'^\*\*([^*]+)\*\*$', radky[0]) if radky else None
+    if titulek:
+        out.append(f'<h3 class="zaznam-clanek-titulek">{radek(titulek.group(1))}</h3>')
+        radky = radky[1:]
+        if radky and not radky[0].startswith(('- ', '*')):
+            out.append(f'<p class="zaznam-clanek-perex">{radek(radky[0])}</p>')
+            radky = radky[1:]
+    for odstavec in radky + ['']:
         if odstavec.startswith('- '):
             body.append(f'<li>{radek(odstavec[2:])}</li>')
             continue
@@ -1741,7 +1750,7 @@ def _dash_shrnuti(druh):
         # hlavní tlačítko i klik na plochu karty vedou na detail jednání
         detail = f'/jednani/{m["date"]}-{kdo}/'
         cta = f'<a class="banner-cta" href="{detail}">Detail jednání</a>'
-        # „Článek“ (PečkyBot) jen u jednání, které má v souboru shrnutí blok „## Shrnutí“
+        # „Článek“ (PečkyBot) jen u jednání, které má v souboru shrnutí blok „## Článek“ (nebo starší „## Shrnutí“)
         clanek = _zaznam_shrnuti(m, kdo)
         if clanek:
             cta += (f'<a class="banner-cta banner-cta--outline zaznam-clanek-cta" href="#shrnuti-{kdo}-{m["date"]}" '

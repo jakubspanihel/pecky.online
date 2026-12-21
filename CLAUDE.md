@@ -220,12 +220,12 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   `jednani/automation-katastr-parcely.md`, `prostory/README.md`.
 - **Každé nově přidané jednání** (rada, zastupitelstvo, komise, výbory,
   školská rada) dostane při přidání do seznamu shrnutí podle
-  `jednani/INSTRUKCE-shrnuti-schuzky.md` (Nejdůležitější témata + Shrnutí),
+  `jednani/INSTRUKCE-shrnuti-schuzky.md` (Nejdůležitější témata + Článek),
   uložené do **nového souboru** `jednani/shrnuti/{datum}-{typ}.md`
   (název začíná datem, např. `2026-10-12-rada.md`). U Rady města z něj build
   sestaví kartu rady v pásu jednání na Domů; v detailu jednání v sekci
   Jednání jsou témata (na široké obrazovce v levém sloupci),
-  blok Shrnutí je na Domů pod tlačítkem „Článek“ na kartě jednání; build ho předá i PečkyBotovi (fulltext a `cti_dokument`). Zařazeno do kroku 8f
+  blok Článek (starší soubory „Shrnutí“) je na Domů pod tlačítkem „Článek“ na kartě jednání; build ho předá i PečkyBotovi (fulltext a `cti_dokument`). Zařazeno do kroku 8f
   `jednani/automation-kontrola-usneseni-cz.md` a do postupů komisí a výborů
   v `jednani/README.md`; do výpisu běhu.
 - Každý běh kontroly končí výpisem provedených změn — u každého dotčeného

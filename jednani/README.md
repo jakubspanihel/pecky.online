@@ -868,7 +868,7 @@ Vzniká při přidání každého nového jednání podle
 8f v `automation-kontrola-usneseni-cz.md`; komise a výbory: postupy níže).
 Z nejnovějšího `*-rada.md` build
 (`_dash_shrnuti()`) sestaví kartu rady v pásu jednání na Domů
-(nejdůležitější témata, tlačítko „Detail jednání“ a tlačítko „Článek“, které otevře okno s blokem Shrnutí) a všechna shrnutí se při buildu předají PečkyBotovi
+(nejdůležitější témata, tlačítko „Detail jednání“ a tlačítko „Článek“, které otevře okno s blokem „Článek“ ze souboru shrnutí; starší soubory mají blok „Shrnutí“) a všechna shrnutí se při buildu předají PečkyBotovi
 (`chunks_shrnuti()` v `scripts/peckybot_sources.py`, pole `shrnuti_jednani` v `peckybot/data/jednani/<id>.json`).
 Existuje od
 15. 10. 2026 (první: `2026-10-12-rada.md`).
@@ -893,7 +893,7 @@ Skládá `jDetailPanelyHtml()` v `content/jednani.html`, styly `.jd…` v `asset
   a zastupitelstvo bez zápisu a bez souboru shrnutí mají první 3 věcné body z pozvánky. Od šířky 900 px
   stojí v levém sloupci o šířce 380 px, stejně jako výpis bodů v kartě na Domů (karta 420 px minus
   odsazení; při změně šířky té karty upravit i `.jd--sloupce`). Na užší obrazovce jsou nad ostatním obsahem.
-- **Tlačítko „Článek“** je pod tématy v řadě s tlačítky Video a Audio (první z nich), jen u jednání se souborem shrnutí s blokem „## Shrnutí“. Otevře okno „PečkyBot píše článek“ (HTML okna skládá `_zaznam_shrnuti()` při buildu do `jednani/detail-shrnuti.json` → `data.json` jednání, pole `clanek`; `jClanekOkno()` v `assets/jednani-detail.js`). Okno nemění adresu, hash patří bodům programu.
+- **Tlačítko „Článek“** je pod tématy v řadě s tlačítky Video a Audio (první z nich), jen u jednání se souborem shrnutí s blokem „## Článek“ (nebo starším „## Shrnutí“; formát a pravidla psaní: `INSTRUKCE-shrnuti-schuzky.md` §5). Otevře okno „PečkyBot píše článek“ (HTML okna skládá `_zaznam_shrnuti()` při buildu do `jednani/detail-shrnuti.json` → `data.json` jednání, pole `clanek`; `jClanekOkno()` v `assets/jednani-detail.js`). Okno nemění adresu, hash patří bodům programu.
 - **Program jednání** je v pravém sloupci (na úzké obrazovce pod tématy): seznam bodů s usneseními,
   u výborů a komisí i hosté, shrnutí ze zápisu a usnesení. Délka bodu je bez popisku (význam v nápovědě po
   najetí myší), stojí na prvním řádku bodu u rozbalovací ikony na všech šířkách; odkaz na video je pod názvem.

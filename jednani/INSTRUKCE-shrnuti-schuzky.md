@@ -1,4 +1,4 @@
-# Instrukce: shrnutí jednání (Nejdůležitější témata + Shrnutí)
+# Instrukce: shrnutí jednání (Nejdůležitější témata + Článek)
 
 Postup, jak z jednoho záznamu v sekci Jednání připravit krátké shrnutí
 podle probíraných bodů. Funguje pro zastupitelstvo, radu, komise, výbory
@@ -12,7 +12,7 @@ krok 8f, `README.md` → postupy pro výbory a komise, skilly
 Samostatně ji lze spustit i na přání nad libovolným záznamem.
 
 **Vstup:** odkaz na konkrétní záznam jednání. **Výstup:** dva bloky,
-**Nejdůležitější témata** a **Shrnutí**. Výstup se **vždy
+**Nejdůležitější témata** a **Článek**. Výstup se **vždy
 uloží do nového souboru** `jednani/shrnuti/{datum}-{typ}.md` (§1b); u Rady města z něj web
 sám sestaví banner na Domů (§9). Výstup se zároveň vypíše ve výpisu běhu.
 
@@ -53,7 +53,7 @@ Karty jednání rady a zastupitelstva v pásu na Domů zobrazí i jednání, kte
 (stejný soubor, bez ponechání bodů z pozvánky) a karta se při dalším buildu
 změní na běžnou.
 
-**Celý blok „Shrnutí“ je veřejný**: na Domů ho otevírá tlačítko „Článek“ na kartě
+**Celý blok „Článek“ je veřejný**: na Domů ho otevírá tlačítko „Článek“ na kartě
 jednání (okno „PečkyBot píše článek“) a build ho předá i PečkyBotovi, který z něj
 odpovídá. Pravidla textu z §6 (hlavně soukromí) proto
 platí bez výjimky.
@@ -82,14 +82,18 @@ rozdíl od `jednani/Data/`).
 1. **Název tématu** — jedna věta.
 2. **…**
 
-## Shrnutí
-Hlavička: jedna až několik vět, nejvýš 250 znaků (§5).
+## Článek
+**Titulek, nejvýš 70 znaků**
+Perex, nejvýš 3 věty.
+Odstavec těla článku.
+Další odstavec.
 
-- **Štítek (UR-323-36/26):** text.
-- **…**
-
-*Shrnutí vychází z … ; zápis z diskuse nebyl čten.*
+*Článek vychází z … ; zápis z diskuse nebyl čten.*
 ```
+
+Dosavadní soubory mají místo „## Článek“ nadpis „## Shrnutí“ (hlavička a odrážky).
+Build i PečkyBot čtou oba tvary; starý se přepíše na nový, až se jednání
+doplňuje nebo přepisuje (viz níže).
 
 **Zvýraznění v tématech: číslo i slova, která k němu patří.**
 - **Jen jedno na bod**, v titulku **nebo** v popisu. Když je důležitý
@@ -97,7 +101,7 @@ Hlavička: jedna až několik vět, nejvýš 250 znaků (§5).
 - **Alespoň dvě zvýraznění na celé jednání** (ne na bod), každé v jiném
   bodě. Jednání s jediným bodem má jedno.
 - **Částky mají přednost před textem.** Když popis důležitého bodu částku
-  nemá, ale záznam ji uvádí (`resolutions[]`, blok Shrnutí), **doplní se
+  nemá, ale záznam ji uvádí (`resolutions[]`, článek), **doplní se
   do popisu** (v limitu 70 znaků) a zvýrazní. Součet lze uvést jen ze
   všech položek téhož usnesení, se slovem „celkem“, po ověření výpočtu.
   Zaokrouhluje se nejvýš na dvě desetinná místa v milionech; u cen se
@@ -157,7 +161,7 @@ usnesení) — a pak to ve výstupu uvést.
 4. Má-li zastupitelstvo textový přepis záznamu, projít ho a doplnit, co
    v datech chybí (§5 → „Doplnění z přepisu záznamu“).
 5. Vybrat **nejdůležitější témata** (§4).
-6. Napsat **Shrnutí** (§5).
+6. Napsat **Článek** (§5).
 7. Zmínky o tělocvičně, vodě a obchvatu promítnout do jejich sekcí (§5 →
    „Promítnutí do tématických sekcí“).
 8. Nejisté údaje z přepisu a rozpory zapsat do `jednani/k-overeni.md` a
@@ -172,7 +176,7 @@ Méně než 5 jen tehdy, když jednání víc věcných bodů nemá; body se
 nenatahují rozdělováním jedné věci ani procedurálními body. Zformulovat
 jako krátký nadpis + jedna krátká věta s tím nejdůležitějším. Body se
 čtou v kartách na Domů a na obrázcích, podrobnosti patří do bloku
-Shrnutí (§5).
+Článek (§5).
 
 **Délka a zkracování:**
 
@@ -207,7 +211,7 @@ Shrnutí (§5).
 - **Datumy lze vypustit**, pokud bez nich bod dává smysl. Nenahrazují se
   vágním údajem („nedávno“, „brzy“).
 - **Čísla pozemků (parc. č., p. č., st.) se vypouštějí** z názvu i popisu;
-  stačí „část pozemku“, případně obec nebo ulice. Zůstávají v bloku Shrnutí.
+  stačí „část pozemku“, případně obec nebo ulice. Mohou zůstat v článku, kde jsou potřeba.
 - Podrobnosti hlasování, čísla smluv a dodatků a jména firem uvádět jen
   tehdy, když je bez nich bod nesrozumitelný.
 
@@ -224,7 +228,7 @@ Shrnutí (§5).
   vyčnívá nad ostatní body) nebo celkově neobvykle dlouhé či krátké
   jednání (`duration_seconds`; porovnat s typickou délkou stejného typu
   jednání, ne odhadem). Délku uvést konkrétně v minutách a u bodu napsat,
-  kolik z celku zabral (v bloku Shrnutí; do krátkého popisu stačí
+  kolik z celku zabral (v článku; do krátkého popisu stačí
   minuty);
 - věci, které se promítají do jiných sekcí webu (Tělocvična, Pozemky,
   Prostory) — u nich to **vždy uvést ve výpisu běhu** (do textu bodu se
@@ -234,29 +238,64 @@ Shrnutí (§5).
 Bod bez usnesení může být důležitý (např. informace starosty) — pak ho
 označit jako „bez usnesení“.
 
-## 5. Výstup 2: Shrnutí
+## 5. Výstup 2: Článek
 
-**Hlavička:** jedna až několik vět, **nejvýš 250 znaků včetně mezer**.
-Uvádí typ a číslo jednání, datum, místo, délku
-(u neobvykle dlouhého/krátkého jednání s porovnáním),
-kolik členů bylo přítomno a kolik usnesení se přijalo (a jestli
-jednomyslně). Co se do limitu nevejde, patří do odrážek.
+Zpravodajský článek o jednání pro čtenáře webu (otevírá ho tlačítko „Článek“
+na kartě jednání na Domů a v detailu jednání).
 
-**Bulletky:** 5 až 15 odrážek, jedna na věcný bod nebo téma.
-Pořadí podle programu. Každá odrážka:
+**Role:** zkušený zpravodajský novinář českého seriózního média (např. ČTK
+nebo iDNES.cz). **Úkol:** na základě podkladů napsat objektivní zpravodajský
+článek.
 
-- začíná tučným štítkem tématu (např. **Logopedie (UR-323-36/26):**),
-- obsahuje konkrétní údaje (částka, plocha, termín, jméno nájemce,
-  výsledek hlasování), které jsou doložitelné z dat,
-- u usnesení uvádí číslo (`UR-…` / `UZ-…`).
+**Podklady:** všechno z §1–2 (záznam jednání: program, důvodové zprávy,
+usnesení, hlasování, přítomnost) a textový přepis záznamu z videa, pokud je
+dostupný (viz „Doplnění z přepisu záznamu“ níže). Nic jiného.
 
-**Závěrečná poznámka** (1 věta): z čeho shrnutí vychází (program,
-důvodové zprávy, usnesení, případně přepis záznamu) a že zápis z diskuse
-nebyl čten, pokud tomu tak je.
+**Struktura článku:**
+
+1. **Titulek:** úderný a výstižný, bez otazníků a bulvárních frází,
+   **nejvýš 70 znaků** včetně mezer.
+2. **Perex** (úvodní odstavec): shrnuje to nejdůležitější a odpovídá na
+   otázky kdo, co, kdy, kde a proč; **nejvýš 3 věty**.
+3. **Tělo článku:** obrácená pyramida, od nejdůležitějších informací po méně
+   podstatné detaily. Odstavec má **nejvýš 3–4 věty** a nese jednu hlavní
+   myšlenku. Čísla usnesení (`UR-…` / `UZ-…`) se uvádějí v závorce za
+   rozhodnutím, které se jich týká.
+4. **Citace:** přímá řeč z podkladů (znění usnesení nebo důvodové zprávy,
+   vystoupení z přepisu), doslova, s **celým jménem a funkcí mluvčího**.
+   Funkce se ověřuje proti panelu Lidé (`lide/`), ne podle zápisu; nelze-li ji
+   doložit, uvede se jen jméno. **Není-li v podkladech použitelná citace,
+   článek je bez ní** — nic se nevymýšlí ani neparafrázuje do uvozovek.
+5. **Kontext / závěr:** stručné doplnění souvislostí nebo dalšího vývoje
+   (termíny, navazující kroky, délka a účast na jednání, informace bez
+   usnesení).
+
+**Styl a tón:**
+
+- Spisovná, srozumitelná čeština v aktivním rodě.
+- **Absolutní objektivita:** žádná hodnotící přídavná jména (skvělý,
+  tragický, šokující…), pokud nejsou součástí přímé citace.
+- **Přísný zákaz halucinací:** jen fakta z podkladů. Žádné domýšlené
+  detaily, čísla ani citace; co v podkladech chybí, se buď přizná
+  („důvodová zpráva k bodu není“), nebo vynechá.
+- **Rozsah přibližně 1 500 znaků včetně mezer.** Proto se vybírá: do těla
+  patří to nejdůležitější (§4 → „Co téma zvedá nahoru“), ne všechny body.
+  Úplný přehled bodů a usnesení je v programu jednání.
+- Ostatní pravidla textu viz §6 (bez „my“, konkrétní časové údaje, soukromí,
+  zmínky jednání jako odkazy).
+
+**Formát v souboru** (bez nové značky, web i PečkyBot čtou běžný text):
+první řádek je titulek celý tučně, druhý je perex, pak jeden řádek na odstavec,
+na konci **jednořádková kurzívní poznámka o podkladech**. Odrážky a nadpisy
+`#` se v článku nepoužívají.
+
+**Závěrečná poznámka** (1 věta, kurzívou): z čeho článek vychází (program,
+důvodové zprávy, usnesení, případně přepis záznamu), že zápis z diskuse nebyl
+čten, pokud tomu tak je, a že v podkladech nebyla citace, pokud chybí.
 
 **Doplnění z přepisu záznamu (zastupitelstvo).** Má-li jednání textový
 přepis (`jednani/prepisy/opravene/{datum}-zastupitelstvo.txt`, viz
-`README.md` → „Přepisy záznamů zastupitelstva“), lze jím shrnutí doplnit.
+`README.md` → „Přepisy záznamů zastupitelstva“), lze jím článek doplnit.
 Přepis je strojový (titulky YouTube), proto:
 
 - Doplňuje, nenahrazuje: fakta o usneseních a hlasování se berou ze zápisu
@@ -269,16 +308,17 @@ Přepis je strojový (titulky YouTube), proto:
   přizná, že zápis ani usnesení nejsou zveřejněny.
 - Jména, čísla a citace z přepisu se přebírají jen tam, kde jsou jednoznačné
   (jména se ověří proti `lide/`); sporná místa se vynechají, ne domýšlejí.
-  Nic se nepřebírá doslova v uvozovkách.
+  Citace z přepisu jen tehdy, když je znění i řečník jisté; strojový přepis
+  obsahuje chyby, proto se jinak dává přednost citaci ze zápisu nebo usnesení.
 - Vystoupení se popisují neutrálně (kdo co navrhl nebo namítl, jak
   odpovědělo vedení), bez hodnocení a bez spekulací o motivech.
-- Soukromé a osobní věci řečníků do shrnutí nepatří.
+- Soukromé a osobní věci řečníků do článku nepatří.
 - Poznámka na konci to uvede: „… a ze strojového přepisu záznamu, který
   obsahuje chyby; údaje z něj je třeba ověřit ve videu“.
 - V „Nejdůležitějších tématech“ může být i téma bez usnesení, popisuje-li
   konkrétní zjištění nebo stav, který v přepisu jednoznačně zazněl (§4 →
   „Bez usnesení“). Nepíše se jako rozhodnutí („Schváleno…“) a nejisté
-  údaje do tématu nepatří. V bloku Shrnutí je takový bod označený „bez
+  údaje do tématu nepatří. V článku je takový bod označený „bez
   usnesení, z přepisu“.
 - **Soubor „k ověření“.** Údaje převzaté z přepisu, které jsou nejisté
   (čísla řečená „tuším“, nejasný řečník, částky, data), se zapíší do
@@ -286,8 +326,8 @@ Přepis je strojový (titulky YouTube), proto:
   (`/jednani/RRRR-MM-DD-<typ>/`); u každého údaje se uvede důvod, proč ho ověřit. Po každém stažení nového
   jednání se v závěru běhu do chatu vypíše odkaz na tento soubor
   ([k-overeni.md](jednani/k-overeni.md)).
-- **Volby a odměny.** Kdykoli shrnutí zmiňuje volby (účast, mandáty, hlasy), údaje se ověří proti sekci Volby (`/volby/<rok>/`) nebo zdroji volby.gov.cz; výše odměn a jiné částky se ověří proti zápisu a usnesením. Rozpory se uvedou v `jednani/k-overeni.md`.
-- **Promítnutí do tématických sekcí.** Při psaní shrnutí vždy hledat
+- **Volby a odměny.** Kdykoli článek zmiňuje volby (účast, mandáty, hlasy), údaje se ověří proti sekci Volby (`/volby/<rok>/`) nebo zdroji volby.gov.cz; výše odměn a jiné částky se ověří proti zápisu a usnesením. Rozpory se uvedou v `jednani/k-overeni.md`.
+- **Promítnutí do tématických sekcí.** Při psaní článku vždy hledat
   zmínky o tělocvičně (dostavba ZŠ, piloty, statik, dodatky, cena),
   vodě (úniky, nákup vody, vydatnost zdrojů, vodojem, Pečecké služby)
   a obchvatu (územní řízení, projekce, kraj) a doplnit je do sekcí
@@ -315,16 +355,20 @@ Platí `CLAUDE.md` → Konvence:
 - **Soukromí:** údaje zakryté ve zdroji (`███…`, jména soukromých osob
   v nájmech) nerekonstruovat ani nehádat; psát „nájemkyně“, „nájemce“.
   Nepravomocně rozhodnuté věci konkrétních zaměstnanců a podobné citlivé
-  detaily do shrnutí nedávat (stejně jako v datech, viz README sekce
+  detaily do článku nedávat (stejně jako v datech, viz README sekce
   Komise).
-- **Nehodnotit.** Shrnutí popisuje, co se projednalo a jak se
+- **Nehodnotit.** Článek popisuje, co se projednalo a jak se
   hlasovalo, bez vlastního názoru a bez politických soudů.
 - **Datum a budoucí termíny:** budoucí datum na webu má vždy chip
   s relativním údajem (`.fut-chip`), viz `CLAUDE.md`.
 
 ## 7. Kontrola před odevzdáním
 
-- Hlavička má nejvýš 250 znaků, odrážek je 5 až 15.
+- Článek má titulek (tučný první řádek) do 70 znaků, perex do 3 vět, odstavce do 3–4 vět
+  a rozsah kolem 1 500 znaků včetně mezer; žádné odrážky ani hodnotící přídavná jména
+  (mimo citace).
+- Každá citace je v podkladech doslova, s celým jménem a ověřenou funkcí; bez citace
+  v podkladech je článek bez citace.
 - Témat je 5 až 6, pokud je jednání má (§4), název má nejvýš 40 znaků, popis nejvýš
   70 znaků a v tématech nejsou čísla pozemků.
 - Všechny částky, plochy, data a čísla usnesení opsané ze záznamu a
@@ -332,8 +376,8 @@ Platí `CLAUDE.md` → Konvence:
 - Počet usnesení a hlasování odpovídá `resolutions[]` (`pro`/`proti`/
   `zdrzel`); u rady počítat `present` v době hlasování (viz
   `attendance.changes` — odchod člena mění počet hlasů).
-- Žádný bod z programu s usnesením nechybí, procedurální body nejsou
-  vypisovány.
+- Článek obsahuje nejdůležitější body (§4 → „Co téma zvedá nahoru“); úplný
+  přehled bodů a usnesení je v programu jednání. Procedurální body se nevypisují.
 - U bodů, které patří do sekcí Tělocvična / Pozemky / Prostory, je to
   uvedeno ve výpisu běhu.
 - `grep -iE "\b(máme|jsme|naše|našich|nám|nás)\b"` na výstupu nic
@@ -351,31 +395,18 @@ Rada města 36/2026 (12. 10. 2026) — viz záznam
 > 4. **Schválen živý plot kolem dětského hřiště** — Zakázka do 750 000 Kč bez DPH.
 > 5. **Schváleno vánoční zavření MŠ Mašinka** — Od 23. 12. 2026 do 3. 1. 2027.
 >
-> **Shrnutí**
-> Rada se sešla 12. 10. 2026 v obřadní síni radnice, jednání trvalo
-> 1 h 54 min, přítomno bylo 6 ze 7 členů. Přijala 5 usnesení,
-> všechna jednomyslně.
-> - **Aktuální informace starosty (bez usnesení):** výsledky voleb do
->   zastupitelstva a do třetiny Senátu, stav stavby tělocvičny,
->   dotace Středočeského kraje 150 000 Kč na dýchací přístroje pro
->   JPO II.
-> - **Logopedie (UR-323-36/26):** nájem 38,3 m² ve zdravotním středisku
->   čp. 292 od 30. 10. 2026 na dobu neurčitou, 5 100 Kč měsíčně
->   (při využití 2 dny v týdnu 1 020 Kč) + 2 000 Kč zálohy na služby.
-> - **Dětské hřiště (UR-324-36/26):** živý plot z tavolníků s dřevěnými
->   vrátky a tříletou péčí, realizace březen–květen 2027, přímé
->   zadání s průzkumem trhu (do 750 000 Kč bez DPH).
-> - **Vinotéka, Dům služeb čp. 184 (UR-325-36/26):** nájem skončí
->   dohodou k 31. 12. 2026 (výpověď podána 2. 10. 2026).
-> - **MŠ Mašinka (UR-326-36/26):** provoz přerušen od 23. 12. 2026
->   do 3. 1. 2027, úplata se nesnižuje.
->
-> *Shrnutí vychází z programu, důvodových zpráv a usnesení; zápis
-> z diskuse nebyl čten.*
+> **Článek**
+> **Logopedie dostane prostory, vinotéce nájem skončí s rokem**
+> Rada města Pečky schválila 12. 10. 2026 v obřadní síni radnice nový nájem ordinace logopedie ve zdravotním středisku. Nájem vinotéky v Domě služeb skončí dohodou k 31. 12. 2026. Všech pět usnesení rada přijala jednomyslně.
+> Logopedie získá 38,3 m² ve zdravotním středisku čp. 292 od 30. 10. 2026 na dobu neurčitou. Nájemné činí 5 100 Kč měsíčně, při využití dva dny v týdnu 1 020 Kč, k tomu 2 000 Kč zálohy na služby (UR-323-36/26).
+> Nájem vinotéky v Domě služeb čp. 184 skončí dohodou k 31. 12. 2026. Výpověď byla podána 2. 10. 2026 (UR-325-36/26).
+> Rada dále schválila živý plot z tavolníků s dřevěnými vrátky a tříletou péčí kolem dětského hřiště. Realizace je plánována na březen až květen 2027, zakázka je přímé zadání po průzkumu trhu do 750 000 Kč bez DPH (UR-324-36/26). Provoz MŠ Mašinka bude přerušen od 23. 12. 2026 do 3. 1. 2027, úplata se nesnižuje (UR-326-36/26).
+> Starosta na úvod informoval, bez usnesení, o výsledcích voleb do zastupitelstva a do třetiny Senátu, o stavu stavby tělocvičny a o dotaci Středočeského kraje 150 000 Kč na dýchací přístroje pro jednotky požární ochrany. Jednání trvalo 1 h 54 min, přítomno bylo 6 ze 7 členů.
+> *Článek vychází z programu, důvodových zpráv a usnesení; zápis z diskuse nebyl čten. V podkladech není přímá řeč, proto je článek bez citace.*
 
 ## 9. Zobrazení na webu: banner „Z poslední Rady města“
 
-Shrnutí se využívá takto.
+Témata a článek se využívají takto.
 
 **Kde se ukazují body z „Nejdůležitějších témat“.** Všechna místa čtou
 stejný blok, zvlášť se pro ně nic nepíše. Rozdíly dělá `scripts/build.py`:
@@ -395,7 +426,7 @@ zmenšuje písmo a ve formátu 1:1 se mohou vynechat avatary.
 
 - **Sekce Jednání** (detail jednání, všechny typy): blok *Nejdůležitější témata* vedle programu
   (název i popis, bez čísel usnesení; rada a zastupitelstvo bez souboru i zápisu mají 3 body
-  z pozvánky). Blok *Shrnutí* sekce Jednání nezobrazuje. Data: `jednani/detail-shrnuti.json`
+  z pozvánky). Blok *Článek* je v detailu pod tlačítkem „Článek“ (okno bez změny adresy). Data: `jednani/detail-shrnuti.json`
   (generuje build).
 - **Rada města a zastupitelstvo:** soubory `{datum}-rada.md` a
   `{datum}-zastupitelstvo.md` se zobrazí v kartách **„Rada města N/RRRR“**
@@ -418,7 +449,7 @@ zmenšuje písmo a ve formátu 1:1 se mohou vynechat avatary.
 - **PečkyBot (všechna jednání):** `python3 scripts/build.py` načte každý
   soubor `jednani/shrnuti/*.md` do znalostí PečkyBota — fulltext
   (`chunks_shrnuti()` v `scripts/peckybot_sources.py`, úryvky „Shrnutí
-  jednání — …“) i dokumentu jednání, který vrací nástroj `cti_dokument`
+  jednání — …“; čte se blok „Článek“, případně starší „Shrnutí“) i dokumentu jednání, který vrací nástroj `cti_dokument`
   (pole `shrnuti_jednani` s `temata` a `shrnuti`, viz
   `scripts/build_peckybot_tools.py`). Nic se nedělá ručně; stačí soubor
   uložit se správným názvem (§1b) a pustit build. Závěrečná kurzívní
