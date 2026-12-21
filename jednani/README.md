@@ -49,7 +49,7 @@ z toho přenáší jen snímek archivu, a to rovnou do `jednani/`
     "body_type_raw": "Rada" | "Zastupitelstvo" | …,
     "label_raw": "27/2026 (20. 7. 2026)",   // verbatim z výpisu (vč. NBSP)
     "number": 27, "year": 2026, "date_iso": "2026-07-20",  // normalizace VEDLE originálu
-    "links": { "invitation", "minutes", "signed_minutes_pdf", "resolutions", "audio" },
+    "links": { "invitation", "minutes", "signed_minutes_pdf", "resolutions", "audio" },   // ruční doplněk `souvisejici: [{label, url}]` (příspěvek města na Facebooku k jednání) se zobrazí mezi „Zdroje“ v detailu jednání
     "link_texts": { … },           // texty odkazů z výpisu
 
     // Každý dokument nese status + url + fetched_at.
@@ -240,28 +240,13 @@ neříkalo (viz konvence webu o nepřehánění). Při shodě více bodů na ste
 maximální délce dostanou 🔥 všechny. Zdrojová funkce: `jRenderAgendaList`
 v `content/jednani.html` (`maxDuration`/`isLongest`).
 
-**Žebříček nejdelších bodů (`/jednani/nejdelsi.html`, od 23. 9. 2026):**
-samostatná podstránka se statickou tabulkou TOP 10 bodů programu
-**zastupitelstva** (Rada se nesleduje) s nejvyšším `duration_seconds`
-v aktuálním volebním období (od ustavujícího zasedání 20. 10. 2022) — na
-rozdíl od 🔥 značky výše, která srovnává jen body v rámci jednoho jednání,
-jde tady o srovnání napříč všemi jednáními. **Ruční snímek dat, ne živý
-`fetch()`** — na rozdíl od `absence.json` (krok 8c) se sama nepřepočítává
-a při zapomenutí zestárne beze změny; po každé aktualizaci
-`duration_seconds` u nového jednání Zastupitelstva proto zkontrolovat,
-jestli by se žebříček změnil, a pokud ano, přepsat tabulku v
-`content/nejdelsi.html` ručně (viz krok 8d v
-`automation-kontrola-usneseni-cz.md`). Odkázaná z `/jednani/` (odstavec
-„Související:" vedle Docházky) přes trvalý hash na konkrétní jednání
-(`jSlugForMeeting()`, viz „Permalinky na jednotlivá jednání" níže).
-
 **Žebříček odpracovaných hodin (`/jednani/odpracovano.html`, od 30. 9. 2026):**
 statická podstránka se 23 zastupiteli z volebního období 2022–2026
 seřazenými podle počtu jednání (rada, ZM, výbory, komise, školská rada),
 s odpracovanými hodinami (součet `duration_seconds`, u komisí a výborů
 `time`–`time_end`; jednání bez času se do hodin nepočítají, jen se
 vykážou) a štítkem „Člen rady"/„Zastupitel". Ruční snímek k 30. 9. 2026,
-ne živý `fetch()` — stejně jako `nejdelsi.html`. Sekce „Ti další" je
+ne živý `fetch()`. Sekce „Ti další" je
 rozbalovací. Odkázaná z `/jednani/` („Související:").
 
 ## Účast na jednání (`attendance.present`, `attendance.total`)

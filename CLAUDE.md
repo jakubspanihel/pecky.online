@@ -30,7 +30,6 @@ Dokumentace neuvádí jinak. Tabulka je řazená podle URL:
 | Stránka jednání | `/jednani/<RRRR-MM-DD-typ>/` | `jednani/README.md` → „Načítání: seznam, stránka jednání a hledání“ (šablona `content/jednani-detail.html`, skript `assets/jednani-detail.js`; generuje build) |
 | Docházka zastupitelů | `/jednani/absence.html` | |
 | Jednání pro sociální sítě | `/jednani/insta.html` | |
-| Nejdelší body jednání | `/jednani/nejdelsi.html` | |
 | Odpracované hodiny zastupitelů | `/jednani/odpracovano.html` | |
 | Zhlédnutí záznamů zastupitelstva | `/jednani/youtube.html` | |
 | Kalendář | `/kalendar/` | `kalendar/README.md` (+ `automation-plakat-akce.md`, `automation-nove-akce.md`) |
@@ -258,8 +257,7 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   na stránku sám. Sekce bez vlastního `<h2 class="title">` (Domů) datum
   nemá. Podstránky z `EXTRA_PAGES` nemají řádek ve „Stav sekcí" (žádné
   pravidelné kontroly odtamtud), ale mají-li vyplněné šesté pole
-  (`lastmod`, ruční ISO datum — viz `/jednani/absence.html`,
-  `/jednani/nejdelsi.html`), dostanou stejný údaj (s tímto datem) jako běžné sekce;
+  (`lastmod`, ruční ISO datum — viz `/jednani/absence.html`), dostanou stejný údaj (s tímto datem) jako běžné sekce;
   ruční přepsání toho pole ve `scripts/build.py` funguje stejně jako
   přepsání řádku ve „Stav sekcí" jinde.
 

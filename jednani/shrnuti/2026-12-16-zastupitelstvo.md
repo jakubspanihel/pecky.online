@@ -57,5 +57,5 @@ Další dotaz z veřejnosti se týkal výsadby stromu ==Lenky Třískové==; taz
 + Související: kalendar
 ### Průběh jednání
 Jednání trvalo 2 h 30 min, přítomno bylo 18 z 21 zastupitelů, během jednání 19. Přijato bylo 12 usnesení, dva protinávrhy neprošly. Hlasování v aplikaci se několikrát zdrželo kvůli přetíženému serveru.
-+ Související: absence, nejdelsi, youtube
++ Související: absence, youtube
 *Článek vychází ze zápisu, usnesení a strojového přepisu záznamu, který obsahuje chyby; citace a údaje z přepisu je třeba ověřit ve videu.*

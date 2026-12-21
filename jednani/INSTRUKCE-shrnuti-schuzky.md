@@ -314,7 +314,7 @@ Kratší úryvky uvnitř věty zůstávají v odstavci v „…“ (kurzívou). 
   `+ Související: telocvicna, usneseni:UZ-105-10/26, jednani:2026-12-16-zastupitelstvo#bod-7`.
   Položka je id stránky z `MANIFEST`/`EXTRA_PAGES` v `scripts/build.py`
   (`telocvicna`, `voda`, `plan`, `pokladna`, `pozemky`, `prostory`, `smlouvy`,
-  `zakazky`, `obchvat`, `kalendar`, `absence`, `nejdelsi`, `odpracovano`,
+  `zakazky`, `obchvat`, `kalendar`, `absence`, `odpracovano`,
   `youtube`, `usneseni-ukoly`, `svoz`…), `usneseni:<číslo>` nebo
   `jednani:<datum>-<rada|zastupitelstvo>[#bod-N]`; popisek a adresu doplní
   build, neznámá položka shodí build. Pravidla: nejvýš tři odkazy; jen když cílová
@@ -515,7 +515,7 @@ upozornit, §5).
 > + Související: kalendar
 > ### Průběh jednání
 > Jednání trvalo 2 h 30 min, přítomno bylo 18 z 21 zastupitelů, během jednání 19. Přijato bylo 12 usnesení, dva protinávrhy neprošly. Hlasování v aplikaci se několikrát zdrželo kvůli přetíženému serveru.
-> + Související: absence, nejdelsi, youtube
+> + Související: absence, youtube
 > *Článek vychází ze zápisu, usnesení a strojového přepisu záznamu, který obsahuje chyby; citace a údaje z přepisu je třeba ověřit ve videu.*
 
 ## 9. Zobrazení na webu: banner „Z poslední Rady města“

@@ -193,17 +193,6 @@ EXTRA_PAGES = {
         # Odkázaná z /jednani/ (odstavec "Kontrola docházky") od 19. 9. 2026 —
         # proto má lastmod a jde do sitemapy, viz komentář výše.
         True, 'jednani', '2026-09-19'),
-    'nejdelsi': (
-        '/jednani/nejdelsi.html', 'Nejdelší body jednání zastupitelstva — Do Peček . cz',
-        'Deset bodů jednání zastupitelstva města Pečky s nejdelší dobou '
-        'projednávání v aktuálním volebním období, dopočítané z časových '
-        'značek videozáznamů na YouTube.',
-        # Odkázaná z /jednani/ (odstavec hned za "Kontrola docházky") od
-        # 23. 9. 2026 — proto má lastmod a jde do sitemapy, viz komentář výše.
-        # Statická tabulka (snímek k datu lastmod) — na rozdíl od absence.html
-        # se nefetchuje z JSON, ať se při ohlédnutí na starší žebříček neplete
-        # čtenář s průběžně rostoucím zdrojem dat.
-        False, 'jednani', '2026-09-23'),
     'odpracovano': (
         '/jednani/odpracovano.html', 'Kolik času zastupitelé odpracovali — Do Peček . cz',
         'Žebříček zastupitelů města Pečky za volební období 2022–2026 podle '
@@ -1650,7 +1639,7 @@ def _jednani_slozky():
 # Položka = id stránky z MANIFEST/EXTRA_PAGES, `usneseni:<číslo>` nebo `jednani:<RRRR-MM-DD-rada|zastupitelstvo>[#bod-N]`;
 # neznámý cíl shodí build. Popisek i adresu skládá build, v souboru se nepíšou.
 _SOUVISEJICI_STITKY = {
-    'absence': 'Docházka zastupitelů', 'nejdelsi': 'Nejdelší body jednání',
+    'absence': 'Docházka zastupitelů',
     'odpracovano': 'Odpracované hodiny zastupitelů', 'youtube': 'Zhlédnutí záznamů',
     'usneseni-ukoly': 'Úkoly z usnesení', 'svoz': 'Svoz odpadů',
     'posledni-pridane': 'Naposledy přidané akce', 'zpravodaj': 'Pečecké noviny',

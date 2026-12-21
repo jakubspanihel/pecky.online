@@ -210,7 +210,7 @@ Doplňují se při etapách.
 ### Etapa 4a – hotovo (9. 12. 2026)
 
 Zjištění: `pecky-jednani.json` při otevření stahují jen tři stránky (Usnesení, Úkoly z usnesení,
-obrázek usnesení). Docházka, Odpracováno, Nejdelší body a YouTube jsou statické snímky.
+obrázek usnesení). Docházka, Odpracováno a YouTube jsou statické snímky.
 Rozhodnutí: jedna sdílená sada souborů.
 - Build (`_usneseni_seznam()`) vytváří `usneseni/seznam/usneseni-RRRR.json` + `index.json`
   (jednání Rady a ZM od 2021, 441 KB gzip místo 812 KB). Důvodové zprávy jsou nahrazené příznakem

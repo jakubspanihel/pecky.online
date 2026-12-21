@@ -469,7 +469,6 @@ STATICKE = {
     'redakce': ('/noviny/redakce.html', 'Kdo vede Pečecké noviny'),
     'youtube': ('/jednani/youtube.html', 'Zhlédnutí záznamů zastupitelstva'),
     'odpracovano': ('/jednani/odpracovano.html', 'Kolik času zastupitelé odpracovali'),
-    'nejdelsi': ('/jednani/nejdelsi.html', 'Nejdelší body jednání zastupitelstva'),
 }
 
 
