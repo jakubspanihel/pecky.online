@@ -54,7 +54,7 @@ Karty jednání rady a zastupitelstva v pásu na Domů zobrazí i jednání, kte
 dalším buildu změní na běžnou.
 
 **Celý blok „Článek“ je veřejný**: na Domů ho otevírá tlačítko „Článek“ na kartě
-jednání (okno „PečkyBot píše článek“) a build ho předá i PečkyBotovi, který z něj
+jednání (okno; v detailu jednání je článek přímo v bílé kartě pod názvem) a build ho předá i PečkyBotovi, který z něj
 odpovídá. Pravidla textu z §6 proto platí a soukromé údaje se
 před publikací hlásí uživateli (§5).
 
@@ -122,7 +122,7 @@ doplňuje nebo přepisuje (viz níže).
 
 Žádné jiné značky (bez nadpisu `#`, tabulek, odkazů `[]()`); jedinou výjimkou je
 zvýraznění `==text==` v „Nejdůležitějších tématech“ (žlutý podklad v banneru na
-Domů) a v článku (§5). Co a jak zvýraznit, určuje pravidlo výše; kromě čísel lze označit
+Domů) a v článku (§5; tam tučně, bez podkladu). Co a jak zvýraznit, určuje pravidlo výše; kromě čísel lze označit
 i jiný zásadní údaj (např. výsledek hlasování), vždy ale jen jeden na bod.
 Build sám nic nezvýrazňuje, zobrazí jen `==…==`. Zmínky
 „RM 36/2026“, „UR-…/26“ web odkáže sám. Při doplnění zápisu k již
@@ -241,7 +241,7 @@ označit jako „bez usnesení“.
 ## 5. Výstup 2: Článek
 
 Zpravodajský článek o jednání pro čtenáře webu (otevírá ho tlačítko „Článek“
-na kartě jednání na Domů a v detailu jednání).
+na kartě jednání na Domů; v detailu jednání je článek přímo v bílé kartě pod názvem).
 
 **Kdy se článek píše:** až když je k jednání **zveřejněný zápis**
 (`links.minutes`). Jednání jen s pozvánkou (budoucí nebo čerstvě proběhlé
@@ -299,7 +299,7 @@ hlasování se vždy berou ze zápisu.
   hlasování, hlavní důvod z důvodové zprávy, kdo co navrhl nebo namítl, u
   zastupitelstva i podrobnosti z přepisu). Nedůležité body se vynechají
   (§4 → „Co téma zvedá nahoru“), zařazené se rozepíšou.
-- **Zvýraznění důležitých informací** `==text==` (žlutý podklad): částky,
+- **Zvýraznění důležitých informací** `==text==` (v článku tučně): částky,
   data a termíny, jména, výsledek hlasování a další údaj, na kterém bod
   stojí. Střídmě, nejvýš dvě až tři zvýraznění na odstavec, každé
   zpravidla 1–5 slov (číslo i slova, která k němu patří, např.
@@ -317,7 +317,7 @@ hlasování se vždy berou ze zápisu.
 **Formát v souboru** (bez nové značky, web i PečkyBot čtou běžný text):
 první řádek je titulek celý tučně, druhý je perex, pak jeden řádek na odstavec,
 na konci **jednořádková kurzívní poznámka o podkladech**. Odrážky a nadpisy
-`#` se v článku nepoužívají. Zvýraznění `==…==` se vykreslí žlutě; PečkyBotovi
+`#` se v článku nepoužívají. Zvýraznění `==…==` se vykreslí tučně a citace v „…“ kurzívou; PečkyBotovi
 se předá jako čistý text.
 
 **Závěrečná poznámka** (1 věta, kurzívou): z čeho článek vychází (program,

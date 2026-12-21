@@ -483,7 +483,10 @@
   .zaznam-clanek-text ul{margin:0 0 var(--space-7); padding-left:var(--space-9);}
   .zaznam-clanek-text li{margin-bottom:var(--space-4);}
   .zaznam-clanek-text .zaznam-clanek-titulek{margin:0 0 var(--space-6); font-family:var(--font-banner); font-size:var(--fs-title-mobile); line-height:1.25; font-weight:var(--fw-semibold);}
-  .zaznam-clanek-text mark{background:var(--yellow); color:var(--ink); font-weight:var(--fw-semibold); padding:0 var(--space-1); border-radius:var(--radius-xs); -webkit-box-decoration-break:clone; box-decoration-break:clone;}
+  .zaznam-clanek-text mark{background:none; color:inherit; font-weight:var(--fw-bold); padding:0;}   /* zvýraznění = tučně, bez žlutého podkladu */
+  .zaznam-clanek-text .zaznam-clanek-citace{font-style:italic;}
+  .jd-clanek-karta{padding-bottom:var(--space-2);}   /* článek v detailu jednání: bílá karta přes celou šířku pod názvem */
+  .jd-clanek-karta .zaznam-clanek-text{max-width:none;}
   .zaznam-clanek-text .zaznam-clanek-perex{font-weight:var(--fw-bold);}
   .zaznam-clanek-text .zaznam-zdroj{font-size:var(--fs-7); font-style:italic; color:var(--ink-soft);}
   .zaznam-clanek-zavrit{position:fixed; top:var(--space-7); right:var(--space-7); z-index:1; padding:var(--space-6) var(--space-12); border:0; border-radius:var(--radius-pill); background:var(--burgundy); color:var(--white); font-family:var(--font-body); font-size:var(--fs-12); font-weight:var(--fw-bold); line-height:1; cursor:pointer; box-shadow:var(--shadow-banner);}

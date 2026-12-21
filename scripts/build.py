@@ -1364,8 +1364,8 @@ def _jednani_detail_json():
             pol = _temata_z_programu(m)
         if pol:
             out[jid] = {'temata': ''.join(_zaznam_bod(t) for t in pol)}
-        clanek = _zaznam_shrnuti(m, typ) if md else ''
-        if clanek:   # okno s článkem PečkyBota (tlačítko „Článek“ v detailu jednání)
+        clanek = _zaznam_shrnuti(m, typ, jen_telo=True) if md else ''
+        if clanek:   # článek v bílé kartě pod názvem v detailu jednání
             out.setdefault(jid, {})['clanek'] = clanek
     (ROOT / 'jednani' / 'detail-shrnuti.json').write_text(
         json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
@@ -1646,9 +1646,10 @@ def _jednani_slozky():
     return len(videna), zapsano
 
 
-def _zaznam_shrnuti(m, kdo):
-    """Celý blok „## Článek“ (starší soubory „## Shrnutí“) ze souboru jednani/shrnuti/{datum}-{typ}.md jako okno s článkem PečkyBota
-    ke kartě proběhlého jednání se zápisem: odstavce, odrážky a závěrečná poznámka kurzívou.
+def _zaznam_shrnuti(m, kdo, jen_telo=False):
+    """Celý blok „## Článek“ (starší soubory „## Shrnutí“) ze souboru jednani/shrnuti/{datum}-{typ}.md: odstavce, odrážky
+    a závěrečná poznámka kurzívou. Výchozí podoba je okno s článkem ke kartě proběhlého jednání se zápisem (Domů);
+    jen_telo=True vrátí jen `<div class="zaznam-clanek-text">` pro bílou kartu v detailu jednání.
     Zmínky usnesení a jednání se prolinkují už při buildu (_odkazy_na_jednani)."""
     cesta = f'jednani/shrnuti/{m["date"]}-{kdo}.md'
     if not (ROOT / cesta).exists() or not (m.get('links') or {}).get('minutes'):
@@ -1658,8 +1659,9 @@ def _zaznam_shrnuti(m, kdo):
         return ''
 
     def radek(t):
-        # `==text==` = zvýraznění důležitého údaje (žlutě, viz .zaznam-clanek-text mark)
+        # `==text==` = zvýraznění důležitého údaje (tučně, viz .zaznam-clanek-text mark), „citace“ kurzívou
         t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', _zvyrazni(esc(t)))
+        t = re.sub(r'„([^“]+)“', r'<em class="zaznam-clanek-citace">„\1“</em>', t)
         return _odkaz_parcely(_odkazy_na_jednani(t, jednani))
 
     jednani = json.loads(read('jednani/pecky-jednani.json'))['meetings']
@@ -1686,14 +1688,16 @@ def _zaznam_shrnuti(m, kdo):
         out.append(f'<p class="zaznam-zdroj">{radek(pozn.group(1))}</p>' if pozn else f'<p>{radek(odstavec)}</p>')
     if not out:
         return ''
+    telo = f'<div class="zaznam-clanek-text">{"".join(out)}</div>'
+    if jen_telo:
+        return telo
     id_ = f'shrnuti-{kdo}-{m["date"]}'
     # okno přes celou obrazovku; content/domu.html ho po načtení přesune na konec <body>
-    return (f'<dialog class="zaznam-clanek" id="{id_}" aria-labelledby="{id_}-nadpis">'
+    return (f'<dialog class="zaznam-clanek" id="{id_}" aria-label="Článek">'
             '<button type="button" class="zaznam-clanek-zavrit" autofocus>✕ Zavřít</button>'
             '<div class="zaznam-clanek-obsah"><div class="zaznam-clanek-hlava">'
-            '<img src="/img/peckybot/ikona-192.png" alt="" width="96" height="96" loading="lazy">'
-            f'<h2 id="{id_}-nadpis">PečkyBot píše článek</h2></div>'
-            f'<div class="zaznam-clanek-text">{"".join(out)}</div></div></dialog>')
+            '<img src="/img/peckybot/ikona-192.png" alt="" width="96" height="96" loading="lazy"></div>'
+            f'{telo}</div></dialog>')
 
 
 def _dash_shrnuti(druh):
