@@ -46,13 +46,17 @@ K vodnému a stočnému pro rok 2027 zastupitelé dostali informaci; cenu neschv
 ### Bezpečnost silničního provozu
 Akční plán BESIP 2027–2028 prošel 19 hlasy (UZ-107-10/26). Schulz upozornil na křižovatku Sladkovského, Hálkovy třídy a ulice Jana Švermy, kde se za 22 měsíců stalo 10 nebo 11 nehod, a navrhl doplnit značení. Starosta uvedl, že město požádalo dopravní odbor v Kolíně o povolení dalších opatření, případně na náklady města, a o výsledku chce informovat na dalším zasedání. Katrnoška doporučil firmu Sedos a starosta slíbil, že o schůzku požádá a Katrnošku přizve.
 ### Kontrolní výbor a plnění usnesení
-Kontrolní výbor podle předsedkyně Švejnohové našel u dvou usnesení rady nedodržené termíny a navrhl je včas posouvat. Požádal také o podklady k porovnání dodavatelů plynu z rady 14. 9. 2026. Žádné usnesení nepřijal.
+Kontrolní výbor podle předsedkyně Švejnohové našel u dvou usnesení rady nedodržené termíny a navrhl je včas posouvat.
+> Alena Švejnohová (svejnohovaa), zastupitelka a předsedkyně kontrolního výboru: „aby nám to tam nezůstalo svítit červeně“
+Výbor požádal také o podklady k porovnání dodavatelů plynu z rady 14. 9. 2026. Žádné usnesení nepřijal.
 Tajemnice ==Pavlína Nepovímová== při kontrole plnění usnesení uvedla dva nesplněné úkoly. Hlídání úroků u úvěru na tělocvičnu má převzít finanční výbor, který určí odpovědnou osobu. Transformace DSO Pečecký region čeká na 15 obcí, které se zatím nepodařilo sehnat; splnění se čeká v prvním čtvrtletí 2027.
 + Související: usneseni-ukoly
 ### Diskuse občanů
 V diskusi občanů zazněl dotaz na opravu přivaděče v Tatcích. Vedení města uvedlo, že ji chce zahájit v příštím roce; projekt je hotový a čeká na souhlasy vlastníků pozemků. Zhotovitel má být vybrán v první třetině roku. Dopad na cenu vody neodhadlo.
 Schulz se ptal na technologii opravy. Vedení města popsalo vložení plastového rukávu do stávajícího potrubí s jámami zhruba po 250 m a nabídlo schůzku s projektantem.
-Katrnoška vyzval ke zřízení sportovní komise a pozval na 47. Pečeckou desítku ==13. 3. 2027==. ==Hana Kuprová== pozvala na Pečecký pohár ==9. 1. 2027==; výtěžek půjde ==Adamovi Syrůčkovi==, bývalému žákovi základní školy, kterého autoimunitní onemocnění upoutalo na invalidní vozík. ==Lukáš Hanzelín== pozval na městský ples ==23. 1. 2027==.
+Katrnoška, který je zastupitelem sedmé volební období, vyzval ke zřízení sportovní komise.
+> Jiří Katrnoška (katrnoskaj), zastupitel: „sportovní komise se měla nějakým způsobem jmenovat“
+Pozval také na 47. Pečeckou desítku ==13. 3. 2027==. ==Hana Kuprová== pozvala na Pečecký pohár ==9. 1. 2027==; výtěžek půjde ==Adamovi Syrůčkovi==, bývalému žákovi základní školy, kterého autoimunitní onemocnění upoutalo na invalidní vozík. ==Lukáš Hanzelín== pozval na městský ples ==23. 1. 2027==.
 Další dotaz z veřejnosti se týkal výsadby stromu ==Lenky Třískové==; tazatelkou byla bývalá členka zastupitelstva Vosecká. Strom je vysazený a lavička s cedulkou se podle starosty osadí na jaře.
 + Související: kalendar
 ### Průběh jednání

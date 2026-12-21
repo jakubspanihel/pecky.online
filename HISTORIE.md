@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+21. prosince 2026 (Článek: rozložení citací). Instrukce §5: citací 1–4, u článku nad 6 000 znaků 1–6, rozložit napříč článkem (zpravidla jedna na oddíl, nejvýš dvě, aspoň jedna ve druhé polovině). Do článku ZM 10/2026 přidány dvě citace z přepisu (Švejnohová k termínům v kontrolním výboru, Katrnoška ke sportovní komisi); celkem šest, v oddílech Rozpočet, Odpad, Kontrolní výbor, Diskuse.
+
 21. prosince 2026 (zrušena stránka Nejdelší body jednání). Odstraněna podstránka `/jednani/nejdelsi.html` bez náhrady: `content/nejdelsi.html`, záznam v `EXTRA_PAGES` (`scripts/build.py`), odkaz v odstavci „Související“ v `content/jednani.html`, položka v rejstříku PečkyBota (`scripts/build_peckybot_index.py`), krok 8d v `jednani/automation-kontrola-usneseni-cz.md`, odstavec v `jednani/README.md`, řádek v tabulce `CLAUDE.md` a odkaz v článku ZM 10/2026. Značka 🔥 u nejdelšího bodu v rámci jednoho jednání zůstává.
 
 21. prosince 2026 (Článek: Související). Pod oddílem článku lze přidat řádek `+ Související: …` s odkazy na sekce webu, usnesení a body jednání (`_souvisejici_html()` v `scripts/build.py`, pilulky v `assets/styles.css`, PečkyBot řádek přeskakuje, osoby se neuvádějí). Pravidla v `INSTRUKCE-shrnuti-schuzky.md` §5. Doplněno do 8 oddílů článku ZM 10/2026.
