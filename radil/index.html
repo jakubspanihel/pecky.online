@@ -456,6 +456,58 @@
   }
   .advice-box p{margin:0; font-size:16.5px; line-height:1.55; color:var(--hero-ink)}
 
+  /* scény: další kandidáti pod hlavní kartou a stav modelu */
+  .scene-alts{margin-top:18px}
+  .scene-alts h3{
+    margin:0 2px 10px; font-size:12px; font-weight:800;
+    letter-spacing:.13em; text-transform:uppercase; color:var(--muted);
+  }
+  .scene-alt{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    padding:13px 15px; margin-top:8px; color:var(--ink);
+    box-shadow:var(--card-shadow);
+  }
+  .scene-alt:active{transform:scale(.99)}
+  .scene-alt .grow{flex:1; min-width:0}
+  .scene-alt .q{
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+    overflow:hidden; font-size:15.5px; font-weight:600; line-height:1.4;
+    overflow-wrap:anywhere;
+  }
+  .scene-alt .f{display:block; margin-top:3px; font-size:13px; color:var(--muted)}
+  .scene-alt .c{
+    flex:none; font-family:"Bricolage Grotesque",sans-serif; font-weight:800;
+    font-size:16px; color:var(--red);
+  }
+  .scene-unsure{
+    text-align:center; color:var(--muted); padding:8px 18px 2px;
+    line-height:1.55; font-size:15px;
+  }
+  .scene-unsure b{color:var(--ink); display:block; font-size:16.5px; margin-bottom:5px}
+
+  /* scény: stažení sémantického modelu jen na vyžádání tlačítkem */
+  .scene-model{
+    order:5; flex:0 0 100%; width:100%; margin-top:16px;
+    background:var(--surface); border:1.5px solid var(--line);
+    border-radius:22px; padding:16px 18px 18px;
+    box-shadow:var(--card-shadow);
+  }
+  .scene-model[hidden]{display:none}
+  .scene-model p{margin:0 0 13px; color:var(--muted); font-size:14px; line-height:1.55}
+  .scene-model p b{color:var(--ink)}
+  .scene-model-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    min-height:52px; max-width:100%; padding:10px 20px; border:0; border-radius:999px;
+    background:var(--ink); color:var(--phone);
+    font-size:15.5px; font-weight:800; line-height:1.15; text-align:center;
+    transition:transform .12s ease, opacity .15s ease;
+  }
+  .scene-model-btn:active{transform:scale(.97)}
+  .scene-model-btn:disabled{opacity:.6; cursor:not-allowed}
+  .scene-model-btn:disabled:active{transform:none}
+  .scene-model-btn svg{width:19px; height:19px; flex:none}
+
   /* audio pilot: odkaz na přehrání hlášky u zdroje */
   .audio-btn{
     display:flex; align-items:center; gap:10px; margin-top:16px;
@@ -848,6 +900,14 @@
             </button>
           </div>
           <p class="problem-status" id="sceneDictateStatus" aria-live="polite"></p>
+          <div class="scene-model" id="sceneModelBox">
+            <p><b>Hledání podle významu</b> potřebuje sémantický model (asi 135&nbsp;MB). Stáhne se jen na tvé vyžádání a pak zůstane uložený v prohlížeči. Bez něj Radil hledá jen podle slov.</p>
+            <button class="scene-model-btn" id="sceneModelBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+              <span id="sceneModelBtnLabel">Stáhnout model do prohlížeče</span>
+            </button>
+          </div>
+          <p class="problem-status" id="sceneModelStatus" aria-live="polite"></p>
           <div class="problem-answer" id="sceneAnswer" hidden aria-live="polite"></div>
         </div>
       </section>
@@ -4616,6 +4676,7 @@ function bestAdviceFor(text){
   function makeAskScreen(cfg){
     var state = "idle"; /* idle: pole bez odpovědi; answered */
     var stopDictation = null;
+    var busy = false;
     function setState(next){
       state = next;
       $(cfg.wrap).classList.toggle("is-answered", next === "answered");
@@ -4624,9 +4685,12 @@ function bestAdviceFor(text){
     /* „Najít“ je disabled, dokud v poli není aspoň 5 znaků;
        volá se při psaní i při přepisu diktátu do pole */
     function syncFindBtn(){
-      $(cfg.btn).disabled = $(cfg.input).value.trim().length < 5;
+      $(cfg.btn).disabled = busy || $(cfg.input).value.trim().length < 5;
     }
-    function submit(){
+    /* answerHtml smí vrátit Promise (Scény čekají na sémantický
+       model); během hledání je tlačítko zamčené a nese průběh */
+    async function submit(){
+      if(busy) return;
       if(stopDictation) stopDictation();
       var text = $(cfg.input).value.trim();
       if(text.length < 5){
@@ -4634,7 +4698,18 @@ function bestAdviceFor(text){
         $(cfg.input).focus();
         return;
       }
-      cfg.answerHtml(text);
+      busy = true;
+      syncFindBtn();
+      var label = cfg.btnLabel ? $(cfg.btnLabel) : null;
+      var labelText = label ? label.textContent : "";
+      if(label && cfg.busyLabel) label.textContent = cfg.busyLabel;
+      try{
+        await cfg.answerHtml(text);
+      } finally {
+        busy = false;
+        if(label) label.textContent = labelText;
+        syncFindBtn();
+      }
       setState("answered");
       $(cfg.status).textContent = cfg.hintStatus;
       $(cfg.answer).scrollIntoView({ behavior:"smooth", block:"nearest" });
@@ -4647,6 +4722,7 @@ function bestAdviceFor(text){
     syncFindBtn();
     return {
       getState: function(){ return state; },
+      isBusy: function(){ return busy; },
       syncFindBtn: syncFindBtn,
       /* diktát po odpovědi začíná nový dotaz, jinak navazuje na rozepsaný text */
       prepareDictation: function(){
@@ -4714,21 +4790,280 @@ function bestAdviceFor(text){
     }
   });
 
+  /* ---------- scény: hybridní sémantické vyhledávání ----------
+     Popis scény se porovnává podle významu, ne jen podle slov:
+     vícejazyčný model multilingual-e5-small běží přímo
+     v prohlížeči (Transformers.js) a převede popis na vektor.
+     Jeho asi 135 MB se do cache prohlížeče stáhne jen na
+     vyžádání tlačítkem na obrazovce Scén — hledání samo
+     stahování nikdy nespustí. Je-li model už v cache
+     z dřívějška, načte se z ní bez stahování; bez modelu se
+     hledá jen podle slov. Vektory všech hlášek jsou předpočítané ze stejného
+     modelu z popisu scény a textu hlášky a uložené jako int8
+     v assets/scene-embeddings.bin (ve stejném pořadí jako
+     QUOTES; při změně databáze je nutné soubor přepočítat,
+     jinak se použije záložní hledání podle slov).
+     Hybridní skóre = 75 % významová podobnost + 25 % přesné
+     shody slov a synonym (pojistka pro jména, názvy a doslovné
+     fráze; doslovná fráze z hlášky má ještě bonus). Váhy
+     a práh jistoty jsou ověřené na hádankách formulovaných
+     jinými slovy, než jaké jsou v popisech scén. Pod prahem
+     Radil netvrdí, že našel odpověď, a ukáže nejbližší
+     kandidáty; další možnosti ukazuje vždy. Když se model
+     nepodaří načíst (offline, starý prohlížeč), hledá se jen
+     podle slov a řekne se to nahlas. */
+  var SEMANTIC_DIMS = 384;
+  var semantic = { extractor:null, vectors:null, norms:null, loading:null };
+
+  function sceneModelStatus(msg){
+    var el = $("sceneModelStatus");
+    if(el) el.textContent = msg;
+  }
+  /* stažení modelu jen na vyžádání: unknown = zatím nevíme,
+     jestli je v cache; absent = není stažený (čeká se na
+     tlačítko); cached = je v cache, smí se načíst bez
+     stahování; downloading / ready / error */
+  var sceneModelState = "unknown";
+  var sceneModelCheck = null;
+  var SCENE_MODEL_FILES = [
+    "config.json", "tokenizer.json", "tokenizer_config.json",
+    "onnx/model_quantized.onnx"
+  ];
+  function renderSceneModel(){
+    var box = $("sceneModelBox"), btn = $("sceneModelBtn"),
+        label = $("sceneModelBtnLabel");
+    if(!box || !btn || !label) return;
+    box.hidden = sceneModelState === "ready" || sceneModelState === "cached";
+    btn.disabled = sceneModelState === "downloading";
+    if(sceneModelState === "error") label.textContent = "Zkusit stáhnout znovu";
+    else if(sceneModelState !== "downloading")
+      label.textContent = "Stáhnout model do prohlížeče";
+  }
+  /* jen nahlédne do cache prohlížeče (nic nestahuje): když tam
+     model z dřívějška je, hledání ho smí načíst rovnou */
+  async function checkSceneModelCache(){
+    var cached = false;
+    try{
+      if(window.caches){
+        var base = "https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/";
+        var found = await Promise.all(SCENE_MODEL_FILES.map(function(f){
+          return caches.match(base + f);
+        }));
+        cached = found.every(Boolean);
+      }
+    }catch(err){ cached = false; }
+    if(sceneModelState !== "unknown") return;
+    sceneModelState = cached ? "cached" : "absent";
+    renderSceneModel();
+    if(cached) sceneModelStatus("Sémantický model je už stažený v prohlížeči, hledání podle významu je zapnuté.");
+  }
+  function loadSemantic(){
+    if(semantic.extractor && semantic.vectors) return Promise.resolve(semantic);
+    if(semantic.loading) return semantic.loading;
+    var fromCache = sceneModelState === "cached";
+    var files = {};
+    function progress(data){
+      if(!data || !data.file) return;
+      if(data.status === "progress" && data.total){
+        files[data.file] = { loaded:data.loaded || 0, total:data.total };
+      } else if(data.status === "done" && files[data.file]){
+        files[data.file].loaded = files[data.file].total;
+      } else return;
+      var loaded = 0, total = 0;
+      Object.keys(files).forEach(function(k){ loaded += files[k].loaded; total += files[k].total; });
+      if(total > 0){
+        var pct = Math.min(100, Math.round(100 * loaded / total));
+        sceneModelStatus((fromCache ? "Načítám model z prohlížeče… " :
+          "Stahuji sémantický model… ") + pct + " %");
+        if(!fromCache){
+          var label = $("sceneModelBtnLabel");
+          if(label) label.textContent = "Stahuji model… " + pct + " %";
+        }
+      }
+    }
+    semantic.loading = (async function(){
+      sceneModelStatus(fromCache ? "Načítám model z prohlížeče…" :
+        "Připravuji stahování modelu…");
+      var vectorsPromise = fetch("assets/scene-embeddings.bin").then(function(r){
+        if(!r.ok) throw new Error("scene-embeddings " + r.status);
+        return r.arrayBuffer();
+      }).then(function(buf){
+        var vec = new Int8Array(buf);
+        if(vec.length !== QUOTES.length * SEMANTIC_DIMS){
+          throw new Error("scene-embeddings size");
+        }
+        var norms = new Float32Array(QUOTES.length);
+        for(var i = 0; i < QUOTES.length; i++){
+          var sum = 0, base = i * SEMANTIC_DIMS;
+          for(var j = 0; j < SEMANTIC_DIMS; j++){
+            var v = vec[base + j];
+            sum += v * v;
+          }
+          norms[i] = Math.sqrt(sum) || 1;
+        }
+        semantic.vectors = vec;
+        semantic.norms = norms;
+      });
+      vectorsPromise.catch(function(){});
+      var mod = await import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js");
+      if(mod.env) mod.env.allowLocalModels = false;
+      var extractor = await mod.pipeline(
+        "feature-extraction", "Xenova/multilingual-e5-small",
+        { quantized:true, progress_callback:progress });
+      await vectorsPromise;
+      semantic.extractor = extractor;
+      sceneModelState = "ready";
+      renderSceneModel();
+      return semantic;
+    })().catch(function(err){
+      semantic.loading = null;
+      semantic.extractor = null;
+      sceneModelState = "error";
+      renderSceneModel();
+      throw err;
+    });
+    return semantic.loading;
+  }
+
+  /* přesné shody slov a synonym se stejnými vahami jako
+     scoreQuote, ale bez fuzzy porovnávání — překlepy a jiné
+     formulace řeší sémantická část a tohle běží nad celou
+     databází při každém hledání */
+  function scoreQuoteExact(item, tokens){
+    var raw = 0, matched = [];
+    tokens.forEach(function(tok){
+      var best = 0;
+      if(item._desc[tok.stem]) best = Math.max(best, 3);
+      if(item._quote[tok.stem]) best = Math.max(best, 2.6);
+      if(item._note[tok.stem]) best = Math.max(best, 2.1);
+      if(item._meta[tok.stem]) best = Math.max(best, 1.2);
+      var syns = SYNONYM_MAP[tok.stem];
+      if(syns){
+        for(var syn in syns){
+          if(item._desc[syn]) best = Math.max(best, 2.2);
+          else if(item._quote[syn]) best = Math.max(best, 1.8);
+          else if(item._note[syn]) best = Math.max(best, 1.5);
+        }
+      }
+      raw += best;
+      if(best > 0) matched.push(tok.word);
+    });
+    return { raw:raw, matched:matched,
+      coverage: tokens.length ? matched.length / tokens.length : 0 };
+  }
+  function lexScoreOf(lex, tokens){
+    if(!tokens.length) return 0;
+    return 0.6 * Math.min(1, lex.raw / (tokens.length * 3)) + 0.4 * lex.coverage;
+  }
+  function confidenceOf(hybrid){
+    return Math.max(3, Math.min(97, Math.round((hybrid - 0.12) / 0.68 * 100)));
+  }
+  function normPhrase(s){
+    return norm(s).replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  async function rankScenesHybrid(text){
+    var sem = await loadSemantic();
+    sceneModelStatus("Hledám podle významu…");
+    var out = await sem.extractor("query: " + text, { pooling:"mean", normalize:true });
+    var qv = out.data;
+    var tokens = queryTokens(text);
+    var phrase = normPhrase(text);
+    if(phrase.length < 8 || phrase.indexOf(" ") < 0) phrase = "";
+    var ranked = QUOTES.map(function(item, i){
+      var dot = 0, base = i * SEMANTIC_DIMS;
+      for(var j = 0; j < SEMANTIC_DIMS; j++) dot += qv[j] * sem.vectors[base + j];
+      var cos = dot / sem.norms[i]; /* qv je normalizovaný */
+      var semScore = Math.max(0, Math.min(1, (cos - 0.78) / 0.14));
+      var lex = scoreQuoteExact(item, tokens);
+      var hybrid = 0.75 * semScore + 0.25 * lexScoreOf(lex, tokens);
+      if(phrase){
+        if(!item._normQ) item._normQ = normPhrase(item.q);
+        if(item._normQ.indexOf(phrase) >= 0) hybrid += 0.12;
+        else {
+          if(!item._normDesc) item._normDesc = normPhrase(item.film + " " + item.desc);
+          if(item._normDesc.indexOf(phrase) >= 0) hybrid += 0.05;
+        }
+      }
+      return { item:item, cos:cos, lex:lex, hybrid:hybrid,
+        confidence:confidenceOf(hybrid) };
+    }).sort(function(a, b){ return b.hybrid - a.hybrid; });
+    sceneModelStatus("");
+    return ranked;
+  }
+  /* záloha bez modelu: jen přesné shody slov a synonyma */
+  function rankScenesLexical(text){
+    var tokens = queryTokens(text);
+    return QUOTES.map(function(item){
+      var lex = scoreQuoteExact(item, tokens);
+      var strength = tokens.length ? Math.min(1, lex.raw / (tokens.length * 3)) : 0;
+      return { item:item, cos:0, lex:lex, hybrid:lexScoreOf(lex, tokens),
+        confidence:Math.min(98, Math.round(100 * (0.5 * lex.coverage + 0.5 * strength))) };
+    }).filter(function(r){ return r.lex.raw > 0; })
+      .sort(function(a, b){ return b.lex.raw - a.lex.raw; });
+  }
+  function sceneAltsHtml(ranked, heading, skipBest){
+    var seen = {}, alts = [];
+    if(skipBest && ranked.length){
+      seen[ranked[0].item.film + "|" + norm(ranked[0].item.q).slice(0, 30)] = true;
+    }
+    ranked.slice(skipBest ? 1 : 0).forEach(function(r){
+      if(alts.length >= 3) return;
+      var key = r.item.film + "|" + norm(r.item.q).slice(0, 30);
+      if(seen[key]) return;
+      seen[key] = true;
+      alts.push(r);
+    });
+    if(!alts.length) return "";
+    return '<div class="scene-alts"><h3>' + heading + '</h3>' +
+      alts.map(function(r){
+        return '<button type="button" class="scene-alt" data-open="' + r.item.id + '">' +
+          '<span class="grow"><span class="q">„' + esc(r.item.q) + '“</span>' +
+          '<span class="f">' + esc(r.item.film) + ' (' + r.item.year + ')</span></span>' +
+          '<span class="c">' + r.confidence + '&nbsp;%</span></button>';
+      }).join("") + '</div>';
+  }
+
   var sceneScreen = makeAskScreen({
     wrap:"sceneWrap", btn:"sceneBtn", input:"sceneInput",
     answer:"sceneAnswer", status:"sceneDictateStatus",
+    btnLabel:"sceneBtnLabel", busyLabel:"Hledám…",
     hintStatus:"",
     emptyToast:"Nejdřív napiš nebo nadiktuj popis scény",
-    answerHtml: function(text){
-      var tokens = queryTokens(text);
-      var ranked = tokens.length ? QUOTES.map(function(item){
-        return { item:item, score:scoreQuote(item, tokens) };
-      }).filter(function(r){ return r.score.raw > 0; })
-        .sort(function(a,b){ return b.score.raw - a.score.raw; }) : [];
+    answerHtml: async function(text){
+      var ranked, fallback = false;
+      if(sceneModelState === "unknown" && sceneModelCheck) await sceneModelCheck;
+      if(semantic.extractor || sceneModelState === "cached" ||
+         sceneModelState === "downloading"){
+        /* model je stažený (nebo se právě stahuje na vyžádání),
+           smí se použít; hledání samo nic nestahuje */
+        try{
+          ranked = await rankScenesHybrid(text);
+        } catch(err){
+          fallback = true;
+          sceneModelStatus("Sémantický model se nepodařilo načíst, hledám jen podle slov. Stažení můžeš zkusit tlačítkem výše.");
+          ranked = rankScenesLexical(text);
+        }
+      } else {
+        fallback = true;
+        ranked = rankScenesLexical(text);
+        sceneModelStatus("Model zatím není stažený, takže hledám jen podle slov. Pro hledání podle významu ho stáhni tlačítkem výše.");
+      }
+      var echo = '<p class="problem-echo">„' + esc(text) + '“</p>';
       if(ranked.length === 0){
-        $("sceneAnswer").innerHTML =
-          '<p class="problem-echo">„'+esc(text)+'“</p>' +
+        $("sceneAnswer").innerHTML = echo +
           '<div class="empty"><b>Nic podobného v databázi není</b>Zkus scénu popsat jinými slovy — kdo v ní je, kde se odehrává a co se děje.</div>';
+        return;
+      }
+      /* pod prahem jistoty se jedna hláška jako odpověď
+         nepředstírá — ukážou se nejbližší kandidáti */
+      if(!fallback && ranked[0].hybrid < 0.42){
+        $("sceneAnswer").innerHTML = echo +
+          '<div class="scene-unsure"><b>Radil si není jistý</b>' +
+          'Žádná scéna popisu moc neodpovídá. Nejblíž jsou tyhle — ' +
+          'případně zkus popsat, kdo v scéně je, kde se odehrává a co se děje.</div>' +
+          sceneAltsHtml(ranked, "Nejbližší možnosti", false);
+        bindCards($("sceneAnswer"));
         return;
       }
       var best = ranked[0], item = best.item;
@@ -4736,18 +5071,18 @@ function bestAdviceFor(text){
       /* Vysvětlení — kontext scény a slova, která sedí — i plakát
          jsou na rubu karty za ikonkou informace, stejně jako
          u Radila; rub má proto každá karta. */
-      var whyHtml = best.score.matched.length ?
-        '<p class="why">Sedí slova: '+best.score.matched.map(function(w){ return '<span class="w">'+esc(w)+'</span>'; }).join("")+'</p>' : '';
+      var whyHtml = best.lex.matched.length ?
+        '<p class="why">Sedí slova: ' + best.lex.matched.map(function(w){ return '<span class="w">' + esc(w) + '</span>'; }).join("") + '</p>' : '';
       var hasExplanation = !!(item.note || whyHtml);
       var frontCard =
         '<article class="match flip-face flip-front">' +
           cardTools(item, hasExplanation ? "Zobrazit informace o filmu a vysvětlení hlášky" : "Zobrazit informace o filmu") +
-          '<div class="tag"><span>Radil našel</span><span class="conf">'+best.score.confidence+'&nbsp;%</span></div>' +
-          '<div class="bar"><i style="width:'+best.score.confidence+'%"></i></div>' +
-          '<blockquote>„'+esc(item.q)+'“</blockquote>' +
+          '<div class="tag"><span>Radil našel</span><span class="conf">' + best.confidence + '&nbsp;%</span></div>' +
+          '<div class="bar"><i style="width:' + best.confidence + '%"></i></div>' +
+          '<blockquote>„' + esc(item.q) + '“</blockquote>' +
           '<div class="front-foot">' +
             cardPlay(item,
-              '<button type="button" class="btn btn-red" data-open="'+item.id+'">Detail hlášky</button>') +
+              '<button type="button" class="btn btn-red" data-open="' + item.id + '">Detail hlášky</button>') +
           '</div>' +
         '</article>';
       var card =
@@ -4758,11 +5093,11 @@ function bestAdviceFor(text){
             '<div class="inner">' +
               backPosterRow(item, who) +
               (hasExplanation ?
-                '<p class="tag"><span>'+(item.note ? "Kontext scény" : "Proč tahle hláška")+'</span></p>' +
-                (item.note ? '<p class="note-text">'+esc(item.note)+'</p>' : '') +
+                '<p class="tag"><span>' + (item.note ? "Kontext scény" : "Proč tahle hláška") + '</span></p>' +
+                (item.note ? '<p class="note-text">' + esc(item.note) + '</p>' : '') +
                 (whyHtml ?
                   (item.note ?
-                    '<div class="back-section"><p class="back-label">Proč tahle hláška</p>'+whyHtml+'</div>'
+                    '<div class="back-section"><p class="back-label">Proč tahle hláška</p>' + whyHtml + '</div>'
                     : whyHtml) : '')
                 : '') +
               '<div class="back-foot">' +
@@ -4770,12 +5105,28 @@ function bestAdviceFor(text){
               '</div>' +
             '</div></article>' +
         '</div></div>';
-      $("sceneAnswer").innerHTML =
-        '<p class="problem-echo">„'+esc(text)+'“</p>' + card;
+      $("sceneAnswer").innerHTML = echo + card +
+        sceneAltsHtml(ranked, "Další možnosti", true);
       bindCards($("sceneAnswer"));
       bindFlipCards($("sceneAnswer"));
     }
   });
+
+  /* stažení modelu výhradně tlačítkem na obrazovce Scén;
+     kontrola cache při načtení stránky nic nestahuje */
+  $("sceneModelBtn").addEventListener("click", async function(){
+    if(sceneModelState === "downloading" || sceneModelState === "ready") return;
+    sceneModelState = "downloading";
+    renderSceneModel();
+    $("sceneModelBtnLabel").textContent = "Stahuji model…";
+    try{
+      await loadSemantic();
+      sceneModelStatus("Model je stažený v prohlížeči. Hledání podle významu je zapnuté.");
+    }catch(err){
+      sceneModelStatus("Model se nepodařilo stáhnout. Zkontroluj připojení a zkus to znovu — mezitím Radil hledá jen podle slov.");
+    }
+  });
+  sceneModelCheck = checkSceneModelCache();
 
   /* ---------- diktování tlačítkem vedle pole ----------
      Klepnutí na „Nadiktuj problém/scénu“ spustí rozpoznávání
@@ -4887,7 +5238,7 @@ function bestAdviceFor(text){
       }
     }
     function start(){
-      if(held) return;
+      if(held || cfg.screen.isBusy()) return;
       held = true;
       cfg.screen.prepareDictation();
       if(!SpeechRecognitionCtor){
