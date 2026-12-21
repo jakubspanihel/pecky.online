@@ -1647,8 +1647,8 @@ def _zaznam_shrnuti(m, kdo):
     ke kartě proběhlého jednání se zápisem: odstavce, odrážky a závěrečná poznámka kurzívou.
     Zmínky usnesení a jednání se prolinkují už při buildu (_odkazy_na_jednani)."""
     cesta = f'jednani/shrnuti/{m["date"]}-{kdo}.md'
-    if not (ROOT / cesta).exists():
-        return ''
+    if not (ROOT / cesta).exists() or not (m.get('links') or {}).get('minutes'):
+        return ''   # článek se píše až k zveřejněnému zápisu (jednani/INSTRUKCE-shrnuti-schuzky.md §5)
     blok = re.search(r'^##\s+(?:Článek|Shrnutí)\s*\n(.*?)(?=^##\s|\Z)', read(cesta), re.S | re.M)
     if not blok:
         return ''
