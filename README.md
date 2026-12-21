@@ -61,7 +61,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [O webu](o-webu/README.md) | týdně | 21. 12. 2026 | 21. 12. 2026 | Sociální sítě: aktualizované počty sledujících a data posledních příspěvků u 55 účtů; nový příspěvek u 22 účtů |
 | [Jednání](jednani/README.md) | týdně | 21. 12. 2026 | 21. 12. 2026 | Zhlédnutí záznamů zastupitelstva na YouTube: 11 247 zhlédnutí u 36 záznamů |
 | [Na oběd](naobed/README.md) | denně | 21. 12. 2026 | 21. 12. 2026 | Nové menu U Marka na 21. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 18. 12. a 24. 11.); školní jídelna má jídelníček na 21. 12. |
-| [Kalendář](kalendar/README.md) | týdně | 20. 12. 2026 | 20. 12. 2026 | Sportovní hala: odebraná rezervace AFK Pečky U8 na 21. 12., která z rezervačního systému zmizela |
+| [Kalendář](kalendar/README.md) | týdně | 21. 12. 2026 | 21. 12. 2026 | Nová akce: uzavření kanceláře Pečeckých služeb 28.–31. 12.; sportovní hala: potvrzené rezervace na začátku ledna a středeční Basket U14 |
 | [Tělocvična](telocvicna/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Dodatek č. 3 schválen podle zápisu ZM 10/2026; Pečecké noviny 12/2026: práce na hlavní části město předpokládá obnovit v květnu 2027 |
 | [Usnesení](usneseni/README.md) | odvozená | 19. 12. 2026 | 19. 12. 2026 | 12 nových usnesení ZM 10/2026 s termíny a odpovědnými osobami; doplněna data ukončení |
 | [Pečecké noviny](noviny/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | číslo 12/2026 v archivu a článek o 9. zasedání zastupitelstva v přehledu Pečecké noviny vs. DoPeček.cz |
