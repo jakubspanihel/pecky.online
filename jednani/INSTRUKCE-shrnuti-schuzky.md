@@ -278,7 +278,7 @@ hlasování se vždy berou ze zápisu.
    dlouhý text dobře četl: jeden oddíl = jedno téma nebo bod jednání
    (u zastupitelstva zpravidla jeden bod programu, souvisí-li spolu, i víc
    bodů). Mezititulek je krátký (nejvýš ~50 znaků), věcný, bez otazníků,
-   zvýraznění a odkazů; první oddíl za perexem mezititulek má také. Články
+   zvýraznění a odkazů; barvu mezititulku určuje web podle typu jednání (rada bordó, zastupitelstvo cyan, ostatní barva textu); první oddíl za perexem mezititulek má také. Články
    do ~1 500 znaků bez mezititulků vystačí. Čísla usnesení (`UR-…` / `UZ-…`) se uvádějí v závorce za
    rozhodnutím, které se jich týká.
 4. **Citace:** přímá řeč z podkladů (znění usnesení nebo důvodové zprávy,
