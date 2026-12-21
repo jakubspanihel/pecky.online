@@ -112,7 +112,22 @@ function jAvatarHtmlBez(name, extraClass, title){
     : `<span class="av-init${cls}" style="background:#5B5347;" title="${jEscapeHtml(title)}">${jInitials(name)}</span>`;
 }
 
-function jAttendanceAvatarsHtml(m, odkazy){
+// avatar ve stejném provedení jako na kartách jednání na Domů (.banner-av, viz _avatar_html v build.py)
+function jBannerAvatarHtml(name, extraClass, title, odkaz){
+  const photo = PEOPLE_PHOTOS[jNameKey(name)];
+  const id = odkaz && PEOPLE_IDS[jNameKey(name)];
+  const vnitrek = photo
+    ? `<img src="${jWithBase(photo)}" alt="${jEscapeHtml(name)}" loading="lazy" width="56" height="56">`
+    : `<span class="banner-av-init" aria-hidden="true">${jInitials(name)}</span>`;
+  const cls = 'banner-av' + (extraClass ? ' banner-av--absent' : '');
+  const t = jEscapeHtml(title);
+  return id
+    ? `<a class="${cls}" href="${jWithBase('/lide/' + id + '.html')}" title="${t}" aria-label="${t}">${vnitrek}</a>`
+    : `<span class="${cls}" title="${t}" aria-label="${t}">${vnitrek}</span>`;
+}
+
+function jAttendanceAvatarsHtml(m, odkazy, banner){
+  const avatar = banner ? jBannerAvatarHtml : jAvatarHtml;
   const a = m.attendance;
   if (!a || (!a.present_names && !a.absent_names)) return '';
   const leftAt = {}, arrivedAt = {};
@@ -121,13 +136,13 @@ function jAttendanceAvatarsHtml(m, odkazy){
   const present = (a.present_names || []).map(n => {
     const extra = [arrivedAt[n] ? `${jPrisel(n)} v ${arrivedAt[n]}` : '', n in leftAt ? `${jOdesel(n)}${leftAt[n] ? ` v ${leftAt[n]}` : ' během jednání'}` : '']
       .filter(Boolean).join(', ');
-    return jAvatarHtml(n, '', extra ? `${n} (${extra})` : n, odkazy);
+    return avatar(n, '', extra ? `${n} (${extra})` : n, odkazy);
   }).join('');
   const absent = (a.absent_names || []).map(x =>
-    jAvatarHtml(x.name, 'av-absent', `${x.name} (${x.note})`, odkazy)
+    avatar(x.name, 'av-absent', `${x.name} (${x.note})`, odkazy)
   ).join('');
   if (!present && !absent) return '';
-  const sep = present && absent ? '<span class="attendance-sep" aria-hidden="true"></span>' : '';
+  const sep = present && absent ? `<span class="${banner ? 'banner-av-sep' : 'attendance-sep'}" aria-hidden="true"></span>` : '';
   return `${present}${sep}${absent}`;
 }
 
