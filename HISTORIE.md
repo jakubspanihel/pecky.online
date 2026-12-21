@@ -4,6 +4,8 @@ Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
 kořenového `README.md` (sekce „Poslední aktualizace“). Aktuální stav sekcí
 je v tabulce „Stav sekcí“ v `README.md`; sem patří podrobnosti běhu.
 
+21. prosince 2026 (Článek: Související). Pod oddílem článku lze přidat řádek `+ Související: …` s odkazy na sekce webu, usnesení a body jednání (`_souvisejici_html()` v `scripts/build.py`, pilulky v `assets/styles.css`, PečkyBot řádek přeskakuje, osoby se neuvádějí). Pravidla v `INSTRUKCE-shrnuti-schuzky.md` §5. Doplněno do 8 oddílů článku ZM 10/2026.
+
 21. prosince 2026 (Články: RM 44, RM 45, ZM 8, ZM 9). Články RM 44/2026 (7. 12.) a RM 45/2026 (14. 12.) přepsány podle nových pravidel (mezititulky, podrobnosti z důvodových zpráv, navazující rozhodnutí zastupitelstva 16. 12.), bez citací (bez přepisu). Články ZM 9/2026 (25. 11.) a ZM 8/2026 (4. 11., ustavující) napsány z přepisů záznamu místo dřívějšího bloku „Shrnutí“; citace s avatarem (obrys v barvě uskupení, bez svislého pruhu). Soukromá jména ve článcích: Michal Miller (dotaz z chatu), Tomáš Vodička a František Pospíšil (občané v diskusi), Karel Krištoufek, Milan Urban (bývalí zastupitelé), Šárka Jedličková (člen finančního výboru, nepřítomná); žadatelé o odkup pozemku (zakryto) neuvedeni; RM 45: Adam Syrůček (zdravotní stav).
 
 21. prosince 2026 (Článek: citace s avatarem). Vybrané citace se v článku píšou jako samostatný odstavec `> Jméno (id), funkce: „text“`; `_zaznam_shrnuti()` je vykreslí jako `blockquote.zaznam-clanek-citat` s avatarem z Lidí (`_avatar_html`), styl v `assets/styles.css`; PečkyBot dostává „Jméno, funkce: „text““. V článku ZM 10/2026 jsou takto 4 citace (Schulz, Švejnohová, Paluska, Fejfar). Instrukce §5 a vzor §8 doplněny.

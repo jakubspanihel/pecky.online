@@ -482,6 +482,8 @@ def shrnuti_jednani(jid):
         if h:
             sekce = 'temata' if h.group(1).startswith('Nejdůležitější') else 'shrnuti'
             continue
+        if line.strip().startswith('+ Související:'):
+            continue   # odkazy na sekce webu jsou jen pro čtenáře
         t = re.sub(r'^(\d+\.|-)\s+', '', line.strip())
         # závěrečná kurzívní poznámka o zdroji je určena čtenáři webu, ne odpovědím
         if t and sekce and not (line.strip().startswith('*') and not line.strip().startswith('**')):

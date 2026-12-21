@@ -1646,6 +1646,45 @@ def _jednani_slozky():
     return len(videna), zapsano
 
 
+# Blok „Související“ pod oddílem článku: `+ Související: telocvicna, usneseni:UZ-105-10/26, jednani:2026-12-16-zastupitelstvo#bod-7`.
+# Položka = id stránky z MANIFEST/EXTRA_PAGES, `usneseni:<číslo>` nebo `jednani:<RRRR-MM-DD-rada|zastupitelstvo>[#bod-N]`;
+# neznámý cíl shodí build. Popisek i adresu skládá build, v souboru se nepíšou.
+_SOUVISEJICI_STITKY = {
+    'absence': 'Docházka zastupitelů', 'nejdelsi': 'Nejdelší body jednání',
+    'odpracovano': 'Odpracované hodiny zastupitelů', 'youtube': 'Zhlédnutí záznamů',
+    'usneseni-ukoly': 'Úkoly z usnesení', 'svoz': 'Svoz odpadů',
+    'posledni-pridane': 'Naposledy přidané akce', 'zpravodaj': 'Pečecké noviny',
+}
+
+
+def _souvisejici_html(radek, jednani):
+    ikony = {'usneseni': '§', 'jednani': '🏛'}
+    out = []
+    for tok in [t.strip() for t in radek.split(',') if t.strip()]:
+        typ, _, hod = tok.partition(':')
+        if typ == 'usneseni' and re.fullmatch(r'U[RZ]-\d+-\d+/\d+', hod):
+            href, nazev = f'/usneseni/#{hod}', hod
+        elif typ == 'jednani':
+            k = re.fullmatch(r'(\d{4}-\d{2}-\d{2})-(rada|zastupitelstvo)(#bod-\d+)?', hod)
+            m = next((x for x in jednani if k and x['date'] == k.group(1)
+                      and x['type'] == ('Rada' if k.group(2) == 'rada' else 'Zastupitelstvo')), None)
+            if not m:
+                raise SystemExit(f'Související: neznámé jednání „{tok}“')
+            href = f'/jednani/{k.group(1)}-{k.group(2)}/{k.group(3) or ""}'
+            nazev = f'{"RM" if k.group(2) == "rada" else "ZM"} {m["number"]}/{m["year"]}' + (f', bod {k.group(3)[5:]}' if k.group(3) else '')
+        elif tok in MANIFEST or tok in EXTRA_PAGES:
+            href = (MANIFEST.get(tok) or EXTRA_PAGES[tok])[0]
+            nazev = _SOUVISEJICI_STITKY.get(tok) or (MANIFEST[tok][1] if tok in MANIFEST else '')
+            if not nazev:
+                raise SystemExit(f'Související: chybí popisek pro „{tok}“ (_SOUVISEJICI_STITKY)')
+            typ = 'sekce'
+        else:
+            raise SystemExit(f'Související: neznámá položka „{tok}“')
+        ik = f'<span aria-hidden="true">{ikony[typ]}</span> ' if typ in ikony else ''
+        out.append(f'<a href="{esc(href)}">{ik}{esc(nazev)}</a>')
+    return ('<div class="zaznam-clanek-souvisejici"><span>Související</span>' + ''.join(out) + '</div>') if out else ''
+
+
 def _zaznam_shrnuti(m, kdo, jen_telo=False):
     """Celý blok „## Článek“ (starší soubory „## Shrnutí“) ze souboru jednani/shrnuti/{datum}-{typ}.md: odstavce, odrážky
     a závěrečná poznámka kurzívou. Výchozí podoba je okno s článkem ke kartě proběhlého jednání se zápisem (Domů);
@@ -1707,6 +1746,12 @@ def _zaznam_shrnuti(m, kdo, jen_telo=False):
             out.append(f'<p class="zaznam-clanek-perex">{radek(radky[0])}</p>')
             radky = radky[1:]
     for odstavec in radky + ['']:
+        if odstavec.startswith('+ Související:'):   # odkazy na jiné části webu pod oddílem
+            if body:
+                out.append(f'<ul>{"".join(body)}</ul>')
+                body = []
+            out.append(_souvisejici_html(odstavec[len('+ Související:'):], jednani))
+            continue
         if odstavec.startswith('>'):   # vybraná citace s avatarem mluvčího
             if body:
                 out.append(f'<ul>{"".join(body)}</ul>')
