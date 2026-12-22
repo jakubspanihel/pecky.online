@@ -72,7 +72,7 @@ i pozvánka z jednání vyžaduje jeho jednotlivé schválení.
   a nejnovější z konaného zastupitelstva. Připínání jde jen
   v mobilní aplikaci, takže po publikování PečkyBot uživateli
   v chatu připomene, co připnout a co odepnout.
-- Bez označování polohy, dokud uživatel pravidlo nezmění.
+- Poloha se nepřidává vůbec (rozhodnutí uživatele 22. 12. 2026).
   Duplicity hlídat proti plánovači a stavu jednání, aby se totéž
   nepřipravovalo ani neodesílalo dvakrát.
 
