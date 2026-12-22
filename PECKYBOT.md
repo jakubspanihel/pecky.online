@@ -24,6 +24,15 @@ uživatele, pak `CLAUDE.md`, pak tento soubor.
   uživatel nezapne. Ruční nápady i vše z Jednání schvaluje uživatel
   jednotlivě. Plánovač sám nic nepublikuje.
 
+## Publikování na sociální sítě
+
+- **Před každým publikováním příspěvku nebo Story na Facebook či
+  Instagram** (kalendář, jednání, pozvánka, Na oběd, Pečecké noviny,
+  ruční nápad i jednorázová výstraha) přečíst
+  `jednani/instrukce-prispevek-na-socialni-site.md` a řídit se jím —
+  je to jeden zdroj pravdy pro typy příspěvků, platformy a textové
+  popisky; tady ani v instrukcích běhů se jeho obsah neduplikuje.
+
 ## Kalendář Story
 
 - **Termín v plánovači:** každý kalendářový příspěvek (Story) má čas
@@ -72,9 +81,6 @@ i pozvánka z jednání vyžaduje jeho jednotlivé schválení.
   a nejnovější z konaného zastupitelstva. Připínání jde jen
   v mobilní aplikaci, takže po publikování PečkyBot uživateli
   v chatu připomene, co připnout a co odepnout.
-- Textový popisek příspěvku se řídí
-  `jednani/instrukce-prispevek-na-socialni-site.md` (jeden zdroj
-  pravdy pro popisky všech typů příspěvků, tady se neduplikuje).
 - Poloha se nepřidává vůbec (rozhodnutí uživatele 22. 12. 2026).
   Duplicity hlídat proti plánovači a stavu jednání, aby se totéž
   nepřipravovalo ani neodesílalo dvakrát.
