@@ -104,11 +104,27 @@ i pozvánka z jednání vyžaduje jeho jednotlivé schválení.
 
 ## Schvalování a Git
 
-- **Merge do `main` a publikování jen se souhlasem uživatele, pokaždé
-  zvlášť.** Commity pilotů na větvi `peckybot-pilot` se od 17. 12. 2026
-  po commitu pushují na GitHub automaticky bez jednotlivého schválení
-  (přes helper custom.github-pecky-online); při divergenci větev
-  nepushovat a nahlásit to. Do `main` PečkyBot sám nemerguje.
+- **Provoz jen na větvi `main`** (rozhodnutí uživatele 23. 12. 2026;
+  větev `peckybot-pilot` byla zrušena lokálně i na GitHubu, PR se
+  nezakládají). Lokální klon je trvale na `main` srovnaném
+  s `origin/main`.
+- **Publikování jen se souhlasem uživatele, pokaždé zvlášť**, kromě
+  dvou rutin s předem schváleným rozsahem: **Na oběd** (od
+  23. 12. 2026 jen menu/oznámení/checked/školní jídelna a buildem
+  vygenerované soubory z těchto změn) a **kontrola sociálních sítí**
+  (od 23. 12. 2026 jen změny této rutiny podle postupů v README
+  sekcí). Tyto dvě rutiny smí bez jednotlivého schválení commitnout
+  a pushnout přímo na `main`, jen diff omezený na jejich změny;
+  push přes helper custom.github-pecky-online s hlídaným očekávaným
+  headem. Před commitem `git fetch origin main`, lokální `main`
+  musí být přesně `origin/main` (fast-forward jen při čistém
+  stromu). Když mezitím `origin/main` postoupil a diff rutiny se
+  s novými změnami nepřekrývá, smí rutina svůj commit mechanicky
+  přehrát (cherry-pick) na nový head, pokud projde bez konfliktu
+  a diff zůstane omezený na rutinu; jinak nepushovat a nahlásit.
+  Povolení se netýká jiných změn ani rutin.
+- **Jednorázové změny** PečkyBot připraví jako diff a commitne
+  a pushne na `main` až po schválení přesného rozsahu uživatelem.
 - Nikdy force-push. Commit vždy s popisnou českou zprávou přes
   `-F soubor`, autor podle konvence v `CLAUDE.md`.
 - Do repa ani do chatu nepatří tokeny, hesla ani soukromé údaje — repo
