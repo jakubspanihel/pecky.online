@@ -101,15 +101,18 @@ odesláním ověřují na živém webu, ne z paměti.
   - Pozvánka na radu se neposílá — jen na zastupitelstvo.
 
 - **Na oběd — Story s menu**
-  - Platformy: **jen Instagram** (Facebook zatím ne, pravidlo uživatele
-    z 16. 12. 2026). Formát: Story 9:16, jedna za každou kuchyni
-    (U Marka, Siňorita, U Stříkačky, školní jídelna), hned jak je
-    dnešní menu dostupné.
+  - Platformy: **Instagram + Facebook** (rozhodnutí uživatele
+    z 22. 12. 2026; do té doby jen Instagram). Formát: Story 9:16,
+    jedna za každou kuchyni (U Marka, Siňorita, U Stříkačky, školní
+    jídelna), hned jak je dnešní menu dostupné.
   - Popisek: **ne** (Story); patička karty „Celé menu na
     dopecek.cz/naobed“. Kuchyně bez menu se přeskočí; oznámení
     (zavřeno apod.) vychází jako Story místo menu, rovněž bez popisku.
-  - Schvalování: automaticky bez jednotlivého schválení; Story do
-    výběru „Na oběd“, který drží úvod + jen aktuální den.
+  - Schvalování: automaticky bez jednotlivého schválení. Na Instagram
+    publikuje běh kontroly menu, do výběru „Na oběd“, který drží
+    úvod + jen aktuální den. Na Facebook publikuje samostatný
+    naplánovaný úkol, aby povolovací karta Facebooku neblokovala
+    kontroly menu ani publikaci na Instagram.
 
 - **Pečecké noviny — příspěvek**
   - Platformy: Instagram + Facebook. Formát: příspěvek 3:4 z
@@ -238,7 +241,7 @@ Celý článek na: dopecek.cz/jednani/2026-12-16-zastupitelstvo/  (FB: https://�
   (bez textového popisku)
 ```
 
-### Na oběd — Story s menu (jen IG, bez popisku)
+### Na oběd — Story s menu (IG + FB, bez popisku)
 
 ```
 +----------------------------------+
