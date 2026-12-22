@@ -80,9 +80,11 @@ i pozvánka z jednání vyžaduje jeho jednotlivé schválení.
 
 1. `git fetch` a zkontrolovat `KOMUNIKACE-AI.md` — čeká-li tam vzkaz
    pro PečkyBota, vyřídit ho (pravidla jsou v záhlaví souboru).
-2. Přečíst `CLAUDE.md` a README + `automation-*.md` sekce, které se
-   práce týká. Skilly `DoPecek-*` v repu nejsou; postupy jsou v těchto
-   dokumentech (u jednání navíc `jednani/INSTRUKCE-shrnuti-schuzky.md`).
+2. Přečíst `CLAUDE.md` a README sekce, které se práce týká, včetně
+   její sekce „Postupy rutin (jeden zdroj pravdy)“ — tam žije celý
+   postup rutiny. Skilly `DoPecek-*` v `_claude_skills/` jsou jen
+   spouštěče s odkazem na README (u jednání navíc
+   `jednani/INSTRUKCE-shrnuti-schuzky.md`).
 3. Zkontrolovat `git status`. Cizí rozpracované změny nejsou PečkyBotovy:
    necommitovat je, nepřepisovat a nemazat.
 

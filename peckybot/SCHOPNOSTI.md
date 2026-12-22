@@ -68,12 +68,12 @@ rozpočet 8 USD. Dotazy se anonymně ukládají 90 dní (bez IP adresy a cookie)
 |---|---|---|
 | Úprava obsahu sekcí | psaní do `content/<sekce>.html`, ne do generovaných `index.html` | `CLAUDE.md` |
 | Build webu | `python3 scripts/build.py`: validace HTML/JS, generování stránek, `sitemap.xml`, `robots.txt`, index PečkyBota | `CLAUDE.md` |
-| Kontrola usnesení | sledování nových jednání, usnesení a hlasování | `jednani/automation-kontrola-usneseni-cz.md` |
+| Kontrola usnesení | sledování nových jednání, usnesení a hlasování | `jednani/README.md` |
 | Shrnutí jednání | témata a shrnutí podle instrukce, uložené do `jednani/shrnuti/` | `jednani/INSTRUKCE-shrnuti-schuzky.md` |
 | Promítání bodů do sekcí | tělocvična, pozemky, prostory podle obsahu usnesení | `telocvicna/README.md`, `pozemky/README.md`, `prostory/README.md` |
-| Katastr a parcely | dohledání údajů k parcelám z jednání | `jednani/automation-katastr-parcely.md` |
-| Kalendář akcí | nové akce, plakáty, slučování duplicit, přednost zdroje pecky.cz | `kalendar/automation-nove-akce.md`, `kalendar/automation-plakat-akce.md` |
-| Sociální sítě | týdenní kontrola počtu sledujících a data posledního příspěvku | `o-webu/automation-socialni-site.md` |
+| Katastr a parcely | dohledání údajů k parcelám z jednání | `jednani/README.md` |
+| Kalendář akcí | nové akce, plakáty, slučování duplicit, přednost zdroje pecky.cz | `kalendar/README.md`, `kalendar/README.md` |
+| Sociální sítě | týdenní kontrola počtu sledujících a data posledního příspěvku | `o-webu/README.md` |
 | Monitoring | Facebook města, politická uskupení, úřední deska | skilly `DoPecek-facebook-monitoring`, `DoPecek-facebook-uskupeni`, `DoPecek-uredni-deska-check` |
 | Na oběd | aktualizace nabídky restaurací | skill `DoPecek-obedy` |
 | Veřejná data | Hlídač státu (smlouvy, zakázky, dotace, platy, insolvence) přes MCP | `CLAUDE.md` → Poznámky k datům |

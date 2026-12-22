@@ -155,7 +155,7 @@ u 53, tedy 31 % místo 59 %.
 (tvar a pokrytí popisuje `README.md` → „Průběžná prezence"): 124 jednání,
 218 událostí. Doplnil je `scripts/doplnit-prubeznou-prezenci.py` zpětně
 z archivu, pět jednání novějších než snímek archivu jsme ověřili ručně na
-`/zapis/`; nová jednání sbírá `automation-kontrola-usneseni-cz.md`, krok 4.
+`/zapis/`; nová jednání sbírá `jednani/README.md`, krok 4.
 
 Opačným směrem to platí taky: Tomáš Růžička nechyběl v úvodní prezenci
 ani jednou, ale u 13 z 27 zasedání zápis zaznamenal jeho dřívější odchod.
@@ -300,7 +300,7 @@ funkci používá výpis jednání pro dohledání fotek.
 - Zkontrolovat součty oběma směry: součet absencí přes osoby se musí
   rovnat součtu `total − present` přes jednání.
 - Ověřit, že poslední jednání v datech je opravdu poslední zveřejněné
-  (viz `automation-kontrola-usneseni-cz.md`) — jinak statistika mlčky
+  (viz `jednani/README.md`) — jinak statistika mlčky
   končí dřív, než čtenář čeká.
 - Zkontrolovat, že žádná osoba nemá jmenovatel větší než počet jednání
   jejího mandátu.
