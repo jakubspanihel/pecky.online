@@ -519,7 +519,8 @@ mandát (`zastupitel`), funkce v radě, `vedeni` nebo `zamestnanec`.
 
 ### Finanční a kontrolní výbor ZM (doplněno 29. 9. 2026)
 
-Oba výbory mají sedm členů (UZ-97-7/22). Složení je z usnesení ustavujícího
+Oba výbory mají sedm členů (UZ-97-7/22). Níže je složení v období 2022–2026 (skončilo
+4. 11. 2026, aktuální složení viz „Změna složení 4. 11. 2026“ níže). Složení je z usnesení ustavujícího
 zasedání 20. 10. 2022 (`UZ-98`…`UZ-111`) a pozdějších doplňovacích voleb
 (`UZ-47-5/24`, `UZ-2-1/25`, `UZ-3-1/25`). Křížově ověřeno proti aktuálnímu
 výpisu na pecky.cz (Zastupitelstvo → Výbory ZM) 29. 9. 2026 — sedí na
