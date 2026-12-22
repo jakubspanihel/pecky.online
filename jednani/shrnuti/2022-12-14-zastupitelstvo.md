@@ -4,15 +4,20 @@
 3. **Schváleno prohlášení k vodovodní síti** — Do konce roku poslední kolaudace.
 4. **Zrušen odkup pozemku v Plaňanech**
 
-## Shrnutí
-Zastupitelstvo města se sešlo 14. 12. 2022 a jednalo 2 h 24 min. Na začátku bylo přítomno 19 z 21 členů (2 omluvení). Přijalo 6 usnesení (UZ-130-9/22 až UZ-135-9/22).
-
-- **Program (UZ-130-9/22):** doplněn o revokaci usnesení UZ-76-6/22 a dohodu o ukončení spolupráce s Člověkem v tísni; jednomyslně.
-- **Rozpočtový výhled 2023–2026 (UZ-131-9/22):** pro 16, zdrželi se 4; bod trval 7 minut.
-- **Rozpočet 2023 (UZ-132-9/22):** schodek 34 790 440 Kč; pro 17, proti 3.
-- **Vodohospodářská infrastruktura (UZ-133-9/22):** prohlášení města a společnosti Pečecké služby, s.r.o., k projektu „Úpravna vody Pečky, zdroj Tatce“; jednomyslně (20 hlasů).
-- **Revokace usnesení UZ-76-6/22 (UZ-134-9/22):** zrušeno usnesení o odkupu pozemku v Plaňanech; jednomyslně. Promítá se do sekce Pozemky.
-- **Ukončení memoranda o sociálním bydlení (UZ-135-9/22):** dohoda o ukončení spolupráce s Člověkem v tísni, o.p.s.; jednomyslně.
-- **Bez usnesení:** zpráva finančního výboru (5 minut), informace o ceně vodného a stočného v roce 2023 (1 minuta), probíhající investiční akce (13 minut), různé a diskuse (14 minut).
-
-*Shrnutí vychází z programu a usnesení; zápis z diskuse nebyl čten.*
+## Článek
+**Zastupitelstvo schválilo schodkový rozpočet města na rok 2023**
+Zastupitelstvo města Pečky schválilo 14. 12. 2022 rozpočet na rok 2023 s příjmy 173,85 mil. Kč, výdaji 208,64 mil. Kč a schodkem 34,79 mil. Kč; pro hlasovalo 17 zastupitelů a tři byli proti. Schválilo také ukončení spolupráce na modulárních domech a prohlášení o převodu vodovodní infrastruktury. Jednání trvalo 2 h 24 min a zastupitelé přijali 6 usnesení.
+### Rozpočet 2023 a výhled
+Rozpočet je schodkový: příjmy ==173 853 150 Kč==, výdaje ==208 643 590 Kč== a schodek ==34 790 440 Kč== kryjí prostředky z minulých let (UZ-132-9/22; 17 pro, 3 proti). Rozpočet projednávalo zastupitelstvo 78 min, tedy více než polovinu jednání. Střednědobý výhled rozpočtu na roky 2023–2026 schválilo poměrem 16 : 0 : 4 (UZ-131-9/22).
++ Související: pokladna
+### Úpravna vody a převod infrastruktury
+Zastupitelé schválili prohlášení města a Pečeckých služeb, že nejpozději do 31. 12. roku posledního kolaudačního souhlasu k projektu Úpravna vody Pečky, zdroj Tatce se převede vodohospodářská infrastruktura v pitné vodě na město (UZ-133-9/22; 20 : 0 : 0). Kupní smlouvu schválilo zastupitelstvo 20. 12. 2023 za 9,4 mil. Kč (UZ-61-8/23).
++ Související: voda
+### Modulární domy a pozemek v Plaňanech
+Zastupitelé schválili dohodu o ukončení spolupráce s organizací Člověk v tísni na projektu modulárních domů (UZ-135-9/22; 20 : 0 : 0). Zrušili také usnesení UZ-76-6/22 o odkupu pozemku v Plaňanech (UZ-134-9/22; 20 : 0 : 0).
++ Související: pozemky
+### Informace a diskuse
+Investiční akce zastupitelé projednávali 13 min, zprávu finančního výboru 5 min a cenu vodného a stočného na rok 2023 1 min. Různé a diskuse trvaly 14 min.
+### Průběh jednání
+Přítomno bylo 19 z 21 zastupitelů, Lubomír Metelák byl omluven a Petr Dürr přišel v 17:46. Program zastupitelé schválili s doplněním dvou bodů jednomyslně (UZ-130-9/22; 20 : 0 : 0).
+*Článek vychází z programu a usnesení; zápis z diskuse ani přepis záznamu nebyly čteny. V podkladech není ověřená citace, proto je článek bez ní.*

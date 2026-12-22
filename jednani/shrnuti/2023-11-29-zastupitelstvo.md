@@ -5,16 +5,20 @@
 4. **Schválen prodej 16 m² se schodištěm** — Spoluvlastníci domu zaplatí ==1 000 Kč za m²==.
 5. **Kulturní středisko je dokončeno** — Úpravna vody: zkoušky do 14 dnů, dokončení na jaře.
 
-## Shrnutí
-Zastupitelstvo města se sešlo 29. 11. 2023 mimořádně kvůli stavbě dopravního ostrůvku a jednalo 33 minut. Přítomno bylo 17 z 21 členů. Přijalo 5 usnesení (UZ-51-7/23 až UZ-55-7/23).
-
-- **Program (UZ-51-7/23):** schválen bez připomínek; jednomyslně.
-- **Informace vedení (bez usnesení, 6 minut):** rekonstrukce kulturního střediska je dokončena, vady a nedodělky odstraněny a uvolněno zádržné; rekonstrukce kabin AFK je ve fázi demoličních prací, kde se objevují nedostatky projektové dokumentace; úpravna vody je pod střechou a fasádou, do 14 dnů mají začít technologické zkoušky, dokončení se podle starosty plánuje na jaře 2024; v základní škole se odstraňují vady po rekonstrukci elektroinstalace, což má skončit do 14 dnů. Další zastupitelstvo se má konat 20. 12. 2023 a schvalovat rozpočet.
-- **Rozpočtová opatření č. 10/2023 (UZ-52-7/23):** zvýšení výdajů na dopravní ostrůvek ve Velkých Chvalovicích o 1,6 mil. Kč včetně nejvyšších možných víceprací; jednomyslně; bod trval 6 minut. Místostarosta vysvětlil, že podloží v hloubce 60 cm bylo sypké a nevhodné, a proto se muselo sanovat, a že se na druhé straně utrhla krajnice; skutečná částka může být nižší, protože změnové listy se teprve počítají. Krajská správa silnic se podle vedení na nákladech nepodílí. Opatření obsahuje i 50 000 Kč na provoz sportovních areálů; zdrojem je úprava parku, která se letos nerealizuje.
-- **Stezka pro pěší a cyklisty v ulici Milčická (UZ-53-7/23):** dodatek č. 1 ke smlouvě o dílo s PKbau s.r.o. – změna termínu plnění části Dopravní ostrůvek; jednomyslně. Vedení uvedlo, že práce mají skončit do 15. 12., což je termín, který počasí neusnadňuje.
-- **V Kaštánkách (UZ-54-7/23):** obnovení obousměrného provozu; pro 13, proti 2, zdrželi se 2. Bod se vrátil, protože se objevoval mezi nesplněnými úkoly a minule zazněla výtka, že provoz změnila jen rada bez rozhodnutí zastupitelstva; vedení uvedlo, že zastupitelstvo schválilo jen dopravní studii.
-- **Prodej pozemku (UZ-55-7/23):** nově zaměřený pozemek parc. č. 2024/5 (16 m²) se schodištěm do domu čp. 946 prodán spoluvlastníkům domu za celkem 16 000 Kč (1 000 Kč/m²); jednomyslně, jména jsou ve zdroji zakryta; bod trval 6 minut. Zastupitel Milan Urban označil cenu za nízkou a připomněl cenu 70 Kč/m² z 90. let; vedení uvedlo, že cena byla zveřejněna a vlastníci ji přijali, a že se podobných případů při zaměřování katastru může objevit víc. Promítá se do sekce Pozemky.
-- **Kontrola plnění usnesení, dotazy občanů (bez usnesení):** žádné nesplněné usnesení; dotazy občanů nebyly.
-- **Různé (bez usnesení):** pozvání na adventní akce a silvestrovský ohňostroj, křest knihy Top 100 Peček 12. 12. od 17:00 v kulturním středisku a pietní akt u hrobu Štěpána Hovorky 1. 12. v 10:00; 30. 11. se sejde finanční výbor k rozpočtu.
-
-*Shrnutí vychází z programu, usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj je třeba ověřit ve videu.*
+## Článek
+**Zastupitelstvo obnovilo obousměrný provoz v ulici V Kaštánkách**
+Zastupitelstvo města Pečky na mimořádném zasedání 29. 11. 2023 obnovilo obousměrný provoz v ulici V Kaštánkách, schválilo prodej pozemku o výměře 16 m² za 16 000 Kč a o 1,6 mil. Kč vyšší výdaje na dopravní ostrůvek ve Velkých Chvalovicích. Jednání trvalo 33 min a zastupitelé přijali 5 usnesení.
+### Dopravní ostrůvek ve Velkých Chvalovicích
+Zastupitelé schválili rozpočtové opatření č. 10/2023, které zvyšuje výdaje na dopravní ostrůvek o ==1,6 mil. Kč== včetně nejvyšších možných víceprací (UZ-52-7/23; 17 : 0 : 0). Místostarosta vysvětlil, že podloží v hloubce 60 cm bylo sypké a nevhodné, proto se muselo sanovat. Skutečná částka může být nižší.
+Zastupitelé schválili také dodatek č. 1 ke smlouvě o dílo s PKbau, který mění termín plnění části Dopravní ostrůvek (UZ-53-7/23; 17 : 0 : 0). Práce mají skončit do ==15. 12. 2023==.
+### Ulice V Kaštánkách
+Zastupitelé schválili obnovení obousměrného provozu v ulici V Kaštánkách (UZ-54-7/23; 13 pro, 2 proti, 2 se zdrželi). Bod se vrátil, protože se objevoval mezi nesplněnými úkoly a zazněla výtka, že provoz změnila jen rada bez rozhodnutí zastupitelstva. Vedení uvedlo, že zastupitelstvo schválilo jen dopravní studii.
+### Prodej pozemku
+Zastupitelé prodali nově zaměřený pozemek parc. č. 2024/5 o výměře 16 m² se schodištěm do domu čp. 946 spoluvlastníkům domu za ==16 000 Kč==, tedy 1 000 Kč/m² (UZ-55-7/23; 17 : 0 : 0). Milan Urban označil cenu za nízkou; vedení uvedlo, že cena byla zveřejněna a vlastníci ji přijali.
++ Související: pozemky
+### Informace vedení města
+Rekonstrukce kulturního střediska je dokončena a uvolnilo se zádržné. Rekonstrukce kabin AFK je ve fázi demolic, kde se objevují nedostatky projektové dokumentace. Úpravna vody je pod střechou a fasádou; technologické zkoušky mají začít do 14 dnů a dokončení se plánuje na jaro 2024. Pozvánky: křest knihy Top 100 Peček ==12. 12.== od 17:00 v kulturním středisku a pietní akt u hrobu Štěpána Hovorky 1. 12. v 10:00.
++ Související: voda
+### Průběh jednání
+Přítomno bylo 17 z 21 zastupitelů, čtyři byli omluveni. Program zastupitelé schválili jednomyslně (UZ-51-7/23; 17 : 0 : 0).
+*Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

@@ -53,8 +53,7 @@ Karty jednání rady a zastupitelstva v pásu na Domů zobrazí i jednání, kte
 (stejný soubor, bez ponechání bodů z pozvánky), přibude článek a karta se při
 dalším buildu změní na běžnou.
 
-**Celý blok „Článek“ je veřejný**: na Domů ho otevírá tlačítko „Článek“ na kartě
-jednání (okno; v detailu jednání je článek v bílé kartě nad Programem) a build ho předá i PečkyBotovi, který z něj
+**Celý blok „Článek“ je veřejný**: v detailu jednání je v bílé kartě nad Programem (za perexem je zbytek sbalený pod tlačítkem „Zobrazit celý článek“; na konci je poznámka o autorovi s avatarem PečkyBota) a build ho předá i PečkyBotovi, který z něj
 odpovídá. Pravidla textu z §6 proto platí a soukromé údaje se
 před publikací hlásí uživateli (§5).
 
@@ -240,8 +239,7 @@ označit jako „bez usnesení“.
 
 ## 5. Výstup 2: Článek
 
-Zpravodajský článek o jednání pro čtenáře webu (otevírá ho tlačítko „Článek“
-na kartě jednání na Domů; v detailu jednání je článek v bílé kartě nad Programem; nadpis „PečkyBot shrnutí (článek od AI)“).
+Zpravodajský článek o jednání pro čtenáře webu (v detailu jednání je v bílé kartě nad Programem, bez nadpisu; poznámka o autorovi se vykreslí z poslední kurzívní věty a před ni web doplní „Shrnutí sepsal PečkyBot.“).
 
 **Kdy se článek píše:** až když je k jednání **zveřejněný zápis**
 (`links.minutes`). Jednání jen s pozvánkou (budoucí nebo čerstvě proběhlé
@@ -544,7 +542,7 @@ zmenšuje písmo a ve formátu 1:1 se mohou vynechat avatary.
 
 - **Sekce Jednání** (detail jednání, všechny typy): blok *Nejdůležitější témata* vedle programu
   (název i popis, bez čísel usnesení; rada a zastupitelstvo bez souboru i zápisu mají 3 body
-  z pozvánky). Blok *Článek* je v detailu pod tlačítkem „Článek“ (okno bez změny adresy). Data: `jednani/detail-shrnuti.json`
+  z pozvánky). Blok *Článek* je v detailu jednání v bílé kartě nad Programem. Data: `jednani/detail-shrnuti.json`
   (generuje build).
 - **Rada města a zastupitelstvo:** soubory `{datum}-rada.md` a
   `{datum}-zastupitelstvo.md` se zobrazí v kartách **„Rada města N/RRRR“**

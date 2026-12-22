@@ -6,21 +6,25 @@
 5. **Kraj sloučí ZŠ Pečky s kolínskou školou** — Od 1. 9. 2024; bez usnesení.
 6. **Schváleno vytvoření akčního plánu města** — Na roky 2024–2026; návrh v září.
 
-## Shrnutí
-Zastupitelstvo města 3/2024 se sešlo 19. 6. 2024, jednání trvalo 2 h 42 min. Na začátku bylo přítomno 17 z 21 členů (4 omluvení), jeden zastupitel na několik minut odešel. Přijalo 11 usnesení (UZ-26-3/24 až UZ-36-3/24).
-
-- **Program (UZ-26-3/24):** jednomyslně.
-- **Revitalizace Výrovky (UZ-27-3/24):** zastupitelé vyslechli prezentaci projekční kanceláře a pozemkového úřadu: do plánu společných zařízení komplexních pozemkových úprav se má zakreslit revitalizace Výrovky v úseku zhruba 4 km; uváděný zábor je kolem 12,4 ha. Podle zpracovatelů model při dvacetileté povodni ukazuje zvýšení hladiny o 10 až 15 cm na plochách, které se už dnes zaplavují, mimo zastavěné území. V diskusi zazněly dotazy na vliv na hladinu podzemní vody, na zemědělce, na údržbu koryta a na dopad na sousední obce. Pokud by vlastníci pozemků nesouhlasili, revitalizace se podle usnesení omezí na pozemky souhlasících vlastníků. Plán se má zastupitelstvu předložit znovu na podzim; pro 15, zdrželi se 2; bod trval 73 minut.
-- **Informace vedení města (bez usnesení, 6 minut):** uzavření smlouvy na monitoring staré dešťové kanalizace se očekává v prvním červencovém týdnu; stavba kabin AFK je ve skluzu a podle vedení má být dokončena za zhruba tři týdny; na sídlišti probíhá výměna kabelů společnosti Cetin s komplikacemi při výkopech; u nové obchodní zóny u Vrbové Lhoty bude podle vedení nově také lékárna. V diskusi zazněly dotazy na značení výkopů.
-- **Městská policie (bez usnesení, 4 minuty):** obce z dobrovolného svazku žádají o obnovení služby strážníka; vedení uvedlo, že chce vyčíslit roční náklady na jednoho nebo dva strážníky a zvážit veřejnoprávní smlouvu.
-- **Finanční výbor, závěrečný účet a účetní závěrka (UZ-28-3/24 a UZ-29-3/24):** zápis finančního výboru vzat na vědomí; závěrečný účet za rok 2023 schválen bez výhrad (zpráva o přezkoumání hospodaření bez zjištěných chyb a nedostatků, k závěrečnému účtu nebyly doručeny připomínky); účetní závěrka k 31. 12. 2023 schválena; obě jednomyslně.
-- **Sloučení základních škol (bez usnesení, 6 minut):** zastupitelstvo vzalo na vědomí rozhodnutí Středočeského kraje sloučit od 1. 9. 2024 Základní školu Pečky se Základní školou, Mateřskou školou a Praktickou školou Kolín. Vedení města uvedlo, že s městem o sloučení nikdo předem nejednal; škola v Pečkách podle něj nezanikne, ale ztratí právní subjektivitu.
-- **Fondy obnovy (UZ-30-3/24 a UZ-31-3/24):** mimořádný vklad 1 960 000 Kč do fondu obnovy kanalizací a 3 640 000 Kč do fondu obnovy vodovodů (celkem 5,6 mil. Kč; podle vedení z nerozděleného zisku Pečeckých služeb) a možnost ukládat prostředky fondů na termínované vklady; jednomyslně.
-- **Pečovatelská služba (UZ-32-3/24):** nová zřizovací listina od 1. 7. 2024, která podle ředitelky rozšiřuje služby o půjčovnu kompenzačních pomůcek; jednomyslně.
-- **Rozpočtové opatření č. 7/2024 (UZ-33-3/24):** úprava kvůli rekonstrukci vodovodní a kanalizační sítě v ulicích Letohradská a Prokopa Holého; v den jednání doplněno o zvýšení výdajů na výměnu svítidel veřejného osvětlení z 2,5 na 6,5 mil. Kč, protože poskytovatel dotace vyžaduje mít v rozpočtu celou částku. Zastupitel navrhl zveřejňovat anonymizované podklady pro zastupitele i pro občany; vedení nabídlo projednat to v průběhu léta. Jednomyslně; bod trval 7 minut.
-- **Rekonstrukce kabin AFK (UZ-34-3/24):** starosta pověřen jednat se stavební firmou Stafiko Poděbrady, spol. s r.o., o plnění inflační doložky ze smlouvy o dílo ze dne 18. 10. 2022; jednomyslně. Podle důvodové zprávy doložku do smlouvy zařadilo dřívější vedení a právní stanovisko k jejímu plnění není jednoznačné. V přepisu chybí zhruba čtyři minuty projednávání.
-- **VPK Suchý Development s.r.o. (UZ-35-3/24):** dodatek č. 1 k dohodě o spolupráci, který podle zastupitelky mění lhůtu pro vybudování parkoviště v ulici Letohradská a požaduje nový podnět ke změně územního plánu; jednomyslně.
-- **Strategický plán 2016–2026 (UZ-36-3/24):** vytvoření Akčního plánu na roky 2024–2026 a vyhodnocení akcí za rok 2023; zrušeny pracovní skupiny, které se podílely na aktualizaci plánu; akční plán má být předložen v září 2024. Návrh zastupitele doplnit vyhodnocení i za rok 2022 nebyl přijat; hlasování pro 12, proti 1, zdrželi se 4; bod trval 13 minut.
-- **Diskuse občanů a různé (bez usnesení, 10 a 7 minut):** dotaz na nefunkční výtah v budově ZUŠ (vedení se omluvilo a slíbilo opravu během několika dní), na nízkou návštěvnost benefičního koncertu, na termín zprovoznění lávky u Dobřichova (podle vedení za 7 až 10 dní), pozvánka na letní slavnost u Benešáku 30. 6. 2024. Příští zasedání je 11. 9. 2024.
-
-*Shrnutí vychází z programu, důvodových zpráv, usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj (zejména technické údaje o Výrovce, ústní informace vedení města, termíny oprav a rozsah chybějícího úseku u inflační doložky) je třeba ověřit ve videu.*
+## Článek
+**Zastupitelstvo schválilo závěrečný účet a revitalizaci Výrovky**
+Zastupitelstvo města Pečky schválilo 19. 6. 2024 závěrečný účet za rok 2023 bez výhrad a zakreslení revitalizace Výrovky do plánu společných zařízení pozemkových úprav. Vložilo 5,6 mil. Kč do fondů obnovy vody a vytvoření Akčního plánu 2024–2026. Jednání trvalo 2 h 42 min a zastupitelé přijali 11 usnesení.
+### Revitalizace Výrovky
+Zastupitelé schválili zakreslení revitalizace Výrovky v úseku zhruba ==4 km== do plánu společných zařízení komplexních pozemkových úprav (UZ-27-3/24; 15 pro, 2 se zdrželi). Zábor je podle zpracovatelů kolem 12,4 ha. Model při dvacetileté povodni ukazuje zvýšení hladiny o 10 až 15 cm na plochách, které se už dnes zaplavují, mimo zastavěné území. Bod trval 73 min.
++ Související: pozemky
+### Hospodaření a fondy obnovy
+Zastupitelé schválili závěrečný účet města za rok 2023 bez výhrad (UZ-28-3/24; 16 : 0 : 0) a účetní závěrku k 31. 12. 2023 (UZ-29-3/24). Zpráva o přezkoumání hospodaření nenašla chyby ani nedostatky. Schválili mimořádné vklady ==1 960 000 Kč== do fondu obnovy kanalizací a ==3 640 000 Kč== do fondu obnovy vodovodů z nerozděleného zisku Pečeckých služeb (UZ-30-3/24; 17 : 0 : 0) a ukládání prostředků fondů na termínované vklady (UZ-31-3/24).
++ Související: voda
+### Akční plán a strategický plán
+Zastupitelé schválili vytvoření Akčního plánu 2024–2026 a vyhodnocení akcí za rok 2023 (UZ-36-3/24; 12 pro, 1 proti, 4 se zdrželi); pracovní skupiny, které se podílely na aktualizaci Strategického plánu, se zrušily. Akční plán má být předložen v září 2024. Bod trval 13 min.
+### Kabiny AFK, Suchý a rozpočet
+Zastupitelé pověřili starostu jednat se stavební firmou Stafiko Poděbrady o plnění inflační doložky ve smlouvě o dílo z 18. 10. 2022 (UZ-34-3/24; 17 : 0 : 0). Důvodová zpráva uvádí, že doložku zařadilo do smlouvy dřívější vedení a právní stanovisko není jednoznačné. Schválili dodatek č. 1 k dohodě o spolupráci s VPK Suchý Development (UZ-35-3/24) a rozpočtová opatření č. 7/2024 (UZ-33-3/24), do kterých se v den jednání doplnilo zvýšení výdajů na výměnu svítidel veřejného osvětlení z 2,5 na ==6,5 mil. Kč==.
++ Související: pokladna
+### Pečovatelská služba a sloučení škol
+Zastupitelé schválili novou zřizovací listinu Pečovatelské služby od 1. 7. 2024, která rozšiřuje služby o půjčovnu kompenzačních pomůcek (UZ-32-3/24; 17 : 0 : 0). Vzali na vědomí rozhodnutí Středočeského kraje sloučit od 1. 9. 2024 ZŠ Pečky se ZŠ, MŠ a praktickou školou Kolín. Vedení uvedlo, že s městem o sloučení nikdo předem nejednal.
+### Informace vedení města
+Podle vedení je stavba kabin AFK ve skluzu a měla být dokončena za zhruba tři týdny. Obce z dobrovolného svazku žádají o obnovení služby strážníka. Vedení chce vyčíslit roční náklady na jednoho nebo dva strážníky.
+Zazněl dotaz na nefunkční výtah v budově ZUŠ. Pozvánka: letní slavnost u Benešáku ==30. 6. 2024==; příští zasedání je 11. 9. 2024.
+### Průběh jednání
+Přítomno bylo 17 z 21 zastupitelů, čtyři byli omluveni. Program zastupitelé schválili jednomyslně (UZ-26-3/24; 17 : 0 : 0).
+*Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

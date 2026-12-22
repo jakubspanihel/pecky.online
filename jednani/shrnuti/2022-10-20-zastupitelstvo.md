@@ -6,17 +6,19 @@
 5. **Stanoveny odměny neuvolněných** — Zastupitel bez ==funkce 1 301 Kč měsíčně==.
 6. **Schválen přístup k podkladům rady** — Usnesení bylo později zrušeno.
 
-## Shrnutí
-Zastupitelstvo města se sešlo 20. 10. 2022 po komunálních volbách a jednalo 2 h 6 min. Přítomno bylo všech 21 členů. Přijalo 33 usnesení (UZ-83-7/22 až UZ-115-7/22). Volilo se veřejným hlasováním.
-
-- **Orgány zasedání (UZ-84 až UZ-86-7/22):** veřejné hlasování aklamací; volební komise (Ivana Trčková, Šárka Horynová, Milan Pečenka) a sloučená mandátová a návrhová komise (Jaroslav Železný, Pavel Sedláček, Milan Urban); vše jednomyslně.
-- **Počet funkcí (UZ-87 až UZ-89-7/22):** dva uvolnění členové (starosta a 1. místostarosta), jeden neuvolněný místostarosta, rada o 7 členech; jednomyslně.
-- **Starosta a místostarostové (UZ-90 až UZ-92-7/22):** starosta Milan Paluska (13 pro, 6 proti, 2 zdrželi se), uvolněný 1. místostarosta Zdeněk Fejfar (15, 3, 3), neuvolněný 2. místostarosta Ing. Martin Jedlička (14, 5, 2).
-- **Členové rady (UZ-93 až UZ-96-7/22):** Ing. Karel Krištoufek (14, 6, 1), Ing. Hana Kuprová (16, 2, 3), Ivana Trčková (15, 2, 4) a Ing. Petr Dürr (14, 4, 3).
-- **Finanční výbor (UZ-97 až UZ-104-7/22):** 7 členů; předseda Ing. Karel Krištoufek, členové Ing. Šárka Jedličková, Pavel Sedláček, Milan Urban, Tomáš Vodička, Jaroslav Železný a Lubomír Metelák.
-- **Kontrolní výbor (UZ-105 až UZ-111-7/22):** 7 členů; předsedkyně Bc. Iveta Dvořáková (20 pro), členové Milan Pečenka, Ivana Trčková, Mgr. Alena Švejnohová, Václav Drška, Lenka Třísková a Ing. Petr Dürr.
-- **Odměny (UZ-112 až UZ-114-7/22):** výše odměn neuvolněných členů zastupitelstva (pro 20, zdržel se 1), vyplácení od 20. 10. 2022 (jednomyslně) a na vlastní žádost žádná odměna pro Lubomíra Meteláka (pro 18, zdrželi se 3).
-- **Přístup k podkladům rady (UZ-115-7/22):** všem zastupitelům přístup k anonymizovaným podkladům rady města; pro 11, proti 1, zdrželo se 9. Usnesení bylo zrušeno na ZM 8/2022.
-- **Různé, diskuse, závěr:** 18 minut.
-
-*Shrnutí vychází z programu a usnesení; zápis z diskuse nebyl čten.*
+## Článek
+**Ustavující zastupitelstvo zvolilo starostou Milana Palusku**
+Zastupitelstvo města Pečky zvolilo na ustavujícím zasedání 20. 10. 2022 starostou Milana Palusku, prvním místostarostou Zdeňka Fejfara a druhým místostarostou Martina Jedličku. Zvolilo také radu, finanční a kontrolní výbor a stanovilo odměny neuvolněných zastupitelů. Jednání trvalo 2 h 6 min, přítomno bylo všech 21 zastupitelů a zastupitelé přijali 33 usnesení.
+### Starosta a místostarostové
+Starostou zvolilo zastupitelstvo ==Milana Palusku== (UZ-90-7/22; 13 pro, 6 proti, 2 se zdrželi). Uvolněným prvním místostarostou je ==Zdeněk Fejfar== (UZ-91-7/22; 15 : 3 : 3) a neuvolněným druhým místostarostou ==Martin Jedlička== (UZ-92-7/22; 14 : 5 : 2). Zastupitelé určili dva uvolněné zastupitele, tedy starostu a prvního místostarostu, a jednoho neuvolněného místostarostu (UZ-87-7/22 a UZ-88-7/22). Volilo se veřejným hlasováním.
+### Rada města
+Rada má sedm členů (UZ-89-7/22). Kromě starosty a místostarostů jsou jejími členy Karel Krištoufek (UZ-93-7/22; 14 : 6 : 1), Hana Kuprová (UZ-94-7/22; 16 : 2 : 3), Ivana Trčková (UZ-95-7/22; 15 : 2 : 4) a Petr Dürr (UZ-96-7/22; 14 : 4 : 3).
+### Finanční a kontrolní výbor
+Finanční i kontrolní výbor má sedm členů (UZ-97-7/22). Předsedou finančního výboru je ==Karel Krištoufek== (UZ-98-7/22; 11 : 8 : 2) a členy Šárka Jedličková, Pavel Sedláček, Milan Urban, Tomáš Vodička, Jaroslav Železný a Lubomír Metelák (UZ-99-7/22 až UZ-104-7/22). Předsedkyní kontrolního výboru je ==Iveta Dvořáková== (UZ-105-7/22; 20 : 0 : 1) a členy Milan Pečenka, Ivana Trčková, Alena Švejnohová, Václav Drška, Lenka Třísková a Petr Dürr (UZ-106-7/22 až UZ-111-7/22). Volba členů finančního výboru trvala 19 min a kontrolního výboru 22 min.
+### Odměny neuvolněných zastupitelů
+Měsíční odměna zastupitele bez další funkce je ==1 301 Kč==, člena komise nebo výboru 2 169 Kč a předsedy komise nebo výboru 2 604 Kč (UZ-113-7/22; 20 : 0 : 1). Odměny se vyplácejí od 20. 10. 2022 (UZ-114-7/22). Lubomír Metelák požádal, aby mu žádná odměna nebyla stanovena (UZ-112-7/22; 18 : 0 : 3).
+Zastupitelstvo schválilo všem zastupitelům přístup k anonymizovaným podkladům rady poměrem 11 : 1 : 9 (UZ-115-7/22); usnesení pozdější zastupitelstvo zrušilo. Odměny zvýšilo zastupitelstvo 20. 12. 2023 o 19 % (UZ-57-8/23).
+### Průběh jednání
+Přítomno bylo všech 21 zastupitelů. Zastupitelé složili slib a ověřili platnost voleb.
+Program schválili jednomyslně (UZ-83-7/22). Různé a diskuse trvaly 19 min.
+*Článek vychází z programu a usnesení; zápis z diskuse ani přepis záznamu nebyly čteny. V podkladech není ověřená citace, proto je článek bez ní.*

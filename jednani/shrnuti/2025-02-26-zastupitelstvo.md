@@ -6,20 +6,31 @@
 5. **Zvolen Katrnoška, předsedá Švejnohová** — Po rezignaci I. Dvořákové; slib složil Ondřej Šulc.
 6. **Schválen odkup kusu cesty v Bačově** — 45 m² za 18 000 Kč.
 
-## Shrnutí
-Zastupitelstvo města se sešlo 26. 2. 2025 a jednalo 2 h 21 min. Na začátku bylo přítomno 18 z 21 členů (2 omluvení, Milan Pečenka přišel později). Přijalo 9 usnesení (UZ-1-1/25 až UZ-9-1/25). Slib složil nový člen zastupitelstva.
-
-- **Program a volební blok (UZ-1 až UZ-3-1/25):** program jednomyslně; členem kontrolního výboru zvolen Jiří Katrnoška, předsedkyní Mgr. Alena Švejnohová; důvodem byl uvolněný mandát a rezignace Ivety Dvořákové. Na její místo nastoupil Ondřej Šulc (jméno podle přepisu).
-- **Informace vedení města (bez usnesení, 30 minut):** na Bačově se klade žulová dlažba a asfalt je plánován na přelom března a dubna; u vodojemu probíhá stavebnětechnický průzkum (vrty, kontrola svislosti, geodetické zaměření), protože se nedochovala část projektové dokumentace se statikou; výsledky se čekají na konci února. Čtyři dny trvala porucha vodovodu v ulici Jiřího z Poděbrad, sídliště bylo několik hodin bez vody. Schůzka s dopravním inženýrem v Kolíně o přechodu u hřbitova a o bezpečnosti ve Velkých Chvalovicích je domluvena na 6. 3.; na stavbu ve Velkých Chvalovicích je podepsána smlouva s vítězným zhotovitelem. Vznikl nový odbor investic a rozvoje a bylo vyhlášeno konkurzní řízení (přihlášky do 31. 3.). K obchvatu starosta uvedl, že žádost je u stavebního úřadu v Kolíně, který žádá upřesnit parcely pro uložení ornice. Vedení předalo zastupitelům dopis k zálohování PET lahví bez komentáře.
-- **Oslavy 100 let povýšení Peček na město (bez usnesení, v rámci informací):** slavnostní zastupitelstvo se má konat 26. 4.; návrhy na čestné občanství se přijímají do 15. 3. a vedení uznalo, že dubnové zasedání je třeba posunout dříve (dohodnuto 2. 4., podle přepisu). Tomáš Vodička upozornil na neúplný seznam akcí a na to, že se do příprav nezapojily některé spolky; zazněly také připomínky k výročím konce války a příchodu železnice.
-- **Probíhající investiční akce (bez usnesení, 21 minut):** dotazy k řádku o zateplení budovy prvního stupně, k jezu na Výrovce (vlastník se nepodařilo dohledat, město žádá o určení vlastnictví) a k pozemku u mlýnského náhonu. Zazněla informace o dotačním titulu Infrastrukturní fond Středočeského kraje (příjem žádostí od konce dubna do poloviny května).
-- **Zpráva Městské policie (bez usnesení, 10 minut):** od 1. 1. do 18. 2. 2025 řešila 28 událostí, jednou předala případ státní policii a třikrát odchytila psy; bude se více zaměřovat na dětská hřiště. Milan Urban upozornil na parkování na sídlišti v době rekonstrukce Bačova; vedení uvedlo, že bez dopravní studie je řešení omezené.
-- **Pozemek na Bačově (UZ-4-1/25):** odkup parc. č. 1843/2 (45 m², komunikace) za 18 000 Kč (400 Kč/m²); jednomyslně; prodávající je ve zdroji zakryt. Promítá se do sekce Pozemky.
-- **Katastrální hranice (UZ-5-1/25):** změny průběhu hranice mezi k.ú. Pečky a k.ú. Velké Chvalovice v rámci KoPÚ Pečky; pro 17, zdrželi se 2; bod trval 15 minut. Vedení vysvětlilo, že hranice vede klikatě přes potok a pozemkové úpravy by jinak vyžadovaly desítky mostků. Karel Krištoufek namítl, že se pozemky nevyměnily bez změny rozlohy katastrů; šlo o zhruba třetinu hektaru pozemků města. Promítá se do sekce Pozemky.
-- **Dodatek č. 1 k dohodě o spolupráci (UZ-6-1/25):** dohoda s fyzickou osobou o vybudování příjezdové komunikace a příspěvku městu, jméno je ve zdroji částečně zakryto; jednomyslně. Tomáš Vodička žádal doplnit zeleň do pásu u ulice Ke Hřišti; vedení odpovědělo, že se řeší v projektové dokumentaci.
-- **Rozpočtová opatření č. 1/2025 (UZ-7-1/25):** zahrnují 200 000 Kč na přípravné práce pro opravu vodojemu; jednomyslně.
-- **Odměny neuvolněných členů zastupitelstva (UZ-8-1/25):** zvýšení o 6,3 % od 1. 3. 2025 (po valorizaci platů uvolněných členů); pro 12, proti 4, zdrželi se 3; bod trval 18 minut. Alena Švejnohová postrádala v důvodové zprávě zdůvodnění. Tomáš Vodička s navýšením nesouhlasil s odkazem na nízkou činnost některých komisí a na spolupráci při přípravě oslav; ostatní zastupitelé s tímto hodnocením nesouhlasili a následovala výměna názorů o spolupráci s farností a organizacemi.
-- **Dotace sportovním oddílům nad 250 000 Kč (UZ-9-1/25):** TJ Sokol Pečky 560 000 Kč, AFK Pečky 470 000 Kč; jednomyslně.
-- **Diskuse občanů a různé (bez usnesení, 20 a 4 minuty):** dotaz na úpravu polní cesty u Kysibelky (vedení: provizorní úprava ano, štěrk ne); návrh Ondřeje Šulce na péči o pamětní kameny Stolpersteine a jejich přesun od chybně určeného domu; dotazy k zeleni kolem nového obchodního centra. Pozvánky: výsadba lip k výročí 12. 3., 18. 3. a 20. 3. (data podle přepisu) a pečecká desítka 8. 3. 2025 (45. ročník).
-
-*Shrnutí vychází z programu, důvodových zpráv a usnesení a ze strojového přepisu záznamu, který obsahuje chyby; údaje z něj je třeba ověřit ve videu.*
+## Článek
+**Zastupitelé zvýšili odměny neuvolněných členů o 6,3 % od 1. 3. 2025**
+Zastupitelstvo města Pečky schválilo 26. 2. 2025 zvýšení odměn neuvolněných členů zastupitelstva o 6,3 % od 1. 3. 2025; pro hlasovalo 12 zastupitelů, čtyři byli proti a tři se zdrželi. Zvolilo také členy kontrolního výboru a schválilo dotace sportovním oddílům nad 250 000 Kč. Jednání trvalo 2 h 21 min a zastupitelé přijali 9 usnesení.
+### Odměny neuvolněných zastupitelů
+Zastupitelé schválili zvýšení odměn neuvolněných členů zastupitelstva o ==6,3 %== od ==1. 3. 2025== po valorizaci platů uvolněných členů (UZ-8-1/25; 12 pro, 4 proti, 3 se zdrželi). Bod trval 18 min. Alena Švejnohová postrádala v důvodové zprávě zdůvodnění. Tomáš Vodička s navýšením nesouhlasil s odkazem na nízkou činnost některých komisí a na spolupráci při přípravě oslav; ostatní zastupitelé jeho hodnocení nesdíleli a následovala výměna názorů o spolupráci s farností a organizacemi. Další zvýšení o 7,12 % schválilo zastupitelstvo 17. 12. 2025 (UZ-62-6/25).
+### Kontrolní výbor
+Zastupitelé zvolili členem kontrolního výboru ==Jiřího Katrnošku== (UZ-2-1/25; 18 : 0 : 0) a jeho předsedkyní ==Alenu Švejnohovou== (UZ-3-1/25; 19 : 0 : 0). Důvodem byl uvolněný mandát a rezignace Ivety Dvořákové. Slib složil nový člen zastupitelstva, ==Ondřej Šulc==; jméno je podle přepisu a je třeba ho ověřit. Program zastupitelé schválili jednomyslně (UZ-1-1/25).
+### Dotace sportovním oddílům a rozpočet
+Zastupitelé schválili dotace nad 250 000 Kč: TJ Sokol Pečky ==560 000 Kč== a AFK Pečky ==470 000 Kč== (UZ-9-1/25; 19 : 0 : 0). Rozpočtová opatření č. 1/2025 zahrnují ==200 000 Kč== na přípravné práce pro opravu vodojemu (UZ-7-1/25; 19 : 0 : 0).
++ Související: pokladna
+### Pozemky a katastrální hranice
+Zastupitelé schválili odkup pozemku o výměře 45 m² na Bačově za ==18 000 Kč==, tedy 400 Kč/m² (UZ-4-1/25; 19 : 0 : 0). Schválili také změny průběhu katastrální hranice mezi k. ú. Pečky a Velké Chvalovice v rámci komplexních pozemkových úprav (UZ-5-1/25; 17 pro, 2 se zdrželi).
+Bod trval 15 min. Vedení vysvětlilo, že hranice vede klikatě přes potok a úpravy by jinak vyžadovaly desítky mostků. ==Karel Krištoufek== namítl, že se pozemky nevyměnily bez změny rozlohy katastrů; šlo o zhruba třetinu hektaru pozemků města.
+Zastupitelé schválili dodatek č. 1 k dohodě o spolupráci o vybudování příjezdové komunikace a příspěvku městu (UZ-6-1/25; 19 : 0 : 0). Vodička žádal doplnit zeleň do pásu u ulice Ke Hřišti; vedení odpovědělo, že se řeší v projektové dokumentaci.
++ Související: pozemky
+### Informace vedení města
+Podle přepisu se na Bačově klade žulová dlažba a asfalt je plánován na přelom března a dubna. U vodojemu probíhá stavebnětechnický průzkum, protože se nedochovala část projektové dokumentace se statikou. Čtyři dny trvala porucha vodovodu v ulici Jiřího z Poděbrad a sídliště bylo několik hodin bez vody.
+Vznikl nový odbor investic a rozvoje a bylo vyhlášeno konkursní řízení s přihláškami do 31. 3. K obchvatu starosta uvedl, že žádost je u stavebního úřadu v Kolíně, který žádá upřesnit parcely pro uložení ornice. Informace trvaly 30 min.
+Kontrola investičních akcí trvala 21 min; zastupitelé se ptali na zateplení budovy prvního stupně, jez na Výrovce, jehož vlastníka se nepodařilo dohledat, a pozemek u mlýnského náhonu. Zazněla informace o Infrastrukturním fondu Středočeského kraje s příjmem žádostí od konce dubna do poloviny května.
++ Související: voda, obchvat
+### Oslavy 100 let povýšení Peček na město
+Slavnostní zastupitelstvo se má konat ==26. 4. 2025==; návrhy na čestné občanství se přijímají do 15. 3. a dubnové zasedání se kvůli tomu posouvá na 2. 4. Vodička upozornil na neúplný seznam akcí a na to, že se do příprav nezapojily některé spolky. Zazněly také připomínky k výročím konce války a příchodu železnice.
+### Městská policie, diskuse a různé
+Městská policie od 1. 1. do 18. 2. 2025 řešila 28 událostí, jednou předala případ státní policii a třikrát odchytila psy. Bude se více zaměřovat na dětská hřiště. ==Milan Urban== upozornil na parkování na sídlišti při rekonstrukci Bačova; vedení uvedlo, že bez dopravní studie je řešení omezené. Bod trval 10 min.
+Diskuse občanů trvala 20 min. Zazněl dotaz na úpravu polní cesty u Kysibelky, kde vedení připustilo provizorní úpravu, ale ne štěrk, a návrh na péči o pamětní kameny Stolpersteine. Pozvánky: pečecká desítka ==8. 3. 2025== (45. ročník).
+### Průběh jednání
+Na začátku bylo přítomno 18 z 21 zastupitelů, Šárka Horynová a Jaroslava Vosecká byly omluveny. Milan Pečenka přišel v 17:42.
+*Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*
