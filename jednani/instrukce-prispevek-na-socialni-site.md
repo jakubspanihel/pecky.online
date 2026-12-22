@@ -22,24 +22,42 @@ odesláním ověřují na živém webu, ne z paměti.
 - **Délka 1–2 věty**, zpravidla do 200 znaků. Popisek obrázek
   nedubluje — body jednání ani menu jsou na kartě; popisek říká, co to
   je, a odkazuje na web, kde je celý záznam.
-- **Odkaz vždy na konkrétní sekci**, ne jen na homepage, ve tvaru
-  `dopecek.cz/<sekce>` (na Facebooku jako klikací
-  `https://dopecek.cz/<sekce>`, na Instagramu jako prostý text, protože
-  v popisku klikací není).
+- **Odkaz vždy co nejkonkrétnější**, ne jen na homepage. U jednání
+  přímo na detail konkrétního jednání:
+  `dopecek.cz/jednani/RRRR-MM-DD-rada/` resp.
+  `dopecek.cz/jednani/RRRR-MM-DD-zastupitelstvo/` (bod programu lze
+  cílit kotvou `#bod-N`). U ostatních typů na konkrétní sekci
+  `dopecek.cz/<sekce>`. Na Facebooku jako klikací `https://…`,
+  na Instagramu jako prostý text, protože v popisku klikací není.
 - **Hashtagy jen na Instagramu, nejvýš tři**, na konci popisku:
   vždy `#Pečky` a `#DoPecek`, třetí podle typu příspěvku
   (`#Zastupitelstvo`, `#Rada`, `#PečeckéNoviny`…). Žádné další
   hashtagy, žádné hashtagy uprostřed věty.
-- **Tón:** česky, věcně, konkrétně, bez přehánění a bez „my“ (web nemá
-  autorský kolektiv). Čtenáři se tyká („najdeš“, „podívej se“), stejně
-  jako dosavadní popisky. PečkyBot nemluví za město ani za restaurace —
-  jen odkazuje na záznam na webu. Bez emoji v rutinních popiscích;
-  emoji patří jen do příspěvku, kde si ho uživatel výslovně přeje.
+- **Tón:** řídí se jednotnými pravidly webu, tady se neduplikují —
+  copywriting pro všechny texty na webu v `CLAUDE.md` (sekce
+  „Copywriting pravidla pro všechny texty na webu“: žádné „my“, žádný
+  interní slang, konkrétní rozsahy a mezery) a hlas PečkyBota
+  v `peckybot/OSOBNOST.md` (česky, krátké věty, vlídný a klidný tón,
+  bez vtipkování a bez emoji, nestrannost, doložitelnost). Pro popisek
+  z toho plyne navíc jen: čtenáři se tyká („najdeš“), PečkyBot nemluví
+  za město ani za restaurace, emoji jen na výslovné přání uživatele.
 - **Datum a číslo vždy přesně** podle zdroje na webu (číslo jednání,
   měsíc vydání, počet čísel v archivu). Když údaj na webu není,
   nevymýšlí se a v popisku se vynechá.
-- **Bez označování polohy** (pravidlo uživatele z 15. 12. 2026) a bez
-  označování osob či účtů, pokud to uživatel nezadá.
+- **Poloha „Velkovesnice Pečky“** se přidává vždy, kde to platforma
+  a konektor dovolí (změna 22. 12. 2026; nahrazuje dřívější zákaz
+  polohy z 15. 12. 2026). Ověřeno 22. 12. 2026: poloha existuje
+  (Instagram `location_id` 931578793546833). Možnosti konektorů:
+  Instagram Story — ano, jako location sticker přes editor
+  (`location-search` + sticker v `post-story`); pozor, upravená Story
+  vyžaduje schválení vykresleného návrhu, takže u automatických Story
+  (kalendář, Na oběd) se sticker přidává jen tehdy, když to nenaruší
+  automatický režim, jinak se poloha vynechá a hlásí se to. Instagram
+  příspěvek do feedu — konektor parametr polohy nenabízí, automaticky
+  přidat nejde. Facebook příspěvek i Story — konektor parametr polohy
+  nenabízí, automaticky přidat nejde. Kde automaticky nejde, poloha se
+  nepřidává ručně zpětně, pokud uživatel neřekne jinak. Bez označování
+  osob či účtů, pokud to uživatel nezadá.
 - **Alternativní text** obrázku vyplnit tam, kde to platforma při
   publikování umožňuje: jedna věta, co karta obsahuje (např. „Karta
   jednání zastupitelstva č. 10/2026 ze 16. 12. 2026 s projednanými
@@ -64,7 +82,7 @@ odesláním ověřují na živém webu, ne z paměti.
   - Popisek: **ano**, jen u příspěvku 3:4; Story bez popisku, zařadí se
     do instagramového výběru „Rada“.
   - Šablona: „Rada č. {číslo}/{rok} — co se projednalo {datum}.
-    Zápis a usnesení najdeš na dopecek.cz/jednani“
+    Zápis a usnesení najdeš na dopecek.cz/jednani/{datum}-rada/“
   - Hashtagy (jen Instagram): `#Pečky #DoPecek #Rada`
   - Schvalování: vždy jednotlivě, oba obrázky i popisek společně;
     po publikování připomenout připnutí nejnovější rady na Instagramu.
@@ -76,8 +94,10 @@ odesláním ověřují na živém webu, ne z paměti.
   - Popisek: **ano**, jen u příspěvku 3:4; Story bez popisku, zařadí se
     do instagramového výběru „Zastupitelstvo“.
   - Šablona: „Zastupitelstvo č. {číslo}/{rok} — co se projednalo
-    {datum}. Zápis a usnesení najdeš na dopecek.cz/jednani“
-    (takto vyšel ZM 10/2026; na Instagramu s hashtagy, na Facebooku bez).
+    {datum}. Zápis a usnesení najdeš na
+    dopecek.cz/jednani/{datum}-zastupitelstvo/“
+    (ZM 10/2026 vyšel s odkazem jen na sekci; na Instagramu s hashtagy,
+    na Facebooku bez).
   - Hashtagy (jen Instagram): `#Pečky #DoPecek #Zastupitelstvo`
   - Schvalování: vždy jednotlivě, oba obrázky i popisek společně;
     po publikování připomenout připnutí nejnovějšího zastupitelstva.
@@ -131,6 +151,27 @@ odesláním ověřují na živém webu, ne z paměti.
     nepublikuje.
   - Schvalování: vždy jednotlivě a předem — připravit, ukázat,
     nechat uživatele vybrat platformu, nic neposílat před jeho volbou.
+
+## Celý text článku u jednání RM/ZM
+
+Článek k jednání žije v `jednani/shrnuti/{datum}-{typ}.md` (blok
+„## Článek“, pravidla psaní `INSTRUKCE-shrnuti-schuzky.md` §5)
+a na webu v detailu jednání jako „PečkyBot shrnutí (článek od AI)“.
+Prosincové články mají zhruba 5 000–9 000 znaků.
+
+- **Instagram: celý článek do popisku nejde** — limit popisku je
+  2 200 znaků. Možnosti: krátký popisek podle šablony + odkaz na detail
+  (výchozí), nebo zkrácená verze článku do 2 200 znaků (nadpis +
+  nejdůležitější témata), schvalovaná jako celek.
+- **Facebook: celý článek technicky jde** — limit příspěvku je řádově
+  desítky tisíc znaků. Návrh: popisek začíná šablonou s odkazem na
+  detail, pod ní celý článek zbavený markdown značek (`==`, `**`,
+  `###`, řádky „+ Související:“, citace jako prostý text s uvedením
+  mluvčího) a na konci poznámka o zdroji z článku. Feed text zalomí
+  za „Zobrazit více“, takže první věta musí nést podstatu.
+- Rozhodnutí, zda článek takto vkládat (jen Facebook / zkráceně
+  i Instagram / vůbec), je na uživateli; do rozhodnutí platí krátký
+  popisek podle šablon výše.
 
 ## Mimo rozsah (dokud uživatel nezapne)
 
