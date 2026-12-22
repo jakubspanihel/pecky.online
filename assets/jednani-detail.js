@@ -517,8 +517,30 @@ function jZdrojeOdkazy(m){
     m.links.minutes ? `<a href="${m.links.minutes}" target="_blank" rel="noopener">${jZdrojPopis(m.links.minutes_label || (vybor ? 'Zápis (PDF, pecky.cz)' : jZdrojZapis(m)))}</a>` : '',
     ...(m.links.minutes_more || []).map(x => `<a href="${x.url}" target="_blank" rel="noopener">${jZdrojPopis(jEscapeHtml(x.label) + ' (PDF)')}</a>`),
     m.links.resolutions ? `<a href="${m.links.resolutions}" target="_blank" rel="noopener">${jZdrojPopis('Všechna přijatá usnesení')}</a>` : '',
-    ...(m.links.souvisejici || []).map(x => `<a href="${x.url}" target="_blank" rel="noopener">${jZdrojPopis(jEscapeHtml(x.label))}</a>`)
+    ...(m.links.souvisejici || []).map(x => `<a href="${x.url}" target="_blank" rel="noopener">${jZdrojPopis(jEscapeHtml(x.label))}</a>`),
+    // výřez článku z Pečeckých novin (noviny/zastupitelstvo.json): klik otevře celoobrazovkové okno s obrázkem (jNovinyClanekOkno)
+    m._novinyClanek ? `<a class="jd-noviny-clanek" href="${m._novinyClanek.obraz}" data-obraz="${m._novinyClanek.obraz}" data-popis="Pečecké noviny ${m._novinyClanek.cislo}, strana ${m._novinyClanek.strana}">Článek v Pečeckých novinách</a>` : ''
   ].filter(Boolean);
+}
+// celoobrazovkové okno s výřezem článku z novin (styl jako okno článku na Domů, tlačítko „Zavřít“)
+function jNovinyClanekOkno(a){
+  let d = document.getElementById('jd-noviny-okno');
+  if (!d) {
+    d = document.createElement('dialog');
+    d.className = 'zaznam-clanek jd-noviny-okno';
+    d.id = 'jd-noviny-okno';
+    d.setAttribute('aria-label', 'Článek v Pečeckých novinách');
+    d.innerHTML = '<button type="button" class="zaznam-clanek-zavrit" autofocus>✕ Zavřít</button>'
+      + '<div class="zaznam-clanek-obsah"><p class="jd-noviny-popis"></p><img alt=""></div>';
+    document.body.appendChild(d);
+    d.querySelector('.zaznam-clanek-zavrit').addEventListener('click', () => d.close());
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  }
+  d.querySelector('.jd-noviny-popis').textContent = a.dataset.popis;
+  const img = d.querySelector('img');
+  img.src = a.dataset.obraz;
+  img.alt = 'Výřez z článku o zasedání: ' + a.dataset.popis;
+  d.showModal();
 }
 function jDetailHtml(m){
   if (m._starsi) return jStarsiDetailHtml(m);
@@ -962,6 +984,7 @@ async function jednaniStranka(id){
     J_TERMINY = (terminy && terminy.terminy) || {};
     const m = Object.assign({}, obal.meeting, {_id: obal.id});
     if (!m.id) m.id = obal.legacy_id;   // záznamy z usneseni.cz nemají vlastní id
+    m._novinyClanek = obal.noviny_clanek || null;
     m._starsi = J_ZDROJE_STARSI.includes(obal.zdroj_dat);
     m._noviny = obal.zdroj_dat === 'noviny-jednani';
     m._arch = m._starsi && !m._noviny && (m.source || '').startsWith('archiv zápisů');
@@ -977,7 +1000,19 @@ async function jednaniStranka(id){
     jRozmistiPodProgramem();
     jNaplanujLepky();
     jBodZHashe();
+    // #clanek v adrese (odkaz „Celý článek“ z /noviny/zastupitelstvo.html): článek je rovnou rozbalený
+    if (location.hash === '#clanek') {
+      jClanekNastav(true);
+      history.replaceState(null, '', location.pathname + location.search);
+      document.querySelector('.jd-clanek-karta')?.scrollIntoView({block: 'start'});
+    }
     window.addEventListener('hashchange', jBodZHashe);
+    document.addEventListener('click', e => {
+      const a = e.target.closest('.jd-noviny-clanek');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      jNovinyClanekOkno(a);
+    });
     box.addEventListener('click', e => {
       if (!e.target.closest('.jd-clanek-toggle')) return;
       jClanekNastav(true);

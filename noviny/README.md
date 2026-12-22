@@ -420,10 +420,15 @@ v `content/zpravodaj.html`.
 Podstránka Pečeckých novin (odkaz ze „Související“ na `/noviny/`, bez položky v menu).
 Ke každému zasedání zastupitelstva ukazuje článek z rubriky Z radnice („N. zasedání
 Zastupitelstva města Pečky v roce RRRR“, podepsaný tajemnicí): nadpis s číslem novin
-a stranou (odkaz na PDF), vlevo výřez ze stránky, vpravo widget „Ze zastupitelstva“
-jako na Domů (témata ze `jednani/shrnuti/…-zastupitelstvo.md`, jinak z programu
-pozvánky; avatary přítomných; odkaz na jednání; bez počtu usnesení a bez odkazu na YouTube).
+a stranou (odkaz na PDF), vlevo výřez ze stránky, vpravo bílá karta s náhledem článku jako v detailu jednání
+(titulek a perex z bloku „Článek“ v `jednani/shrnuti/…-zastupitelstvo.md` + tlačítko „Celý článek“ → `/jednani/<RRRR-MM-DD>-zastupitelstvo/`;
+bez titulku článku zůstává záložní widget „Ze zastupitelstva“ z Domů: témata, avatary, odkaz na jednání; bez počtu usnesení a bez odkazu na YouTube).
 
+- **Odkaz v detailu jednání:** ke každému záznamu v `zastupitelstvo.json`, jehož výřez
+  `noviny/zastupitelstvo/ZM-<datum>.jpg` existuje, build přidá do `jednani/<datum>-zastupitelstvo/data.json`
+  pole `noviny_clanek` a v detailu jednání se ve „Zdrojích“ objeví odkaz „Článek v Pečeckých novinách“.
+  Otevře celoobrazovkové okno s výřezem a tlačítkem „Zavřít“ (`jNovinyClanekOkno()` v `assets/jednani-detail.js`).
+  Nový výřez tedy stačí přidat do `zastupitelstvo.json`, vyrenderovat a spustit build; nic dalšího se needituje.
 - **Zdroj dat:** `noviny/zastupitelstvo.json` (pole `clanky`: `zm` = datum zasedání,
   `issue` = slug čísla, `page`, `crop` = výřez v bodech PDF, volitelně `mask` =
   obdélníky přebarvené bíle — vždy, když do výřezu zasahuje blok, který evidentně nepatří k článku o zasedání: plakát, inzerát, omluva apod.). Widget a stránku

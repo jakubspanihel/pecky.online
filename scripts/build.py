@@ -1572,6 +1572,9 @@ def _jednani_slozky():
     - jednani/seznam/index.json — přehled let.
     Zdrojem pravdy zůstává dnešních 6 souborů (viz JEDNANI_ZDROJE); sjednocení až později."""
     temata = json.loads(read('jednani/detail-shrnuti.json'))
+    # výřezy článků o zasedání zastupitelstva z Pečeckých novin (noviny/zastupitelstvo.json) -> odkaz „Článek v Pečeckých novinách“ ve Zdrojích
+    noviny_zm = {f'{c["zm"]}-zastupitelstvo': c for c in json.loads(read('noviny/zastupitelstvo.json'))['clanky']
+                 if (ROOT / 'noviny' / 'zastupitelstvo' / f'ZM-{c["zm"]}.jpg').exists()}
     zacatky = json.loads(read('jednani/prepisy/body/zacatky.json')) if (ROOT / 'jednani/prepisy/body/zacatky.json').exists() else {}
     vsechna = [(zdroj, m) for zdroj in JEDNANI_ZDROJE for m in json.loads(read(f'jednani/{zdroj}.json'))['meetings']]
     zruseno = _jednani_zruseni(vsechna)
@@ -1594,6 +1597,10 @@ def _jednani_slozky():
             obal['clanek'] = clanek
         if legacy in zacatky:
             obal['prepis_zacatky'] = zacatky[legacy]
+        if jid in noviny_zm:
+            nc = noviny_zm[jid]
+            obal['noviny_clanek'] = {'obraz': f'/noviny/zastupitelstvo/ZM-{nc["zm"]}.jpg', 'cislo': _noviny_cislo(nc['issue']),
+                                     'strana': nc['page']}
         zr = {r['n'].upper(): zruseno[id(r)] for r in m.get('resolutions') or [] if r.get('n') and id(r) in zruseno}
         if zr:
             obal['zruseno'] = zr
@@ -1897,19 +1904,30 @@ def render_noviny_zastupitelstvo():
         rozdil = (dnes - d).days
         kdy = f'{den[d.weekday()].capitalize()}, {iso_to_cz(c["zm"])}' + (f' v {m["time"]}' if m.get('time') else '')
         akce = [f'<a class="banner-cta" href="/jednani/{c["zm"]}-zastupitelstvo/">Zastupitelstvo č. {m["number"]}/{m["year"]}</a>']
+        # vpravo náhled článku z detailu jednání (titulek + perex + „Celý článek“); bez článku (starší
+        # „Shrnutí“ bez titulku) zůstává widget „Ze zastupitelstva“
+        telo = _zaznam_shrnuti(m, 'zastupitelstvo', jen_telo=True)
+        tit = re.search(r'<h3 class="zaznam-clanek-titulek">.*?</h3>', telo)
+        per = re.search(r'<p class="zaznam-clanek-perex">.*?</p>', telo)
+        if tit and per:
+            pravy = (f'<div class="jd-karta jd-clanek-karta nzm-clanek" data-typ="zm"><div class="zaznam-clanek-text">{tit.group(0)}{per.group(0)}'
+                     f'<a class="jd-clanek-toggle" href="/jednani/{c["zm"]}-zastupitelstvo/#clanek">'
+                     f'<img src="/img/peckybot/ikona-64.png" alt="" width="20" height="20">Celý článek</a></div></div>')
+        else:
+            pravy = None
         out.append(
             f'<section class="nzm-item" id="zm-{c["zm"]}" aria-labelledby="nzm-h-{c["zm"]}">\n'
             f'  <h3 class="nzm-title" id="nzm-h-{c["zm"]}">Pečecké noviny <a href="{pdf}">{cislo}</a>, strana {c["page"]}</h3>\n'
             f'  <div class="nzm-grid">\n'
             f'    <a class="nzm-shot" href="{pdf}"><img src="{obr}" alt="{esc(alt)}" width="{sirka}" height="{vyska}" loading="lazy"></a>\n'
-            f'    <aside class="banner banner--slate nzm-widget"><div class="banner-body">'
+            + (f'    {pravy}\n' if pravy else (f'    <aside class="banner banner--slate nzm-widget"><div class="banner-body">'
             f'<div class="banner-head"><div class="banner-headtext"><h3 class="banner-title">Ze zastupitelstva</h3>'
             f'<span class="rada-chip"><span class="tag rel-chip" data-date="{c["zm"]}">{_rel_minule(rozdil)}</span></span></div></div>'
             f'<p class="banner-meta"><span class="banner-meta-item">{ICO_KAL}<span>{esc(kdy)}</span></span></p>'
             + _rada_avatary(m, people, aff, True)
             + (f'<ul class="banner-topics">{li}</ul>' if li else '')
-            + f'<div class="banner-actions">{"".join(akce)}</div></div></aside>\n'
-            f'  </div>\n</section>')
+            + f'<div class="banner-actions">{"".join(akce)}</div></div></aside>\n'))
+            + f'  </div>\n</section>')
     return '\n'.join(out)
 
 

@@ -1,3 +1,7 @@
+22. prosince 2026 (odkaz na výřez z novin v detailu jednání). Ve „Zdrojích“ detailu zastupitelstva je odkaz „Článek v Pečeckých novinách“, který otevře celoobrazovkové okno s výřezem a tlačítkem „Zavřít“. Odkaz vzniká automaticky z `noviny/zastupitelstvo.json` (build zapisuje `noviny_clanek` do `data.json` jednání); `scripts/build.py`, `assets/jednani-detail.js`, `assets/styles.css`, `noviny/README.md`.
+
+22. prosince 2026 (úprava Pečecké noviny vs. DoPeček.cz). Na `/noviny/zastupitelstvo.html` je vpravo místo widgetu „Ze zastupitelstva“ náhled článku z detailu jednání (titulek, perex, tlačítko „Celý článek“ na stránku jednání); u zasedání bez titulku článku (26. 2. 2025) zůstal původní widget. Změna v `render_noviny_zastupitelstvo()` ve `scripts/build.py`, perex a poznámka v `content/zastupitelstvo.html`, popis v `noviny/README.md`.
+
 # Historie změn webu
 
 Chronologický deník běhů a úprav, nejnovější nahoře. Přesunuto z
