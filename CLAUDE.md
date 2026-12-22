@@ -26,27 +26,27 @@ Dokumentace neuvádí jinak. Tabulka je řazená podle URL:
 |---|---|---|
 | Domů | `/` | `domu/README.md` |
 | Dotace od města | `/dotace/` | `dotace/README.md` (+ `dotace.json`, generátor `dotace/update-dotace.py`) |
-| Jednání | `/jednani/` | `jednani/README.md` (+ `SPEC.md`, `automation-kontrola-usneseni-cz.md`, `automation-katastr-parcely.md`) |
+| Jednání | `/jednani/` | `jednani/README.md` (+ `SPEC.md`) |
 | Stránka jednání | `/jednani/<RRRR-MM-DD-typ>/` | `jednani/README.md` → „Načítání: seznam, stránka jednání a hledání“ (šablona `content/jednani-detail.html`, skript `assets/jednani-detail.js`; generuje build) |
 | Docházka zastupitelů | `/jednani/absence.html` | |
 | Jednání pro sociální sítě | `/jednani/insta.html` | |
 | Odpracované hodiny zastupitelů | `/jednani/odpracovano.html` | |
 | Zhlédnutí záznamů zastupitelstva | `/jednani/youtube.html` | |
-| Kalendář | `/kalendar/` | `kalendar/README.md` (+ `automation-plakat-akce.md`, `automation-nove-akce.md`) |
+| Kalendář | `/kalendar/` | `kalendar/README.md` |
 | Dnes v Pečkách | `/kalendar/insta.html` | |
 | Svoz odpadů | `/kalendar/svoz.html` | |
 | Lidé | `/lide/` | `lide/README.md` (+ `SPEC.md`; `people.json`/`organizations.json`/`affiliations.json`, kontrola `node lide/validate.mjs`) |
 | Detail osoby | `/lide/<id>.html` | `lide/README.md` → „Stránka osoby a odkazovatelné adresy“ (šablona `content/osoba.html`, skript `assets/osoba.js`; generuje build) |
-| Na oběd | `/naobed/` | `naobed/README.md` (skill `DoPecek-obedy`) |
+| Na oběd | `/naobed/` | `naobed/README.md` |
 | Pečecké noviny | `/noviny/` | `noviny/README.md` |
 | Pečecké noviny pro sociální sítě | `/noviny/insta.html` | `noviny/README.md` → „Obrázek pro sociální sítě“ |
 | Redakce Pečeckých novin | `/noviny/redakce.html` | |
 | Pečecké noviny vs. DoPeček.cz | `/noviny/zastupitelstvo.html` | `noviny/README.md` → „Pečecké noviny vs. DoPeček.cz“ (+ `zastupitelstvo.json`, generátor výřezů `noviny/zastupitelstvo.py`) |
-| O webu | `/o-webu/` | `o-webu/README.md` (+ `automation-socialni-site.md`) |
+| O webu | `/o-webu/` | `o-webu/README.md` |
 | Historie změn na webu | `/o-webu/changelog.html` | tabulka „Stav sekcí“ z `README.md`; odkaz na konci stránky O webu |
-| Facebook města Pečky | `/o-webu/facebook-monitoring/facebook-mestopecky/` | skill `DoPecek-facebook-monitoring` |
-| Politická uskupení na Facebooku | `/o-webu/facebook-monitoring/uskupeni/` | skill `DoPecek-facebook-uskupeni` |
-| Monitoring úřední desky | `/o-webu/uredni-deska-monitoring/` | `o-webu/uredni-deska-monitoring/README.md`, skill `DoPecek-uredni-deska-check` |
+| Facebook města Pečky | `/o-webu/facebook-monitoring/facebook-mestopecky/` | `o-webu/facebook-monitoring/README.md` |
+| Politická uskupení na Facebooku | `/o-webu/facebook-monitoring/uskupeni/` | `o-webu/facebook-monitoring/README.md` |
+| Monitoring úřední desky | `/o-webu/uredni-deska-monitoring/` | `o-webu/uredni-deska-monitoring/README.md` |
 | Obchvat | `/obchvat/` | `obchvat/README.md` |
 | Pro přespolní | `/okolo/` | `okolo/README.md` (+ `update-mapa.py`) |
 | PečkyBot | `/peckybot/` | `peckybot/README.md` |
@@ -127,7 +127,7 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   akci, která v `kalendar/akce.json` už existuje, a stejná akce je v kalendáři
   města (`pecky.cz/default/events`, `/default/report/<id>_<slug>`), přidat tento
   doklad jako `evidence[0]` (z něj se bere `link`); starší doklady zůstanou za ním.
-  Postup: `kalendar/automation-plakat-akce.md`, krok „Pořadí zdrojů“.
+  Postup: `kalendar/README.md`, krok „Pořadí zdrojů“.
   **Jedna akce = jeden záznam**, i když ji pořadatel ohlásil na webu,
   Facebooku i Instagramu pod mírně odlišným názvem: shoda se hledá podle
   dne + času + místa/pořadatele, ne jen názvu. Při duplicitě zůstane záznam
@@ -216,7 +216,7 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   + build), bod k prodeji/nákupu pozemku sekci Pozemky, usnesení k pronájmu/výpůjčce nebytových prostor sekci
   Prostory. Postupy:
   `telocvicna/README.md` → „Pracovní postup: týdenní kontrola“ a
-  `jednani/automation-katastr-parcely.md`, `prostory/README.md`.
+  `jednani/README.md`, `prostory/README.md`.
 - **Každé nově přidané jednání** (rada, zastupitelstvo, komise, výbory,
   školská rada) dostane při přidání do seznamu shrnutí podle
   `jednani/INSTRUKCE-shrnuti-schuzky.md` (Nejdůležitější témata + Článek),
@@ -225,7 +225,7 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   sestaví kartu rady v pásu jednání na Domů; v detailu jednání v sekci
   Jednání jsou témata (na široké obrazovce v levém sloupci),
   blok Článek (starší soubory „Shrnutí“) je na Domů pod tlačítkem „Článek“ na kartě jednání; build ho předá i PečkyBotovi (fulltext a `cti_dokument`). Zařazeno do kroku 8f
-  `jednani/automation-kontrola-usneseni-cz.md` a do postupů komisí a výborů
+  `jednani/README.md` a do postupů komisí a výborů
   v `jednani/README.md`; do výpisu běhu.
 - Každý běh kontroly končí výpisem provedených změn — u každého dotčeného
   souboru jednou větou, co a proč se změnilo. Sekce, kde kontrola nic
@@ -313,13 +313,18 @@ globálních/pluginových skillů se stejným obecným názvem.
 Složka je ve verzovaném rootu (`.claude/` je v `.gitignore`); aby je Claude
 Code načítal, na novém stroji vytvořit symlink:
 `ln -s ../_claude_skills .claude/skills`.
+Skilly jsou jen spouštěče: celý postup každé rutiny žije jen v README
+příslušné sekce („Postupy rutin (jeden zdroj pravdy)“; kořenové rutiny
+commit/dev-server/update v kořenovém `README.md`). Do skillu ani do
+instrukcí naplánovaných běhů se postup neduplikuje — běhy drží jen
+orchestraci a odkaz na README.
 
 ## Git / GitHub
 Remote: https://github.com/jakubspanihel/pecky.online.git
 Před pushem vždy commit s popisnou zprávou, zachovej historii verzí webu.
 Na repu často souběžně pracuje víc relací — commituj jen změny svého
-běhu, ne cizí rozpracovanou práci (ani ve sdíleném `README.md`); postup
-a pomocný skript jsou ve skillu `DoPecek-commit`.
+běhu, ne cizí rozpracovanou práci (ani ve sdíleném `README.md`); postup je v kořenovém `README.md` → „Rutina `DoPecek-commit`“,
+pomocný skript `_claude_skills/DoPecek-commit/snapshot.py`.
 GitHub Integration konektor v chatu je zablokovaný OAuth konfliktem —
 publikuj přes přímý git CLI/GitHub API s vlastním GitHub přihlášením (token).
 Token (bez expirace) je uložený lokálně v `.github-pat` (v .gitignore,

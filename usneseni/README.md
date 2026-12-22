@@ -41,7 +41,7 @@ Podstránka `/usneseni/insta.html` zůstává nástrojová (noindex, mimo sitema
 zdroj [mesto-pecky.usneseni.cz/verejne](https://mesto-pecky.usneseni.cz/verejne/)), které při každém buildu
 vytváří `_usneseni_seznam()` v `scripts/build.py` (**needitovat**). U bodů programu je místo důvodové zprávy
 jen příznak `true`; text stránka stáhne z `jednani/<RRRR-MM-DD-typ>/data.json`, až když čtenář bod rozbalí.
-Aktualizuje se tedy sama s kontrolou Jednání (`jednani/automation-kontrola-usneseni-cz.md`) a následným buildem.
+Aktualizuje se tedy sama s kontrolou Jednání (`jednani/README.md`) a následným buildem.
 Stejné soubory čtou Úkoly z usnesení a obrázek usnesení (`jNactiJednaniUsneseni()` v `assets/helpers.js`).
 Usnesení výborů a komisí tu nejsou (nejsou na usneseni.cz). Starší usnesení
 (před 4/2021, z úřední desky a novin) jsou jen jako text dokumentů v Jednání.
@@ -207,7 +207,7 @@ v detailu se pak blok „Termín“ nezobrazí; `u` datum ukončení). Generuje 
 (`relBudouci()`). Termín není ve vyhledávání. Nepřijaté návrhy řádek nemají; usnesení bez záznamu také ne.
 
 **Průběžná obnova:** „Ukončeno“ přibývá zpětně, proto se při každé kontrole Jednání znovu stahují jen *otevřená*
-usnesení (termín jiný než „IHNED“, bez data ukončení), viz `jednani/automation-kontrola-usneseni-cz.md` → krok 5c.
+usnesení (termín jiný než „IHNED“, bez data ukončení), viz `jednani/README.md` → krok 5c.
 Pomůcky: `usneseni/obnovit-terminy.py` (`seznam` otevřených pro Chrome; `import` zpracuje stažené soubory a vypíše změny
 termínu, osoby a ukončení) a `usneseni/terminy-capture.js` (stahování v Chrome na usneseni.cz, pauza 3 s mezi stránkami,
 při ověření Cloudflare se zastaví a neobchází).
@@ -220,7 +220,7 @@ jiná usnesení s termínem tu nejsou. Data za běhu: `usneseni/seznam/usneseni-
 Stav: **Ukončeno** (vyplněné `u`, s datem), **Po termínu** (bez `u`, termín už uplynul; neznamená „nesplněno“, jen že zdroj
 ukončení neuvádí), jinak **Otevřeno**; u budoucího termínu chip s relativním údajem. V rámci osoby jdou nahoře po termínu,
 pak otevřené podle termínu, nakonec ukončené od nejnovějšího. Hledání a pod ním dvě sticky záložky: **TODO** (neukončené, seskupené podle osoby) a **Naposledy ukončené** (jeden seznam od nejnovějšího data ukončení, s řádkem „Zodpovídá“); počty v záložkách respektují hledání. Číslo usnesení pod textem vede na detail na usneseni.cz (nová karta). Stav se mění s obnovou
-termínů (krok 5c v `jednani/automation-kontrola-usneseni-cz.md`), build není potřeba.
+termínů (krok 5c v `jednani/README.md`), build není potřeba.
 
 ## Celý text bodu jednání a délka projednávání
 Odkaz „Rozbalit“ / „Sbalit“ v kartě už není vidět (tlačítko `uBodTlacitko()` zůstává skryté jako nositel stavu, přepíná klik do karty); u karty s textem usnesení je vždy,
