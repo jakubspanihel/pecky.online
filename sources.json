@@ -1,7 +1,7 @@
 {
  "project": "Do Peček . cz",
  "description": "Seznam zdrojů, ze kterých Do Peček . cz čerpá nebo může čerpat informace o samosprávě města Pečky.",
- "last_updated": "2026-11-28",
+ "last_updated": "2026-12-21",
  "sources": [
   {
    "id": "pecky-cz",
@@ -1096,6 +1096,15 @@
    "description": "Facebooková stránka stánkového prodeje zabijačkových a uzenářských výrobků: 4,5 tis. sledujících (7. 11. 2026). Ohlašuje prodej v Pečkách v neděli 8. 11. 2026 (proluka u lékárny).",
    "status": "vytěženo",
    "note": "Nalezen 7. 11. 2026 přes odkaz od uživatele. Použit jen pro akci Zabijačkové hody 8. 11. 2026 (kalendar/akce.json); stránka není pečecká, o dalších termínech v Pečkách nic neví."
+  },
+  {
+   "id": "cka-pecky",
+   "name": "Česká křesťanská akademie — Pečky",
+   "url": "https://www.krestanskaakademie.cz/pecky/",
+   "category": "spolek · pořadatel akcí",
+   "description": "Stránka místní skupiny České křesťanské akademie v Pečkách s programem přednášek a koncertů (2026) v Kulturním středisku Pečky.",
+   "status": "vytěženo",
+   "note": "Přidáno uživatelem 21. 12. 2026 jako podklad. Program 2026 přepsán do Kalendáře zpětně 21. 12. 2026 (kalendar/akce.json, pořadatel Kulturní středisko); čte se při kontrole nových akcí (kalendar/automation-nove-akce.md, krok 5c)."
   }
  ]
 }

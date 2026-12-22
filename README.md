@@ -58,14 +58,14 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Na oběd](naobed/README.md) | denně | 22. 12. 2026 | 22. 12. 2026 | Nové menu U Marka a Siňority na 22. 12.; U Stříkačky bez nového menu (nejnovější lístek z 24. 11.); školní jídelna má jídelníček na 22. 12. |
+| [O webu](o-webu/README.md) | týdně | 21. 12. 2026 | 21. 12. 2026 | Sociální sítě: aktualizované počty sledujících a data posledních příspěvků u 55 účtů; nový příspěvek u 22 účtů |
+| [Jednání](jednani/README.md) | týdně | 21. 12. 2026 | 21. 12. 2026 | Zhlédnutí záznamů zastupitelstva na YouTube: 11 247 zhlédnutí u 36 záznamů |
+| [Kalendář](kalendar/README.md) | týdně | 21. 12. 2026 | 21. 12. 2026 | Nová akce: uzavření kanceláře Pečeckých služeb 28.–31. 12.; sportovní hala: potvrzené rezervace na začátku ledna a středeční Basket U14 |
 | [Domů](domu/README.md) | odvozená | — | 20. 12. 2026 | karty jednání mají tlačítko „Článek“; detail jednání ukazuje článek vedle „Stručně“ |
-| [Kalendář](kalendar/README.md) | týdně | 20. 12. 2026 | 20. 12. 2026 | Sportovní hala: odebraná rezervace AFK Pečky U8 na 21. 12., která z rezervačního systému zmizela |
-| [Jednání](jednani/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | ZM 10/2026: zápis, 12 usnesení, jmenovité hlasování, zvuk napojený na body a nové shrnutí |
 | [Tělocvična](telocvicna/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Dodatek č. 3 schválen podle zápisu ZM 10/2026; Pečecké noviny 12/2026: práce na hlavní části město předpokládá obnovit v květnu 2027 |
 | [Usnesení](usneseni/README.md) | odvozená | 19. 12. 2026 | 19. 12. 2026 | 12 nových usnesení ZM 10/2026 s termíny a odpovědnými osobami; doplněna data ukončení |
 | [Pečecké noviny](noviny/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | číslo 12/2026 v archivu a článek o 9. zasedání zastupitelstva v přehledu Pečecké noviny vs. DoPeček.cz |
-| [O webu](o-webu/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Úřední deska: dva nové dokumenty (zápis ZM 10/2026, úprava provozu v ulici P. Bezruče); Monitoring Facebooku města: prosinec k 19. 12. (16 příspěvků) |
-| [Na oběd](naobed/README.md) | denně | 20. 12. 2026 | 19. 12. 2026 | Kontrola 20. 12. v 8:30: U Marka, Siňorita ani U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 19. 12., 18. 12. a 24. 11.); školní jídelna má jídelníček na 21. 12. |
 | [Voda](voda/README.md) | na vyžádání | 16. 12. 2026 | 16. 12. 2026 | Havárie a odstávky: přibyla výzva kvůli úniku vody (16. 12.) a odstávka v části Peček – sever (17. 12. 8:00–12:00) |
 | [Prostory](prostory/README.md) | odvozená | 17. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
 | [Zakázky](zakazky/README.md) | týdně | 19. 12. 2026 | 14. 12. 2026 | nová zakázka: oprava místní komunikace Přátelství, 1 499 807 Kč; Hlídač uvádí 195 výsledků |

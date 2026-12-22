@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_from": "jednani/pecky-jednani.json (306 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4068 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (373 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (412 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
-  "updated": "2026-12-20"
+  "generated_from": "jednani/pecky-jednani.json (306 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4081 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (373 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (426 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
+  "updated": "2026-12-21"
  },
  "org_sources": {
   "pececke-sluzby": [
@@ -13,7 +13,7 @@
    {
     "name": "Facebook — Pečecké služby s.r.o.",
     "url": "https://www.facebook.com/pececkesluzby/",
-    "n": 1
+    "n": 2
    }
   ],
   "kulturni-stredisko-pecky": [
@@ -26,6 +26,11 @@
     "name": "Facebook — Kulturní středisko města Pečky",
     "url": "https://www.facebook.com/kspecky",
     "n": 56
+   },
+   {
+    "name": "Česká křesťanská akademie — Pečky",
+    "url": "https://www.krestanskaakademie.cz/pecky/",
+    "n": 20
    },
    {
     "name": "Oficiální web města Pečky",
@@ -492,7 +497,8 @@
   "kalendar-beda": "Kalendář Beda — astronomické úkazy",
   "facebook-ovtpecky": "Facebook — Oddíl vodní turistiky Pečky",
   "web-vavrinecky-potok-cz": "Vavřinecký potok — web vodáckého závodu",
-  "facebook-zabijackove-uzenarske-speciality": "Facebook — Zabijačkové a uzenářské speciality (stánkový prodej)"
+  "facebook-zabijackove-uzenarske-speciality": "Facebook — Zabijačkové a uzenářské speciality (stánkový prodej)",
+  "cka-pecky": "Česká křesťanská akademie — Pečky"
  },
  "events": [
   {
@@ -7106,6 +7112,30 @@
    "source_ref": "akce-2026-01-13-nahradni-svoz-bioodpadu"
   },
   {
+   "id": "akce-2026-01-14-cka-jak-se-dela-charita",
+   "title": "ČKA – přednáška: Jak se dělá charita",
+   "date": "2026-01-14",
+   "date_end": null,
+   "time": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.krestanskaakademie.cz/pecky/",
+   "description": "Přednáší Mgr. Petr Zavřel, LL.M.",
+   "place": "Přednáškový sál Kulturního domu Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Zapsáno zpětně z programu místní skupiny ČKA Pečky na webu ČKA; plakát ani doklad o konání nebyl dohledán.",
+   "zdroje": [
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
+    ]
+   ],
+   "source_ref": "akce-2026-01-14-cka-jak-se-dela-charita"
+  },
+  {
    "id": "jednani-rada-2026-01-19",
    "title": "Rada 3/2026",
    "date": "2026-01-19",
@@ -7210,6 +7240,30 @@
    "image": null,
    "note": null,
    "source_ref": "svoz-komunalni-sidliste-2026-01-26"
+  },
+  {
+   "id": "akce-2026-01-28-cka-marsovska-dvojcata",
+   "title": "ČKA – přednáška: Marsovská dvojčata Curiosity a Perseverance",
+   "date": "2026-01-28",
+   "date_end": null,
+   "time": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.krestanskaakademie.cz/pecky/",
+   "description": "Přednáší Dušan Majer.",
+   "place": "Přednáškový sál Kulturního domu Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Zapsáno zpětně z programu místní skupiny ČKA Pečky na webu ČKA; plakát ani doklad o konání nebyl dohledán.",
+   "zdroje": [
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
+    ]
+   ],
+   "source_ref": "akce-2026-01-28-cka-marsovska-dvojcata"
   },
   {
    "id": "jednani-rada-2026-02-02",
@@ -7430,6 +7484,30 @@
    "source_ref": "sportovni-komise-2026-02-10"
   },
   {
+   "id": "akce-2026-02-11-cka-vojtech-naprstek",
+   "title": "ČKA – přednáška: Český vlastenec Vojtěch Náprstek a příběh Náprstkova muzea",
+   "date": "2026-02-11",
+   "date_end": null,
+   "time": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.krestanskaakademie.cz/pecky/",
+   "description": "Přednáší Mgr. Libor Jůn.",
+   "place": "Přednáškový sál Kulturního domu Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Zapsáno zpětně z programu místní skupiny ČKA Pečky na webu ČKA; plakát ani doklad o konání nebyl dohledán.",
+   "zdroje": [
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
+    ]
+   ],
+   "source_ref": "akce-2026-02-11-cka-vojtech-naprstek"
+  },
+  {
    "id": "jednani-rada-2026-02-16",
    "title": "Rada 7/2026",
    "date": "2026-02-16",
@@ -7568,6 +7646,30 @@
    "image": null,
    "note": null,
    "source_ref": "svoz-komunalni-sidliste-2026-02-23"
+  },
+  {
+   "id": "akce-2026-02-25-cka-heller-schiller",
+   "title": "ČKA – přednáška: Fenomén továrny Heller a Schiller v historii krušnohořského hračkářství",
+   "date": "2026-02-25",
+   "date_end": null,
+   "time": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.krestanskaakademie.cz/pecky/",
+   "description": "Přednáší Mgr. Miroslav Smaha.",
+   "place": "Přednáškový sál Kulturního domu Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Zapsáno zpětně z programu místní skupiny ČKA Pečky na webu ČKA; plakát ani doklad o konání nebyl dohledán.",
+   "zdroje": [
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
+    ]
+   ],
+   "source_ref": "akce-2026-02-25-cka-heller-schiller"
   },
   {
    "id": "jednani-rada-2026-03-02",
@@ -7787,6 +7889,30 @@
    "image": null,
    "note": null,
    "source_ref": "svoz-bio-2026-03-10"
+  },
+  {
+   "id": "akce-2026-03-11-cka-plecnik-masarykova",
+   "title": "ČKA – přednáška: Josip Plečnik a Alice Masaryková",
+   "date": "2026-03-11",
+   "date_end": null,
+   "time": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.krestanskaakademie.cz/pecky/",
+   "description": "Přednáší PhDr. Jana Jebavá.",
+   "place": "Přednáškový sál Kulturního domu Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Zapsáno zpětně z programu místní skupiny ČKA Pečky na webu ČKA; plakát ani doklad o konání nebyl dohledán.",
+   "zdroje": [
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
+    ]
+   ],
+   "source_ref": "akce-2026-03-11-cka-plecnik-masarykova"
   },
   {
    "id": "akce-2026-03-14-pececka-desitka",
@@ -8140,6 +8266,30 @@
    "source_ref": "svoz-bio-2026-04-07"
   },
   {
+   "id": "akce-2026-04-08-cka-hradiste-kolo-tynec",
+   "title": "ČKA – přednáška: Hradiště Kolo z doby železné v Týnci nad Labem",
+   "date": "2026-04-08",
+   "date_end": null,
+   "time": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.krestanskaakademie.cz/pecky/",
+   "description": "Přednáší Mgr. Zdeněk Beneš, archeolog.",
+   "place": "Přednáškový sál Kulturního domu Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Zapsáno zpětně z programu místní skupiny ČKA Pečky na webu ČKA; plakát ani doklad o konání nebyl dohledán.",
+   "zdroje": [
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
+    ]
+   ],
+   "source_ref": "akce-2026-04-08-cka-hradiste-kolo-tynec"
+  },
+  {
    "id": "akce-2026-04-12-minigolf-oblastni-prebor",
    "title": "Minigolf: Oblastní přebor (turnaj registrovaných hráčů)",
    "date": "2026-04-12",
@@ -8258,6 +8408,30 @@
    "source_ref": "svoz-bio-2026-04-14"
   },
   {
+   "id": "akce-2026-04-15-cka-udoli-mosely-a-ryna",
+   "title": "ČKA – přednáška: Romantické údolí Mosely a Rýna",
+   "date": "2026-04-15",
+   "date_end": null,
+   "time": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.krestanskaakademie.cz/pecky/",
+   "description": "Přednáší Mgr. Ladislava Babková.",
+   "place": "Přednáškový sál Kulturního domu Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Zapsáno zpětně z programu místní skupiny ČKA Pečky na webu ČKA; plakát ani doklad o konání nebyl dohledán.",
+   "zdroje": [
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
+    ]
+   ],
+   "source_ref": "akce-2026-04-15-cka-udoli-mosely-a-ryna"
+  },
+  {
    "id": "akce-2026-04-18-minigolf-junior-trophy",
    "title": "Minigolf: Mistrovství ČR dětí a mládeže Junior Trophy 2026",
    "date": "2026-04-18",
@@ -8372,6 +8546,30 @@
    "image": null,
    "note": null,
    "source_ref": "skolska-rada-2026-04-23"
+  },
+  {
+   "id": "akce-2026-04-25-cka-vzpominkovy-koncert",
+   "title": "ČKA – Vzpomínkový koncert",
+   "date": "2026-04-25",
+   "date_end": null,
+   "time": "15:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.krestanskaakademie.cz/pecky/",
+   "description": "Účinkují Dagmar Vaňkátová (soprán), Josef Kokš (basbaryton), Irena Chřibková (klávesy) a Josef Vaňkát (housle).",
+   "place": "Velký sál Kulturního domu Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Zapsáno zpětně z programu místní skupiny ČKA Pečky na webu ČKA; plakát ani doklad o konání nebyl dohledán.",
+   "zdroje": [
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
+    ]
+   ],
+   "source_ref": "akce-2026-04-25-cka-vzpominkovy-koncert"
   },
   {
    "id": "akce-2026-04-26-minigolf-bohemia-tour",
@@ -8579,6 +8777,30 @@
    "image": null,
    "note": null,
    "source_ref": "svoz-bio-2026-05-05"
+  },
+  {
+   "id": "akce-2026-05-06-cka-jak-les-pracuje-s-vodou",
+   "title": "ČKA – přednáška: Jak les pracuje s vodou",
+   "date": "2026-05-06",
+   "date_end": null,
+   "time": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.krestanskaakademie.cz/pecky/",
+   "description": "Přednáší Ing. Jiří Novák, Ph.D.",
+   "place": "Přednáškový sál Kulturního domu Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Zapsáno zpětně z programu místní skupiny ČKA Pečky na webu ČKA; plakát ani doklad o konání nebyl dohledán.",
+   "zdroje": [
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
+    ]
+   ],
+   "source_ref": "akce-2026-05-06-cka-jak-les-pracuje-s-vodou"
   },
   {
    "id": "jednani-rada-2026-05-11",
@@ -8976,6 +9198,30 @@
    "source_ref": "financni-vybor-2026-06-02"
   },
   {
+   "id": "akce-2026-06-03-cka-podebradske-lazne",
+   "title": "ČKA – přednáška: Vznik poděbradských lázní, „kouzelný proutek“ a knížecí pár Chariclea a Filip Arnošt",
+   "date": "2026-06-03",
+   "date_end": null,
+   "time": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.krestanskaakademie.cz/pecky/",
+   "description": "Přednáší PhDr. Pavel Fojtík.",
+   "place": "Přednáškový sál Kulturního domu Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Zapsáno zpětně z programu místní skupiny ČKA Pečky na webu ČKA; plakát ani doklad o konání nebyl dohledán.",
+   "zdroje": [
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
+    ]
+   ],
+   "source_ref": "akce-2026-06-03-cka-podebradske-lazne"
+  },
+  {
    "id": "svoz-plast-2026-06-05",
    "title": "Svoz plastu",
    "date": "2026-06-05",
@@ -9188,6 +9434,30 @@
    "image": null,
    "note": null,
    "source_ref": "svoz-bio-2026-06-16"
+  },
+  {
+   "id": "akce-2026-06-17-cka-zdenka-braunerova",
+   "title": "ČKA – přednáška: Zdenka Braunerová, nejen umělkyně",
+   "date": "2026-06-17",
+   "date_end": null,
+   "time": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.krestanskaakademie.cz/pecky/",
+   "description": "Přednáší PhDr. Miloslav Vlk.",
+   "place": "Přednáškový sál Kulturního domu Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Zapsáno zpětně z programu místní skupiny ČKA Pečky na webu ČKA; plakát ani doklad o konání nebyl dohledán.",
+   "zdroje": [
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
+    ]
+   ],
+   "source_ref": "akce-2026-06-17-cka-zdenka-braunerova"
   },
   {
    "id": "jednani-kontrolni-vybor-2026-06-17",
@@ -12110,6 +12380,11 @@
      "facebook-kspecky",
      "https://www.facebook.com/photo/?fbid=1472256014959415",
      "Program KD Pečky 9–12/2026, 1. část (září a říjen)"
+    ],
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
     ]
    ],
    "source_ref": "akce-2026-09-09-cka-prednaska-ceska-cesta"
@@ -16568,6 +16843,11 @@
      "facebook-kspecky",
      "https://www.facebook.com/photo/?fbid=1472256014959415",
      "Program KD Pečky 9–12/2026, 1. část (září a říjen)"
+    ],
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
     ]
    ],
    "source_ref": "akce-2026-09-23-cka-prednaska-krasna-jizba"
@@ -22485,6 +22765,11 @@
      "facebook-kspecky",
      "https://www.facebook.com/photo/?fbid=1472256014959415",
      "Program KD Pečky 9–12/2026, 1. část (září a říjen)"
+    ],
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
     ]
    ],
    "source_ref": "akce-2026-10-07-cka-prednaska-historie-vyroby"
@@ -25473,6 +25758,30 @@
     ]
    ],
    "source_ref": "kurz-2026-10-14-hudebni-nauka-5-rocnik"
+  },
+  {
+   "id": "akce-2026-10-14-cka-setkani-nad-knihou",
+   "title": "ČKA – Setkání nad knihou Benedikta V. Holoty „Člověk v pasti času“",
+   "date": "2026-10-14",
+   "date_end": null,
+   "time": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.krestanskaakademie.cz/pecky/",
+   "description": "Přednáškový sál Kulturního domu Pečky",
+   "place": "Přednáškový sál Kulturního domu Pečky",
+   "organizer": "kulturni-stredisko-pecky",
+   "organizer_name": "Kulturní středisko",
+   "image": null,
+   "note": "Zapsáno zpětně z programu místní skupiny ČKA Pečky na webu ČKA; plakát ani doklad o konání nebyl dohledán.",
+   "zdroje": [
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
+    ]
+   ],
+   "source_ref": "akce-2026-10-14-cka-setkani-nad-knihou"
   },
   {
    "id": "kurz-2026-10-14-vsestrannost-starsi-deti",
@@ -28596,6 +28905,11 @@
      "pecky-noviny",
      "https://pecky.cz/files/pecky/gallery/18743/6adeecd80ad69_Pececke-noviny-10-2026.pdf#page=13",
      "Pečecké noviny 10/2026, str. 13 — Místní skupina ČKA & KS Pečky: Kde domov můj? Životní příběh Františka Škroupa (plakát)"
+    ],
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
     ]
    ],
    "source_ref": "akce-2026-10-21-cka-prednaska-kde-domov"
@@ -34207,7 +34521,7 @@
    "organizer": "kulturni-stredisko-pecky",
    "organizer_name": "Kulturní středisko",
    "image": null,
-   "note": "Program KD Pečky 9–12/2026 uvádí název useknutý slovem „léčivá“; celý název („Pohádky a jejich léčivá moc“) je z plakátu v Pečeckých novinách 10/2026, str. 13. Plakát uvádí místo „Přednáškový sál Kulturního střediska Pečky“.",
+   "note": "Program KD Pečky 9–12/2026 uvádí název useknutý slovem „léčivá“; celý název („Pohádky a jejich léčivá moc“) je z plakátu v Pečeckých novinách 10/2026, str. 13. Plakát uvádí místo „Přednáškový sál Kulturního střediska Pečky“. Web ČKA (21. 12. 2026) řadí tuto přednášku na 18. 11. a „Tajemnou říši loutek“ na 4. 11. — rozpor s plakátem v Pečeckých novinách (4. 11. Pohádky); ponecháno podle plakátu.",
    "zdroje": [
     [
      "facebook-kspecky",
@@ -34218,6 +34532,11 @@
      "pecky-noviny",
      "https://pecky.cz/files/pecky/gallery/18743/6adeecd80ad69_Pececke-noviny-10-2026.pdf#page=13",
      "Pečecké noviny 10/2026, str. 13 — Místní skupina ČKA & KS Pečky: Pohádky a jejich léčivá moc (plakát)"
+    ],
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
     ]
    ],
    "source_ref": "akce-2026-11-04-cka-prednaska-pohadky-a"
@@ -41013,12 +41332,17 @@
    "organizer": "kulturni-stredisko-pecky",
    "organizer_name": "Kulturní středisko",
    "image": null,
-   "note": null,
+   "note": "Web ČKA (21. 12. 2026) uvádí tuto přednášku na 4. 11., zatímco program KD Pečky na 18. 11.; termín ponechán podle programu KD (plakát v Pečeckých novinách 10/2026 má na 4. 11. Pohádky a jejich léčivá moc).",
    "zdroje": [
     [
      "facebook-kspecky",
      "https://www.facebook.com/photo/?fbid=1472256094959407",
      "Program KD Pečky 9–12/2026, 2. část (listopad a prosinec)"
+    ],
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
     ]
    ],
    "source_ref": "akce-2026-11-18-cka-prednaska-tajemna-rise"
@@ -47865,6 +48189,11 @@
      "facebook-kspecky",
      "https://www.facebook.com/photo/?fbid=1472256094959407",
      "Program KD Pečky 9–12/2026, 2. část (listopad a prosinec)"
+    ],
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
     ]
    ],
    "source_ref": "akce-2026-12-02-cka-prednaska-po-stopach"
@@ -52687,6 +53016,11 @@
      "facebook-kspecky",
      "https://www.facebook.com/photo/?fbid=1472256094959407",
      "Program KD Pečky 9–12/2026, 2. část (listopad a prosinec)"
+    ],
+    [
+     "cka-pecky",
+     "https://www.krestanskaakademie.cz/pecky/",
+     "Místní skupina ČKA Pečky — Program 2026"
     ]
    ],
    "source_ref": "akce-2026-12-13-cka-predvanocni-koncert"
@@ -56569,6 +56903,24 @@
    "source_ref": "kurz-2026-12-21-keramika-pro-dospele"
   },
   {
+   "id": "hala-2026-12-21-1730-afk-pecky-dorost",
+   "title": "AFK Pečky-dorost",
+   "date": "2026-12-21",
+   "date_end": null,
+   "time": "17:30",
+   "time_end": "18:30",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2026-12-21-1730-afk-pecky-dorost"
+  },
+  {
    "id": "kurz-2026-12-21-vsestrannost-nejstarsi",
    "title": "[ZRUŠENO!] Všestrannost — nejstarší",
    "date": "2026-12-21",
@@ -57385,6 +57737,24 @@
    "source_ref": "sberny-dvur-2026-12-23"
   },
   {
+   "id": "hala-2026-12-23-1700-soukroma-akce",
+   "title": "Soukromá akce (nepotvrzeno)",
+   "date": "2026-12-23",
+   "date_end": null,
+   "time": "17:00",
+   "time_end": "18:30",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2026-12-23-1700-soukroma-akce"
+  },
+  {
    "id": "akce-2026-12-24-knihovna-uzavrena",
    "title": "Knihovna uzavřena",
    "date": "2026-12-24",
@@ -57579,6 +57949,30 @@
     ]
    ],
    "source_ref": "akce-2026-12-27-vanocni-koncert-telegraf-roxor"
+  },
+  {
+   "id": "akce-2026-12-28-kancelar-pececke-sluzby-zavrena",
+   "title": "Kancelář Pečeckých služeb uzavřena",
+   "date": "2026-12-28",
+   "date_end": "2026-12-31",
+   "time": null,
+   "all_day": true,
+   "category": "akce",
+   "link": "https://www.facebook.com/pececkesluzby/",
+   "description": "Kancelář Pečeckých služeb (pokladna, objednávky a vyřizování dalších záležitostí) je od 28. do 31. 12. 2026 z důvodu omezení provozu uzavřena. Podněty lze posílat e-mailem, budou vyřešeny po Novém roce.",
+   "place": "Pečecké služby, Třída Jana Švermy 49, Pečky",
+   "organizer": "pececke-sluzby",
+   "organizer_name": "Pečecké služby",
+   "image": null,
+   "note": "Podle příspěvku „Omezení provozu ve dnech 28. 12. 2026 – 31. 12. 2026“ na Facebooku Pečeckých služeb z 21. 12. 2026.",
+   "zdroje": [
+    [
+     "facebook-pececke-sluzby",
+     "https://www.facebook.com/pececkesluzby/",
+     "Facebook Pečeckých služeb: Omezení provozu 28. – 31. 12. 2026 (21. 12. 2026)"
+    ]
+   ],
+   "source_ref": "akce-2026-12-28-kancelar-pececke-sluzby-zavrena"
   },
   {
    "id": "svoz-komunalni-sever-2026-12-28",
@@ -57949,7 +58343,7 @@
   },
   {
    "id": "hala-2027-01-03-1500-tenis",
-   "title": "Tenis (nepotvrzeno)",
+   "title": "Tenis",
    "date": "2027-01-03",
    "date_end": null,
    "time": "15:00",
@@ -57967,7 +58361,7 @@
   },
   {
    "id": "hala-2027-01-03-1700-volejbal",
-   "title": "Volejbal (nepotvrzeno)",
+   "title": "Volejbal",
    "date": "2027-01-03",
    "date_end": null,
    "time": "17:00",
@@ -59185,7 +59579,7 @@
   },
   {
    "id": "hala-2027-01-05-1930-basket-zeny",
-   "title": "basket ženy (nepotvrzeno)",
+   "title": "basket ženy",
    "date": "2027-01-05",
    "date_end": null,
    "time": "19:30",
@@ -59480,7 +59874,7 @@
   },
   {
    "id": "hala-2027-01-06-1530-afk-pecky-u6",
-   "title": "AFK Pečky U6 (nepotvrzeno)",
+   "title": "AFK Pečky U6",
    "date": "2027-01-06",
    "date_end": null,
    "time": "15:30",
@@ -59587,6 +59981,24 @@
     ]
    ],
    "source_ref": "kurz-2027-01-06-velky-hrdina-skolicka-prvni-pomoci-zs"
+  },
+  {
+   "id": "hala-2027-01-06-1630-basket-u14",
+   "title": "Basket U14",
+   "date": "2027-01-06",
+   "date_end": null,
+   "time": "16:30",
+   "time_end": "18:00",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2027-01-06-1630-basket-u14"
   },
   {
    "id": "kurz-2027-01-06-hudebni-nauka-5-rocnik",
@@ -59774,7 +60186,7 @@
   },
   {
    "id": "hala-2027-01-06-1800-basket-u17-devcata",
-   "title": "Basket U17 děvčata (nepotvrzeno)",
+   "title": "Basket U17 děvčata",
    "date": "2027-01-06",
    "date_end": null,
    "time": "18:00",
@@ -60231,7 +60643,7 @@
   },
   {
    "id": "hala-2027-01-07-1830-basket-zeny",
-   "title": "basket ženy (nepotvrzeno)",
+   "title": "basket ženy",
    "date": "2027-01-07",
    "date_end": null,
    "time": "18:30",
@@ -60299,7 +60711,7 @@
   },
   {
    "id": "hala-2027-01-07-2000-volejbal-juniorky-dospeli",
-   "title": "Volejbal - juniorky, dospělí (nepotvrzeno)",
+   "title": "Volejbal - juniorky, dospělí",
    "date": "2027-01-07",
    "date_end": null,
    "time": "20:00",
@@ -60571,7 +60983,7 @@
   },
   {
    "id": "hala-2027-01-08-1830-basket-u17-devcata",
-   "title": "Basket U17 děvčata (nepotvrzeno)",
+   "title": "Basket U17 děvčata",
    "date": "2027-01-08",
    "date_end": null,
    "time": "18:30",
@@ -62313,6 +62725,24 @@
     ]
    ],
    "source_ref": "kurz-2027-01-13-velky-hrdina-skolicka-prvni-pomoci-zs"
+  },
+  {
+   "id": "hala-2027-01-13-1630-basket-u14",
+   "title": "Basket U14",
+   "date": "2027-01-13",
+   "date_end": null,
+   "time": "16:30",
+   "time_end": "18:00",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2027-01-13-1630-basket-u14"
   },
   {
    "id": "kurz-2027-01-13-hudebni-nauka-5-rocnik",
@@ -64903,6 +65333,24 @@
     ]
    ],
    "source_ref": "kurz-2027-01-20-velky-hrdina-skolicka-prvni-pomoci-zs"
+  },
+  {
+   "id": "hala-2027-01-20-1630-basket-u14",
+   "title": "Basket U14",
+   "date": "2027-01-20",
+   "date_end": null,
+   "time": "16:30",
+   "time_end": "18:00",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2027-01-20-1630-basket-u14"
   },
   {
    "id": "kurz-2027-01-20-hudebni-nauka-5-rocnik",
@@ -67541,6 +67989,24 @@
    "source_ref": "kurz-2027-01-27-velky-hrdina-skolicka-prvni-pomoci-zs"
   },
   {
+   "id": "hala-2027-01-27-1630-basket-u14",
+   "title": "Basket U14",
+   "date": "2027-01-27",
+   "date_end": null,
+   "time": "16:30",
+   "time_end": "18:00",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2027-01-27-1630-basket-u14"
+  },
+  {
    "id": "kurz-2027-01-27-hudebni-nauka-5-rocnik",
    "title": "Hudební nauka — 5. ročník",
    "date": "2027-01-27",
@@ -68826,6 +69292,24 @@
    "image": null,
    "note": null,
    "source_ref": "hala-2027-02-03-1530-afk-pecky-u6"
+  },
+  {
+   "id": "hala-2027-02-03-1630-basket-u14",
+   "title": "Basket U14",
+   "date": "2027-02-03",
+   "date_end": null,
+   "time": "16:30",
+   "time_end": "18:00",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2027-02-03-1630-basket-u14"
   },
   {
    "id": "hala-2027-02-03-1800-basket-u17-devcata",
@@ -70456,6 +70940,24 @@
     ]
    ],
    "source_ref": "kurz-2027-02-10-velky-hrdina-skolicka-prvni-pomoci-zs"
+  },
+  {
+   "id": "hala-2027-02-10-1630-basket-u14",
+   "title": "Basket U14",
+   "date": "2027-02-10",
+   "date_end": null,
+   "time": "16:30",
+   "time_end": "18:00",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2027-02-10-1630-basket-u14"
   },
   {
    "id": "kurz-2027-02-10-hudebni-nauka-5-rocnik",
@@ -73064,6 +73566,24 @@
    "source_ref": "kurz-2027-02-17-velky-hrdina-skolicka-prvni-pomoci-zs"
   },
   {
+   "id": "hala-2027-02-17-1630-basket-u14",
+   "title": "Basket U14",
+   "date": "2027-02-17",
+   "date_end": null,
+   "time": "16:30",
+   "time_end": "18:00",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2027-02-17-1630-basket-u14"
+  },
+  {
    "id": "kurz-2027-02-17-hudebni-nauka-5-rocnik",
    "title": "Hudební nauka — 5. ročník",
    "date": "2027-02-17",
@@ -75569,6 +76089,24 @@
     ]
    ],
    "source_ref": "kurz-2027-02-24-velky-hrdina-skolicka-prvni-pomoci-zs"
+  },
+  {
+   "id": "hala-2027-02-24-1630-basket-u14",
+   "title": "Basket U14",
+   "date": "2027-02-24",
+   "date_end": null,
+   "time": "16:30",
+   "time_end": "18:00",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2027-02-24-1630-basket-u14"
   },
   {
    "id": "kurz-2027-02-24-hudebni-nauka-5-rocnik",
@@ -78090,6 +78628,24 @@
    "source_ref": "kurz-2027-03-03-velky-hrdina-skolicka-prvni-pomoci-zs"
   },
   {
+   "id": "hala-2027-03-03-1630-basket-u14",
+   "title": "Basket U14",
+   "date": "2027-03-03",
+   "date_end": null,
+   "time": "16:30",
+   "time_end": "18:00",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2027-03-03-1630-basket-u14"
+  },
+  {
    "id": "kurz-2027-03-03-hudebni-nauka-5-rocnik",
    "title": "Hudební nauka — 5. ročník",
    "date": "2027-03-03",
@@ -80524,6 +81080,24 @@
     ]
    ],
    "source_ref": "kurz-2027-03-10-velky-hrdina-skolicka-prvni-pomoci-zs"
+  },
+  {
+   "id": "hala-2027-03-10-1630-basket-u14",
+   "title": "Basket U14",
+   "date": "2027-03-10",
+   "date_end": null,
+   "time": "16:30",
+   "time_end": "18:00",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2027-03-10-1630-basket-u14"
   },
   {
    "id": "kurz-2027-03-10-hudebni-nauka-5-rocnik",
@@ -83068,6 +83642,24 @@
    "source_ref": "kurz-2027-03-17-velky-hrdina-skolicka-prvni-pomoci-zs"
   },
   {
+   "id": "hala-2027-03-17-1630-basket-u14",
+   "title": "Basket U14",
+   "date": "2027-03-17",
+   "date_end": null,
+   "time": "16:30",
+   "time_end": "18:00",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2027-03-17-1630-basket-u14"
+  },
+  {
    "id": "kurz-2027-03-17-hudebni-nauka-5-rocnik",
    "title": "Hudební nauka — 5. ročník",
    "date": "2027-03-17",
@@ -85499,6 +86091,24 @@
     ]
    ],
    "source_ref": "kurz-2027-03-24-velky-hrdina-skolicka-prvni-pomoci-zs"
+  },
+  {
+   "id": "hala-2027-03-24-1630-basket-u14",
+   "title": "Basket U14",
+   "date": "2027-03-24",
+   "date_end": null,
+   "time": "16:30",
+   "time_end": "18:00",
+   "all_day": false,
+   "category": "kurz",
+   "link": "https://pecky.cz/default/default/21405_rezervacni-system",
+   "description": "Hala",
+   "place": "Hala",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "hala-2027-03-24-1630-basket-u14"
   },
   {
    "id": "kurz-2027-03-24-hudebni-nauka-5-rocnik",
