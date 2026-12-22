@@ -1514,7 +1514,7 @@ seznam místo rozházených poznámek po repu.
   a `sync-google.py`. Změna během roku (např. mimořádný svoz) se píše
   ručně do `dates[]`.
   Týdenní kontrola aktualit Pečeckých služeb (typy Odpady a Oznámení) tyto
-  změny zapisuje sama — postup v `.claude/skills/DoPecek-update/SKILL.md`,
+  změny zapisuje sama — postup v `_claude_skills/DoPecek-update/SKILL.md`,
   bod „Aktuality Pečeckých služeb“.
   **Zrušený/přesunutý svoz:** datum zůstává v `dates[]`, typ má navíc
   `exceptions[]` — stejné schéma jako u provozních dob (od 27. 10. 2026, dřív

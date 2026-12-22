@@ -88,7 +88,7 @@ Havárie, odstávky a omezení dodávky pitné vody z Facebooku města a od
 za rok v grafu na `/voda/` — po zápisu nové události spustit build. Struktura je v
 `meta.pole` souboru. Soubor zatím nemá vykreslení na stránce `/voda/`.
 Doplňuje se při týdenní kontrole aktualit Pečeckých služeb (typy Havárie a Oznámení, postup v
-`.claude/skills/DoPecek-update/SKILL.md`, bod „Aktuality Pečeckých služeb“) a při měsíčním
+`_claude_skills/DoPecek-update/SKILL.md`, bod „Aktuality Pečeckých služeb“) a při měsíčním
 monitoringu Facebooku (krok 7 v
 `o-webu/facebook-monitoring/README.md`) — nové události se zapisují bez
 dotazu, opakovaná oznámení se slučují. Pokrytí starších let (2018–2024) je

@@ -155,7 +155,7 @@ Facebook strukturu občas mění — při výpadku zkontrolovat klíče
 
 - Čtení probíhá pod přihlášením uživatele v jeho Chrome, v nízkém objemu a jen
   u veřejné stránky.
-- Postup běhu je převedený do skillu `.claude/skills/DoPecek-facebook-monitoring/`
+- Postup běhu je převedený do skillu `_claude_skills/DoPecek-facebook-monitoring/`
   (+ `capture.js` s pomocným kódem pro Chrome). Pravidelnost: součást týdenní kontroly (`DoPecek-update`, neděle večer); stáhne chybějící měsíce a
   znovu aktuální (neúplný) měsíc k dnešnímu datu a přegeneruje stránku (měsíční rutina zrušena 25. 10. 2026); vyžaduje Chrome s Facebookem a záložku v popředí.
 

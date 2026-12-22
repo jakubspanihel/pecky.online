@@ -25,7 +25,7 @@ z lokální relace s Chrome.
 ### 0. Výchozí stav a seznam účtů
 
 1. Nespustil-li tě jiný skill, ulož výchozí stav repa:
-   `python3 .claude/skills/DoPecek-commit/snapshot.py save --file <scratchpad>/git-baseline.json`.
+   `python3 _claude_skills/DoPecek-commit/snapshot.py save --file <scratchpad>/git-baseline.json`.
 2. Přečti `kalendar/automation-plakat-akce.md` (krok „Pořadí zdrojů“ a
    krok 1b) a `kalendar/README.md` → „Kulturní a společenské akce — aktivní“.
 3. **Seznam účtů ber vždy z aktuálního `content/owebu.html`** (odkazy

@@ -307,9 +307,12 @@ Provozní pasti prostředí (git deadlock na velkých souborech, pád
 `preview_start`, historie repa) a jejich obejití → `TROUBLESHOOTING.md`.
 
 ## Projektové skilly
-Všechny projektové skilly v `.claude/skills/` pojmenovávat s prefixem
+Všechny projektové skilly v `_claude_skills/` pojmenovávat s prefixem
 `DoPecek-` (např. `DoPecek-dev-server`) — odlišuje je to od
 globálních/pluginových skillů se stejným obecným názvem.
+Složka je ve verzovaném rootu (`.claude/` je v `.gitignore`); aby je Claude
+Code načítal, na novém stroji vytvořit symlink:
+`ln -s ../_claude_skills .claude/skills`.
 
 ## Git / GitHub
 Remote: https://github.com/jakubspanihel/pecky.online.git
