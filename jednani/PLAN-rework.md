@@ -84,7 +84,7 @@ potvrzují otázky (viz „Rozhodnutí“).
     `peckybot_sources.py`,
   - skilly `DoPecek-jednani-check`, `DoPecek-komise-check`,
     `DoPecek-vybory-check`,
-  - dokumenty `automation-kontrola-usneseni-cz.md`,
+  - dokumenty `jednani/README.md`,
     `INSTRUKCE-shrnuti-schuzky.md`, README sekcí.
 - Po ověření smazat staré velké JSON a aktualizovat `jednani/README.md`.
 

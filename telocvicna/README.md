@@ -25,7 +25,7 @@ přiznané mezery). Je striktně věcný — žádný osobní názor neobsahuje.
 
 Sekce nemá vlastní snímek dat — hlavním zdrojem jsou **zápisy a usnesení
 Rady a Zastupitelstva**, které se stahují v rámci kontroly sekce Jednání
-([`jednani/automation-kontrola-usneseni-cz.md`](../jednani/automation-kontrola-usneseni-cz.md),
+(sekce „Detailní postup: kontrola usneseni.cz“ v `jednani/README.md`),
 krok 9). Tenhle postup na něj navazuje a spouští se při každém týdenním
 běhu.
 
@@ -122,3 +122,41 @@ Zdroj čten přes claude-in-chrome — usneseni.cz blokuje `web_fetch`
   v zápisech Rady 2015–2016 nedohledána (rada předává dílo k 31. 8. 2016,
   kolaudace se nezmiňuje), a hodila by se pro přesné porovnání s tvrzením
   Švejnohové o „kolaudační dokumentaci z roku 2015“.
+
+## Postupy rutin (jeden zdroj pravdy)
+
+Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/` jsou jen spouštěče s odkazem sem a naplánované běhy PečkyBota drží jen orchestraci (čas, schvalování, evidence, hlášení) s odkazem sem — postup se nikde jinde neduplikuje. Mění-li se postup, mění se jen v této sekci.
+
+### Rutina `DoPecek-telocvicna-check`
+
+### Kontrola stavby tělocvičny (sekce Tělocvična)
+
+#### Kdy ho (ne)spouštět
+
+- **V týdenní kontrole se nespouští zvlášť.** Tutéž práci dělá krok 9
+  kontroly Jednání (`DoPecek-jednani-check` →
+  sekce „Detailní postup: kontrola usneseni.cz“ v `jednani/README.md`), nad právě staženými
+  zápisy. Druhý průchod by jen zdvojil práci a riskoval dvojí zápis.
+- **Samostatně** ho spusť, když chce uživatel přehodnotit už stažená
+  jednání v `jednani/pecky-jednani.json` bez nové kontroly webu (např.
+  po úpravě pravidel sekce, nebo když se má projít starší období).
+
+#### Postup
+
+0. Ulož před první změnou výchozí stav repa: `python3
+   _claude_skills/DoPecek-commit/snapshot.py save --file
+   <scratchpad>/git-baseline.json` (viz skill `DoPecek-commit`).
+1. Přečti v `telocvicna/README.md` sekci „Pracovní postup: týdenní
+   kontrola" celou.
+2. Ujasni si rozsah: která jednání se mají projít (bez zadání uživatele
+   ta od data v řádku Tělocvična v tabulce `README.md` → „Stav sekcí").
+3. Postupuj přesně podle kroků tam popsaných.
+4. Běh ukonči podle „Závěr běhu" níže.
+
+#### Závěr běhu
+
+Ukonči podle `CLAUDE.md` → „Konvence" a kroků 5–7 postupu v
+`telocvicna/README.md`: build, záznam v `telocvicna/HISTORIE.md`
+a v kořenovém `HISTORIE.md`, přepsaný řádek Tělocvična v tabulce „Stav sekcí" a výpis
+změn po souborech. Nenajde-li se nic, napiš přímo „Tělocvična:
+zkontrolováno, beze změny" — ten řádek nesmí chybět.
