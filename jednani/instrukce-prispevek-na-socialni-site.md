@@ -68,11 +68,11 @@ odesláním ověřují na živém webu, ne z paměti.
     z `jednani/insta.html#rada-RRRR-MM-DD`, jakmile existuje zápis.
   - Popisek: **ano**, jen u příspěvku 3:4; Story bez popisku, zařadí se
     do instagramového výběru „Rada“.
-  - Šablona: titulek článku + perex (první odstavec článku ze
+  - Šablona: titulek článku + perex (druhý řádek bloku ## Článek v
     `jednani/shrnuti/{datum}-rada.md`), pak výzva:
     „{Titulek článku}
     {Perex}
-    Celý článek na: dopecek.cz/jednani/{datum}-rada/“
+    Celý článek na: {odkaz}“ (Facebook: https://dopecek.cz/jednani/{datum}-rada/, Instagram: bez https://)
   - Hashtagy (jen Instagram): `#Pečky #DoPecek #Rada`
   - Schvalování: vždy jednotlivě, oba obrázky i popisek společně;
     po publikování připomenout připnutí nejnovější rady na Instagramu.
@@ -83,11 +83,11 @@ odesláním ověřují na živém webu, ne z paměti.
     zápis.
   - Popisek: **ano**, jen u příspěvku 3:4; Story bez popisku, zařadí se
     do instagramového výběru „Zastupitelstvo“.
-  - Šablona: titulek článku + perex (první odstavec článku ze
+  - Šablona: titulek článku + perex (druhý řádek bloku ## Článek v
     `jednani/shrnuti/{datum}-zastupitelstvo.md`), pak výzva:
     „{Titulek článku}
     {Perex}
-    Celý článek na: dopecek.cz/jednani/{datum}-zastupitelstvo/“
+    Celý článek na: {odkaz}“ (Facebook: https://dopecek.cz/jednani/{datum}-zastupitelstvo/, Instagram: bez https://)
   - Hashtagy (jen Instagram): `#Pečky #DoPecek #Zastupitelstvo`
   - Schvalování: vždy jednotlivě, oba obrázky i popisek společně;
     po publikování připomenout připnutí nejnovějšího zastupitelstva.
@@ -116,7 +116,7 @@ odesláním ověřují na živém webu, ne z paměti.
     `noviny/insta.html` při novém čísle.
   - Popisek: **ano**.
   - Šablona: „Pečecké noviny — {měsíc rok}. V archivu na
-    dopecek.cz/noviny najdeš všech {počet} čísel.“
+    dopecek.cz/noviny najdeš všech {počet} čísel.“ (Facebook: odkaz jako https://dopecek.cz/noviny, Instagram: bez https://)
     (takto vyšlo prosincové číslo 2026 s 209 čísly v archivu).
   - Hashtagy (jen Instagram): `#Pečky #DoPecek #PečeckéNoviny`
   - Schvalování: jednotlivě. Zdroj Noviny v plánovači je vypnutý,
@@ -147,10 +147,18 @@ odesláním ověřují na živém webu, ne z paměti.
 Článek k jednání žije v `jednani/shrnuti/{datum}-{typ}.md` (blok
 „## Článek“) a na webu v detailu jednání. Do popisku se celý článek
 **nevkládá** (rozhodnutí uživatele 22. 12. 2026) — jen **titulek
-článku + perex** (první odstavec) a pak výzva „Celý článek na:
+článku + perex** (druhý řádek bloku ## Článek) a pak výzva „Celý článek na:
 [odkaz na detail jednání]“. Platí stejně pro Facebook i Instagram
 (hashtagy jen Instagram). Markdown značky (`**`, `==`) se z titulku
 i perexu odstraní.
+
+Když zápis existuje, ale článek ještě ne (blok ## Článek v
+`jednani/shrnuti/{datum}-{typ}.md` chybí), příspěvek se podle šablony
+složit nedá. Pak se příspěvek připraví až s článkem; pokud má vyjít
+dřív, ukáže se uživateli náhradní popisek ke schválení (např.
+„{Rada/Zastupitelstvo} č. {číslo}/{rok} — co se projednalo {datum}.
+Celý článek na: {odkaz na detail}“) a bez jeho schválení se
+nepublikuje.
 
 ## Ukázky typů příspěvků
 
@@ -188,7 +196,7 @@ obrázek/kartu a pod ním textový popisek, pokud typ popisek má.
 +----------------------------------+
 {Titulek článku}
 {Perex článku}
-Celý článek na: dopecek.cz/jednani/2026-12-14-rada/
+Celý článek na: dopecek.cz/jednani/2026-12-14-rada/  (FB: https://…)
 #Pečky #DoPecek #Rada        (hashtagy jen Instagram)
 + Story 9:16 bez popisku -> výběr „Rada"
 ```
@@ -210,7 +218,7 @@ Zastupitelstvo města Pečky schválilo 16. 12. 2026 v Kulturním
 domě rozpočet na rok 2027 s výdaji 305,9 mil. Kč a příjmy
 192,6 mil. Kč. Poplatek za odpad stoupne od 1. 1. 2027
 z 1 000 na 1 200 Kč ročně.
-Celý článek na: dopecek.cz/jednani/2026-12-16-zastupitelstvo/
+Celý článek na: dopecek.cz/jednani/2026-12-16-zastupitelstvo/  (FB: https://…)
 #Pečky #DoPecek #Zastupitelstvo   (hashtagy jen Instagram)
 + Story 9:16 bez popisku -> výběr „Zastupitelstvo"
 ```
@@ -257,7 +265,7 @@ Celý článek na: dopecek.cz/jednani/2026-12-16-zastupitelstvo/
 |  DoPecek.cz/noviny               |
 +----------------------------------+
 Pečecké noviny — prosinec 2026. V archivu na
-dopecek.cz/noviny najdeš všech 209 čísel.
+dopecek.cz/noviny najdeš všech 209 čísel.  (FB: https://dopecek.cz/noviny)
 #Pečky #DoPecek #PečeckéNoviny    (hashtagy jen Instagram)
 ```
 

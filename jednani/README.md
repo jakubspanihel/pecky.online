@@ -8,6 +8,8 @@ sekce „Detailní postup: kontroly usneseni.cz“ níže v tomto README
 (aktuální postup pro průběžné doplňování nových jednání přes Claude in Chrome)
 a sekce „Detailní postup: katastr a parcely“ níže v tomto README (katastr,
 tabulky Pozemky).
+Pravidla textových popisků příspěvků o jednání na sociální sítě:
+[instrukce-prispevek-na-socialni-site.md](instrukce-prispevek-na-socialni-site.md).
 
 ## Umístění souborů
 Všechny soubory týkající se sekce Jednání (index pro fulltextové hledání,
