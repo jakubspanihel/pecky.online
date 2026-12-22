@@ -19,7 +19,7 @@ odesláním ověřují na živém webu, ne z paměti.
 - **Jeden text pro obě platformy.** Facebook a Instagram dostanou
   stejný popisek; jediný rozdíl jsou hashtagy, které patří jen na
   Instagram. Na Facebooku se hashtagy nepíšou.
-- **Délka 1–2 věty**, zpravidla do 200 znaků. Popisek obrázek
+- **Délka 1–2 věty**, zpravidla do 200 znaků (výjimka: jednání RM/ZM — titulek + perex, viz níže). Popisek obrázek
   nedubluje — body jednání ani menu jsou na kartě; popisek říká, co to
   je, a odkazuje na web, kde je celý záznam.
 - **Odkaz vždy co nejkonkrétnější**, ne jen na homepage. U jednání
@@ -44,20 +44,7 @@ odesláním ověřují na živém webu, ne z paměti.
 - **Datum a číslo vždy přesně** podle zdroje na webu (číslo jednání,
   měsíc vydání, počet čísel v archivu). Když údaj na webu není,
   nevymýšlí se a v popisku se vynechá.
-- **Poloha „Velkovesnice Pečky“** se přidává vždy, kde to platforma
-  a konektor dovolí (změna 22. 12. 2026; nahrazuje dřívější zákaz
-  polohy z 15. 12. 2026). Ověřeno 22. 12. 2026: poloha existuje
-  (Instagram `location_id` 931578793546833). Možnosti konektorů:
-  Instagram Story — ano, jako location sticker přes editor
-  (`location-search` + sticker v `post-story`); pozor, upravená Story
-  vyžaduje schválení vykresleného návrhu, takže u automatických Story
-  (kalendář, Na oběd) se sticker přidává jen tehdy, když to nenaruší
-  automatický režim, jinak se poloha vynechá a hlásí se to. Instagram
-  příspěvek do feedu — konektor parametr polohy nenabízí, automaticky
-  přidat nejde. Facebook příspěvek i Story — konektor parametr polohy
-  nenabízí, automaticky přidat nejde. Kde automaticky nejde, poloha se
-  nepřidává ručně zpětně, pokud uživatel neřekne jinak. Bez označování
-  osob či účtů, pokud to uživatel nezadá.
+- **Poloha se nepřidává vůbec** (rozhodnutí uživatele 22. 12. 2026) — žádná location nálepka ani označení místa na Instagramu ani Facebooku, u příspěvků ani Story. Bez označování osob či účtů, pokud to uživatel nezadá.
 - **Alternativní text** obrázku vyplnit tam, kde to platforma při
   publikování umožňuje: jedna věta, co karta obsahuje (např. „Karta
   jednání zastupitelstva č. 10/2026 ze 16. 12. 2026 s projednanými
@@ -81,8 +68,11 @@ odesláním ověřují na živém webu, ne z paměti.
     z `jednani/insta.html#rada-RRRR-MM-DD`, jakmile existuje zápis.
   - Popisek: **ano**, jen u příspěvku 3:4; Story bez popisku, zařadí se
     do instagramového výběru „Rada“.
-  - Šablona: „Rada č. {číslo}/{rok} — co se projednalo {datum}.
-    Zápis a usnesení najdeš na dopecek.cz/jednani/{datum}-rada/“
+  - Šablona: titulek článku + perex (první odstavec článku ze
+    `jednani/shrnuti/{datum}-rada.md`), pak výzva:
+    „{Titulek článku}
+    {Perex}
+    Celý článek na: dopecek.cz/jednani/{datum}-rada/“
   - Hashtagy (jen Instagram): `#Pečky #DoPecek #Rada`
   - Schvalování: vždy jednotlivě, oba obrázky i popisek společně;
     po publikování připomenout připnutí nejnovější rady na Instagramu.
@@ -93,11 +83,11 @@ odesláním ověřují na živém webu, ne z paměti.
     zápis.
   - Popisek: **ano**, jen u příspěvku 3:4; Story bez popisku, zařadí se
     do instagramového výběru „Zastupitelstvo“.
-  - Šablona: „Zastupitelstvo č. {číslo}/{rok} — co se projednalo
-    {datum}. Zápis a usnesení najdeš na
-    dopecek.cz/jednani/{datum}-zastupitelstvo/“
-    (ZM 10/2026 vyšel s odkazem jen na sekci; na Instagramu s hashtagy,
-    na Facebooku bez).
+  - Šablona: titulek článku + perex (první odstavec článku ze
+    `jednani/shrnuti/{datum}-zastupitelstvo.md`), pak výzva:
+    „{Titulek článku}
+    {Perex}
+    Celý článek na: dopecek.cz/jednani/{datum}-zastupitelstvo/“
   - Hashtagy (jen Instagram): `#Pečky #DoPecek #Zastupitelstvo`
   - Schvalování: vždy jednotlivě, oba obrázky i popisek společně;
     po publikování připomenout připnutí nejnovějšího zastupitelstva.
@@ -152,26 +142,137 @@ odesláním ověřují na živém webu, ne z paměti.
   - Schvalování: vždy jednotlivě a předem — připravit, ukázat,
     nechat uživatele vybrat platformu, nic neposílat před jeho volbou.
 
-## Celý text článku u jednání RM/ZM
+## Článek u jednání RM/ZM v popisku
 
 Článek k jednání žije v `jednani/shrnuti/{datum}-{typ}.md` (blok
-„## Článek“, pravidla psaní `INSTRUKCE-shrnuti-schuzky.md` §5)
-a na webu v detailu jednání jako „PečkyBot shrnutí (článek od AI)“.
-Prosincové články mají zhruba 5 000–9 000 znaků.
+„## Článek“) a na webu v detailu jednání. Do popisku se celý článek
+**nevkládá** (rozhodnutí uživatele 22. 12. 2026) — jen **titulek
+článku + perex** (první odstavec) a pak výzva „Celý článek na:
+[odkaz na detail jednání]“. Platí stejně pro Facebook i Instagram
+(hashtagy jen Instagram). Markdown značky (`**`, `==`) se z titulku
+i perexu odstraní.
 
-- **Instagram: celý článek do popisku nejde** — limit popisku je
-  2 200 znaků. Možnosti: krátký popisek podle šablony + odkaz na detail
-  (výchozí), nebo zkrácená verze článku do 2 200 znaků (nadpis +
-  nejdůležitější témata), schvalovaná jako celek.
-- **Facebook: celý článek technicky jde** — limit příspěvku je řádově
-  desítky tisíc znaků. Návrh: popisek začíná šablonou s odkazem na
-  detail, pod ní celý článek zbavený markdown značek (`==`, `**`,
-  `###`, řádky „+ Související:“, citace jako prostý text s uvedením
-  mluvčího) a na konci poznámka o zdroji z článku. Feed text zalomí
-  za „Zobrazit více“, takže první věta musí nést podstatu.
-- Rozhodnutí, zda článek takto vkládat (jen Facebook / zkráceně
-  i Instagram / vůbec), je na uživateli; do rozhodnutí platí krátký
-  popisek podle šablon výše.
+## Ukázky typů příspěvků
+
+Ukázky jsou ilustrační (data z prosince 2026); rámeček ukazuje
+obrázek/kartu a pod ním textový popisek, pokud typ popisek má.
+
+### Kalendář — denní Story (IG + FB, bez popisku)
+
+```
++----------------------------------+
+|  Středa 23. 12. 2026             |
+|                                  |
+|  13:00  Sběrný dvůr              |
+|  Výstava – Betlémy v Pečkách     |
+|  Zapisování stavů vodoměrů       |
+|  Prodej vánočních kaprů          |
+|                                  |
+|  Celý kalendář na                |
+|  dopecek.cz/kalendar             |
++----------------------------------+
+  (bez textového popisku)
+```
+
+### Jednání RM — příspěvek 3:4 + Story (IG + FB)
+
+```
++----------------------------------+
+|  Rada města                      |
+|  č. 45/2026 · 14. 12. 2026       |
+|                                  |
+|  • Smlouvy Pečeckých služeb      |
+|  • Dotace na cisternu            |
+|  • Střecha školní jídelny        |
+|  • …                             |
++----------------------------------+
+{Titulek článku}
+{Perex článku}
+Celý článek na: dopecek.cz/jednani/2026-12-14-rada/
+#Pečky #DoPecek #Rada        (hashtagy jen Instagram)
++ Story 9:16 bez popisku -> výběr „Rada"
+```
+
+### Jednání ZM — příspěvek 3:4 + Story (IG + FB)
+
+```
++----------------------------------+
+|  Zastupitelstvo města            |
+|  č. 10/2026 · 16. 12. 2026       |
+|                                  |
+|  • Rozpočet na rok 2027          |
+|  • Poplatek za odpad             |
+|  • Tělocvična – dodatek č. 3     |
+|  • …                             |
++----------------------------------+
+Zastupitelé schválili schodkový rozpočet 2027 a dražší odpad
+Zastupitelstvo města Pečky schválilo 16. 12. 2026 v Kulturním
+domě rozpočet na rok 2027 s výdaji 305,9 mil. Kč a příjmy
+192,6 mil. Kč. Poplatek za odpad stoupne od 1. 1. 2027
+z 1 000 na 1 200 Kč ročně.
+Celý článek na: dopecek.cz/jednani/2026-12-16-zastupitelstvo/
+#Pečky #DoPecek #Zastupitelstvo   (hashtagy jen Instagram)
++ Story 9:16 bez popisku -> výběr „Zastupitelstvo"
+```
+
+### Pozvánka na ZM — Story (IG + FB, bez popisku)
+
+```
++----------------------------------+
+|  Pozvánka                        |
+|  Zastupitelstvo města            |
+|  16. 12. 2026 · 17:00            |
+|  Kulturní dům Pečky              |
+|                                  |
+|  • Rozpočet na rok 2027          |
+|  • Poplatek za odpad             |
++----------------------------------+
+  (bez textového popisku)
+```
+
+### Na oběd — Story s menu (jen IG, bez popisku)
+
+```
++----------------------------------+
+|  U Marka          22. 12. 2026   |
+|                                  |
+|  Polévka …                50 Kč  |
+|  Hlavní jídla …      145–185 Kč  |
+|  Malinový koláč           35 Kč  |
+|                                  |
+|  Celé menu na dopecek.cz/naobed  |
++----------------------------------+
+  (bez textového popisku, výběr „Na oběd")
+```
+
+### Pečecké noviny — příspěvek 3:4 (IG + FB)
+
+```
++----------------------------------+
+|  PEČECKÉ NOVINY                  |
+|  PROSINEC 2026                   |
+|                                  |
+|  [titulní strana čísla]          |
+|                                  |
+|  DoPecek.cz/noviny               |
++----------------------------------+
+Pečecké noviny — prosinec 2026. V archivu na
+dopecek.cz/noviny najdeš všech 209 čísel.
+#Pečky #DoPecek #PečeckéNoviny    (hashtagy jen Instagram)
+```
+
+### Ruční nápad / jednorázová výstraha — Story (bez popisku)
+
+```
++----------------------------------+
+|  Odstávka vody                   |
+|  čtvrtek 17. 12. 2026            |
+|  8:00–12:00 · Pečky-sever        |
+|                                  |
+|  [co, kde, od kdy do kdy, zdroj] |
++----------------------------------+
+  (bez textového popisku, platforma podle volby uživatele)
+```
 
 ## Mimo rozsah (dokud uživatel nezapne)
 
