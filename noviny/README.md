@@ -414,7 +414,9 @@ a patičky, noindex, mimo sitemapu, tlačítka Uložit/Sdílet (PNG 3:4, 9:16; v
 Obsah je zelený banner Pečeckých novin z Domů (`_dash_noviny()` ve `scripts/build.py`,
 vkládá se přes `{{NOVINY_INSTA}}`), takže se po novém vydání aktualizuje sám při buildu.
 Zdroj: `content/noviny-insta.html`. Odkaz je sdílecí ikona vedle nadpisu „Poslední číslo“
-v `content/zpravodaj.html`.
+v `content/zpravodaj.html`. Automatické publikování příspěvku při novém čísle
+(denní ranní kontrola, bez jednotlivého schválení) řídí
+`jednani/instrukce-prispevek-na-socialni-site.md`, tady se neduplikuje.
 
 ## Pečecké noviny vs. DoPeček.cz (`/noviny/zastupitelstvo.html`)
 Podstránka Pečeckých novin (odkaz ze „Související“ na `/noviny/`, bez položky v menu).
