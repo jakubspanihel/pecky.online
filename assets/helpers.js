@@ -1000,7 +1000,11 @@ function jBodVideoOdkazHtml(a, m){
     url = `https://youtu.be/${id}?t=${s}`;
     popis = 'Video od začátku bodu na YouTube (čas určený podle přepisu)';
   }
-  return `<a class="agenda-video-odkaz" href="${jEscapeHtml(url)}" target="_blank" rel="noopener" title="${popis}"><img src="/img/favicons/youtube-com.png" alt="" width="13" height="13" loading="lazy"><span>Video</span>${J_OUTLINK_ICON}</a>`;
+  // data-t: začátek bodu v embedu téhož videa (stránka jednání s vloženým přehrávačem ho místo otevření YouTube přetočí, viz jVideoKlik)
+  const idOdkazu = (/(?:[?&]v=|youtu\.be\/|youtube\.com\/(?:live|embed)\/)([\w-]{11})(?![\w-])/.exec(url) || [])[1];
+  const dBodu = a.duration_seconds != null ? Math.round(a.duration_seconds) : 0;
+  const dataT = s != null && idOdkazu && idOdkazu === jVideoId(m) ? ` data-t="${s}"${dBodu ? ` data-d="${dBodu}"` : ''}` : '';
+  return `<a class="agenda-video-odkaz" href="${jEscapeHtml(url)}"${dataT} target="_blank" rel="noopener" title="${popis}"><img src="/img/favicons/youtube-com.png" alt="" width="13" height="13" loading="lazy"><span>Video</span>${J_OUTLINK_ICON}</a>`;
 }
 // začátek bodu v sekundách (shodný se začátkem ve videu): údaj ze zápisu, jinak t= v adrese videa, jinak podle přepisu
 function jBodZacatek(a, m){
@@ -1019,14 +1023,15 @@ function jBodAudioOdkazHtml(a, m){
   if (s < 0) return ''; // bod začíná dřív, než mp3 začíná
   return `<a class="agenda-video-odkaz agenda-audio-odkaz" href="${jEscapeHtml(url)}#t=${s}" data-t="${s}"${d ? ` data-d="${d}"` : ''} target="_blank" rel="noopener" title="Zvukový záznam (mp3) od začátku bodu${d ? ' do jeho konce' : ''}">${J_ZVUK}<span>Audio</span></a>`;
 }
-// audio = {url, posun, konec} (jen u jednání s ověřeným posunem zvuku, jinak null): čas u odstavce pak přehraje zvuk v mini
-// přehrávači od tohoto místa do konce bodu, jinak vede na YouTube
+// audio = {url, posun, konec} (jen u jednání s ověřeným posunem zvuku, jinak null). Čas u odstavce (data-v = čas ve videu)
+// na stránce s vloženým přehrávačem přetočí video (viz jAudioKlik), je-li u bodu otevřený přehrávač audia, ovládá ten (data-t,
+// od tohoto místa do konce bodu); jinde vede na YouTube
 function jPrepisHtml(useky, videoId, audio){
   return `<p class="agenda-prepis-pozn"><span aria-hidden="true">⚠️</span> Experimentální funkce! – přepis i časování mohou obsahovat chyby.</p>`
     + useky.map(([s, text]) => {
       const sz = audio ? Math.round(s + audio.posun) : 0, dz = audio && audio.konec > sz ? Math.round(audio.konec - sz) : 0;
-      const casHtml = audio && sz >= 0 ? `<a class="agenda-prepis-cas agenda-audio-odkaz" href="${jEscapeHtml(audio.url)}#t=${sz}" data-t="${sz}"${dz ? ` data-d="${dz}"` : ''} target="_blank" rel="noopener" title="Přehrát zvuk od tohoto místa">${J_ZVUK_PLNY}${jCasVidea(s)}</a>`
-        : videoId ? `<a class="agenda-prepis-cas" href="https://www.youtube.com/watch?v=${videoId}&amp;t=${s}s" target="_blank" rel="noopener" title="Přehrát od tohoto místa na YouTube"><img src="/img/favicons/youtube-com.png" alt="" width="13" height="13" loading="lazy">${jCasVidea(s)}</a>` : `<span class="agenda-prepis-cas">${jCasVidea(s)}</span>`;
+      const casHtml = audio && sz >= 0 ? `<a class="agenda-prepis-cas agenda-audio-odkaz" href="${jEscapeHtml(audio.url)}#t=${sz}" data-t="${sz}"${dz ? ` data-d="${dz}"` : ''}${videoId ? ` data-v="${s}"` : ''} target="_blank" rel="noopener" title="Přehrát od tohoto místa">${J_ZVUK_PLNY}${videoId ? '<img class="prepis-cas-yt" src="/img/favicons/youtube-com.png" alt="" width="13" height="13" loading="lazy">' : ''}${jCasVidea(s)}</a>`
+        : videoId ? `<a class="agenda-prepis-cas" data-v="${s}" href="https://www.youtube.com/watch?v=${videoId}&amp;t=${s}s" target="_blank" rel="noopener" title="Přehrát od tohoto místa na YouTube"><img src="/img/favicons/youtube-com.png" alt="" width="13" height="13" loading="lazy">${jCasVidea(s)}</a>` : `<span class="agenda-prepis-cas">${jCasVidea(s)}</span>`;
       const radky = text.split('>>').map((t, i) => ({t: t.trim(), zmena: i > 0})).filter(x => x.t);
       return `<p>${casHtml} ${radky.map(x => (x.zmena ? '– ' : '') + jEscapeHtml(x.t)).join('<br>')}</p>`;
     }).join('');
@@ -1070,6 +1075,8 @@ async function jPrepniPrepis(tl){
     const audio = zacatek == null ? null : {url: audioUrl, posun: m.audio_offset, konec: bod.duration_seconds != null ? zacatek + m.audio_offset + Math.round(bod.duration_seconds) : 0};
     box.innerHTML = jPrepisHtml(data.body[String(bod.n)], jVideoId(m), audio);
     box.dataset.nacteno = '1';
+    const zacVidea = bod ? jBodZacatek(bod, m) : null;
+    if (zacVidea != null && bod.duration_seconds != null) box.dataset.vkonec = zacVidea + Math.round(bod.duration_seconds);   // konec bodu ve videu: za ním se odstavec nezvýrazňuje
     if (!box.hidden && !box.dataset.zavira) {
       const nyni = box.offsetHeight;   // výška při právě běžící animaci (bez ní: skutečná)
       if (box._anim) box._anim.cancel();
@@ -1102,6 +1109,7 @@ const J_AUDIO_IKONY = {
 const jRychlostDalsi = r => r === 1 ? 1.5 : r === 1.5 ? 2 : 1;   // 1× → 1,5× → 2× → 1×
 let jRychlost = 1;   // rychlost přehrávání karty jednání (1× / 1,5× / 2×), platí i pro další otevření přehrávače
 function jAudioZavri(hned){   // hned = bez animace (karta se právě sbalila)
+  jAudioBodZavri();   // zavírá-li se velký přehrávač, pilulka u bodu se vrátí na tlačítko Audio
   if (!jAudio) return;
   jAudio.el.pause();
   jAudio.el.removeAttribute('src');
@@ -1122,8 +1130,64 @@ function jAudioZavri(hned){   // hned = bez animace (karta se právě sbalila)
   box.remove();
   odkaz.style.display = '';   // jen u karty jednání odkaz přehrávač nahrazuje; v bloku multimedia zůstává vždy vidět
 }
+// Velký přehrávač audia (tlačítko Audio u celého jednání, pod videem) se při práci s body nesbaluje: tlačítko Audio u bodu ho
+// jen ovládá (otevře ho, přetočí na začátek bodu a rozehraje) a místo sebe ukáže pilulku, která zrcadlí jeho stav.
+let jAudioBod = null;   // {odkaz, box, start, konec}: pilulka u bodu, která právě nahrazuje tlačítko Audio
+function jAudioBodZavri(){
+  if (!jAudioBod) return;
+  const {box, odkaz} = jAudioBod;
+  jAudioBod = null;
+  box.remove();
+  odkaz.style.display = '';
+}
+function jAudioBodPilulka(odkaz){
+  if (jAudioBod && jAudioBod.odkaz === odkaz) return;
+  jAudioBodZavri();
+  const el = jAudio.el, start = Number(odkaz.dataset.t || 0), d = Number(odkaz.dataset.d || 0);
+  const box = document.createElement('span');
+  box.className = 'audio-mini audio-mini--bod audio-mini--dalkove';
+  box.setAttribute('role', 'button');
+  box.tabIndex = 0;
+  box.innerHTML = `<span class="audio-mini-tl">${J_AUDIO_IKONY.vlna}</span><span class="audio-mini-popis">Audio</span><button type="button" class="audio-mini-rychlost" aria-label="Rychlost přehrávání"></button>`;
+  odkaz.after(box);
+  odkaz.style.display = 'none';
+  jAudioBod = {odkaz, box, start, konec: d ? start + d : 0};
+  const mine = () => jAudioBod && jAudioBod.box === box && jAudio && jAudio.el === el;
+  const obnov = () => {
+    if (!mine()) return;
+    if (!box.isConnected || !box.offsetParent) { jAudioBodZavri(); return; }   // bod se sbalil nebo překreslil
+    box.classList.toggle('audio-mini--pauza', el.paused);
+    box.setAttribute('aria-label', el.paused ? 'Audio – přehrát' : 'Audio – pozastavit');
+    const k = jAudioBod.konec;
+    box.style.setProperty('--audio-p', (k > start ? Math.max(0, Math.min(100, 100 * (el.currentTime - start) / (k - start))) : 0).toFixed(1) + '%');
+  };
+  ['play', 'pause', 'timeupdate'].forEach(ev => el.addEventListener(ev, obnov));
+  const prepni = () => { if (!mine()) return; if (el.paused) el.play().catch(() => {}); else el.pause(); };
+  box.addEventListener('click', e => { e.stopPropagation(); if (!e.target.closest('.audio-mini-rychlost')) prepni(); });
+  box.addEventListener('keydown', e => { if (e.target === box && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); prepni(); } });
+  box.querySelector('.audio-mini-rychlost').addEventListener('click', e => { e.stopPropagation(); jRychlost = jRychlostDalsi(jRychlost); jRychlostObnov(); });
+  jRychlostObnov();
+  obnov();
+}
+// velký přehrávač (odkaz Audio u jednání) pro odkaz Audio u bodu; null = není (usnesení, jednání bez celého zvukového záznamu)
+function jAudioVelky(odkaz){
+  if (odkaz.classList.contains('meeting-cta') || !odkaz.closest('.multimedia')) return null;
+  return (odkaz.closest('.meeting-row') || document).querySelector('a.meeting-audio');
+}
+function jAudioBodVelky(odkaz, velky, skokNa){
+  const cil = skokNa != null ? skokNa : Number(odkaz.dataset.t || 0);
+  jVideoPauza();
+  jVideoPilulkaZavri();
+  if (jAudio && jAudio.odkaz === velky) { jAudio.skoc(cil); jAudio.el.play().catch(() => {}); }
+  else jAudioOtevri(velky, cil);
+  if (jAudio && jAudio.odkaz === velky) jAudioBodPilulka(odkaz);
+}
 // skokNa = čas v mp3 (s), od kterého se má hrát (časová značka v přepisu); jinak od začátku klipu
 function jAudioOtevri(odkaz, skokNa){
+  const velky = jAudioVelky(odkaz);
+  if (velky) { jAudioBodVelky(odkaz, velky, skokNa); return; }
+  jVideoPauza();   // zvuk a vložené video nehrají zároveň: video se pozastaví a jeho pilulka se vrátí na tlačítko Video
+  jVideoPilulkaZavri();
   const url = new URL(odkaz.href);
   const start = Number(odkaz.dataset.t || 0), delka = Number(odkaz.dataset.d || 0), konecPevny = delka ? start + delka : 0;
   const zdroj = url.origin + url.pathname;
@@ -1191,16 +1255,13 @@ function jAudioOtevri(odkaz, skokNa){
   jAudio.skoc = skoc;
   // přepis bodu: odstavec s právě hraným časem se zvýrazní a posune na začátek černého bloku
   const li = odkaz.closest('.agenda-item, .u-card'), pr = li && li.querySelector('.agenda-prepis');
-  let posledni = null;
   const sleduj = () => {
-    if (!pr || pr.hidden) return;
-    let cil = null;
-    pr.querySelectorAll('a.agenda-prepis-cas[data-t]').forEach(a => { if (Number(a.dataset.t) <= el.currentTime + 0.3) cil = a.closest('p'); });
-    if (!cil || cil === posledni) return;
-    if (posledni) posledni.classList.remove('agenda-prepis-hraje');
-    cil.classList.add('agenda-prepis-hraje');
-    posledni = cil;
-    pr.scrollTo({top: cil.offsetTop - pr.offsetTop - 8, behavior: 'smooth'});
+    if (pr) { if (!pr.hidden) jPrepisZvyrazni(pr, el.currentTime, 'data-t', 0); return; }
+    // velký přehrávač (celé jednání): zvýrazňuje se v každém otevřeném přepisu, jen uvnitř bodu (konec = začátek + délka bodu)
+    document.querySelectorAll('.agenda-prepis:not([hidden])').forEach(p => {
+      const lk = p.closest('.agenda-item, .u-card').querySelector('.multimedia a.agenda-audio-odkaz');
+      jPrepisZvyrazni(p, el.currentTime, 'data-t', lk && lk.dataset.d ? Number(lk.dataset.t) + Number(lk.dataset.d) : 0);
+    });
   };
   const naZacatek = () => { el.pause(); el.currentTime = start; zobraz(); };   // konec klipu: zpět na začátek, další play hraje znovu
   box.addEventListener('click', e => {
@@ -1271,7 +1332,7 @@ function jAudioOtevri(odkaz, skokNa){
   }
   const zavrit = box.querySelector('.audio-mini-zavrit');
   if (zavrit) zavrit.addEventListener('click', e => { e.stopPropagation(); jAudioZavri(); });   // přehrávač se skryje, vrátí se tlačítko Audio
-  if (rychl) rychl.addEventListener('click', e => { e.stopPropagation(); jRychlost = jRychlostDalsi(jRychlost); rychlIkona(); });
+  if (rychl) rychl.addEventListener('click', e => { e.stopPropagation(); jRychlost = jRychlostDalsi(jRychlost); rychlIkona(); jRychlostObnov(); });
   rychlIkona();
   cas.addEventListener('keydown', e => {
     const krok = {ArrowLeft: -10, ArrowRight: 10}[e.key];
@@ -1280,6 +1341,7 @@ function jAudioOtevri(odkaz, skokNa){
     skoc(el.currentTime + krok);
   });
   el.addEventListener('play', ikona);
+  el.addEventListener('play', () => { jVideoPauza(); jVideoPilulkaZavri(); });   // zvuk a vložené video nehrají zároveň
   el.addEventListener('pause', ikona);
   el.addEventListener('loadedmetadata', () => { if (aktivni()) zobraz(); });
   el.addEventListener('ended', () => { if (aktivni()) naZacatek(); });
@@ -1302,13 +1364,164 @@ function jAudioOtevri(odkaz, skokNa){
   el.play().catch(() => {});
 }
 
+// ===== Vložené video jednání (stránka jednání: .jd-video iframe) =====
+// Tlačítko „Video“ u bodu i časové značky v přepisu přetáčejí vložený přehrávač YouTube, přehrávání videa zvýrazňuje a posouvá
+// přepis. Přehrávač se ovládá zprávami (enablejsapi=1), bez načítání skriptu z YouTube; zprávy s časem posílá po přihlášení
+// k odběru (event „listening“). Než je připravený, přetočí se přes start=. Zvuk (mp3) a video nehrají zároveň.
+const J_YT_ORIGIN = 'https://www.youtube-nocookie.com';
+const jYtPosli = (f, func, args) => f.contentWindow.postMessage(JSON.stringify({event: 'command', func, args: args || []}), J_YT_ORIGIN);
+const jVideoEmbed = od => ((od && od.closest('.meeting-row')) || document).querySelector('.jd-video iframe') || document.querySelector('.jd-video iframe');
+function jVideoPauza(){
+  const f = document.querySelector('.jd-video iframe');
+  if (f && f.dataset.pripraven) jYtPosli(f, 'pauseVideo');
+}
+// rychlost přehrávání je společná pro zvuk i video: obnoví všechna kolečka s rychlostí a nastaví ji zvuku i videu
+function jRychlostObnov(){
+  const t = String(jRychlost).replace('.', ',');
+  document.querySelectorAll('.audio-mini-rychlost').forEach(b => {
+    b.innerHTML = `<span class="audio-mini-rychlost-kolo" aria-hidden="true">${t}x</span>`;
+    b.title = `Rychlost ${t}× (klik: ${String(jRychlostDalsi(jRychlost)).replace('.', ',')}×)`;
+    b.setAttribute('aria-label', `Rychlost přehrávání ${t}×`);
+  });
+  if (jAudio) jAudio.el.defaultPlaybackRate = jAudio.el.playbackRate = jRychlost;
+  const f = document.querySelector('.jd-video iframe');
+  if (f && f.dataset.pripraven && jVideo) jYtPosli(f, 'setPlaybackRate', [jRychlost]);
+}
+// odstavec přepisu s právě hraným časem (atribut data-t = zvuk, data-v = video) se zvýrazní a přepis se na něj posune;
+// konec = konec bodu v téže časové ose (0 = neznámý): za ním se nezvýrazňuje nic
+function jPrepisZvyrazni(pr, cas, attr, konec){
+  let cil = null;
+  pr.querySelectorAll(`a.agenda-prepis-cas[${attr}]`).forEach(a => { if (Number(a.getAttribute(attr)) <= cas + 0.3) cil = a.closest('p'); });
+  if (cil && konec && cas > konec) cil = null;
+  const hraje = pr.querySelector('p.agenda-prepis-hraje');
+  if (cil === hraje) return;
+  if (hraje) hraje.classList.remove('agenda-prepis-hraje');
+  if (!cil) return;
+  cil.classList.add('agenda-prepis-hraje');
+  pr.scrollTo({top: cil.offsetTop - pr.offsetTop - 8, behavior: 'smooth'});
+}
+function jVideoPreved(f, s){
+  jAudioZavri();   // zvuk a vložené video nehrají zároveň: zvuk se zastaví a jeho pilulka se vrátí na tlačítko Audio
+  if (f.dataset.pripraven) {
+    jYtPosli(f, 'seekTo', [s, true]);
+    jYtPosli(f, 'playVideo');
+    if (jVideo) jYtPosli(f, 'setPlaybackRate', [jRychlost]);
+  } else {   // přehrávač se ještě nenačetl (loading="lazy") nebo neodpovídá: načte se rovnou od zadaného času
+    const u = new URL(f.src);
+    u.searchParams.set('start', s);
+    u.searchParams.set('autoplay', '1');
+    f.src = u.href;
+  }
+  // přehrávač mimo obraz (typicky na mobilu, kde je nad programem) se zobrazí
+  const r = f.getBoundingClientRect(), nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
+  if (r.top < nav || r.bottom > innerHeight) {
+    f.closest('.jd-video').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+  }
+}
+document.addEventListener('load', e => {   // load nebublá, ale zachytává se: po načtení přehrávače se přihlásíme k odběru jeho zpráv
+  const f = e.target;
+  if (!(f instanceof HTMLIFrameElement) || !f.closest('.jd-video')) return;
+  delete f.dataset.pripraven; delete f.dataset.stav;
+  f.contentWindow.postMessage(JSON.stringify({event: 'listening', id: 1, channel: 'widget'}), J_YT_ORIGIN);
+}, true);
+window.addEventListener('message', e => {
+  if (e.origin !== J_YT_ORIGIN) return;
+  const f = [...document.querySelectorAll('.jd-video iframe')].find(x => x.contentWindow === e.source);
+  if (!f) return;
+  f.dataset.pripraven = '1';
+  let d; try { d = JSON.parse(e.data); } catch { return; }
+  const i = d && d.info;
+  if (!i) return;
+  const bylo = f.dataset.stav;
+  if (i.playerState != null) {
+    f.dataset.stav = i.playerState;
+    if (i.playerState === 1 && bylo !== '1' && jAudio) jAudioZavri();   // video se rozehrálo (i přímo v přehrávači): zvuk se zastaví a vrátí se tlačítko Audio
+  }
+  if (i.playerState === 1 && bylo !== '1' && jVideo && i.playbackRate != null && i.playbackRate !== jRychlost) jYtPosli(f, 'setPlaybackRate', [jRychlost]);   // YouTube po novém načtení začíná na 1×
+  jVideoPilulkaObnov(f, i);
+  if (i.currentTime != null && !(jAudio && !jAudio.el.paused)) {
+    document.querySelectorAll('.agenda-prepis:not([hidden])').forEach(pr => jPrepisZvyrazni(pr, i.currentTime, 'data-v', Number(pr.dataset.vkonec) || 0));
+  }
+});
+// Detail bodu: tlačítko „Video“ se po kliknutí změní na černou pilulku jako u audia (vlna + Video + rychlost; klik střídá
+// pozastavení a přehrávání, průběh bodu se plní šedým pozadím). Najednou je otevřená nejvýše jedna.
+let jVideo = null;   // {f, box, odkaz, start, konec}: pilulka, která právě nahrazuje tlačítko Video
+function jVideoPilulkaZavri(){
+  if (!jVideo) return;
+  const {box, odkaz} = jVideo;
+  jVideo = null;
+  box.remove();
+  odkaz.style.display = '';
+}
+function jVideoPrepni(f){
+  if (f.dataset.stav === '1' || f.dataset.stav === '3') { jYtPosli(f, 'pauseVideo'); return; }
+  jAudioZavri();
+  jYtPosli(f, 'setPlaybackRate', [jRychlost]);
+  jYtPosli(f, 'playVideo');
+}
+function jVideoPilulkaObnov(f, i){
+  if (!jVideo || jVideo.f !== f) return;
+  const {box, start, konec} = jVideo;
+  if (!box.isConnected || !box.offsetParent) { jVideoPilulkaZavri(); return; }   // bod se sbalil nebo překreslil
+  if (i.playerState != null) {
+    const hraje = i.playerState === 1 || i.playerState === 3;
+    box.classList.toggle('audio-mini--pauza', !hraje);
+    box.setAttribute('aria-label', hraje ? 'Video – pozastavit' : 'Video – přehrát');
+  }
+  if (i.currentTime != null && konec > start) {
+    box.style.setProperty('--audio-p', Math.max(0, Math.min(100, 100 * (i.currentTime - start) / (konec - start))).toFixed(1) + '%');
+  }
+}
+// skokNa = čas ve videu (s), od kterého se má hrát (značka v přepisu); jinak od začátku bodu
+function jVideoOtevri(odkaz, f, skokNa){
+  const start = Number(odkaz.dataset.t), d = Number(odkaz.dataset.d || 0), cil = skokNa != null ? skokNa : start;
+  if (!(jVideo && jVideo.odkaz === odkaz)) {
+    jVideoPilulkaZavri();
+    const box = document.createElement('span');
+    box.className = 'audio-mini audio-mini--bod audio-mini--video';
+    box.setAttribute('role', 'button');
+    box.tabIndex = 0;
+    box.setAttribute('aria-label', 'Video – pozastavit');
+    box.innerHTML = `<span class="audio-mini-tl">${J_AUDIO_IKONY.vlna}</span><span class="audio-mini-popis">Video</span><button type="button" class="audio-mini-rychlost" aria-label="Rychlost přehrávání"></button>`;
+    odkaz.after(box);
+    odkaz.style.display = 'none';
+    jVideo = {f, box, odkaz, start, konec: d ? start + d : 0};
+    box.addEventListener('click', e => {
+      e.stopPropagation();   // klik do přehrávače nerozbaluje ani nesbaluje bod
+      if (e.target.closest('.audio-mini-rychlost')) return;
+      jVideoPrepni(f);
+    });
+    box.addEventListener('keydown', e => { if (e.target === box && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); jVideoPrepni(f); } });
+    box.querySelector('.audio-mini-rychlost').addEventListener('click', e => { e.stopPropagation(); jRychlost = jRychlostDalsi(jRychlost); jRychlostObnov(); });
+    jRychlostObnov();
+  }
+  jVideoPreved(f, cil);
+}
+// přetočení videa z časové značky: je-li u bodu tlačítko Video, otevře se (nebo zůstane otevřená) pilulka a značka ji přetočí
+function jVideoZeZnacky(znacka, f, s){
+  const odkaz = znacka.closest('.agenda-item, .u-card').querySelector('.multimedia a.agenda-video-odkaz:not(.agenda-audio-odkaz)[data-t]');
+  if (odkaz) jVideoOtevri(odkaz, f, s); else jVideoPreved(f, s);
+}
+function jVideoKlik(e){
+  const odkaz = e.target.closest('a.agenda-video-odkaz:not(.agenda-audio-odkaz)[data-t], a.agenda-prepis-cas[data-v]:not(.agenda-audio-odkaz)');
+  if (!odkaz || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const f = jVideoEmbed(odkaz);
+  if (!f) return;   // bez vloženého přehrávače zůstává odkaz na YouTube
+  e.preventDefault();
+  if (odkaz.classList.contains('agenda-prepis-cas')) jVideoZeZnacky(odkaz, f, Number(odkaz.dataset.v));
+  else jVideoOtevri(odkaz, f);
+}
+
 function jAudioKlik(e){
   const odkaz = e.target.closest('a.meeting-audio, a.agenda-audio-odkaz');
   if (!odkaz || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   // časová značka v přepisu ovládá přehrávač v bloku multimedia téhož bodu (od značky), sama ho nenahrazuje
   if (odkaz.classList.contains('agenda-prepis-cas')) {
-    const tl = odkaz.closest('.agenda-item, .u-card').querySelector('.multimedia > a.agenda-audio-odkaz');
+    const bod = odkaz.closest('.agenda-item, .u-card'), f = jVideoEmbed(odkaz);
+    // stránka s vloženým videem: značka přetočí video, pokud u bodu není otevřený přehrávač audia (ten pak ovládá dál)
+    if (f && odkaz.dataset.v != null && !(jAudio && (jAudio.odkaz.closest('.agenda-item, .u-card') === bod || jAudio.box.classList.contains('audio-mini--cta')))) { jVideoZeZnacky(odkaz, f, Number(odkaz.dataset.v)); return; }
+    const tl = bod.querySelector('.multimedia > a.agenda-audio-odkaz');
     if (tl) jAudioOtevri(tl, Number(odkaz.dataset.t));
     return;
   }

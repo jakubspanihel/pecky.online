@@ -1479,7 +1479,7 @@ JEDNANI_SOUSED_POLE = ('date', 'type', 'number', 'year', 'bodies', 'doc_title')
 
 def _jednani_souvisejici(vsechna, ids):
     """Vazby na jiná jednání, které prohlížeč dřív skládal z celého archivu (do data.json jednání):
-    - `sousedi`: předchozí a další jednání stejného typu (id + údaje pro název),
+    - `sousedi`: předchozí a další jednání v celém archivu bez ohledu na typ (id + údaje pro název),
     - `vybor_odkazy`: u bodů Rady a ZM o zápise z jednání výboru {číslo bodu: {label, meetings: [{id, date}]}}
       — jednání výboru od minulého zasedání téhož orgánu, jinak poslední předchozí."""
     zaznamy = [{'id': jid, 'zdroj': zdroj, 'm': m} for (zdroj, m), (jid, _) in zip(vsechna, ids)]
@@ -1499,14 +1499,14 @@ def _jednani_souvisejici(vsechna, ids):
     def nova(z):
         return z['zdroj'] not in ('starsi-jednani', 'noviny-jednani')
 
-    for typ, seznam in podle_typu.items():
-        for i, z in enumerate(seznam):
-            r = {}
-            if i:
-                r['sousedi'] = {'predchozi': soused(seznam[i - 1])}
-            if i + 1 < len(seznam):
-                r.setdefault('sousedi', {})['dalsi'] = soused(seznam[i + 1])
-            out[z['id']] = r
+    vse = sorted(zaznamy, key=lambda z: (z['m']['date'], z['id']))
+    for i, z in enumerate(vse):
+        r = {}
+        if i:
+            r['sousedi'] = {'predchozi': soused(vse[i - 1])}
+        if i + 1 < len(vse):
+            r.setdefault('sousedi', {})['dalsi'] = soused(vse[i + 1])
+        out[z['id']] = r
     vybory = {'finančního': [z for z in podle_typu.get('Finanční výbor', []) if nova(z)],
               'kontrolního': [z for z in podle_typu.get('Kontrolní výbor', []) if nova(z)]}
     for typ in ('Rada', 'Zastupitelstvo'):
@@ -1764,7 +1764,11 @@ def _zaznam_shrnuti(m, kdo, jen_telo=False):
         if not odstavec:
             continue
         pozn = re.match(r'^\*([^*].*?)\*$', odstavec)
-        out.append(f'<p class="zaznam-zdroj">{radek(pozn.group(1))}</p>' if pozn else f'<p>{radek(odstavec)}</p>')
+        if pozn:   # poznámka na konci článku: avatar PečkyBota + kdo článek sepsal a z čeho vychází
+            out.append('<div class="zaznam-zdroj"><img src="/img/peckybot/ikona-64.png" alt="PečkyBot" width="40" height="40" loading="lazy">'
+                       f'<p>Shrnutí sepsal PečkyBot. {radek(pozn.group(1))}</p></div>')
+        else:
+            out.append(f'<p>{radek(odstavec)}</p>')
     if not out:
         return ''
     telo = f'<div class="zaznam-clanek-text">{"".join(out)}</div>'
@@ -1840,12 +1844,6 @@ def _dash_shrnuti(druh):
         # hlavní tlačítko i klik na plochu karty vedou na detail jednání
         detail = f'/jednani/{m["date"]}-{kdo}/'
         cta = f'<a class="banner-cta" href="{detail}">Detail jednání</a>'
-        # „Článek“ (PečkyBot) jen u jednání, které má v souboru shrnutí blok „## Článek“ (nebo starší „## Shrnutí“)
-        clanek = _zaznam_shrnuti(m, kdo)
-        if clanek:
-            cta += (f'<a class="banner-cta banner-cta--outline zaznam-clanek-cta" href="#shrnuti-{kdo}-{m["date"]}" '
-                    'aria-haspopup="dialog">Článek</a>')
-        cta += _zaznam_video_cta(m)
         avatary = _rada_avatary(m, people, aff, zm, odkazy=False)   # na kartě na Domů nejsou avatary odkazy
         # odkaz přes celou plochu karty; pro klávesnici a čtečky stačí tlačítko „Detail jednání“
         prekryv = f'<a class="zaznam-prekryv" href="{detail}" tabindex="-1" aria-hidden="true"></a>'
@@ -1856,11 +1854,7 @@ def _dash_shrnuti(druh):
             + upozorneni
             + avatary +
             nota + f'<div class="zaznam-temata">{li}</div>' + pod_carou +
-            f'<div class="banner-actions">{cta}'
-            f'<a class="banner-share" href="/jednani/insta.html#{kdo}-{m["date"]}" title="Obrázek jednání pro sociální sítě" aria-label="Sdílet jednání jako obrázek">'
-            '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-            '<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></a></div></div></aside>'
-            + clanek))
+            f'<div class="banner-actions">{cta}</div></div></aside>'))
     return karty
 
 
@@ -2536,15 +2530,18 @@ def _jednani_stranka_staticky(zdroj, m, temata):
     return '\n      '.join(out)
 
 
-def _jednani_sousedi_html(sousedi, zdroj_podle_id):
-    out = []
-    if sousedi.get('predchozi'):
-        s = sousedi['predchozi']
-        out.append(f'<a class="j-soused j-soused--predchozi" href="/jednani/{s["id"]}/" rel="prev">← {esc(_jednani_nazev(zdroj_podle_id.get(s["id"], ""), s))} ({esc(_jednani_datum_cz(s["date"]))})</a>')
-    if sousedi.get('dalsi'):
-        s = sousedi['dalsi']
-        out.append(f'<a class="j-soused j-soused--dalsi" href="/jednani/{s["id"]}/" rel="next">{esc(_jednani_nazev(zdroj_podle_id.get(s["id"], ""), s))} ({esc(_jednani_datum_cz(s["date"]))}) →</a>')
-    return ''.join(out)
+def _jednani_sousedi_nav(sousedi, zdroj_podle_id):
+    """Odkazy na sousední jednání (další = novější vlevo, předchozí = starší vpravo) hned v HTML stránky,
+    aby se vykreslily dřív než dorazí data.json; stejné značky jako jSousediHtml() v assets/jednani-detail.js."""
+    def odkaz(x, trida, rel, text):
+        plny = f'{_jednani_nazev(zdroj_podle_id.get(x["id"], ""), x)} ({_jednani_datum_cz(x["date"])})'
+        return f'<a class="jd-soused jd-soused--{trida}" href="/jednani/{x["id"]}/" rel="{rel}" title="{esc(plny)}">{text}</a>'
+    d, pr = sousedi.get('dalsi'), sousedi.get('predchozi')
+    if not d and not pr:
+        return ''
+    return ('<nav class="jd-sousedi" aria-label="Další jednání">'
+            + (odkaz(d, 'dalsi', 'next', '← Další jednání') if d else '')
+            + (odkaz(pr, 'predchozi', 'prev', 'Předchozí jednání →') if pr else '') + '</nav>')
 
 
 def build_jednani_stranky(stav_rows):
@@ -2570,7 +2567,7 @@ def build_jednani_stranky(stav_rows):
                 .replace('{{DESCRIPTION}}', esc(_jednani_stranka_popis(zdroj, m, temata)))
                 .replace('{{PATH}}', path)
                 .replace('{{JEDNANI_STATICKY}}', _jednani_stranka_staticky(zdroj, m, temata))
-                .replace('{{JEDNANI_SOUSEDI}}', _jednani_sousedi_html(JEDNANI_SOUVISEJICI.get(jid, {}).get('sousedi', {}), zdroj_podle_id))
+                .replace('{{JEDNANI_SOUSEDI}}', _jednani_sousedi_nav(JEDNANI_SOUVISEJICI.get(jid, {}).get('sousedi', {}), zdroj_podle_id))
                 .replace('{{JEDNANI_ID}}', jid)
                 .replace('{{JEDNANI_TYP}}', {'Rada': 'rada', 'Zastupitelstvo': 'zm'}.get(m['type'], 'other')))   # barva stránky jako karta (jRowTypeClass)
         out = ROOT / 'jednani' / jid / 'index.html'

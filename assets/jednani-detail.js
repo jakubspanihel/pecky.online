@@ -445,19 +445,58 @@ function jHlavaLevehoSloupceHtml(m){
         ${avatary ? `<div class="banner-avatars rada-avatars">${avatary}</div>` : ''}
         </div>`;
 }
+// předchozí a další jednání (podle data, všech typů); sousedi počítá build (`sousedi` v data.json)
+function jSousediHtml(sousedi){
+  // další (novější) jednání vlevo se šipkou ←, předchozí (starší) vpravo se šipkou →; plný název je v tooltipu
+  const odkaz = (x, trida, rel, text) => {
+    const nazev = x.type && x.number ? jKartaNazev(x) : (x.doc_title || x.type || '');
+    const plny = `${nazev} (${jFormatDate(x.date)})`;
+    return `<a class="jd-soused jd-soused--${trida}" href="/jednani/${x.id}/" rel="${rel}" title="${jEscapeHtml(plny)}">${text}</a>`;
+  };
+  const p = sousedi && sousedi.predchozi, d = sousedi && sousedi.dalsi;
+  if (!p && !d) return '';
+  return `<nav class="jd-sousedi" aria-label="Další jednání">${d ? odkaz(d, 'dalsi', 'next', '← Další jednání') : ''}${p ? odkaz(p, 'predchozi', 'prev', 'Předchozí jednání →') : ''}</nav>`;
+}
+// článek: za perexem tlačítko „Zobrazit celý článek“, zbytek je sbalený (rozbalení bodu programu ho nemění)
+function jClanekSbalenyHtml(clanek){
+  const i = clanek.indexOf('class="zaznam-clanek-perex"');
+  const konec = i < 0 ? -1 : clanek.indexOf('</p>', i);
+  const zavrit = clanek.lastIndexOf('</div>');
+  if (konec < 0 || zavrit < konec) return clanek;
+  const po = konec + 4;
+  return clanek.slice(0, po)
+    + '<button type="button" class="jd-clanek-toggle" aria-expanded="false" aria-controls="jd-clanek-zbytek"><img src="/img/peckybot/ikona-64.png" alt="" width="20" height="20">Zobrazit celý článek</button>'
+    + '<div class="jd-clanek-zbytek" id="jd-clanek-zbytek" hidden>' + clanek.slice(po, zavrit) + '</div>'
+    + clanek.slice(zavrit);
+}
+// rozbalí / sbalí zbytek článku (tlačítko „Zobrazit celý článek“ je vidět jen u sbaleného)
+function jClanekNastav(rozbalit){
+  const zbytek = document.getElementById('jd-clanek-zbytek'), tl = document.querySelector('.jd-clanek-toggle');
+  if (!zbytek || !tl) return;
+  zbytek.hidden = !rozbalit;
+  tl.hidden = rozbalit;
+  tl.setAttribute('aria-expanded', rozbalit ? 'true' : 'false');
+}
 function jDetailPanelyHtml(m, slug, programHtml){
   const s = J_SHRNUTI[slug] || {};
   // článek (AI) je v pravém sloupci nad Programem, stejná bílá karta s nadpisem a čárou
   const clanekKarta = s.clanek
-    ? `<div class="jd-karta jd-clanek-karta"><div class="jd-program-hlava"><h4 class="jd-nadpis">PečkyBot shrnutí <span class="jd-nadpis-suffix">(článek od AI)</span></h4></div>${s.clanek}</div>`
+    ? `<div class="jd-karta jd-clanek-karta">${jClanekSbalenyHtml(s.clanek)}</div>`
     : '';
-  const hlavni = clanekKarta + programHtml;
-  if (!s.temata) return `<div class="jd">${hlavni}</div>`;
+  const hlavni0 = clanekKarta + programHtml;
+  if (!s.temata) return `<div class="jd">${hlavni0}</div>`;
   const souhrn = jSouhrnHtml(m), zaznamy = jZaznamyHtml(m);
   const zdroje = jZdrojeOdkazy(m);
   const sdilet = (m.type === 'Rada' || m.type === 'Zastupitelstvo')
     ? `<a class="jd-sdilet" href="/jednani/insta.html#${slug}" title="Obrázek jednání pro sociální sítě">${J_SHARE_ICON}Sdílet</a>` : '';
-  // „Stručně“ se ukáže jen tam, kde není článek (ten témata nahrazuje); délka, usnesení, zdroje a sdílení jsou na konci sloupce
+  // „Stručně“ se ukáže jen tam, kde není článek (ten témata nahrazuje); délka, usnesení, zdroje a sdílení jsou
+  // v hlavním sloupci až za kartou Program (v kódu i na mobilu tedy nad patičkou a odkazy na sousední jednání)
+  const podProgramem = (souhrn || zdroje.length || sdilet)
+    ? `<div class="jd-pod-programem">
+        ${souhrn ? `<p class="jd-souhrn">${souhrn}</p>` : ''}
+        ${zdroje.length ? `<h4 class="jd-zdroje-nadpis">Zdroje</h4><ul class="jd-zdroje">${zdroje.map(a => `<li>${a}</li>`).join('')}</ul>` : ''}
+        ${sdilet}
+        </div>` : '';
   return `
         <div class="jd jd--sloupce">
         <div class="jd-temata-blok">
@@ -465,11 +504,8 @@ function jDetailPanelyHtml(m, slug, programHtml){
         ${s.clanek ? '' : `<h4 class="jd-nadpis">Stručně</h4>
         <ul class="jd-temata">${s.temata.replace(/<p>/g, '<li>').replace(/<\/p>/g, '</li>')}</ul>`}
         ${zaznamy ? `<div class="jd-cta">${zaznamy}</div>` : ''}
-        ${souhrn ? `<p class="jd-souhrn">${souhrn}</p>` : ''}
-        ${zdroje.length ? `<h4 class="jd-zdroje-nadpis">Zdroje</h4><ul class="jd-zdroje">${zdroje.map(a => `<li>${a}</li>`).join('')}</ul>` : ''}
-        ${sdilet}
         </div>
-        <div class="jd-hlavni">${hlavni}</div>
+        <div class="jd-hlavni">${hlavni0}${podProgramem}</div>
         </div>`;
 }
 // video jednání: číslo z links.youtube, jinak links.livestream (tvary watch?v=…, youtu.be/…, youtube.com/live/…)
@@ -500,8 +536,8 @@ function jDetailHtml(m){
         ${jRenderAgendaList(m)}
         ${jIsKomise(m) ? jRenderKomiseSummary(m) : ''}
         ${vybor ? jRenderVyborResolutions(m) : ''}
-        </div>
-        <div class="jd-strankovani" role="group" aria-label="Body jednání" hidden></div>`)}
+        ${jStrankovaniHtml()}
+        </div>`)}
         ${jMaLevySloupec(m) ? '' : `<div class="meeting-links">
           ${((future || isToday) && m.links.invitation) || m.links.minutes || (m.links.minutes_more || []).length || m.links.resolutions || (m.links.souvisejici || []).length ? J_ZDROJ : ''}
           ${jZdrojeOdkazy(m).join('')}
@@ -557,7 +593,7 @@ function jZaznamyHtml(m){
   const videoId = jVideoId(m);
   const videoHtml = !future && videoUrl
     ? (videoId
-      ? `<div class="jd-video"><iframe src="https://www.youtube-nocookie.com/embed/${videoId}?rel=0" title="Záznam jednání na YouTube" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
+      ? `<div class="jd-video"><iframe src="https://www.youtube-nocookie.com/embed/${videoId}?rel=0&amp;enablejsapi=1&amp;origin=${encodeURIComponent(location.origin)}" title="Záznam jednání na YouTube" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
       : `<a class="meeting-cta" href="${videoUrl}" target="_blank" rel="noopener">${yt}Video na YouTube${J_OUTLINK_ICON}</a>`)
     : '';
   const audioUrl = jAudioUrl(m);
@@ -635,6 +671,7 @@ function jHlavaProgramu(list){
   const karta = list.closest('.jd-program');
   if (!karta) return;
   const li = list.querySelector(':scope > .agenda-item--expanded');
+  if (li) jClanekNastav(false);   // otevřený bod a rozbalený článek se vylučují
   karta.querySelector('.jd-bod-ovladani').hidden = !li;
   jStrankovani(list, li);
   // bez href je „Program“ obyčejný nadpis
@@ -645,18 +682,25 @@ function jHlavaProgramu(list){
   odkaz.href = jHashBodu(null);
   odkaz.title = 'Zavřít bod a zobrazit celý program';
   const body = jBodyKProchazeni(list), i = body.indexOf(li);
-  karta.querySelector('[data-bod-akce="predchozi"]').disabled = i <= 0;
-  karta.querySelector('[data-bod-akce="dalsi"]').disabled = i >= body.length - 1;
+  karta.querySelectorAll('[data-bod-akce="predchozi"]').forEach(b => { b.disabled = i <= 0; });
+  karta.querySelectorAll('[data-bod-akce="dalsi"]').forEach(b => { b.disabled = i >= body.length - 1; });
 }
 // pod kartou Program řada kuliček: která z bodů je rozbalený (jen s otevřeným bodem); klik na kuličku bod otevře
 function jStrankovani(list, li){
   const karta = list.closest('.jd-program');
-  const box = karta && karta.nextElementSibling;
-  if (!box || !box.classList.contains('jd-strankovani')) return;
+  const box = karta && karta.querySelector(':scope > .jd-strankovani');
+  if (!box) return;
   box.hidden = !li;
-  if (!li) { box.textContent = ''; return; }
+  const kulicky = box.querySelector('.jd-kulicky');
+  if (!li) { kulicky.textContent = ''; return; }
   const body = jBodyKProchazeni(list);
-  box.innerHTML = body.map(b => `<button type="button" class="jd-kulicka${b === li ? ' jd-kulicka--aktivni' : ''}" data-bod="${jEscapeHtml(b.dataset.bod)}" aria-label="Bod č. ${jEscapeHtml(b.dataset.bod)}"${b === li ? ' aria-current="true"' : ''}></button>`).join('');
+  kulicky.innerHTML = body.map(b => `<button type="button" class="jd-kulicka${b === li ? ' jd-kulicka--aktivni' : ''}" data-bod="${jEscapeHtml(b.dataset.bod)}" aria-label="Bod č. ${jEscapeHtml(b.dataset.bod)}"${b === li ? ' aria-current="true"' : ''}></button>`).join('');
+}
+// stránkování na konci karty Program (s otevřeným bodem): tlačítka předchozí / další bod a mezi nimi kuličky bodů
+function jStrankovaniHtml(){
+  const tl = (akce, popis, d) => `<button type="button" class="jd-bod-tl" data-bod-akce="${akce}" title="${popis}" aria-label="${popis}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></button>`;
+  return `<div class="jd-strankovani" role="group" aria-label="Body jednání" hidden>${tl('predchozi', 'Předchozí bod', 'M15 5l-7 7 7 7')}<div class="jd-kulicky"></div>${tl('dalsi', 'Další bod', 'M9 5l7 7-7 7')}</div>
+        `;
 }
 function jHlavaProgramuHtml(){
   const ikona = d => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -696,7 +740,7 @@ document.getElementById('jednani-results').addEventListener('click', (e) => {
 document.getElementById('jednani-results').addEventListener('click', (e) => {
   const k = e.target.closest('.jd-kulicka');
   if (!k) return;
-  const box = k.parentElement, list = box.previousElementSibling.querySelector('.agenda-list');
+  const list = k.closest('.jd-program').querySelector('.agenda-list');
   const cil = jBodyKProchazeni(list).find(b => b.dataset.bod === k.dataset.bod);
   if (!cil || k.classList.contains('jd-kulicka--aktivni')) return;
   jSetAgendaItem(cil, true);
@@ -828,6 +872,7 @@ jMmKontext = li => {   // bod programu a jednání pro přepis a přehrávač (a
   return {m, a: (m.agenda || []).find(x => String(x.n) === li.dataset.bod)};
 };
 document.getElementById('jednani-results').addEventListener('click', jAudioKlik);
+document.getElementById('jednani-results').addEventListener('click', jVideoKlik);
 }
 
 // ===== Stránka jednání (jednani/<id>/index.html) =====
@@ -880,6 +925,17 @@ function jBodZHashe(){
 }
 
 // Načte data.json jednání a vykreslí stránku. `id` = RRRR-MM-DD-typ (název složky).
+// délka jednání, zdroje a sdílení: na široké obrazovce v levém sloupci pod tématy, jinak (v kódu i na mobilu) až za kartou Program
+function jRozmistiPodProgramem(){
+  const blok = document.querySelector('.jd-pod-programem'), mq = window.matchMedia('(min-width:900px)');
+  if (!blok) return;
+  const umísti = () => {
+    const cil = mq.matches ? document.querySelector('.jd-temata-blok') : document.querySelector('.jd-hlavni');
+    if (cil && blok.parentElement !== cil) cil.appendChild(blok);
+  };
+  umísti();
+  mq.addEventListener('change', umísti);
+}
 async function jednaniStranka(id){
   const box = document.getElementById('jednani-results');
   jDetailPripoj();
@@ -914,11 +970,27 @@ async function jednaniStranka(id){
     if (obal.prepis_zacatky) J_PREPISY[slug] = obal.prepis_zacatky;
     jPripravJednani(m, obal.zruseno || {}, obal.vybor_odkazy || {});
     JEDNANI_DB = {meetings: [m]};
+    m._sousedi = obal.sousedi || {};
     box.innerHTML = jStrankaHtml(m);
+    // odkazy na sousední jednání jsou už ve statickém HTML (build); jen když tam chybí, doplní se tady
+    if (!document.querySelector('.jd-sousedi')) document.getElementById('j-split').insertAdjacentHTML('afterend', jSousediHtml(m._sousedi));
+    jRozmistiPodProgramem();
     jNaplanujLepky();
     jBodZHashe();
     window.addEventListener('hashchange', jBodZHashe);
+    box.addEventListener('click', e => {
+      if (!e.target.closest('.jd-clanek-toggle')) return;
+      jClanekNastav(true);
+      // s rozbaleným článkem je v kartě vedle vždy celý Program: otevřený bod se zavře
+      const otevreny = box.querySelector('.jd-program .agenda-list > .agenda-item--expanded');
+      if (otevreny) {
+        jSetAgendaItem(otevreny, false);
+        history.replaceState(null, '', jHashBodu(null));
+      }
+    });
   } catch (e) {
     box.innerHTML = '<p class="lede">Jednání se nepodařilo načíst (' + jEscapeHtml(e.message) + '). Zkuste stránku obnovit.</p>';
+  } finally {
+    document.getElementById('panel-jednani-strana')?.classList.add('jd-nacteno');   // až teď se ukážou odkazy na sousední jednání v toku stránky (viz CSS)
   }
 }
