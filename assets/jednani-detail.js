@@ -139,7 +139,7 @@ function jPripravJednani(m, zruseno, vyborOdkazy){
 // rada a zastupitelstvo bez zápisu: avatary podle funkcí platných k datu jednání
 // (stejně jako karty na Domů, _rada_avatary v build.py); nejde o docházku
 let J_PEOPLE = new Map(), J_AFF = [];
-function jRoleAvatarsHtml(m){
+function jRoleAvatarsHtml(m, banner){
   if (m.type !== 'Rada' && m.type !== 'Zastupitelstvo') return '';
   const poradi = {starosta: 0, mistostarosta: 1, rada: 2};
   if (m.type === 'Zastupitelstvo') poradi.zastupitel = 2;
@@ -152,7 +152,7 @@ function jRoleAvatarsHtml(m){
   });
   return [...role.keys()].map(id => J_PEOPLE.get(id)).filter(Boolean)
     .sort((a, b) => role.get(a.id) - role.get(b.id) || a.last_name.localeCompare(b.last_name, 'cs') || a.first_name.localeCompare(b.first_name, 'cs'))
-    .map(p => { const n = `${p.first_name} ${p.last_name}`; return jAvatarHtml(n, '', n, true); }).join('');
+    .map(p => { const n = `${p.first_name} ${p.last_name}`; return (banner ? jBannerAvatarHtml : jAvatarHtml)(n, '', n, true); }).join('');
 }
 
 // adresa stránky jednání podle nového id (RRRR-MM-DD-typ)
@@ -429,6 +429,22 @@ function jSouhrnHtml(m){
 // detail jednání: blok „Stručně“ (témata jako na kartě na Domů) je vidět vždy, na široké obrazovce v levém
 // sloupci, který se při posouvání přilepí.
 // Vedle nich (na úzké pod nimi) je program; pod body „Stručně“ jsou tlačítka na video a audio.
+// Má jednání levý sloupec „Stručně“? Pak v něm je i datum, název a avatary (jHlavaLevehoSloupceHtml), ne v záhlaví stránky.
+const jMaLevySloupec = m => !m._starsi && !!(J_SHRNUTI[jSlugForMeeting(m)] || {}).temata;
+// datum, název, upozornění a avatary jako na kartě jednání na Domů
+function jHlavaLevehoSloupceHtml(m){
+  const future = jIsFutureMeeting(m.date);
+  const hotove = jAttendanceAvatarsHtml(m, true, true);
+  const avatary = hotove || (!(m.links || {}).minutes && !jFormatAttendance(m) ? jRoleAvatarsHtml(m, true) : '');
+  const bezZapisu = !future && !(m.links || {}).minutes
+    ? '<p class="jd-bez-zapisu"><span class="no-minutes-warning">Zápis zatím není <span class="zapis-odhad">(bývá do týdne)</span></span></p>' : '';
+  return `<div class="jd-hlava">
+        ${jKartaChipy(m)}
+        <h3 class="jd-hlava-nazev">${jEscapeHtml(jKartaNazev(m))}</h3>
+        ${bezZapisu}
+        ${avatary ? `<div class="banner-avatars rada-avatars">${avatary}</div>` : ''}
+        </div>`;
+}
 function jDetailPanelyHtml(m, slug, programHtml){
   const s = J_SHRNUTI[slug] || {};
   const hlavni = programHtml;
@@ -437,6 +453,7 @@ function jDetailPanelyHtml(m, slug, programHtml){
   return `
         <div class="jd jd--sloupce">
         <div class="jd-temata-blok">
+        ${jHlavaLevehoSloupceHtml(m)}
         <h4 class="jd-nadpis">Stručně</h4>
         <ul class="jd-temata">${s.temata.replace(/<p>/g, '<li>').replace(/<\/p>/g, '</li>')}</ul>
         ${souhrn ? `<p class="jd-souhrn">${souhrn}</p>` : ''}
@@ -465,41 +482,22 @@ function jDetailHtml(m){
         </div>
         <div class="jd-strankovani" role="group" aria-label="Body jednání" hidden></div>`)}
         <div class="meeting-links">
-          ${((future || isToday) && m.links.invitation) || m.links.minutes || (m.links.minutes_more || []).length || m.links.resolutions ? J_ZDROJ : ''}
+          ${((future || isToday) && m.links.invitation) || m.links.minutes || (m.links.minutes_more || []).length || m.links.resolutions || (m.links.souvisejici || []).length ? J_ZDROJ : ''}
           ${(future || isToday) && m.links.invitation ? `<a href="${m.links.invitation}" target="_blank" rel="noopener" title="Zdrojový web někdy odkaz z cizí stránky blokuje a otevře jen úvodní stránku archivu — zkuste prosím znovu, případně vyhledejte jednání přímo na usneseni.cz.">${jZdrojPopis('Pozvánka PDF')}</a>` : ''}
           ${m.links.minutes ? `<a href="${m.links.minutes}" target="_blank" rel="noopener">${jZdrojPopis(m.links.minutes_label || (vybor ? 'Zápis (PDF, pecky.cz)' : jZdrojZapis(m)))}</a>` : ''}
           ${(m.links.minutes_more || []).map(x => `<a href="${x.url}" target="_blank" rel="noopener">${jZdrojPopis(jEscapeHtml(x.label) + ' (PDF)')}</a>`).join('')}
           ${m.links.resolutions ? `<a href="${m.links.resolutions}" target="_blank" rel="noopener">${jZdrojPopis('Všechna přijatá usnesení')}</a>` : ''}
+          ${(m.links.souvisejici || []).map(x => `<a href="${x.url}" target="_blank" rel="noopener">${jZdrojPopis(jEscapeHtml(x.label))}</a>`).join('')}
           ${(m.type === 'Rada' || m.type === 'Zastupitelstvo') ? `<a class="meeting-share" href="/jednani/insta.html#${slug}" title="Obrázek jednání pro sociální sítě" aria-label="Sdílet jednání jako obrázek"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></a>` : ''}
         </div>`;
 }
 
-// Přilepený název rozbaleného jednání. Nadpis v záhlaví se sám přilepit nemůže (CSS sticky drží prvek jen
-// uvnitř rodiče, tedy záhlaví), proto má karta na začátku jeho kopii s nulovou výškou. Ukáže se, až
-// původní nadpis odjede nahoru; klik na ni vrátí na začátek karty.
-// zavírání stránky jednání obstarává tlačítko Zavřít v rohu okna (a.overlay-close), ne křížek v přilepené části
-function jLepkaHtml(nazev){
-  return `<div class="meeting-lepka"><button type="button" class="meeting-lepka-nazev" title="Na začátek jednání">${jEscapeHtml(nazev)}</button></div>`;
-}
+// Přilepená hlavička programu má rovné rohy, jinak by v zaoblení prosvítal text pod ní
 function jPrepocitejLepky(){
-  const panel = document.querySelector('#panel-jednani, #panel-jednani-strana');
-  if (panel) panel.style.setProperty('--j-mesic-h', '0px');   // název měsíce není přilepený
-  document.querySelectorAll('#jednani-results .meeting-row').forEach(row => {
-    let prilepen = false;
-    if (row.classList.contains('meeting-row--expanded')) {
-      const lepka = row.querySelector(':scope > .meeting-lepka');
-      const hrana = parseFloat(getComputedStyle(lepka).top) || 0;
-      prilepen = row.querySelector('.meeting-name').getBoundingClientRect().top < hrana
-        && row.getBoundingClientRect().bottom > hrana + lepka.firstElementChild.offsetHeight;
-    }
-    row.classList.toggle('meeting-row--prilepena', prilepen);
-    // přilepená hlavička programu má rovné rohy, jinak by v zaoblení prosvítal text pod ní
-    const hlava = row.querySelector('.jd-program-hlava');
-    if (hlava) {
-      const styl = getComputedStyle(hlava);
-      hlava.classList.toggle('jd-program-hlava--prilepena', styl.position === 'sticky'
-        && hlava.getBoundingClientRect().top - hlava.parentElement.getBoundingClientRect().top > 1);
-    }
+  document.querySelectorAll('#jednani-results .jd-program-hlava').forEach(hlava => {
+    const styl = getComputedStyle(hlava);
+    hlava.classList.toggle('jd-program-hlava--prilepena', styl.position === 'sticky'
+      && hlava.getBoundingClientRect().top - hlava.parentElement.getBoundingClientRect().top > 1);
   });
 }
 let jLepkyCekaji = false;
@@ -530,7 +528,8 @@ function jPocetUsneseni(m){
 // zvukový záznam: jen přímý odkaz na mp3 (u starších jednání je v links.audio jen zástupná adresa bez souboru)
 // plná ikona reproduktoru (sound) u časů v přepisu
 // kulatá tlačítka (CTA) se záznamem jednání: Video na YouTube (u budoucího zastupitelstva Živé vysílání) a Audio.
-// Všechna vedou na YouTube, resp. na mp3; video se na webu nepřehrává
+// Záznam jednání se přehrává přímo na stránce (vložený přehrávač YouTube, bez cookies); bez rozpoznatelného
+// ID videa zůstává odkaz na YouTube. Audio vede na mp3
 function jZaznamyHtml(m){
   const future = jIsFutureMeeting(m.date);
   const videoUrl = m.links.youtube || m.links.livestream || '';   // po skončení přenosu je záznam na stejné URL jako živé vysílání
@@ -538,8 +537,11 @@ function jZaznamyHtml(m){
   const livestreamHtml = future && m.type === 'Zastupitelstvo' && m.links.livestream && m.time
     ? `<a class="meeting-cta" href="${m.links.livestream}" target="_blank" rel="noopener">${yt}Živé vysílání od ${jEscapeHtml(m.time)}</a>`
     : '';
+  const videoId = jVideoId(m);
   const videoHtml = !future && videoUrl
-    ? `<a class="meeting-cta" href="${videoUrl}" target="_blank" rel="noopener">${yt}Video na YouTube${J_OUTLINK_ICON}</a>`
+    ? (videoId
+      ? `<div class="jd-video"><iframe src="https://www.youtube-nocookie.com/embed/${videoId}?rel=0" title="Záznam jednání na YouTube" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
+      : `<a class="meeting-cta" href="${videoUrl}" target="_blank" rel="noopener">${yt}Video na YouTube${J_OUTLINK_ICON}</a>`)
     : '';
   const audioUrl = jAudioUrl(m);
   const audioHtml = audioUrl
@@ -647,11 +649,6 @@ function jHlavaProgramuHtml(){
 }
 
 function jDetailPripoj(){
-document.getElementById('jednani-results').addEventListener('click', e => {
-  const tl = e.target.closest('.meeting-lepka-nazev');
-  if (tl) tl.closest('.meeting-row').scrollIntoView({behavior: 'smooth', block: 'start'});
-  jNaplanujLepky();
-});
 
 document.getElementById('jednani-results').addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || !e.target.matches('span.agenda-nazev')) return;
@@ -817,10 +814,11 @@ document.getElementById('jednani-results').addEventListener('click', jAudioKlik)
 }
 
 // ===== Stránka jednání (jednani/<id>/index.html) =====
-// Stránka je vyskakovací okno jako detail osoby: tlačítko Zavřít (a.overlay-close) vrací na předchozí stránku.
+// Šipka vlevo na jednání bez otevřeného bodu vrací na předchozí stránku (jinak na seznam jednání).
 function jZavritStranku(){
-  const zavrit = document.querySelector('a.overlay-close');
-  if (zavrit) zavrit.click(); else history.back();
+  let zWebu = false;
+  try { zWebu = new URL(document.referrer).origin === location.origin; } catch (e) { /* bez předchozí stránky */ }
+  if (zWebu && history.length > 1) history.back(); else location.href = '/jednani/';
 }
 
 // Rozbalená karta jednání: záhlaví (stáří, datum, název, účast) a detail se stejným obsahem a vzhledem
@@ -829,6 +827,7 @@ function jStrankaHtml(m){
   const slug = jSlugForMeeting(m);
   const future = jIsFutureMeeting(m.date), isToday = jIsTodayMeeting(m.date);
   const nazev = m._starsi ? m.doc_title : jKartaNazev(m);
+  const levy = jMaLevySloupec(m);   // datum, název a avatary jsou pak v levém sloupci, záhlaví odpadá
   const avatary = jAttendanceAvatarsHtml(m, true)
     || (!m._starsi && !(m.links || {}).minutes && !jFormatAttendance(m) ? jRoleAvatarsHtml(m) : '');
   const ucast = avatary ? `<span class="people-avatars meeting-row-avatars">${avatary}</span>`
@@ -838,15 +837,14 @@ function jStrankaHtml(m){
   const souhrn = m.ma_temata || m._starsi ? '' : jSouhrnHtml(m);
   const upozorneni = bezZapisu + (m.ma_temata || m._starsi ? '' : jZaznamyHtml(m));
   return `<div class="meeting-list"><div class="meeting-row meeting-row--expanded${jRowTypeClass(m)}${future ? ' meeting-row--future' : ''}${isToday ? ' meeting-row--today' : ''}" data-uuid="${jEscapeHtml(m.uuid || m.id)}" data-slug="${slug}">
-    ${jLepkaHtml(nazev)}
-    <div class="meeting-row-main">
+    ${levy ? '' : `<div class="meeting-row-main">
       <span class="meeting-label">
         ${jKartaChipy(m)}
         <span class="meeting-permalink"><span class="meeting-name">${jEscapeHtml(nazev)}</span></span>
       </span>
       ${ucast || souhrn ? `<span class="meeting-info">${ucast}${souhrn ? `<span class="meeting-duration meeting-duration--own">${souhrn}</span>` : ''}</span>` : ''}
       ${upozorneni ? `<span class="meeting-upozorneni">${upozorneni}</span>` : ''}
-    </div>
+    </div>`}
     <div class="meeting-row-detail">${m._starsi ? jStarsiDetailHtml(m) : jDetailHtml(m)}</div>
   </div></div>`;
 }

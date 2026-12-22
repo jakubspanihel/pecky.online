@@ -59,7 +59,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [Na oběd](naobed/README.md) | denně | 22. 12. 2026 | 22. 12. 2026 | Nové menu U Marka a Siňority na 22. 12.; U Stříkačky bez nového menu (nejnovější lístek z 24. 11.); školní jídelna má jídelníček na 22. 12. |
-| [O webu](o-webu/README.md) | týdně | 21. 12. 2026 | 21. 12. 2026 | Sociální sítě: aktualizované počty sledujících a data posledních příspěvků u 55 účtů; nový příspěvek u 22 účtů |
+| [O webu](o-webu/README.md) | týdně | 21. 12. 2026 | 21. 12. 2026 | Sociální sítě: aktualizované počty sledujících a data posledních příspěvků u 55 účtů; nový příspěvek u 22 účtů; Monitoring Facebooku města: obnovené počty reakcí u prosincových příspěvků |
 | [Jednání](jednani/README.md) | týdně | 21. 12. 2026 | 21. 12. 2026 | Zhlédnutí záznamů zastupitelstva na YouTube: 11 247 zhlédnutí u 36 záznamů |
 | [Kalendář](kalendar/README.md) | týdně | 21. 12. 2026 | 21. 12. 2026 | Nová akce: uzavření kanceláře Pečeckých služeb 28.–31. 12.; sportovní hala: potvrzené rezervace na začátku ledna a středeční Basket U14 |
 | [Tělocvična](telocvicna/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Dodatek č. 3 schválen podle zápisu ZM 10/2026; Pečecké noviny 12/2026: práce na hlavní části město předpokládá obnovit v květnu 2027 |

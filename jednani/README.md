@@ -49,7 +49,7 @@ z toho přenáší jen snímek archivu, a to rovnou do `jednani/`
     "body_type_raw": "Rada" | "Zastupitelstvo" | …,
     "label_raw": "27/2026 (20. 7. 2026)",   // verbatim z výpisu (vč. NBSP)
     "number": 27, "year": 2026, "date_iso": "2026-07-20",  // normalizace VEDLE originálu
-    "links": { "invitation", "minutes", "signed_minutes_pdf", "resolutions", "audio" },
+    "links": { "invitation", "minutes", "signed_minutes_pdf", "resolutions", "audio" },   // ruční doplněk `souvisejici: [{label, url}]` (příspěvek města na Facebooku k jednání) se zobrazí mezi „Zdroje“ v detailu jednání
     "link_texts": { … },           // texty odkazů z výpisu
 
     // Každý dokument nese status + url + fetched_at.
