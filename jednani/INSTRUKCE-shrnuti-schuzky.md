@@ -6,7 +6,7 @@ i školskou radu.
 
 **Kdy se volá:** vždy, když se do seznamu jednání přidá nové jednání
 (nebo se u existujícího doplní zápis/usnesení) — jako krok kontrol
-Jednání, Komisí a Výborů (viz `automation-kontrola-usneseni-cz.md` →
+Jednání, Komisí a Výborů (viz `jednani/README.md` →
 krok 8f, `README.md` → postupy pro výbory a komise, skilly
 `DoPecek-jednani-check`, `-komise-check`, `-vybory-check`).
 Samostatně ji lze spustit i na přání nad libovolným záznamem.

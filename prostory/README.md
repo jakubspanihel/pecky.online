@@ -83,3 +83,44 @@ Hraniční objekty (hasičská zbrojnice ve Velkých Chvalovicích, chata u
 Benešáku) jsou zařazeny. Při týdenní kontrole se nový záměr hledá v
 `<rok>.txt` podle názvu („záměr“ + pronájem/výpůjčka) a připojí k usnesení
 rady.
+
+## Postupy rutin (jeden zdroj pravdy)
+
+Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/` jsou jen spouštěče s odkazem sem a naplánované běhy PečkyBota drží jen orchestraci (čas, schvalování, evidence, hlášení) s odkazem sem — postup se nikde jinde neduplikuje. Mění-li se postup, mění se jen v této sekci.
+
+### Rutina `DoPecek-prostory-check`
+
+### Kontrola sekce Prostory
+
+#### Kdy ho spouštět
+
+- V týdenní kontrole **až po** kontrole Jednání (`DoPecek-jednani-check`),
+  protože vychází z nově stažených usnesení v `jednani/pecky-jednani.json`.
+  Banner s uzávěrkou záměru se navíc vykresluje jen při běhu generátoru,
+  proto ho pouštět i bez nových usnesení.
+- Samostatně na požadavek uživatele.
+
+#### Postup
+
+0. Ulož před první změnou výchozí stav repa: `python3
+   _claude_skills/DoPecek-commit/snapshot.py save --file
+   <scratchpad>/git-baseline.json` (viz skill `DoPecek-commit`).
+1. Přečti celé `prostory/README.md` — hlavně „Pravidla“ (bez jmen
+   fyzických osob, určování `stav`) a „Postup při nové kontrole“.
+2. Rozsah: usnesení rady od data v řádku Prostory v tabulce
+   `README.md` → „Stav sekcí“; úřední deska podle sekce „Úřední deska“
+   v `prostory/README.md`.
+2b. Projdi i program nadcházejících jednání (i jen s Pozvánkou) a body
+   k prostorům zapiš do `na_programu` — viz `prostory/README.md` → „Datový tok“.
+3. Postupuj přesně podle kroků v `prostory/README.md`, tj. úprava
+   `prostory/prostory.json`, pak `python3 prostory/update-prostory.py`
+   a `python3 scripts/build.py`.
+4. Běh ukonči podle „Závěr běhu“ níže.
+
+#### Závěr běhu
+
+Podle `CLAUDE.md` → „Konvence“: přepiš řádek Prostory v tabulce
+`README.md` → „Stav sekcí“ (datum kontroly vždy, změna a „Co naposledy“
+jen při reálné změně) a vypiš změny po souborech. Nenajde-li se nic,
+napiš přímo „Prostory: zkontrolováno, beze změny“ (generátor i build se
+přesto pustí kvůli bannerům). Commit viz `DoPecek-commit`.

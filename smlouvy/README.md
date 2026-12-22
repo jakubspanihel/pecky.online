@@ -52,3 +52,43 @@ tomu, co je v tabulkách v `content/smlouvy.html`.
 5. Po změně `content/smlouvy.html` spustit `python3 scripts/build.py`.
 6. Zapsat běh do `HISTORIE.md` v kořeni, k příslušnému zdroji
    v `sources.json` a do tabulky „Stav sekcí" (viz `CLAUDE.md` → Konvence).
+
+## Postupy rutin (jeden zdroj pravdy)
+
+Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/` jsou jen spouštěče s odkazem sem a naplánované běhy PečkyBota drží jen orchestraci (čas, schvalování, evidence, hlášení) s odkazem sem — postup se nikde jinde neduplikuje. Mění-li se postup, mění se jen v této sekci.
+
+### Rutina `DoPecek-smlouvy-check`
+
+### Kontrola nových smluv
+
+#### Postup
+
+0. Nespustil-li tě `DoPecek-update` (ten to už udělal), ulož před
+   první změnou výchozí stav repa: `python3
+   _claude_skills/DoPecek-commit/snapshot.py save --file
+   <scratchpad>/git-baseline.json` (viz skill `DoPecek-commit`).
+1. Přečti v `smlouvy/README.md` sekci „Pracovní postup: týdenní
+   kontrola" celou, včetně odstavce „Pozor na úbytek".
+2. Postupuj přesně podle všech kroků tam popsaných.
+3. Běh ukonči podle „Závěr běhu" níže.
+
+#### Na co si dát pozor
+
+- **Klesne-li počet smluv proti minulému běhu, čísla nepřepisuj
+  naslepo** — pokles nahlas uživateli a nech ho rozhodnout. Detail
+  a precedens jsou v README.
+
+#### Poznámka k prostředí
+
+Potřebuje konektor Hlídače státu (MCP). Není-li připojený, kontrolu
+přeskoč a napiš to do shrnutí — nezkoušej ho obcházet jinak (webové
+vyhledávání Hlídače dává jiný tvar dat a čísla by nebyla srovnatelná).
+
+#### Závěr běhu
+
+Ukonči podle `CLAUDE.md` → „Konvence": `python3 scripts/build.py`
+(jen při změně obsahu), přepsaný řádek Smlouvy v tabulce `README.md` →
+„Stav sekcí" (datum kontroly vždy, datum změny a „Co naposledy" jen při
+reálné změně), záznam v `HISTORIE.md` a u zdroje v `sources.json`, a výpis
+změn po souborech. „Zkontrolováno, beze změny" je platný výsledek —
+nikdy o sekci nemlčet.

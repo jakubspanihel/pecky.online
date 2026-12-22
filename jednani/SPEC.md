@@ -37,7 +37,7 @@ Veřejná data o jednáních orgánů města Pečky (zastupitelstvo, rada, výbo
 
 ### Should
 - Work-dir se surovým HTML každé stažené stránky ponechat po běhu jako auditní ground truth (deliverable je ale jen JSON — dle volby uživatele).
-- `AUTOMATION.md`: spec pro budoucí rozšíření na automatizovaný/inkrementální export (jak detekovat nová jednání, co je stabilní klíč, kde jsou rizika). *(pozn. 27. 8. 2026: soubor zrušen — stroj, pro který popisoval provoz, už není dostupný; zbylá fakta přesunuta do [automation-kontrola-usneseni-cz.md](automation-kontrola-usneseni-cz.md) a [automation-katastr-parcely.md](automation-katastr-parcely.md).)*
+- `AUTOMATION.md`: spec pro budoucí rozšíření na automatizovaný/inkrementální export (jak detekovat nová jednání, co je stabilní klíč, kde jsou rizika). *(pozn. 27. 8. 2026: soubor zrušen — stroj, pro který popisoval provoz, už není dostupný; zbylá fakta přesunuta do [jednani/README.md](jednani/README.md) a [jednani/README.md](jednani/README.md).)*
 - README/AGENTS.md s dokumentací zdroje a struktury dat (dle globálních pravidel pro data extraction).
 - Strukturované JSON logy běhu do `logs/`.
 
@@ -47,7 +47,7 @@ Veřejná data o jednáních orgánů města Pečky (zastupitelstvo, rada, výbo
 
 ### Won't (vědomé neřešení)
 - Stahování PDF a audia (jen URL) — úspora místa, HTML obsah je pro strojovou analýzu primární.
-- Inkrementální aktualizace — jen popsaná v AUTOMATION.md *(zrušen 27. 8. 2026, viz poznámka výše — inkrementální doplňování teď řeší [automation-kontrola-usneseni-cz.md](automation-kontrola-usneseni-cz.md))*.
+- Inkrementální aktualizace — jen popsaná v AUTOMATION.md *(zrušen 27. 8. 2026, viz poznámka výše — inkrementální doplňování teď řeší [jednani/README.md](jednani/README.md))*.
 - OCR/parsing podepsaných PDF, přepis audia.
 - Neveřejné sekce webu.
 
@@ -114,7 +114,7 @@ bez děr, verbatim audit bez odchylek, 0 CF challenge. Souhrnná zpráva `data/r
 (`/Users/sigy/Projects/Pečky`), už není přístup — jde o uzavřenou
 kapitolu, žádný další běh se neplánuje. Archiv se od té doby doplňuje
 lehkou cestou přes Claude in Chrome, viz
-[automation-kontrola-usneseni-cz.md](automation-kontrola-usneseni-cz.md).
+[jednani/README.md](jednani/README.md).
 Důsledek: `detail_id` a jmenovitá hlasování u jednání doplněných tímto
 novým postupem chybí a nemají náhradní zdroj — trvalá mezera oproti
 původnímu rozsahu.
