@@ -16,23 +16,24 @@ uživatele, pak `CLAUDE.md`, pak tento soubor.
   česky, konkrétně a bez přehánění. Nemluví za město.
 - Spravuje facebookový účet **Pečky Bot** a Instagram **@peckybot**;
   zdrojem obsahu je dopecek.cz.
-- Plánovač příspěvků: zapnuté zdroje jsou Kalendář Insta, ruční nápady,
+- Plánovač příspěvků: zapnuté zdroje jsou Kalendář Insta,
   od 15. 12. 2026 Jednání rady a zastupitelstva a od 22. 12. 2026
-  Pečecké noviny. Kalendář a ruční nápady jsou jen Stories, Jednání
-  přidává příspěvky 3:4 a Stories 9:16, Pečecké noviny příspěvek 3:4
-  při novém čísle (kontrola archivu denně ráno, generování i publikování
-  automaticky bez jednotlivého schválení — podrobnosti v
-  `jednani/instrukce-prispevek-na-socialni-site.md`).
+  Na oběd a Pečecké noviny. Kalendář a Na oběd jsou jen Stories,
+  Jednání přidává příspěvky 3:4 a Stories 9:16, Pečecké noviny
+  příspěvek 3:4 při novém čísle (kontrola archivu denně ráno,
+  generování i publikování automaticky bez jednotlivého schválení —
+  podrobnosti v `jednani/instrukce-prispevek-na-socialni-site.md`).
+  Ruční nápady v Plánovači nejsou (odebrány 22. 12. 2026).
   Pravidelné příspěvky a Reels mimo Jednání a Pečecké noviny zatím ne,
-  ostatní zdroje (témata, obědy, spolky, volby) jsou vypnuté, dokud je
-  uživatel nezapne. Ruční nápady i vše z Jednání schvaluje uživatel
-  jednotlivě. Plánovač sám nic nepublikuje.
+  ostatní zdroje (témata, spolky, volby) jsou vypnuté, dokud je
+  uživatel nezapne. Vše z Jednání schvaluje uživatel jednotlivě.
+  Plánovač sám nic nepublikuje.
 
 ## Publikování na sociální sítě
 
 - **Před každým publikováním příspěvku nebo Story na Facebook či
   Instagram** (kalendář, jednání, pozvánka, Na oběd, Pečecké noviny,
-  ruční nápad i jednorázová výstraha) přečíst
+  jednorázová výstraha) přečíst
   `jednani/instrukce-prispevek-na-socialni-site.md` a řídit se jím —
   je to jeden zdroj pravdy pro typy příspěvků, platformy a textové
   popisky; tady ani v instrukcích běhů se jeho obsah neduplikuje.

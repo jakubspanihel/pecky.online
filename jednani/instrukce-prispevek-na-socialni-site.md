@@ -131,15 +131,6 @@ odesláním ověřují na živém webu, ne z paměti.
     = žádný příspěvek ani hlášení. Prosincové číslo 2026 už vyšlo
     20. 12. 2026, další příspěvek patří až dalšímu novému číslu.
 
-- **Ruční nápady — Story**
-  - Platformy: podle zadání uživatele (Instagram, Facebook, nebo oba).
-    Formát: Story 9:16.
-  - Popisek: **ne** (Story); text je součástí obrázku a schvaluje se
-    s ním. Kdyby ruční nápad výjimečně byl příspěvek do feedu, platí
-    obecná pravidla výše a popisek se navrhne podle vzoru nejbližšího
-    typu.
-  - Schvalování: vždy jednotlivě.
-
 - **Jednorázová výstraha / oznámení — Story**
   - Např. odstávka vody, uzavírka, změna provozu. Platformy: podle
     volby uživatele při schválení (odstávka vody 17. 12. 2026 vyšla
@@ -277,7 +268,7 @@ dopecek.cz/noviny najdeš všech 209 čísel.  (FB: https://dopecek.cz/noviny)
 #Pečky #DoPecek #PečeckéNoviny    (hashtagy jen Instagram)
 ```
 
-### Ruční nápad / jednorázová výstraha — Story (bez popisku)
+### Jednorázová výstraha — Story (bez popisku)
 
 ```
 +----------------------------------+
