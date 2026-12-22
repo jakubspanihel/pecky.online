@@ -480,7 +480,8 @@ function jZdrojeOdkazy(m){
     (future || isToday) && m.links.invitation ? `<a href="${m.links.invitation}" target="_blank" rel="noopener" title="Zdrojový web někdy odkaz z cizí stránky blokuje a otevře jen úvodní stránku archivu — zkuste prosím znovu, případně vyhledejte jednání přímo na usneseni.cz.">${jZdrojPopis('Pozvánka PDF')}</a>` : '',
     m.links.minutes ? `<a href="${m.links.minutes}" target="_blank" rel="noopener">${jZdrojPopis(m.links.minutes_label || (vybor ? 'Zápis (PDF, pecky.cz)' : jZdrojZapis(m)))}</a>` : '',
     ...(m.links.minutes_more || []).map(x => `<a href="${x.url}" target="_blank" rel="noopener">${jZdrojPopis(jEscapeHtml(x.label) + ' (PDF)')}</a>`),
-    m.links.resolutions ? `<a href="${m.links.resolutions}" target="_blank" rel="noopener">${jZdrojPopis('Všechna přijatá usnesení')}</a>` : ''
+    m.links.resolutions ? `<a href="${m.links.resolutions}" target="_blank" rel="noopener">${jZdrojPopis('Všechna přijatá usnesení')}</a>` : '',
+    ...(m.links.souvisejici || []).map(x => `<a href="${x.url}" target="_blank" rel="noopener">${jZdrojPopis(jEscapeHtml(x.label))}</a>`)
   ].filter(Boolean);
 }
 function jDetailHtml(m){
@@ -502,7 +503,7 @@ function jDetailHtml(m){
         </div>
         <div class="jd-strankovani" role="group" aria-label="Body jednání" hidden></div>`)}
         ${jMaLevySloupec(m) ? '' : `<div class="meeting-links">
-          ${((future || isToday) && m.links.invitation) || m.links.minutes || (m.links.minutes_more || []).length || m.links.resolutions ? J_ZDROJ : ''}
+          ${((future || isToday) && m.links.invitation) || m.links.minutes || (m.links.minutes_more || []).length || m.links.resolutions || (m.links.souvisejici || []).length ? J_ZDROJ : ''}
           ${jZdrojeOdkazy(m).join('')}
           ${(m.type === 'Rada' || m.type === 'Zastupitelstvo') ? `<a class="meeting-share" href="/jednani/insta.html#${slug}" title="Obrázek jednání pro sociální sítě" aria-label="Sdílet jednání jako obrázek"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></a>` : ''}
         </div>`}`;
@@ -830,10 +831,11 @@ document.getElementById('jednani-results').addEventListener('click', jAudioKlik)
 }
 
 // ===== Stránka jednání (jednani/<id>/index.html) =====
-// Stránka je vyskakovací okno jako detail osoby: tlačítko Zavřít (a.overlay-close) vrací na předchozí stránku.
+// Šipka vlevo na jednání bez otevřeného bodu vrací na předchozí stránku (jinak na seznam jednání).
 function jZavritStranku(){
-  const zavrit = document.querySelector('a.overlay-close');
-  if (zavrit) zavrit.click(); else history.back();
+  let zWebu = false;
+  try { zWebu = new URL(document.referrer).origin === location.origin; } catch (e) { /* bez předchozí stránky */ }
+  if (zWebu && history.length > 1) history.back(); else location.href = '/jednani/';
 }
 
 // Rozbalená karta jednání: záhlaví (stáří, datum, název, účast) a detail se stejným obsahem a vzhledem

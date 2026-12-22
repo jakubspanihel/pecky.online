@@ -242,7 +242,7 @@ EXTRA_PAGES = {
         # content/fbmonitoring.html GENERUJE o-webu/facebook-monitoring/summary.py
         # (statický snímek tabulky; zdrojová JSON jsou v .gitignore). Po každém
         # novém měsíci: pustit summary.py, build a přepsat lastmod níže.
-        False, 'owebu', '2026-12-19'),
+        False, 'owebu', '2026-12-21'),
     'fbuskupeni': (
         '/o-webu/facebook-monitoring/uskupeni/',
         'Politická uskupení Peček na Facebooku — Do Peček . cz',
@@ -2549,13 +2549,13 @@ def _jednani_sousedi_html(sousedi, zdroj_podle_id):
 
 def build_jednani_stranky(stav_rows):
     """Samostatná stránka každého jednání: /jednani/<RRRR-MM-DD-typ>/ ze šablony content/jednani-detail.html
-    (vyskakovací okno jako vizitka osoby). Obsah vykresluje assets/jednani-detail.js z data.json ve stejné složce;
+    (běžná stránka webu s hlavičkou a patičkou). Obsah vykresluje assets/jednani-detail.js z data.json ve stejné složce;
     v HTML je navíc titulek, popis, témata a program pro vyhledávače. Vrací (written, indexed) jako build_osoby."""
     zmena = lastmod_map(stav_rows).get('/jednani/')
     zaklad = (read('templates/page.html')
-              .replace('{{NAV}}', '')    # bez hlavičky a patičky, jako vyskakovací okno
+              .replace('{{NAV}}', build_nav('jednani'))    # běžné záhlaví a patička webu (sekce Jednání)
               .replace('{{CONTENT}}', read('content/jednani-detail.html'))
-              .replace('{{FOOTER}}', '')
+              .replace('{{FOOTER}}', apply_active(read('assets/footer.html'), 'jednani'))
               .replace('{{SITE_DOMAIN}}', SITE_DOMAIN)
               .replace('{{GA_MEASUREMENT_ID}}', GA_MEASUREMENT_ID)
               .replace('{{SITE_BASE_PATH}}', SITE_BASE_PATH)
