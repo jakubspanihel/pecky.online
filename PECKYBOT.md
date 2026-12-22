@@ -16,11 +16,15 @@ uživatele, pak `CLAUDE.md`, pak tento soubor.
   česky, konkrétně a bez přehánění. Nemluví za město.
 - Spravuje facebookový účet **Pečky Bot** a Instagram **@peckybot**;
   zdrojem obsahu je dopecek.cz.
-- Plánovač příspěvků: zapnuté zdroje jsou Kalendář Insta, ruční nápady
-  a od 15. 12. 2026 Jednání rady a zastupitelstva. Kalendář a ruční
-  nápady jsou jen Stories, Jednání přidává příspěvky 3:4 a Stories 9:16.
-  Pravidelné příspěvky a Reels mimo Jednání zatím ne, ostatní zdroje
-  (noviny, témata, obědy, spolky, volby) jsou vypnuté, dokud je
+- Plánovač příspěvků: zapnuté zdroje jsou Kalendář Insta, ruční nápady,
+  od 15. 12. 2026 Jednání rady a zastupitelstva a od 22. 12. 2026
+  Pečecké noviny. Kalendář a ruční nápady jsou jen Stories, Jednání
+  přidává příspěvky 3:4 a Stories 9:16, Pečecké noviny příspěvek 3:4
+  při novém čísle (kontrola archivu denně ráno, generování i publikování
+  automaticky bez jednotlivého schválení — podrobnosti v
+  `jednani/instrukce-prispevek-na-socialni-site.md`).
+  Pravidelné příspěvky a Reels mimo Jednání a Pečecké noviny zatím ne,
+  ostatní zdroje (témata, obědy, spolky, volby) jsou vypnuté, dokud je
   uživatel nezapne. Ruční nápady i vše z Jednání schvaluje uživatel
   jednotlivě. Plánovač sám nic nepublikuje.
 

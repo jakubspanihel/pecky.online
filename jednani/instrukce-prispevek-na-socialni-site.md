@@ -122,9 +122,14 @@ odesláním ověřují na živém webu, ne z paměti.
     dopecek.cz/noviny najdeš všech {počet} čísel.“ (Facebook: odkaz jako https://dopecek.cz/noviny, Instagram: bez https://)
     (takto vyšlo prosincové číslo 2026 s 209 čísly v archivu).
   - Hashtagy (jen Instagram): `#Pečky #DoPecek #PečeckéNoviny`
-  - Schvalování: jednotlivě. Zdroj Noviny v plánovači je vypnutý,
-    takže příspěvek vzniká jen na pokyn uživatele, ne automaticky
-    s každým číslem.
+  - Schvalování: automaticky bez jednotlivého schválení (rozhodnutí
+    uživatele 22. 12. 2026). Zdroj Pečecké noviny v plánovači je
+    zapnutý; archiv na dopecek.cz/noviny se kontroluje denně ráno
+    proti poslednímu publikovanému číslu a nové číslo se hned
+    vygeneruje a publikuje, nejdřív na Instagram, pak na Facebook —
+    povolovací karta Facebooku nesmí blokovat Instagram. Nic nového
+    = žádný příspěvek ani hlášení. Prosincové číslo 2026 už vyšlo
+    20. 12. 2026, další příspěvek patří až dalšímu novému číslu.
 
 - **Ruční nápady — Story**
   - Platformy: podle zadání uživatele (Instagram, Facebook, nebo oba).
@@ -287,8 +292,8 @@ dopecek.cz/noviny najdeš všech 209 čísel.  (FB: https://dopecek.cz/noviny)
 
 ## Mimo rozsah (dokud uživatel nezapne)
 
-- Pravidelné příspěvky a Reels mimo Jednání, příspěvky o tématech
-  (obchvat, voda, tělocvična), spolcích a volbách — zdroje v plánovači
+- Pravidelné příspěvky a Reels mimo Jednání a Pečecké noviny, příspěvky
+  o tématech (obchvat, voda, tělocvična), spolcích a volbách — zdroje v plánovači
   jsou vypnuté. Karta z `usneseni/insta.html` existuje, ale jako typ
   příspěvku není zavedená; kdyby se zapnula, popisek by se řídil
   vzorem jednání a odkazoval na dopecek.cz/usneseni.
