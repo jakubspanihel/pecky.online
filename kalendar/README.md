@@ -41,7 +41,7 @@ vede rovnou na zdroj" v „Jak to funguje" níže.
   (žádný build-time HTML pro jednotlivé dny): navigace měsícem
   (◀ / Dnes / ▶), filtr podle pořadatele (chipy, generované z dat —
   samostatný filtr podle typu/kategorie od 22. 9. 2026 zrušen, viz
-  kořenový `HISTORIE.md`), barevné odznaky v buňkách dne
+  archiv `HISTORIE.md`), barevné odznaky v buňkách dne
   (zelená = Rada přes `--field`, bordó = Zastupitelstvo přes
   `--burgundy`) prolinkované na `/jednani/#{typ}-{datum}`. Pod mřížkou
   je callout **„Kalendář čerpá z těchto zdrojů"** — bulletkový seznam
@@ -1747,7 +1747,7 @@ Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/
    dotčeného souboru jednou větou, co a proč se změnilo. Nenašel-li
    plakát nic nového, hlas to výslovně jako „zkontrolováno, beze změny".
    Při reálné změně přepiš i řádek Kalendář v tabulce `README.md` →
-   „Stav sekcí" a přidej záznam do `HISTORIE.md` (viz `CLAUDE.md` →
+   „Stav sekcí" a změnu popiš ve zprávě commitu (viz `CLAUDE.md` →
    „Konvence"), pokud to krok 8 postupu už sám neudělal.
 
 #### Na co si dát pozor
@@ -1795,7 +1795,7 @@ jako soubor a chybějící zdroj nahlásí, místo aby si obsah domyslel.
    nejstarších, teprve pak build a commit. Nestihneš-li to, běh označ
    „NEÚPLNÉ“ a vypiš zdroje po lhůtě — příští běh začne od nejstarších ve
    stavovém souboru. Nikdy nehlas „žádné nalezeny“ bez dodatku „(projito N
-   z M)“. Stavový soubor commituj spolu se záznamem do `HISTORIE.md`.
+   z M)“. Stavový soubor commituj s tímto údajem ve zprávě commitu.
    **Neúplný běh se opakuje:** po „NEÚPLNÉ“ spustit další průchod od
    nejstarších zdrojů a pokračovat, dokud běh není úplný (viz „Úplnost běhu“
    v dokumentu); trvale nenačitatelné zdroje jsou mezery, ne důvod k
@@ -1828,7 +1828,7 @@ jako soubor a chybějící zdroj nahlásí, místo aby si obsah domyslel.
      nově potvrzené rezervace, nebo „zkontrolováno, beze změny“, nebo
      „přeskočeno: <důvod>“. Bez tohohle řádku není běh úplný.
 4. Běh ukonči podle části „Výpis na konci běhu“ dokumentu: záznam „Nové
-   akce ze sociálních sítí“ do `HISTORIE.md` (vždy), build, commit jen
+   akce ze sociálních sítí“ do zprávy commitu (vždy), build, commit jen
    vlastních změn (`DoPecek-commit`) a push podle `CLAUDE.md`.
 
 #### Poznámka k prostředí
@@ -2052,12 +2052,12 @@ křesťanské akademie v Kulturním středisku Pečky (nejnovější nahoře).
    (`akce.json` upravuj nástrojem Edit, ne skriptem), pak
    `python3 kalendar/scripts/update-kalendar.py` a `python3 scripts/build.py`.
 2. Řádek Kalendář ve „Stav sekcí“ (`README.md`) přepiš jen při reálné
-   změně obsahu (datum kontroly vždy); záznam „Nové akce ze sociálních
-   sítí“ přidej nahoru `HISTORIE.md` **vždy**, i když nic nového nebylo
-   (je to zároveň evidence data poslední kontroly pro příští běh).
+   změně obsahu (datum kontroly vždy); zpráva commitu začíná „Nové akce ze
+   sociálních sítí“ a popisuje běh, i když nic nového nebylo (datum poslední
+   kontroly pro příští běh drží stavový soubor).
 3. Commit jen vlastních změn (`DoPecek-commit`) a push podle `CLAUDE.md`
-   → „Git / GitHub“. Nezměnilo-li se nic v repu, necommituj; záznam do
-   `HISTORIE.md` ale změnou je, takže se commituje.
+   → „Git / GitHub“. Nezměnilo-li se nic v repu (ani stavový soubor),
+   necommituj.
 
 #### Bezobslužný běh bez potvrzování
 
@@ -2103,9 +2103,9 @@ skupin ty, které se na dané síti dají otevřít). Fotky bez změny
   zdroj kontrolu po lhůtě. Teprve úplný běh se označí jako úplný. Zdroj, který
   se opakovaně nepodaří načíst (prázdný výstup po zopakování), se zapíše jako
   mezera a opakování kvůli němu nepokračuje donekonečna;
-- ve výpisu i v záznamu `HISTORIE.md` napiš **„NEÚPLNÉ“**, kolik zdrojů
+- ve výpisu i ve zprávě commitu napiš **„NEÚPLNÉ“**, kolik zdrojů
   je po lhůtě a které účty nebo záložky to jsou (příští běh začne od
-  nejstarších ze stavového souboru, ne od textu v `HISTORIE.md`);
+  nejstarších ze stavového souboru, ne od textu dřívějšího výpisu);
 - nehlas „NEÚPLNÉ“ kvůli zdrojům, které lhůtu ještě nepřekročily;
 - nikdy nepiš „nové akce: žádné nalezeny“ bez dodatku „(projito N z M)“;
 - účet, jehož záložku se nepodařilo načíst, je mezera, ne „nic nenalezeno“.

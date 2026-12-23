@@ -185,15 +185,15 @@ Schválené týdenní piloty převzetí rutin od Claude in Chrome; po
   mezeru. Jedna akce = jeden záznam (shoda podle dne, času a
   místa/pořadatele), doklad z pecky.cz je `evidence[0]`.
 - Po každé kontrole přepsat řádek sekce v tabulce „Stav sekcí“
-  v `README.md` a přidat odstavec nahoru do `HISTORIE.md`.
+  v `README.md` a popsat změnu ve zprávě commitu (`HISTORIE.md` je od
+  23. 12. 2026 uzavřený archiv, nepřipisuje se).
 - Texty na web bez „my“ a interního slangu, konkrétní údaje místo
   „často/dlouho“; zmínky jednání, usnesení a konkrétních příspěvků
   vždy jako odkazy; budoucí datum s chipem podle `CLAUDE.md`.
-- **Kolize se sdílenými soubory** (`README.md`, `HISTORIE.md`,
+- **Kolize se sdílenými soubory** (`README.md`,
   `kalendar/akce.json`): před zápisem zapracovat aktuální `main`,
   při konfliktu zachovat záznamy z obou stran (Stav sekcí řazený od
-  nejnovější změny, u každé sekce jeden řádek, nový záznam v
-  `HISTORIE.md` nahoře) a generované soubory přegenerovat, ne slučovat
+  nejnovější změny, u každé sekce jeden řádek) a generované soubory přegenerovat, ne slučovat
   ručně.
 
 ## Hranice

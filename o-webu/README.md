@@ -91,7 +91,7 @@ Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/
 3. Datum poslední aktivity je datum skutečného příspěvku/videa, **nikdy
    datum kontroly**. Vyjde-li u mnoha účtů najednou totéž datum (typicky
    dnešní), je to varovný signál chyby čtení — ověř to (viz běh
-   19. 9. 2026 v `HISTORIE.md`).
+   19. 9. 2026 v archivu `HISTORIE.md`).
 4. Obnov i stránku `/jednani/youtube.html` (zhlédnutí záznamů zastupitelstva
    na YouTube) — krok 4a dokumentu, `python3 jednani/update-youtube.py`.
 5. Spusť skill `DoPecek-facebook-monitoring` (Monitoring Facebooku města
@@ -118,7 +118,7 @@ Ukonči podle kroků 5–6 dokumentu a `CLAUDE.md` → „Konvence":
 `python3 scripts/build.py`, ověření na `/o-webu/`,
 přepsaný řádek O webu v tabulce `README.md` → „Stav sekcí"
 (datum kontroly vždy, datum změny a „Co naposledy" jen při reálné
-změně), záznam v `HISTORIE.md`, a výpis po účtech: kde se změnil počet
+změně), a výpis po účtech: kde se změnil počet
 (o kolik), kde je nová aktivita, které jsou dlouhodobě neaktivní.
 „Beze změny“ je platný výsledek — nikdy nemlčet. Do výpisu přidej vlastní
 řádek „Monitoring Facebooku“ (i „zkontrolováno, beze změny“).
@@ -148,7 +148,8 @@ samostatný skill `DoPecek-nove-akce-check` (sekce „Detailní postup: nové ak
 a vlastní naplánovaný úkol. Narazí-li kontrola mimochodem na akci, zapíše ji
 podle sekce „Detailní postup: akce z plakátu“ v `kalendar/README.md`, ale nehledá ji.
 
-Podrobnosti dřívějších běhů a změn metod jsou v `HISTORIE.md`.
+Podrobnosti dřívějších běhů a změn metod jsou v archivu `HISTORIE.md`
+(do 23. 12. 2026) a v `git log`.
 
 #### Prostředí
 
@@ -303,7 +304,7 @@ musí být nové číslo a datum (přesné datum v tooltipu).
 
 - `README.md` → „Stav sekcí“: přepsat řádek O webu (datum kontroly vždy,
   datum změny a „Co naposledy“ jen při reálné změně).
-- `HISTORIE.md`: odstavec nahoru.
+- Zpráva commitu: co se změnilo a proč.
 - Hlášení: u kterých účtů se změnil počet (o kolik), kde je nová aktivita,
   které účty jsou dlouhodobě neaktivní, které údaje se nepodařilo přečíst.
   „Beze změny“ je platný výsledek, nemlčet.

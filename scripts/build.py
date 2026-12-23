@@ -2759,6 +2759,10 @@ def check_ucast_bodu():
 
 
 if __name__ == '__main__':
+    nezname = [a for a in sys.argv[1:] if a != '--no-check']
+    if nezname:  # --help i překlep: jen nápověda, nic se negeneruje
+        print(__doc__.strip())
+        sys.exit(0 if nezname[0] in ('-h', '--help') else 2)
     build_org_colors()
     build_noviny_issues()
     build_peckybot_index()

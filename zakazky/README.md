@@ -59,7 +59,7 @@ Struktura:
    starších ID. V takovém případě jen doplň nová ID (nic nemaž) a do
    `note` napiš, co bylo ověřeno a že úplná rekonciliace pole `ids` se
    nedělala.
-6. Zapsat běh do `HISTORIE.md` v kořeni, k příslušnému
+6. Zapsat běh do zprávy commitu, k příslušnému
    zdroji v `sources.json` a do tabulky „Stav sekcí" (datum kontroly
    vždy, datum změny jen při reálné změně obsahu — viz `CLAUDE.md` →
    Konvence).
@@ -121,6 +121,6 @@ z lokální relace s Chrome — neobcházej to a nic nedopočítávej.
 Ukonči podle `CLAUDE.md` → „Konvence": `python3 scripts/build.py`
 (jen při změně obsahu), přepsaný řádek Zakázky v tabulce `README.md` →
 „Stav sekcí" (datum kontroly vždy, datum změny a „Co naposledy" jen při
-reálné změně), záznam v `HISTORIE.md` a u zdroje v `sources.json`, a výpis
+reálné změně), záznam u zdroje v `sources.json`, a výpis
 změn po souborech. „Zkontrolováno, beze změny" je platný výsledek —
 nikdy o sekci nemlčet.

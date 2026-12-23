@@ -78,7 +78,7 @@ rozpočet 8 USD. Dotazy se anonymně ukládají 90 dní (bez IP adresy a cookie)
 | Na oběd | aktualizace nabídky restaurací | skill `DoPecek-obedy` |
 | Veřejná data | Hlídač státu (smlouvy, zakázky, dotace, platy, insolvence) přes MCP | `CLAUDE.md` → Poznámky k datům |
 | Typografie | pevné mezery doplňuje build | `TYPOGRAFIE.md` |
-| Evidence změn | řádek ve „Stav sekcí“ v `README.md` a záznam v `HISTORIE.md` | `CLAUDE.md` |
+| Evidence změn | řádek ve „Stav sekcí“ v `README.md` a zpráva commitu | `CLAUDE.md` |
 | Publikace | commit se zprávou přes `-F`, push přes `scripts/git-sync.sh` | `CLAUDE.md`, skill `DoPecek-commit` |
 | Vzhled | tokeny a pravidla z design systému DoPeček.cz | `CLAUDE.md` → Design systém |
 

@@ -1572,7 +1572,7 @@ Ukonči podle posledního kroku dokumentu (výpis změn po souborech, vč.
 řádku Tělocvična i při nulovém nálezu) a podle `CLAUDE.md` →
 „Konvence": přepsané řádky dotčených sekcí v tabulce `README.md` →
 „Stav sekcí" (Jednání, a podle nálezu i Tělocvična/Pozemky/Prostory/Kalendář),
-záznam v `HISTORIE.md`, `sources.json`. „Zkontrolováno, beze změny" je platný
+`sources.json`, zpráva commitu. „Zkontrolováno, beze změny" je platný
 výsledek u každé zkontrolované věci — nikdy nemlčet.
 
 #### Související postupy
@@ -1970,7 +1970,7 @@ Ukončená se znovu nestahují. Data: `usneseni/terminy.json` (generuje `update-
    zbytek se stáhne při dalším běhu.
 3. `python3 usneseni/obnovit-terminy.py import` — zapíše do `terminy-stazene.json`, přegeneruje `terminy.json`,
    smaže zpracované soubory a vypíše změny („UZ-45-6/26: termín 2026-10-31 → 2026-12-31“, „ukončeno – → …“).
-   Výpis změn patří do výpisu běhu a do `HISTORIE.md` (jen počet a pozoruhodné změny, ne celý seznam).
+   Výpis změn patří do výpisu běhu a do zprávy commitu (jen počet a pozoruhodné změny, ne celý seznam).
 4. `python3 scripts/build.py`. Nová usnesení z nově přidaného jednání (krok 5b) po tomto kroku už termíny mají;
    pokud je `seznam` vypíše bez záznamu, stáhnou se stejně.
 
@@ -2372,7 +2372,7 @@ Najdeš-li takový bod:
    (`.stamp`); co zápis neříká (dopad na termín, cenu, odpovědnost),
    přiznej jako mezeru — nedopočítávat a nedomýšlet.
 4. Zapiš změnu do `telocvicna/HISTORIE.md` (nový blok „## Doplněno <datum>“ na konec),
-   do kořenového `HISTORIE.md` a přepiš řádek Tělocvična
+   a přepiš řádek Tělocvična
    v tabulce „Stav sekcí“.
 5. **Nahlaš to ve shrnutí běhu** — viz krok 11.
 

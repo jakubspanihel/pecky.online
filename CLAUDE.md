@@ -210,18 +210,18 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   přepsat její řádek v tabulce `README.md` → „Stav sekcí" (build ji vykreslí na
   stránce `/o-webu/changelog.html` — Historie změn na webu; ručně se tam nepíše): datum kontroly
   vždy, datum změny a sloupec „Co naposledy" jen při reálné změně obsahu
-  (**jen poslední změna, bez řetězce „dřív: …“** — starší patří do
-  `HISTORIE.md`; při nové změně text buňky přepsat, ne doplnit);
+  (**jen poslední změna, bez řetězce „dřív: …“** — starší zůstává
+  v historii gitu; při nové změně text buňky přepsat, ne doplnit);
   pak řádek přesunout na správné místo v řazení (nejnovější změna nahoře).
   Datumy se drží absolutní — relativní stáří se dopočítává až při čtení,
   nikdy se do souboru nezapisuje. Restrukturalizace a refactory se do
   tabulky nezapisují.
-- **Deník běhů patří do `HISTORIE.md`**, ne do `README.md`. Každá kontrola
-  nebo změna obsahu přidá **nahoru** kořenového `HISTORIE.md` odstavec
-  „D. měsíce RRRR (co za běh/úpravu). …“ (co se změnilo a proč, po
-  souborech). Sekce s vlastním deníkem (zatím Tělocvična →
+- **Deník běhů je zpráva commitu.** Každá kontrola nebo změna obsahu do ní
+  zapíše, co se změnilo a proč, po souborech (i „NEÚPLNÉ“ a mezery);
+  dohledání přes `git log`. Kořenový `HISTORIE.md` je uzavřený archiv do
+  23. 12. 2026 a nepřipisuje se. Sekce s vlastním deníkem (zatím Tělocvična →
   `telocvicna/HISTORIE.md`, **na konec** blok „## Doplněno <datum>: …“,
-  soubor je řazen chronologicky vzestupně) zapíše navíc tam. README sekcí obsahují jen platný stav a postup, žádné datované
+  soubor je řazen chronologicky vzestupně) do něj zapisuje dál. README sekcí obsahují jen platný stav a postup, žádné datované
   podsekce („Doplněno…“, „od 25. 9.“) — tabulka „Stav sekcí“ zůstává
   v `README.md`, protože ji čte build.
 - Údaj „Poslední kontrola: před N dny“ pod nadpisem sekce (šedě, bez

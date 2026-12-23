@@ -516,6 +516,6 @@ Ukonči podle `CLAUDE.md` → „Konvence": `python3 scripts/build.py`
 (jen při změně obsahu; při novém vydání je build povinný — přepíše počet
 vydání a obálku v banneru Pečeckých novin na Domů), přepsaný řádek Pečecké noviny v tabulce
 `README.md` → „Stav sekcí" (datum kontroly vždy, datum změny a „Co
-naposledy" jen při novém vydání), záznam v `HISTORIE.md`, a výpis změn po
+naposledy" jen při novém vydání), a výpis změn po
 souborech. „Zkontrolováno, beze změny" je platný výsledek — nikdy
 o sekci nemlčet.

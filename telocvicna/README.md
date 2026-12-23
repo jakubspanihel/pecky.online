@@ -52,8 +52,8 @@ běhu.
    Facebook), drž jako jednostranné tvrzení pod jménem, ne jako závěr.
    Nikdy nedopočítávat čísla, která zdroj neuvádí.
 5. **Přegeneruj** — `python3 scripts/build.py`.
-6. **Zapiš stopu**: nový blok „## Doplněno <datum>“ na konec `telocvicna/HISTORIE.md`, záznam
-   v `HISTORIE.md` v kořeni a přepsaný řádek Tělocvična
+6. **Zapiš stopu**: nový blok „## Doplněno <datum>“ na konec `telocvicna/HISTORIE.md`
+   a přepsaný řádek Tělocvična
    v tabulce „Stav sekcí“ (datum kontroly vždy, datum změny a sloupec
    „Co naposledy“ jen při reálné změně obsahu).
 7. **Reportuj.** Ve shrnutí běhu vždy uveď, co se v sekci změnilo —
@@ -156,7 +156,7 @@ Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/
 #### Závěr běhu
 
 Ukonči podle `CLAUDE.md` → „Konvence" a kroků 5–7 postupu v
-`telocvicna/README.md`: build, záznam v `telocvicna/HISTORIE.md`
-a v kořenovém `HISTORIE.md`, přepsaný řádek Tělocvična v tabulce „Stav sekcí" a výpis
+`telocvicna/README.md`: build, záznam v `telocvicna/HISTORIE.md`,
+přepsaný řádek Tělocvična v tabulce „Stav sekcí" a výpis
 změn po souborech. Nenajde-li se nic, napiš přímo „Tělocvična:
 zkontrolováno, beze změny" — ten řádek nesmí chybět.

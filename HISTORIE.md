@@ -1,3 +1,5 @@
+> **Uzavřený archiv do 23. 12. 2026.** Nové záznamy se sem nepřipisují; deník běhů je ve zprávách commitů (`git log`).
+
 23. prosince 2026 (Voda, jen celková cena). `content/voda.html`: ve srovnání s okolními obcemi zrušen přepínač Celkem / Vodné / Stočné, graf ukazuje jen celkovou cenu a rozpad je v popisku bodu. `voda/README.md`: popis upraven.
 
 23. prosince 2026 (agent PečkyBot se jmenuje Muse). Na žádost

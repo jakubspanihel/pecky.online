@@ -50,7 +50,7 @@ tomu, co je v tabulkách v `content/smlouvy.html`.
    být, dokud nerozhodne. (Nastalo 30. 8. 2026: skupina 182 → 179 smluv,
    úřad 47 → 46, bez nové smlouvy; ponecháno beze změny.)
 5. Po změně `content/smlouvy.html` spustit `python3 scripts/build.py`.
-6. Zapsat běh do `HISTORIE.md` v kořeni, k příslušnému zdroji
+6. Zapsat běh do zprávy commitu, k příslušnému zdroji
    v `sources.json` a do tabulky „Stav sekcí" (viz `CLAUDE.md` → Konvence).
 
 ## Postupy rutin (jeden zdroj pravdy)
@@ -89,6 +89,6 @@ vyhledávání Hlídače dává jiný tvar dat a čísla by nebyla srovnatelná)
 Ukonči podle `CLAUDE.md` → „Konvence": `python3 scripts/build.py`
 (jen při změně obsahu), přepsaný řádek Smlouvy v tabulce `README.md` →
 „Stav sekcí" (datum kontroly vždy, datum změny a „Co naposledy" jen při
-reálné změně), záznam v `HISTORIE.md` a u zdroje v `sources.json`, a výpis
+reálné změně), záznam u zdroje v `sources.json`, a výpis
 změn po souborech. „Zkontrolováno, beze změny" je platný výsledek —
 nikdy o sekci nemlčet.

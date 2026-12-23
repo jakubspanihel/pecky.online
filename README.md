@@ -100,9 +100,9 @@ a přesune ho na správné místo v řazení. Ostatní řádky nechá být.
 
 ## Historie změn
 
-Podrobný deník běhů a úprav (nejnovější nahoře) je v
-[`HISTORIE.md`](HISTORIE.md). Do tohoto souboru se zapisuje jen aktuální
-stav; datovaný zápis běhu patří do `HISTORIE.md`.
+Do tohoto souboru se zapisuje jen aktuální stav. Datovaný zápis běhu je
+zpráva commitu (`git log`). Starší deník do 23. 12. 2026 je v archivu
+[`HISTORIE.md`](HISTORIE.md).
 
 ## Publikování na GitHub Pages
 
@@ -149,7 +149,7 @@ Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/
 Na tomhle repu běží často víc relací najednou (naplánované kontroly,
 ruční úpravy). Pracovní strom proto skoro vždy obsahuje cizí
 rozpracované změny a `git add` celého souboru by je přibalilo — hlavně
-u sdíleného `README.md` (tabulka „Stav sekcí"; deník běhů je v `HISTORIE.md` — také sdílený, nejnovější záznam se přidává nahoře), kde vlastní
+u sdíleného `README.md` (tabulka „Stav sekcí"), kde vlastní
 a cizí řádky sousedí. Tenhle skill popisuje, jak commitnout jen své.
 
 Pomocný skript: `_claude_skills/DoPecek-commit/snapshot.py`
@@ -401,9 +401,9 @@ Soubory čti a měň nástroji Read, Grep, Edit a Write.
    zdroje jsou bot-chráněné/JS-vykreslované a jak se čtou);
    `TROUBLESHOOTING.md` — provozní pasti prostředí (velké soubory,
    git, dev server) a jejich obejití.
-2. `README.md` → tabulka „Stav sekcí"; podrobná historie běhů je v `HISTORIE.md`.
+2. `README.md` → tabulka „Stav sekcí"; podrobná historie běhů je v `git log`.
    Tabulku build vykresluje i na stránce Historie změn na webu
-   (`/o-webu/changelog.html`, odkaz v patičce) — zapisuje se jen do README. Podrobný zápis běhu patří do `HISTORIE.md`.
+   (`/o-webu/changelog.html`, odkaz v patičce) — zapisuje se jen do README. Podrobný zápis běhu patří do zprávy commitu.
 3. `sources.json` — poznámky u jednotlivých zdrojů z minulých běhů.
 
 ##### 2. Projdi sekce v režimu „týdně"
@@ -566,7 +566,7 @@ tohle pravidlo je jen společná pojistka pro případ, že dílčí postup
 
 ##### 3. Ulož
 Závěrečné kroky (přegenerování webu přes `python3 scripts/build.py`,
-přepsání tabulky „Stav sekcí", záznam v `HISTORIE.md`, `sources.json`) se řídí
+přepsání tabulky „Stav sekcí", `sources.json`, zpráva commitu) se řídí
 `CLAUDE.md` → „Konvence". Nic z toho tady neopisuju — přečti si to tam
 a proveď to u každé dotčené sekce zvlášť.
 
