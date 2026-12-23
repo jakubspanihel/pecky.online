@@ -602,7 +602,7 @@ def _cz(iso):
 
 
 def chunks_okolo():
-    """Sekce /okolo/ (Pro přespolní): obce správního obvodu Peček, popisy znaků a vlajek z registru symbolů."""
+    """Sekce /okolo/ (Okolo Peček): obce správního obvodu Peček, popisy znaků a vlajek z registru symbolů."""
     p = ROOT / 'okolo/vesnice-okolo.json'
     if not p.exists():
         return []
@@ -617,7 +617,7 @@ def chunks_okolo():
             't': 'Okolo — Obce ve správním obvodu Peček',
             'x': (f"Obce ve správním obvodu obce s pověřeným obecním úřadem Pečky (okres {first.get('okres', 'Kolín')}, "
                   f"{first.get('kraj', 'Středočeský')} kraj): {names}. Obce v okolí Peček, vesnice kolem Peček, "
-                  f"sousední obce. Stránka Okolo (Pro přespolní) zobrazuje mapu těchto {len(obce)} obcí se znaky a vlajkami. "
+                  f"sousední obce. Stránka Okolo Peček zobrazuje mapu těchto {len(obce)} obcí se znaky a vlajkami. "
                   f"Zdroj: registr komunálních symbolů (rekos.psp.cz), stav k {_cz(d.get('stazeno', ''))}."),
         })
     for o in obce:

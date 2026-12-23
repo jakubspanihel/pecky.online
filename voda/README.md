@@ -32,7 +32,7 @@ v `years` na rok, nejnovější nahoře; `celkem` = vodné + stočné.
   ceník na rok 2026 je potřeba dohledat na pecky.cz.
 
 ## Data: `ceny-v-okoli.json`
-Vodné a stočné v obcích ze sekce Pro přespolní (`okolo/README.md`), Kč/m³.
+Vodné a stočné v obcích ze sekce Okolo Peček (`okolo/README.md`), Kč/m³.
 Na webu se zatím nezobrazuje. `zdroje` je slovník klíč → `label`, `url`,
 `stazeno`; u každé obce pole `vodne` a `stocne`, nejnovější nahoře.
 Záznam platí od `plati_od` do další změny (ceníky se mění i během roku);

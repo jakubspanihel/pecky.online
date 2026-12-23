@@ -58,6 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Okolo Peček](okolo/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | sekce přejmenována z „Pro přespolní“; na mapě je nově 15 sousedních obcí (světlejší, bez znaku) kolem devíti obcí správního obvodu |
 | [Na oběd](naobed/README.md) | denně | 23. 12. 2026 | 23. 12. 2026 | Nové menu U Marka na 23. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 23. 12. (další den 4. 1. 2027) |
 | [O webu](o-webu/README.md) | týdně | 23. 12. 2026 | 23. 12. 2026 | Sociální sítě: kontrola všech 53 účtů, nové počty u 6 a nová aktivita u 11; prosincové počty reakcí v Monitoringu Facebooku města k 23. 12. |
 | [Kalendář](kalendar/README.md) | týdně | 23. 12. 2026 | 23. 12. 2026 | Kontrola příspěvků 14 účtů a Aktualit města bez nové akce; k Silvestru v hospůdce 31. 12. doplněn doklad z plakátu 19. 12. |
@@ -77,7 +78,6 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [Dotace od města](dotace/README.md) | na vyžádání | 25. 10. 2026 | 20. 11. 2026 | nová stránka `/dotace/`: sloupcový graf dotací po letech 2016–2026 a příjemcích (77 smluv, 17,94 mil. Kč), investiční akce Sokola 2019 a tabulka dodatků ke smlouvám |
 | [Plán](plan/README.md) | na vyžádání | 25. 10. 2026 | 25. 10. 2026 | projity všechny dokumenty strategického plánu na pecky.cz: nový výklad plnění plánu (Excel 2020: 197 z 339 úkolů 2016–2020 splněno), čísla 697 úkolů / 558,5 mil. Kč po aktualizaci 2020, tabulka dalších položek Akčního plánu 2024–2026 a srovnání částek |
 | [Pozemky](pozemky/README.md) | odvozená | 17. 12. 2026 | 18. 10. 2026 | fulltextové vyhledávání v tabulkách Nákup/Prodej (`?q=` v URL, Kopírovat odkaz); doplněno 133 bodů ze starších jednání 2013–3/2021 (nákup 95, prodej 44 unikátních obchodů) |
-| [Pro přespolní](okolo/README.md) | na vyžádání | 17. 10. 2026 | 17. 10. 2026 | nová stránka `/okolo/` (sekundární menu): SVG mapa devíti obcí správního obvodu Peček s názvy a zvýrazněnou obcí Pečky (hranice z OpenStreetMap, generátor `okolo/update-mapa.py`, data `okolo/mapa.json`) |
 | [Volby](volby/README.md) | odvozená | — | 10. 10. 2026 | graf „Volební účast stoupá“ doplněn o sloupec 2026 (53,68 %, 1 964 lidí), upraven text pod grafem a zdroje |
 | [Volby 2014](volby/2014/README.md) | uzavřené | — | 10. 10. 2026 | nová stránka `/volby/2014/`: výsledky pěti uskupení, tabulka 21 zvolených podle osobních hlasů s funkcemi, tlačítko ročníku v rozcestníku |
 | [Volby 2022](volby/2022/README.md) | uzavřené | — | 10. 10. 2026 | nový blok „Kolik kdo dostal hlasů od voličů?“: tabulka 21 zvolených zastupitelů podle osobních hlasů s pořadím na kandidátce, funkcemi a legendou uskupení; odstraněn blok „Kdo byl zvolen“ |

@@ -147,9 +147,10 @@ MANIFEST = {
         'Voda ve městě Pečky.',
         False),
     'okolo': (
-        '/okolo/', 'Pro přespolní',
+        '/okolo/', 'Okolo Peček',
         'Mapa obcí správního obvodu Peček: Pečky, Cerhenice, Vrbčany, '
-        'Dobřichov, Tatce, Chotutice, Plaňany, Radim a Ratenice.',
+        'Dobřichov, Tatce, Chotutice, Plaňany, Radim a Ratenice, a sousedních '
+        'obcí.',
         False),
     'kalendar': (
         '/kalendar/', 'Kalendář',

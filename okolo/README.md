@@ -1,7 +1,7 @@
-# Okolo (Pro přespolní) — obce ve správním obvodu Peček
+# Okolo Peček — obce v okolí
 
 Sekce `/okolo/` o obcích v okolí Peček. Stránka `content/okolo.html` zobrazuje
-SVG mapu devíti obcí (sekundární menu v `assets/footer.html`, řádek ve
+SVG mapu devíti obcí správního obvodu a 15 sousedních obcí (sekundární menu v `assets/footer.html`, řádek ve
 „Stavu sekcí“ v kořenovém `README.md`). Znaky obcí jsou na mapě; popisy symbolů
 na stránce zatím nejsou.
 
@@ -13,8 +13,15 @@ na stránce zatím nejsou.
 | `vesnice-okolo.json` | Obce správního obvodu obce s pověřeným obecním úřadem Pečky (okres Kolín, Středočeský kraj) včetně popisů znaku a vlajky |
 | `loga/` | Obrázky znaků a vlajek (`<id>-znak.*`, `<id>-vlajka.*`), velikost do 800×500 px |
 
-## Obce (9)
-Pečky, Cerhenice, Vrbčany, Dobřichov, Tatce, Chotutice, Plaňany, Radim, Ratenice.
+## Obce na mapě (24)
+Správní obvod (9, `OBCE` v generátoru, na mapě vybarvené a se znakem): Pečky,
+Cerhenice, Vrbčany, Dobřichov, Tatce, Chotutice, Plaňany, Radim, Ratenice.
+
+Sousední obce (15, `SOUSEDE`, světlejší a bez znaku): mají s některou obcí
+obvodu společnou hranici (zjištěno z OpenStreetMap přes Overpass API,
+23. 12. 2026) — Břežany I, Chrášťany, Hořany, Klučov, Kostelní Lhota, Krychnov,
+Libodřice, Milčice, Sokoleč, Svojšice, Třebovle, Velim, Vrbová Lhota, Zalešany,
+Žabonosy.
 
 ## Struktura `vesnice-okolo.json`
 Kořen: `zdroj` (URL výpisu), `stazeno` (datum stažení, 17. 10. 2026), `obce[]`.

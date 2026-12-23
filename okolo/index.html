@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pro přespolní</title>
-<meta name="description" content="Mapa obcí správního obvodu Peček: Pečky, Cerhenice, Vrbčany, Dobřichov, Tatce, Chotutice, Plaňany, Radim a Ratenice.">
+<title>Okolo Peček</title>
+<meta name="description" content="Mapa obcí správního obvodu Peček: Pečky, Cerhenice, Vrbčany, Dobřichov, Tatce, Chotutice, Plaňany, Radim a Ratenice, a sousedních obcí.">
 <link rel="canonical" href="https://dopecek.cz/okolo/">
-<meta property="og:title" content="Pro přespolní">
-<meta property="og:description" content="Mapa obcí správního obvodu Peček: Pečky, Cerhenice, Vrbčany, Dobřichov, Tatce, Chotutice, Plaňany, Radim a Ratenice.">
+<meta property="og:title" content="Okolo Peček">
+<meta property="og:description" content="Mapa obcí správního obvodu Peček: Pečky, Cerhenice, Vrbčany, Dobřichov, Tatce, Chotutice, Plaňany, Radim a Ratenice, a sousedních obcí.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dopecek.cz/okolo/">
 <meta property="og:site_name" content="Do Peček . cz">
@@ -16,8 +16,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pro přespolní">
-<meta name="twitter:description" content="Mapa obcí správního obvodu Peček: Pečky, Cerhenice, Vrbčany, Dobřichov, Tatce, Chotutice, Plaňany, Radim a Ratenice.">
+<meta name="twitter:title" content="Okolo Peček">
+<meta name="twitter:description" content="Mapa obcí správního obvodu Peček: Pečky, Cerhenice, Vrbčany, Dobřichov, Tatce, Chotutice, Plaňany, Radim a Ratenice, a sousedních obcí.">
 <meta name="twitter:image" content="https://dopecek.cz/okolo/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicons/favicon-32.png">
@@ -84,23 +84,31 @@
 
 <main>
   <style>
-    .okolo-mapa{display:block; width:100%; max-width:760px; height:auto; margin:var(--space-5) auto 0;}
+    .okolo-mapa{display:block; width:100%; max-width:900px; height:auto; margin:var(--space-5) auto 0;}
     .okolo-mapa .obec{fill:var(--material-deep); stroke:var(--white); stroke-width:2.5; stroke-linejoin:round; cursor:default; transition:fill .12s;}
     .okolo-mapa .obec.pecky{fill:color-mix(in srgb, var(--burgundy) 35%, var(--white));}
     .okolo-mapa .obec.zvyrazneno{fill:color-mix(in srgb, var(--cyan-deep) 40%, var(--white));}
     .okolo-mapa .obec.pecky.zvyrazneno{fill:var(--burgundy);}
+    .okolo-mapa .obec.soused{fill:color-mix(in srgb, var(--material-deep) 35%, var(--white)); stroke:var(--material-deep);}
+    .okolo-mapa .obec.soused.zvyrazneno{fill:color-mix(in srgb, var(--cyan-deep) 18%, var(--white));}
+    .okolo-mapa text.soused{font-size:17px; font-weight:400; opacity:.75;}
     .okolo-mapa image.znak{pointer-events:none;}
-    .okolo-mapa text{font-family:var(--font-body); font-size:25px; font-weight:var(--fw-semibold); fill:var(--ink); text-anchor:middle; pointer-events:none; paint-order:stroke; stroke:var(--white-a80); stroke-width:5px; stroke-linejoin:round;}
-    .okolo-mapa text.pecky{font-size:30px; font-weight:var(--fw-bold);}
+    .okolo-mapa text{font-family:var(--font-body); font-size:21px; font-weight:var(--fw-semibold); fill:var(--ink); text-anchor:middle; pointer-events:none; paint-order:stroke; stroke:var(--white-a80); stroke-width:5px; stroke-linejoin:round;}
+    .okolo-mapa text.pecky{font-size:25px; font-weight:var(--fw-bold);}
+    @media (max-width:600px){
+      .okolo-mapa text{font-size:28px;}
+      .okolo-mapa text.pecky{font-size:33px;}
+      .okolo-mapa text.soused{font-size:24px;}
+    }
   </style>
   <section class="panel active" id="panel-okolo">
-    <h2 class="title display">Pro přespolní</h2>
-    <p class="lastmod" data-date="2026-10-17">Poslední kontrola: 17. 10. 2026</p>
-    <p class="lede perex">Městský úřad Pečky je <b>pověřený obecní úřad</b>. To znamená, že vyřizuje některé úřední věci, například vedení matriky, i pro okolní menší obce, aby nemusely mít vlastní úředníky. Týká se to devíti obcí na mapě. Lidé z malé obce tak chodí na tyto úřady do nejbližšího většího města.</p>
+    <h2 class="title display">Okolo Peček</h2>
+    <p class="lastmod" data-date="2026-12-23">Poslední kontrola: 23. 12. 2026</p>
+    <p class="lede perex">Městský úřad Pečky je <b>pověřený obecní úřad</b>. To znamená, že vyřizuje některé úřední věci, například vedení matriky, i pro okolní menší obce, aby nemusely mít vlastní úředníky. Týká se to devíti obcí, které jsou na mapě vybarvené a mají znak. Světlejší jsou sousední obce, které do tohoto obvodu nepatří. Lidé z malé obce tak chodí na tyto úřady do nejbližšího většího města.</p>
 
     <h3 class="search-status" id="okolo-status"><span class="spinner" aria-hidden="true"></span>Načítám mapu…</h3>
     <div id="okolo-box" hidden>
-      <svg class="okolo-mapa" id="okolo-mapa" role="img" aria-label="Mapa obcí správního obvodu Peček"></svg>
+      <svg class="okolo-mapa" id="okolo-mapa" role="img" aria-label="Mapa obcí správního obvodu Peček a sousedních obcí"></svg>
     </div>
 
     <p><b>V Pečkách vyřídíte</b> matriku (narození, sňatky, úmrtí), přestupky, sociální poradenství a pomoc lidem v tíživé životní situaci, ochranu životního prostředí, dopravu na území města, místní poplatky a stavební záležitosti. Úřad sídlí na <a href="https://mapy.cz/zakladni?q=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%2078%2C%20Pe%C4%8Dky" target="_blank" rel="noopener">Masarykově náměstí 78</a> a úřední dny jsou pondělí a středa.</p>
@@ -110,7 +118,7 @@
     <p><b>Ve všech devíti obcích je na místním úřadě Czech POINT.</b> Tam zařídíte výpisy z katastru nemovitostí, obchodního rejstříku, živnostenského rejstříku a rejstříku trestů, výpis bodového hodnocení řidiče, zřízení datové schránky a přístup k ní a převod papírových dokumentů do elektronické podoby (a naopak).</p>
 
     <div class="callout">
-      <p>Zdroj hranic: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© přispěvatelé OpenStreetMap</a> (licence ODbL), hranice obcí s úrovní správního členění 8, stažené <span id="okolo-datum">17. 10. 2026</span>. Seznam obcí obvodu pochází z <a href="https://rekos.psp.cz/vyhledani-symbolu?obec=&poverena_obec=pe%C4%8Dky&popis=&kraj=27&okres=3204&od=&do=&typ=0&order=asc&sort=municipality.name_pou" target="_blank" rel="noopener">registru komunálních symbolů Poslanecké sněmovny</a>. Hranice jsou zjednodušené, mapa slouží k orientaci, ne k měření.</p>
+      <p>Zdroj hranic: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© přispěvatelé OpenStreetMap</a> (licence ODbL), hranice obcí s úrovní správního členění 8, stažené <span id="okolo-datum">17. 10. 2026</span>. Sousední obce jsou ty, které mají s některou obcí obvodu společnou hranici. Seznam obcí obvodu pochází z <a href="https://rekos.psp.cz/vyhledani-symbolu?obec=&poverena_obec=pe%C4%8Dky&popis=&kraj=27&okres=3204&od=&do=&typ=0&order=asc&sort=municipality.name_pou" target="_blank" rel="noopener">registru komunálních symbolů Poslanecké sněmovny</a>. Hranice jsou zjednodušené, mapa slouží k orientaci, ne k měření.</p>
     </div>
   </section>
   <script>
@@ -132,8 +140,8 @@
         svg.setAttribute('viewBox', '0 0 ' + d.sirka + ' ' + d.vyska);
         const prvky = {};
         const zvyrazni = (id, on) => (prvky[id] || []).forEach(e => e.classList.toggle('zvyrazneno', on));
-        d.obce.forEach(o => {
-          const cls = o.id === 'pečky' ? ' pecky' : '';
+        d.obce.sort((a, b) => a.obvod - b.obvod).forEach(o => {
+          const cls = o.id === 'pečky' ? ' pecky' : o.obvod ? '' : ' soused';
           const p = el('path', { d: o.d, class: 'obec' + cls });
           const t = el('text', { x: o.x, y: o.y, class: cls.trim() });
           t.textContent = o.nazev;
@@ -145,8 +153,8 @@
         });
         d.obce.forEach(o => {
           if (!znaky[o.id]) return;
-          const v = o.id === 'pečky' ? 64 : 48;
-          const img = el('image', { href: '/' + znaky[o.id], x: o.x - v / 2, y: o.y - 30 - v, width: v, height: v, preserveAspectRatio: 'xMidYMid meet', class: 'znak' });
+          const v = o.id === 'pečky' ? 52 : 38;
+          const img = el('image', { href: '/' + znaky[o.id], x: o.x - v / 2, y: o.y - 24 - v, width: v, height: v, preserveAspectRatio: 'xMidYMid meet', class: 'znak' });
           const tt = el('title', {});
           tt.textContent = 'Znak obce ' + o.nazev;
           img.appendChild(tt);
@@ -173,7 +181,7 @@
       <a class="navlink" href="/pozemky/">Pozemky</a>
       <a class="navlink" href="/prostory/">Prostory</a>
       <a class="navlink" href="/pokladna/">Pokladna</a>
-      <a class="navlink active" href="/okolo/">Pro přespolní</a>
+      <a class="navlink active" href="/okolo/">Okolo Peček</a>
       <a class="navlink" href="/o-webu/">O webu</a>
     </template>
   </nav>

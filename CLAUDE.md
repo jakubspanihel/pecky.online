@@ -48,7 +48,7 @@ Dokumentace neuvádí jinak. Tabulka je řazená podle URL:
 | Politická uskupení na Facebooku | `/o-webu/facebook-monitoring/uskupeni/` | `o-webu/facebook-monitoring/README.md` |
 | Monitoring úřední desky | `/o-webu/uredni-deska-monitoring/` | `o-webu/uredni-deska-monitoring/README.md` |
 | Obchvat | `/obchvat/` | `obchvat/README.md` |
-| Pro přespolní | `/okolo/` | `okolo/README.md` (+ `update-mapa.py`) |
+| Okolo Peček | `/okolo/` | `okolo/README.md` (+ `update-mapa.py`) |
 | PečkyBot | `/peckybot/` | `peckybot/README.md` |
 | Plán | `/plan/` | `plan/README.md` |
 | Pokladna | `/pokladna/` | `pokladna/README.md` |

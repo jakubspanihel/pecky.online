@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vygeneruje okolo/mapa.json — obrysy obcí správního obvodu Peček pro SVG mapu.
+"""Vygeneruje okolo/mapa.json — obrysy obcí v okolí Peček pro SVG mapu.
 
 Obrysy (hranice obcí) se stahují z OpenStreetMap přes Nominatim (relace
 admin_level=8), promítnou se jednoduchým zeměpisným promítáním
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'okolo' / 'mapa.json'
-UA = 'pecky.online-map/1.0 (jakubspanihel@gmail.com)'
+UA = 'pecky.online-map/1.0'
 
 # id (slug jako v vesnice-okolo.json) -> OSM relace obce
 OBCE = {
@@ -34,13 +34,22 @@ OBCE = {
     'radim': 441278,
     'ratenice': 441296,
 }
+# obce mimo správní obvod, které s ním sousedí (na mapě světlejší, bez znaku)
+SOUSEDE = {
+    'břežany-i': 441260, 'chrášťany': 436174, 'hořany': 441551, 'klučov': 441311,
+    'kostelní-lhota': 441527, 'krychnov': 441269, 'libodřice': 441284,
+    'milčice': 441540, 'sokoleč': 437259, 'svojšice': 441229, 'třebovle': 441256,
+    'velim': 441247, 'vrbová-lhota': 437094, 'zalešany': 441240, 'žabonosy': 441252,
+}
+# ruční posun popisku (x, y), kde by se překrýval se sousedním
+POSUN = {'žabonosy': (-30, 8)}
 WIDTH = 1000          # šířka viewBoxu
 PAD = 14              # okraj kolem map
 DEC = 1               # desetinná místa souřadnic ve výstupu
 
 
 def stahni():
-    ids = ','.join(f'R{r}' for r in OBCE.values())
+    ids = ','.join(f'R{r}' for r in {**OBCE, **SOUSEDE}.values())
     qs = urllib.parse.urlencode({
         'osm_ids': ids, 'format': 'jsonv2', 'polygon_geojson': 1,
         'polygon_threshold': 0.0002, 'accept-language': 'cs'})
@@ -72,13 +81,14 @@ def plocha(kruh):
 
 
 def main():
+    vse = {**OBCE, **SOUSEDE}
     data = stahni()
     podle_id = {int(e['osm_id']): e for e in data}
-    chybi = [i for i in OBCE.values() if i not in podle_id]
+    chybi = [i for i in vse.values() if i not in podle_id]
     if chybi:
         sys.exit(f'Nominatim nevrátil relace: {chybi}')
 
-    vsechny = [p for r in OBCE.values() for k in kruhy(podle_id[r]['geojson']) for p in k]
+    vsechny = [p for r in vse.values() for k in kruhy(podle_id[r]['geojson']) for p in k]
     lon0 = min(p[0] for p in vsechny)
     lat1 = max(p[1] for p in vsechny)
     kos = math.cos(math.radians(sum(p[1] for p in vsechny) / len(vsechny)))
@@ -92,7 +102,7 @@ def main():
         return ((sx(p[0])) * meritko + PAD, (sy(p[1])) * meritko + PAD)
 
     obce = []
-    for slug, rel in OBCE.items():
+    for slug, rel in vse.items():
         e = podle_id[rel]
         cesty, nej = [], (0, None)
         for k in kruhy(e['geojson']):
@@ -103,9 +113,11 @@ def main():
                 nej = (pl, tez)
         obce.append({
             'id': slug,
-            'nazev': e['name'],
+            'nazev': e['name'].replace('\u2160', 'I'),
+            'obvod': slug in OBCE,
             'd': ''.join(cesty),
-            'x': round(nej[1][0], 1), 'y': round(nej[1][1], 1),
+            'x': round(nej[1][0] + POSUN.get(slug, (0, 0))[0], 1),
+            'y': round(nej[1][1] + POSUN.get(slug, (0, 0))[1], 1),
         })
     OUT.write_text(json.dumps({
         'zdroj': 'OpenStreetMap (hranice obcí, admin_level=8), © přispěvatelé OpenStreetMap, ODbL',
