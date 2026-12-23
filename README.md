@@ -101,8 +101,7 @@ a přesune ho na správné místo v řazení. Ostatní řádky nechá být.
 ## Historie změn
 
 Do tohoto souboru se zapisuje jen aktuální stav. Datovaný zápis běhu je
-zpráva commitu (`git log`). Starší deník do 23. 12. 2026 je v archivu
-[`HISTORIE.md`](HISTORIE.md).
+zpráva commitu (`git log`).
 
 ## Publikování na GitHub Pages
 

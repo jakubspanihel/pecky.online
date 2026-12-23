@@ -218,8 +218,7 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   tabulky nezapisují.
 - **Deník běhů je zpráva commitu.** Každá kontrola nebo změna obsahu do ní
   zapíše, co se změnilo a proč, po souborech (i „NEÚPLNÉ“ a mezery);
-  dohledání přes `git log`. Kořenový `HISTORIE.md` je uzavřený archiv do
-  23. 12. 2026 a nepřipisuje se. Sekce s vlastním deníkem (zatím Tělocvična →
+  dohledání přes `git log`. Sekce s vlastním deníkem (zatím Tělocvična →
   `telocvicna/HISTORIE.md`, **na konec** blok „## Doplněno <datum>: …“,
   soubor je řazen chronologicky vzestupně) do něj zapisuje dál. README sekcí obsahují jen platný stav a postup, žádné datované
   podsekce („Doplněno…“, „od 25. 9.“) — tabulka „Stav sekcí“ zůstává

@@ -90,8 +90,8 @@ Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/
    `content/owebu.html`.
 3. Datum poslední aktivity je datum skutečného příspěvku/videa, **nikdy
    datum kontroly**. Vyjde-li u mnoha účtů najednou totéž datum (typicky
-   dnešní), je to varovný signál chyby čtení — ověř to (viz běh
-   19. 9. 2026 v archivu `HISTORIE.md`).
+   dnešní), je to varovný signál chyby čtení — ověř to (stalo se
+   19. 9. 2026).
 4. Obnov i stránku `/jednani/youtube.html` (zhlédnutí záznamů zastupitelstva
    na YouTube) — krok 4a dokumentu, `python3 jednani/update-youtube.py`.
 5. Spusť skill `DoPecek-facebook-monitoring` (Monitoring Facebooku města
@@ -148,8 +148,7 @@ samostatný skill `DoPecek-nove-akce-check` (sekce „Detailní postup: nové ak
 a vlastní naplánovaný úkol. Narazí-li kontrola mimochodem na akci, zapíše ji
 podle sekce „Detailní postup: akce z plakátu“ v `kalendar/README.md`, ale nehledá ji.
 
-Podrobnosti dřívějších běhů a změn metod jsou v archivu `HISTORIE.md`
-(do 23. 12. 2026) a v `git log`.
+Podrobnosti dřívějších běhů a změn metod jsou v `git log`.
 
 #### Prostředí
 

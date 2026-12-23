@@ -185,8 +185,7 @@ Schválené týdenní piloty převzetí rutin od Claude in Chrome; po
   mezeru. Jedna akce = jeden záznam (shoda podle dne, času a
   místa/pořadatele), doklad z pecky.cz je `evidence[0]`.
 - Po každé kontrole přepsat řádek sekce v tabulce „Stav sekcí“
-  v `README.md` a popsat změnu ve zprávě commitu (`HISTORIE.md` je od
-  23. 12. 2026 uzavřený archiv, nepřipisuje se).
+  v `README.md` a popsat změnu ve zprávě commitu.
 - Texty na web bez „my“ a interního slangu, konkrétní údaje místo
   „často/dlouho“; zmínky jednání, usnesení a konkrétních příspěvků
   vždy jako odkazy; budoucí datum s chipem podle `CLAUDE.md`.
