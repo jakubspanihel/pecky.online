@@ -140,7 +140,7 @@ Struktura složek a seznam sekcí jsou v `CLAUDE.md` → „Struktura“.
 
 ## Postupy rutin (jeden zdroj pravdy)
 
-Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/` jsou jen spouštěče s odkazem sem a naplánované běhy PečkyBota drží jen orchestraci (čas, schvalování, evidence, hlášení) s odkazem sem — postup se nikde jinde neduplikuje. Mění-li se postup, mění se jen v této sekci.
+Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/` jsou jen spouštěče s odkazem sem a naplánované běhy Muse drží jen orchestraci (čas, schvalování, evidence, hlášení) s odkazem sem — postup se nikde jinde neduplikuje. Mění-li se postup, mění se jen v této sekci.
 
 ### Rutina `DoPecek-commit`
 
@@ -427,10 +427,10 @@ Pro každou takovou sekci:
 - **Pečecké noviny** → skill `DoPecek-noviny-check`
 - **Zakázky** → skill `DoPecek-zakazky-check`
 - **Smlouvy** → skill `DoPecek-smlouvy-check`
-- **O webu** (sociální sítě) → **nespouštět**, rutinu vlastní PečkyBot
-  (`CLAUDE.md` → „Rozdělení rutin mezi Claudem a PečkyBotem“); jen na
+- **O webu** (sociální sítě) → **nespouštět**, rutinu vlastní Muse
+  (`CLAUDE.md` → „Rozdělení rutin mezi Claudem a Muse“); jen na
   výslovnou žádost uživatele skill `DoPecek-socialni-site-check`. Do
-  shrnutí „přeskočeno: vlastní PečkyBot“
+  shrnutí „přeskočeno: vlastní Muse“
 - **Úřední deska** (Monitoring úřední desky, podstránka O webu) → skill
   `DoPecek-uredni-deska-check`. Spouštět **před** krokem Prostory v
   kontrole Jednání, protože záměry pronájmu se berou z `<rok>.txt`. Nemá

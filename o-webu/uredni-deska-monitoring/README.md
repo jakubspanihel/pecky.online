@@ -119,7 +119,7 @@ Metody: pdftotext 2 250, OCR 423, DOCX 172, DOC/RTF 151, XLSX 42, ZIP 15, XLS 2.
 
 ## Postupy rutin (jeden zdroj pravdy)
 
-Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/` jsou jen spouštěče s odkazem sem a naplánované běhy PečkyBota drží jen orchestraci (čas, schvalování, evidence, hlášení) s odkazem sem — postup se nikde jinde neduplikuje. Mění-li se postup, mění se jen v této sekci.
+Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/` jsou jen spouštěče s odkazem sem a naplánované běhy Muse drží jen orchestraci (čas, schvalování, evidence, hlášení) s odkazem sem — postup se nikde jinde neduplikuje. Mění-li se postup, mění se jen v této sekci.
 
 ### Rutina `DoPecek-uredni-deska-check`
 

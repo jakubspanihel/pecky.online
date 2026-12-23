@@ -1,11 +1,11 @@
-# Příspěvky PečkyBota na sociální sítě — pravidla popisků
+# Příspěvky Muse na sociální sítě — pravidla popisků
 
 Návrh z 22. 12. 2026 ke schválení uživatelem. Vychází z dosavadní
 praxe (prosinec 2026); dosud žádná psaná pravidla popisků neexistovala
 a texty vznikaly ad hoc. Co a kdy se publikuje a co vyžaduje schválení,
-řídí `PECKYBOT.md` a README příslušných sekcí — tento soubor řeší jen
+řídí `MUSE.md` a README příslušných sekcí — tento soubor řeší jen
 **jak má vypadat textový popisek** (caption) a přehled typů příspěvků,
-které PečkyBot tvoří. Účty: Facebook **Pečky Bot**, Instagram
+které Muse tvoří. Účty: Facebook **Pečky Bot**, Instagram
 **@peckybot**; zdrojem obsahu je vždy dopecek.cz, fakta se před
 odesláním ověřují na živém webu, ne z paměti.
 
