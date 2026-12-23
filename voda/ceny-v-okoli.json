@@ -18,6 +18,16 @@
       "url": "https://www.energiekolin.cz/qf/cs/ramjet/moje-obec/cenik-vodne-stocne?localPartId=121380",
       "stazeno": "2026-12-23"
     },
+    "planany-fb-2027": {
+      "label": "Městys Plaňany na Facebooku, 17. 12. 2026 – vodné a stočné od 1. 1. 2027",
+      "url": "https://www.facebook.com/mestysplanany/posts/pfbid0fPp7G4niM96Li8drMsYKfXXF73wsWDPEJxT26F7Ffc7P5JeouqfvPuJ5zidStzEil",
+      "stazeno": "2026-12-23"
+    },
+    "planany-fb-2019": {
+      "label": "Městys Plaňany na Facebooku, 7. 12. 2018 – zdůvodnění zdražení",
+      "url": "https://www.facebook.com/mestysplanany/posts/pfbid05jTtJD2oirZ9yfKjQmNsGUzf9gucqZ3r812EtVfMFRtYiaR5sW1nBMcgaHUQW29xl",
+      "stazeno": "2026-12-23"
+    },
     "pecky-2026": {
       "label": "Pečecké služby, s.r.o. — Vodovody a kanalizace Pečky",
       "url": "https://pececkesluzby.cz/default/default/20720_pecky",
@@ -710,6 +720,13 @@
       "nazev": "Plaňany",
       "vodne": [
         {
+          "plati_od": "2027-01-01",
+          "bez_dph": null,
+          "s_dph": 74.39,
+          "dph": 12,
+          "zdroj": "planany-fb-2027"
+        },
+        {
           "plati_od": "2026-01-01",
           "bez_dph": 63.67,
           "s_dph": 71.32,
@@ -803,6 +820,13 @@
       ],
       "stocne": [
         {
+          "plati_od": "2027-01-01",
+          "bez_dph": null,
+          "s_dph": 69.0,
+          "dph": 12,
+          "zdroj": "planany-fb-2027"
+        },
+        {
           "plati_od": "2026-01-01",
           "bez_dph": 59.65,
           "s_dph": 66.81,
@@ -895,7 +919,9 @@
         }
       ],
       "poznamky": [
-        "Energie AG Kolín; v seznamu ceníků není ceník mezi lety 2013 a 2017."
+        "Do roku 2026 Energie AG Kolín; v seznamu ceníků není ceník mezi lety 2013 a 2017.",
+        "Rok 2027: příspěvek městyse na Facebooku, uvádí jen ceny s DPH; sazba 12 % je doplněná.",
+        "Příspěvek městyse ze 7. 12. 2018 (zdroj planany-fb-2019) uvádí pro rok 2018 vodné 39,08 a stočné 38,55 a nově 43,06 a 42,08 Kč s DPH; od ceníku Energie AG se liší nejvýš o haléř."
       ]
     },
     {

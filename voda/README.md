@@ -44,6 +44,10 @@ Záznam platí od `plati_od` do další změny (ceníky se mění i během roku)
 - Vrbčany: PDF po letech na obecvrbcany.cz/kanalizace. Cerhenice:
   cerhenice.cz/pro-obcany/vodovod/. Tatce: tatce.cz/prakticke-info/kanalizace-1/.
 - Pečky jsou kopie `ceny.json` — při změně tam upravit i zde.
+- Facebook obcí: hledat uvnitř stránky na „vodné“ a „stočné“. Ceny na rok
+  dopředu tam zveřejňují Plaňany (prosincový příspěvek). Stránky Cerhenic,
+  Vrbčan, Dobřichova, Tatců, Chotutic a Ratenic k 23. 12. 2026 žádnou sazbu
+  neuváděly; stránka Radimi nenalezena.
 
 ## Data: `upravna.json`
 Blok „Úpravna vody“ (Úpravna vody Pečky, zdroj Tatce): tabulka základních
