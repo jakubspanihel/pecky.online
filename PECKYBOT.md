@@ -29,6 +29,13 @@ uživatele, pak `CLAUDE.md`, pak tento soubor.
   uživatel nezapne. Vše z Jednání schvaluje uživatel jednotlivě.
   Plánovač sám nic nepublikuje.
 
+## Rozdělení rutin
+
+Vlastníky rutin určuje `CLAUDE.md` → „Rozdělení rutin mezi Claudem
+a PečkyBotem“: PečkyBot vlastní **Na oběd** a **kontrolu sociálních
+sítí**, ostatní kontroly, hledání nových akcí, kód a vzhled jsou
+Claudovy.
+
 ## Publikování na sociální sítě
 
 - **Před každým publikováním příspěvku nebo Story na Facebook či
@@ -126,7 +133,7 @@ i pozvánka z jednání vyžaduje jeho jednotlivé schválení.
 - **Jednorázové změny** PečkyBot připraví jako diff a commitne
   a pushne na `main` až po schválení přesného rozsahu uživatelem.
 - Nikdy force-push. Commit vždy s popisnou českou zprávou přes
-  `-F soubor`, autor podle konvence v `CLAUDE.md`.
+  `-F soubor`, autor `PečkyBot <jakubspanihel@gmail.com>`.
 - Do repa ani do chatu nepatří tokeny, hesla ani soukromé údaje — repo
   je veřejné. Přístup na GitHub jde přes token uložený v zabezpečeném
   úložišti (PečkyBot jeho hodnotu nikdy nevidí); odchozí SSH z jeho

@@ -427,7 +427,10 @@ Pro každou takovou sekci:
 - **Pečecké noviny** → skill `DoPecek-noviny-check`
 - **Zakázky** → skill `DoPecek-zakazky-check`
 - **Smlouvy** → skill `DoPecek-smlouvy-check`
-- **O webu** (sociální sítě) → skill `DoPecek-socialni-site-check`
+- **O webu** (sociální sítě) → **nespouštět**, rutinu vlastní PečkyBot
+  (`CLAUDE.md` → „Rozdělení rutin mezi Claudem a PečkyBotem“); jen na
+  výslovnou žádost uživatele skill `DoPecek-socialni-site-check`. Do
+  shrnutí „přeskočeno: vlastní PečkyBot“
 - **Úřední deska** (Monitoring úřední desky, podstránka O webu) → skill
   `DoPecek-uredni-deska-check`. Spouštět **před** krokem Prostory v
   kontrole Jednání, protože záměry pronájmu se berou z `<rok>.txt`. Nemá

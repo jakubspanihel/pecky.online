@@ -15,6 +15,21 @@ nebo tento dokument; změny v práci na webu schvaluje uživatel.
 Provozní pokyny samotného PečkyBota (schvalování, piloty, hranice)
 jsou v `PECKYBOT.md` v kořeni repa.
 
+### Rozdělení rutin mezi Claudem a PečkyBotem
+Každá rutina má jednoho vlastníka (zadal uživatel 23. 12. 2026):
+
+| Oblast | Vlastník |
+|---|---|
+| Na oběd (`/naobed/`) | PečkyBot |
+| Kontrola sociálních sítí | PečkyBot |
+| Ostatní kontroly sekcí a hledání nových akcí | Claude |
+| `scripts/`, `assets/`, `CLAUDE.md`, vzhled webu | Claude |
+
+Rutinu druhého agenta spouštět jen na výslovnou žádost uživatele, ani
+v souhrnných a naplánovaných bězích ji nezahrnovat. PečkyBot commituje
+pod autorem `PečkyBot <jakubspanihel@gmail.com>`, aby šly jeho commity
+v historii rozlišit.
+
 ## Struktura
 Každá sekce má vlastní adresář/URL, generovaný `index.html` (needit —
 přepíše ho příští build, viz níže) a `README.md` (hlavní referenční
