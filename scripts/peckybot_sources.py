@@ -562,10 +562,12 @@ def chunks_voda():
     radky = []
     for y in roky:
         i = y['items']
-        s_dph = (f"s DPH vodné {_kc(i['vodne']['s_dph'])}, stočné {_kc(i['stocne']['s_dph'])}, celkem {_kc(i['celkem']['s_dph'])} Kč/m³, "
-                 if i['celkem']['s_dph'] is not None else '')
-        radky.append(f"Rok {y['year']}: {s_dph}bez DPH vodné {_kc(i['vodne']['bez_dph'])}, stočné "
-                     f"{_kc(i['stocne']['bez_dph'])}, celkem {_kc(i['celkem']['bez_dph'])} Kč/m³."
+        def ceny_roku(klic):
+            # jen známé částky (u některého roku je dohledané jen stočné)
+            return ', '.join(f"{n} {_kc(i[k][klic])}" for k, n in (('vodne', 'vodné'), ('stocne', 'stočné'), ('celkem', 'celkem'))
+                             if i[k][klic] is not None)
+        s_dph = f"s DPH {ceny_roku('s_dph')} Kč/m³, " if ceny_roku('s_dph') else ''
+        radky.append(f"Rok {y['year']}: {s_dph}bez DPH {ceny_roku('bez_dph')} Kč/m³."
                      + (f" {y['note']}" if y.get('note') else '') + f" Zdroj: {y['source']['label']}.")
     for x in _pack('Historie ceny vodného a stočného podle let, vývoj ceny vody, ceník (Kč za m³):', radky, MAX + 250):
         out.append({'u': '/voda/', 't': 'Voda — historie ceníku vodného a stočného', 'x': x})

@@ -1,5 +1,14 @@
   <style>
     .rozbory-scroll{overflow:auto; max-height:calc(100vh - var(--nav-h,0px) - var(--space-10));}
+    #voda-graf{margin-top:var(--space-4);}
+    #voda-graf .obec{cursor:default;}
+    #voda-graf .obec line{stroke:var(--ink-soft); stroke-width:1.5; opacity:.45;}
+    #voda-graf .obec circle{fill:var(--ink-soft); opacity:.55;}
+    #voda-graf .obec text{fill:var(--ink-soft);}
+    #voda-graf .obec.zvyraznena line{stroke:var(--cyan-deep); stroke-width:3; opacity:1;}
+    #voda-graf .obec.zvyraznena circle{fill:var(--cyan-deep); opacity:1;}
+    #voda-graf .obec.zvyraznena text{fill:var(--cyan-deep); font-weight:700;}
+    #voda-okoli-tabulka td, #voda-okoli-tabulka th{white-space:nowrap;}
     #rozbory-tabulka thead th{position:sticky; top:0; z-index:2; background:var(--material);}
   </style>
   <section class="panel active" id="panel-voda">
@@ -17,9 +26,15 @@
     </div>
     <div class="subpanel active" id="subpanel-cena">
     <div id="voda-graf-box" hidden>
-      <h3>Vývoj ceny vody (a počet havárií a odstávek)</h3>
+      <h3 id="voda-graf-nadpis">Vývoj ceny vody (a počet havárií a odstávek)</h3>
+      <label class="checkbox-label" id="voda-srovnat-label"><input type="checkbox" id="voda-srovnat" checked autocomplete="off"> Srovnat s okolními obcemi</label>
       <div id="voda-graf" role="img" aria-label="Graf vývoje ceny vodného, stočného a celkové ceny s DPH podle let"></div>
-      <div class="chart-legend" id="voda-legenda"></div>
+      <div class="chart-legend" id="voda-legenda" style="flex-wrap:wrap;"></div>
+      <details class="collapsible" id="voda-okoli" style="margin-top:var(--space-7);" hidden>
+        <summary style="cursor:pointer; list-style:none;"><h3 class="display" style="margin:0 0 4px; display:inline;">Ceny v okolních obcích a zdroje <span class="collapsible-arrow" aria-hidden="true">▾</span></h3></summary>
+        <div class="table-scroll"><table class="register" id="voda-okoli-tabulka"></table></div>
+        <div class="callout" id="voda-okoli-pozn"></div>
+      </details>
     </div>
     <div id="voda-ceny"></div>
     </div>
@@ -91,15 +106,19 @@
       var m = (udalosti || []).reduce(function (a, e) { return e.datum > a ? e.datum : a; }, '');
       return m ? (+m.slice(8, 10)) + '. ' + (+m.slice(5, 7)) + '.' : '';
     }
+    // obě podoby grafu (s okolními obcemi i bez) mají stejné plátno i osy, aby šly porovnat přepnutím
+    var CENA_MAX = 200, CENA_KROK = 40, POSLEDNI_ROK = 0;
+    function plátno() {
+      // na úzkém displeji menší plátno, aby popisky zůstaly čitelné
+      var uzky = document.getElementById('voda-graf').parentNode.parentNode.clientWidth < 520;
+      return {uzky: uzky, W: uzky ? 360 : 640, H: 340, L: uzky ? 28 : 40, R: uzky ? 132 : 128, T: 22, B: 34};
+    }
     function graf(years, udalosti) {
-      var asc = years.filter(function (y) { return y.items.celkem.s_dph != null; })
+      var asc = years.filter(function (y) { return SERIE.some(function (s) { return y.items[s.k].s_dph != null; }); })
         .sort(function (a, b) { return a.year - b.year; });
-      var W = 640, H = 300, L = 52, R = 92, T = 22, B = 34;
-      var y0 = asc[0].year, y1 = asc[asc.length - 1].year;
-      var max = 0;
-      asc.forEach(function (y) { max = Math.max(max, y.items.celkem.s_dph); });
-      var step = 40;
-      var top = Math.ceil(max / step) * step;
+      var p = plátno(), W = p.W, H = p.H, L = p.L, R = p.R, T = p.T, B = p.B;
+      var y0 = asc[0].year, y1 = Math.max(asc[asc.length - 1].year, POSLEDNI_ROK);
+      var step = CENA_KROK, top = CENA_MAX;
       function X(yr) { return y1 === y0 ? L + (W - L - R) / 2 : L + (yr - y0) * (W - L - R) / (y1 - y0); }
       function Y(v) { return T + (1 - v / top) * (H - T - B); }
       var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:var(--font-mono);font-size:12px;">';
@@ -110,7 +129,7 @@
       out += '<text x="' + L + '" y="' + (T - 10) + '" fill="var(--ink-soft)">Kč/m³ s DPH</text>';
       for (var yr = y0; yr <= y1; yr++) {
         out += '<line x1="' + X(yr) + '" x2="' + X(yr) + '" y1="' + (H - B) + '" y2="' + (H - B + 4) + '" stroke="var(--ink-soft)"/>';
-        if ((y1 - yr) % 2 === 0) out += '<text x="' + X(yr) + '" y="' + (H - 10) + '" text-anchor="middle" fill="var(--ink-soft)">' + yr + '</text>';
+        if ((y1 - yr) % (p.uzky ? 4 : 2) === 0) out += '<text x="' + X(yr) + '" y="' + (H - 10) + '" text-anchor="middle" fill="var(--ink-soft)">' + yr + '</text>';
       }
       // sloupce: počet havárií a odstávek vody podle roku (pravá osa), jen od prvního roku dat
       var pocty = {}, maxP = 0;
@@ -152,25 +171,176 @@
         }
         pts.forEach(function (y) {
           var val = y.items[s.k].s_dph;
-          out += '<circle cx="' + X(y.year) + '" cy="' + Y(val) + '" r="4" fill="' + s.color + '"><title>' + s.label + ' ' + y.year + ': ' + kc(val) + '/m³ s DPH</title></circle>';
+          out += '<circle cx="' + X(y.year) + '" cy="' + Y(val) + '" r="4" fill="' + s.color + '"><title>' + s.label + ' ' + y.year + ': ' + kc(val) + '/m³ s DPH' + (y.items[s.k].dopocteno ? ' (dopočteno)' : '') + '</title></circle>';
         });
         var last = pts[pts.length - 1];
         out += '<text x="' + (X(last.year) + 9) + '" y="' + (Y(last.items[s.k].s_dph) + 4) + '" fill="' + s.color + '" font-weight="700">' + kc(last.items[s.k].s_dph).replace(' Kč', '') + '</text>';
       });
       return out + '</svg>';
     }
+    // ===== Srovnání s okolními obcemi =====
+    // cena obce v roce = poslední sazba vyhlášená s platností v tom roce; chybějící roky se nedoplňují
+    function rada(obec, k) {
+      var r = {};
+      obec[k].slice().sort(function (a, b) { return a.plati_od < b.plati_od ? -1 : 1; })
+        .forEach(function (z) { if (z.s_dph != null) r[+z.plati_od.slice(0, 4)] = {v: z.s_dph, zdroj: z.zdroj}; });
+      return r;
+    }
+    // celková cena jen tam, kde je známé vodné i stočné; rozpad zůstává pro popisek bodu
+    function radaObce(obec) {
+      var v = rada(obec, 'vodne'), s = rada(obec, 'stocne'), r = {};
+      Object.keys(v).forEach(function (yr) {
+        if (s[yr]) r[yr] = {v: Math.round((v[yr].v + s[yr].v) * 100) / 100, vodne: v[yr].v, stocne: s[yr].v, zdroj: v[yr].zdroj, zdroj2: s[yr].zdroj};
+      });
+      return r;
+    }
+    function radaPecek(years) {
+      var r = {};
+      years.forEach(function (y) {
+        var i = y.items;
+        if (i.celkem.s_dph != null) r[y.year] = {v: i.celkem.s_dph, vodne: i.vodne.s_dph, stocne: i.stocne.s_dph, url: y.source.url, dopocteno: i.celkem.dopocteno};
+      });
+      return r;
+    }
+    function cislo(v) { return v.toFixed(2).replace('.', ','); }
+    function radyProGraf(years, okoli) {
+      var rady = [{id: 'pecky', nazev: 'Pečky', hodnoty: radaPecek(years)}];
+      okoli.obce.forEach(function (o) {
+        if (o.id === 'pecky') return;
+        var h = radaObce(o);
+        if (Object.keys(h).length) rady.push({id: o.id, nazev: o.nazev, hodnoty: h});
+      });
+      return rady;
+    }
+    function grafOkoli(rady, years0) {
+      var p = plátno(), uzky = p.uzky, W = p.W, H = p.H, L = p.L, R = p.R, T = p.T, B = p.B;
+      var roky = [];
+      rady.forEach(function (r) {
+        Object.keys(r.hodnoty).forEach(function (yr) { roky.push(+yr); });
+      });
+      var y0 = Math.min.apply(null, [years0].concat(roky)), y1 = Math.max(POSLEDNI_ROK, Math.max.apply(null, roky));
+      var step = CENA_KROK, top = CENA_MAX;
+      function X(yr) { return L + (yr - y0) * (W - L - R) / Math.max(1, y1 - y0); }
+      function Y(v) { return T + (1 - v / top) * (H - T - B); }
+      var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:var(--font-mono);font-size:12px;">';
+      for (var v = 0; v <= top; v += step) {
+        out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)"/>' +
+          '<text x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" fill="var(--ink-soft)">' + v + '</text>';
+      }
+      out += '<text x="' + L + '" y="' + (T - 10) + '" fill="var(--ink-soft)">Kč/m³ s DPH</text>';
+      for (var yr = y0; yr <= y1; yr++) {
+        out += '<line x1="' + X(yr) + '" x2="' + X(yr) + '" y1="' + (H - B) + '" y2="' + (H - B + 4) + '" stroke="var(--ink-soft)"/>';
+        if ((y1 - yr) % (uzky ? 4 : 2) === 0) out += '<text x="' + X(yr) + '" y="' + (H - 10) + '" text-anchor="middle" fill="var(--ink-soft)">' + yr + '</text>';
+      }
+      // popisky v pravém sloupci, rozestoupené tak, aby se nepřekrývaly
+      var popisky = rady.map(function (r) {
+        var ys = Object.keys(r.hodnoty).map(Number).sort(function (a, b) { return a - b; });
+        var posl = ys[ys.length - 1];
+        return {r: r, roky: ys, posl: posl, y: Y(r.hodnoty[posl].v)};
+      });
+      var serazene = popisky.slice().sort(function (a, b) { return a.y - b.y; }), MEZERA = 14;
+      serazene.forEach(function (p, i) { p.ty = i ? Math.max(p.y, serazene[i - 1].ty + MEZERA) : p.y; });
+      for (var i = serazene.length - 1; i >= 0; i--) {
+        var strop = i === serazene.length - 1 ? H - B : serazene[i + 1].ty - MEZERA;
+        serazene[i].ty = Math.min(serazene[i].ty, strop);
+      }
+      // Pečky se kreslí naposled, aby ležely nahoře
+      popisky.slice().reverse().forEach(function (p) {
+        var r = p.r, pecky = r.id === 'pecky';
+        var barva = pecky ? ' stroke="var(--burgundy)" stroke-width="3"' : '';
+        out += '<g class="' + (pecky ? 'pecky' : 'obec') + '" data-obec="' + r.id + '">';
+        for (var i = 1; i < p.roky.length; i++) {
+          var a = p.roky[i - 1], b = p.roky[i];
+          out += '<line x1="' + X(a) + '" y1="' + Y(r.hodnoty[a].v) + '" x2="' + X(b) + '" y2="' + Y(r.hodnoty[b].v) + '"' + barva +
+            (b - a > 1 ? ' stroke-dasharray="2 6" stroke-linecap="round"' : '') + '/>';
+        }
+        p.roky.forEach(function (yr) {
+          var h = r.hodnoty[yr];
+          var popis = '<title>' + esc(r.nazev) + ' ' + yr + ': ' + cislo(h.v) + ' Kč/m³ s DPH' + (h.dopocteno ? ' (dopočteno)' : '') +
+            '\nvodné ' + cislo(h.vodne) + ' Kč\nstočné ' + cislo(h.stocne) + ' Kč</title>';
+          // průhledný větší kruh, ať se popisek snadno trefí
+          out += '<g>' + popis + '<circle cx="' + X(yr) + '" cy="' + Y(h.v) + '" r="' + (pecky ? 4 : 3) + '"' + (pecky ? ' fill="var(--burgundy)"' : '') + '/>' +
+            '<circle cx="' + X(yr) + '" cy="' + Y(h.v) + '" r="8" style="fill:transparent;opacity:1;"/></g>';
+        });
+        out += '<line x1="' + (X(p.posl) + 5) + '" y1="' + p.y + '" x2="' + (W - R + 8) + '" y2="' + p.ty + '" style="stroke:var(--line);stroke-width:1;opacity:1;"/>' +
+          '<text x="' + (W - R + 11) + '" y="' + (p.ty + 4) + '"' + (pecky ? ' fill="var(--burgundy)" font-weight="700"' : '') + '>' +
+          esc(r.nazev) + ' ' + cislo(r.hodnoty[p.posl].v) + '</text></g>';
+      });
+      return out + '</svg>';
+    }
+    function tabulkaOkoli(rady, okoli) {
+      var roky = {};
+      rady.forEach(function (r) { Object.keys(r.hodnoty).forEach(function (y) { roky[y] = 1; }); });
+      function url(z) { return okoli.zdroje[z] ? okoli.zdroje[z].url : ''; }
+      function odkaz(u, text) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + text + '</a>' : text; }
+      return '<thead><tr><th>Rok</th>' + rady.map(function (r) { return '<th>' + esc(r.nazev) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        Object.keys(roky).sort().reverse().map(function (y) {
+          return '<tr><td>' + y + '</td>' + rady.map(function (r) {
+            var h = r.hodnoty[y];
+            if (!h) return '<td>—</td>';
+            var text = odkaz(h.url || url(h.zdroj), cislo(h.v));
+            if (h.zdroj2 && url(h.zdroj2) !== url(h.zdroj)) text += ' ' + odkaz(url(h.zdroj2), '<span title="Zdroj stočného">↗</span>');
+            return '<td>' + text + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody>';
+    }
+    function ovladaniSrovnani(years, udalosti, okoli, zakladni) {
+      var cb = document.getElementById('voda-srovnat');
+      var graf_ = document.getElementById('voda-graf'), leg = document.getElementById('voda-legenda');
+      var det = document.getElementById('voda-okoli');
+      // společný rozsah let pro obě podoby grafu
+      var rady = radyProGraf(years, okoli);
+      var prvniRok = Math.min.apply(null, years.map(function (y) { return y.year; }));
+      rady.forEach(function (r) {
+        Object.keys(r.hodnoty).forEach(function (yr) { POSLEDNI_ROK = Math.max(POSLEDNI_ROK, +yr); prvniRok = Math.min(prvniRok, +yr); });
+      });
+      var bezCelkem = okoli.obce.filter(function (o) { return o.id !== 'pecky' && !rady.some(function (r) { return r.id === o.id; }); })
+        .map(function (o) { return o.nazev; });
+      function vykresli() {
+        var srovnat = cb.checked;
+        det.hidden = !srovnat;
+        document.getElementById('voda-graf-nadpis').textContent = srovnat ? 'Cena vody v Pečkách a okolních obcích' : 'Vývoj ceny vody (a počet havárií a odstávek)';
+        graf_.setAttribute('aria-label', srovnat ? 'Graf ceny vody v Pečkách a okolních obcích podle let, vodné a stočné celkem s DPH' : 'Graf vývoje ceny vodného, stočného a celkové ceny s DPH podle let');
+        if (!srovnat) { graf_.innerHTML = graf(years, udalosti); leg.innerHTML = zakladni; return; }
+        graf_.innerHTML = grafOkoli(rady, prvniRok);
+        leg.innerHTML = '<span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--burgundy);margin-right:6px;"></span>Pečky</span>' +
+          '<span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink-soft);opacity:.55;margin-right:6px;"></span>Okolní obce (po najetí myší se zvýrazní)</span>' +
+          '<span>Tečkovaná čára = roky bez údaje o ceně</span>' +
+          '<span>Vodné a stočné celkem; rozpad ukáže najetí na bod</span>';
+        document.getElementById('voda-okoli-tabulka').innerHTML = tabulkaOkoli(rady, okoli);
+        document.getElementById('voda-okoli-pozn').textContent = 'Kč/m³ s DPH, vodné a stočné celkem. Každá cena vede na zdroj vodného, šipka ↗ na zdroj stočného, je-li jiný. V grafu jsou jen obce se známým vodným i stočným; chybí ' + bezCelkem.join(', ') + '. U Ratenic jde o cenu z dopisu dodavatele obci; že platí i pro domácnosti, ověřeno není. Vrbčany a Tatce účtují stočné i paušálem na osobu. Pro Radim se cenu dohledat nepodařilo.';
+      }
+      cb.addEventListener('change', vykresli);
+      var uzkyMq = window.matchMedia('(max-width: 560px)');
+      if (uzkyMq.addEventListener) uzkyMq.addEventListener('change', vykresli);
+      function zvyrazni(e) {
+        var g = e.type === 'pointerleave' ? null : e.target.closest('g.obec');
+        [].forEach.call(graf_.querySelectorAll('g.obec'), function (x) { x.classList.toggle('zvyraznena', x === g); });
+        if (g && g.nextSibling) { var p = g.parentNode, pecky = p.querySelector('g.pecky'); if (g.nextSibling !== pecky) p.insertBefore(g, pecky); }
+      }
+      graf_.addEventListener('pointerover', zvyrazni);
+      graf_.addEventListener('pointerleave', zvyrazni);
+      vykresli();
+    }
     var udalostiP = fetch('/voda/havarie-odstavky-vody.json').then(function (r) { return r.json(); })
       .then(function (j) { return j.udalosti; }).catch(function () { return []; });
-    Promise.all([fetch('/voda/ceny.json').then(function (r) { return r.json(); }), udalostiP]).then(function (res) {
+    var okoliP = fetch('/voda/ceny-v-okoli.json').then(function (r) { return r.json(); }).catch(function () { return null; });
+    Promise.all([fetch('/voda/ceny.json').then(function (r) { return r.json(); }), udalostiP, okoliP]).then(function (res) {
       var d = res[0];
       var years = d.years.slice().sort(function (a, b) { return b.year - a.year; });
-      document.getElementById('voda-graf').innerHTML = graf(years, res[1]);
-      document.getElementById('voda-legenda').innerHTML = SERIE.map(function (s) {
+      var zakladni = SERIE.map(function (s) {
         return '<span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + s.color + ';margin-right:6px;"></span>' + s.label + '</span>';
       }).join('') + '<span>Tečkovaná čára = roky bez údaje o ceně s DPH</span>' +
         (res[1].length ? '<span><span style="display:inline-block;width:10px;height:10px;background:var(--gold);opacity:.4;margin-right:6px;"></span>Sloupce = počet havárií a odstávek vody za rok (Facebook města a aktuality Pečeckých služeb, od 12/2018, 2026 do ' + posledniDen(res[1]) + ')</span>' : '');
+      if (res[2]) {
+        ovladaniSrovnani(years, res[1], res[2], zakladni);
+      } else {
+        document.getElementById('voda-srovnat-label').hidden = true;
+        document.getElementById('voda-graf').innerHTML = graf(years, res[1]);
+        document.getElementById('voda-legenda').innerHTML = zakladni;
+      }
       document.getElementById('voda-graf-box').hidden = false;
-      box.innerHTML = d.gaps ? '<div class="callout">' + esc(d.gaps) + '</div>' : '';
+      box.innerHTML = d.gaps ? '<div class="callout">' + esc(d.gaps).replace('RM 6. 1. 2025', '<a href="/jednani/2025-01-06-rada/">RM 6. 1. 2025</a>') + '</div>' : '';
     }).catch(function (e) {
       console.error(e);
       box.innerHTML = '<div class="callout">Ceník se nepodařilo načíst.</div>';

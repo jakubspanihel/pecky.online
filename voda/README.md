@@ -23,17 +23,28 @@ v `years` na rok, nejnovější nahoře; `celkem` = vodné + stočné.
   15. 10. 2026). Starší roky zdrojová stránka neuvádí.
 - 2011 a 2014–2022 (15. 10. 2026): z fulltextu Pečeckých novin
   (`noviny/pecky-noviny.json`), u každého roku odkaz na číslo a stranu PDF
-  v `source`. Chybí 2012, 2013 a 2024 — zápisy ZM uvádějí
+  v `source`. Chyběly 2012, 2013 a 2024 — zápisy ZM uvádějí
   u roku 2024 jen informaci o schválení valnou hromadou Pečeckých
   služeb, bez částek (viz pole `gaps`).
 - 2023 (25. 10. 2026): z oznámení Pečeckých služeb „Cena vodného a stočného od 1. 1. 2023“ (archivní kopie web.archive.org z 16. 6. 2024; živá stránka už vrací 404), DPH 10 %.
-- 2026: z webu Pečeckých služeb (stránka Pečky, stav 15. 10. 2026). 2017: zdroj uvádí jen ceny bez DPH.
+- 2026: z webu Pečeckých služeb (stránka Pečky, stav 15. 10. 2026). 2017: zdroj uvádí jen ceny bez DPH,
+  s DPH dopočteno sazbou 15 % (`dopocteno: true`; Kolínský deník 6. 1. 2017 uvádí 77,28 Kč, nesedí na 0,26 Kč).
+- 2024 (23. 12. 2026): jen stočné, dopočtené z RM 6. 1. 2025 („o 7,90 Kč nižší než v roce 2024“);
+  ověřeno na nájemném: (2 379 404 − 1 690 888) × 4 / (60,14 − 47,55) = 218 750 m³.
+- 2012, 2013, vodné 2024 (23. 12. 2026): bez výsledku v PN, zápisech jednání a webu Pečeckých služeb;
+  web.archive.org byl mimo provoz, zkusit znovu (pecky.as4u.cz, pececkesluzby.cz). Dopis čtenáře
+  v PN 1/2006, s. 5 uvádí „cca 34 Kč“ (vodné i stočné) — neúřední a bez roku, do ceníku nepatří.
 - Stránka as4u.cz se od cca 3/2026 neaktualizuje (viz CLAUDE.md), proto
   ceník na rok 2026 je potřeba dohledat na pecky.cz.
 
 ## Data: `ceny-v-okoli.json`
 Vodné a stočné v obcích ze sekce Okolo Peček (`okolo/README.md`), Kč/m³.
-Na webu se zatím nezobrazuje. `zdroje` je slovník klíč → `label`, `url`,
+Zobrazuje je graf „Vývoj ceny vody“ při zapnutém
+„Srovnat s okolními obcemi“ (výchozí stav) a tabulka se zdroji pod ním
+(`content/voda.html`): za rok se bere poslední sazba s platností v tom roce,
+chybějící roky se nedoplňují. Ukazuje se jen celková cena (bez přepínače
+vodné/stočné, rozpad je v popisku bodu), tedy jen obce s vodným i stočným.
+Řada Peček je z `ceny.json`. `zdroje` je slovník klíč → `label`, `url`,
 `stazeno`; u každé obce pole `vodne` a `stocne`, nejnovější nahoře.
 Záznam platí od `plati_od` do další změny (ceníky se mění i během roku);
 `bez_dph` nebo `dph` může být `null`. Paušální obce mají navíc

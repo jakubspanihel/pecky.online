@@ -56,6 +56,34 @@
       }
     },
     {
+      "year": 2024,
+      "vat_rate": 12,
+      "items": {
+        "vodne": {
+          "label": "Vodné",
+          "bez_dph": null,
+          "s_dph": null
+        },
+        "stocne": {
+          "label": "Stočné",
+          "bez_dph": 60.14,
+          "s_dph": 67.36,
+          "dopocteno": true
+        },
+        "celkem": {
+          "label": "Celkem",
+          "bez_dph": null,
+          "s_dph": null
+        }
+      },
+      "source": {
+        "label": "Rada města 6. 1. 2025, nájemné za vodohospodářský majetek 2025: cena stočného bude v roce 2025 o 7,90 Kč nižší než v roce 2024",
+        "url": "/jednani/2025-01-06-rada/",
+        "retrieved": "2026-12-23"
+      },
+      "note": "Stočné dopočítané: 52,24 Kč (2025) + 7,90 Kč = 60,14 Kč bez DPH, s DPH 12 %. Sedí i na nájemné 2 379 404 Kč na rok 2024 (RM 8. 1. 2024). Vodné se dohledat nepodařilo."
+    },
+    {
       "year": 2023,
       "vat_rate": 10,
       "items": {
@@ -219,22 +247,25 @@
     },
     {
       "year": 2017,
-      "vat_rate": null,
+      "vat_rate": 15,
       "items": {
         "vodne": {
           "label": "Vodné",
           "bez_dph": 34.47,
-          "s_dph": null
+          "s_dph": 39.64,
+          "dopocteno": true
         },
         "stocne": {
           "label": "Stočné",
           "bez_dph": 32.5,
-          "s_dph": null
+          "s_dph": 37.38,
+          "dopocteno": true
         },
         "celkem": {
           "label": "Celkem",
           "bez_dph": 66.97,
-          "s_dph": null
+          "s_dph": 77.02,
+          "dopocteno": true
         }
       },
       "source": {
@@ -242,7 +273,7 @@
         "url": "/noviny/Data/PN%202017/2017-01.pdf#page=3",
         "retrieved": "2026-10-15"
       },
-      "note": "Zdroj uvádí jen ceny bez DPH."
+      "note": "Zdroj uvádí ceny bez DPH; ceny s DPH jsou dopočítané sazbou 15 %."
     },
     {
       "year": 2016,
@@ -353,5 +384,5 @@
       "note": "Schválila valná hromada Pečeckých služeb 29. 11. 2010."
     }
   ],
-  "gaps": "Ceny pro roky 2012, 2013 a 2024 v prohledaných zdrojích (Pečecké noviny, zápisy jednání, web Pečeckých služeb, úřední deska, příspěvky města na Facebooku) nejsou. Výši ceny pro 2024 uvádějí zápisy ZM jen jako informaci „schváleno valnou hromadou Pečeckých služeb“ (18. 12. 2023), bez částek."
+  "gaps": "Ceny pro roky 2012 a 2013 v prohledaných zdrojích nejsou: zápisy jednání ceník na rok 2012 i stanovení ceny na rok 2013 jen zmiňují, bez částek. Nepodařilo se dohledat ani vodné pro rok 2024. Stočné 2024 (67,36 Kč s DPH) je dopočítané: podle RM 6. 1. 2025 je cena v roce 2025 o 7,90 Kč nižší než v roce 2024. Ceny s DPH za rok 2017 jsou dopočítané sazbou 15 %."
 }

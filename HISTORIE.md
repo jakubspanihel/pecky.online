@@ -1,8 +1,14 @@
+23. prosince 2026 (Voda, jen celková cena). `content/voda.html`: ve srovnání s okolními obcemi zrušen přepínač Celkem / Vodné / Stočné, graf ukazuje jen celkovou cenu a rozpad je v popisku bodu. `voda/README.md`: popis upraven.
+
 23. prosince 2026 (agent PečkyBot se jmenuje Muse). Na žádost
 uživatele je `PECKYBOT.md` přejmenovaný na `MUSE.md` a zmínky o agentovi
 v `CLAUDE.md`, `KOMUNIKACE-AI.md`, README sekcí a tomto deníku mluví
 o Muse. Muse commituje jako `Muse <dopecek@gmail.com>`. Maskot, chatbot
 `/peckybot/` a účty Pečky Bot a @peckybot se jmenují stejně.
+
+23. prosince 2026 (Voda, chybějící roky v Pečkách). `voda/ceny.json`: doplněno stočné 2024 (60,14 Kč bez DPH, dopočtené z RM 6. 1. 2025) a ceny s DPH za 2017 (sazba 15 %); upraven text o chybějících rocích. `content/voda.html`: graf ukáže i rok, kde je známé jen stočné. `voda/README.md`: kde už se hledalo. Roky 2012, 2013 a vodné 2024 se nenašly.
+
+23. prosince 2026 (Voda, srovnání s okolím). `content/voda.html`: graf „Vývoj ceny vody“ srovnává Pečky s okolními obcemi z `voda/ceny-v-okoli.json` (přepínač Celkem / Vodné / Stočné, tabulka se zdroji), checkboxem „Srovnat s okolními obcemi“ jde vypnout na původní graf s haváriemi. `voda/README.md`: popis zobrazení. `README.md`: řádek Vody ve „Stav sekcí“.
 
 23. prosince 2026 (Okolo Peček). Sekce `/okolo/` přejmenována z „Pro přespolní“ (`content/okolo.html`, `assets/footer.html`, `scripts/build.py`, `scripts/peckybot_sources.py`, `og-image.png`, zmínky v `CLAUDE.md`, `README.md` a sekci Voda). Mapa má k devíti obcím správního obvodu 15 sousedních obcí (`okolo/update-mapa.py`, `okolo/mapa.json`); perex a zdroj to vysvětlují. Generátor se OpenStreetMap hlásí obecným názvem bez e-mailu.
 
