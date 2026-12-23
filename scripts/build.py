@@ -242,7 +242,7 @@ EXTRA_PAGES = {
         # content/fbmonitoring.html GENERUJE o-webu/facebook-monitoring/summary.py
         # (statický snímek tabulky; zdrojová JSON jsou v .gitignore). Po každém
         # novém měsíci: pustit summary.py, build a přepsat lastmod níže.
-        False, 'owebu', '2026-12-21'),
+        False, 'owebu', '2026-12-23'),
     'fbuskupeni': (
         '/o-webu/facebook-monitoring/uskupeni/',
         'Politická uskupení Peček na Facebooku — Do Peček . cz',

@@ -59,7 +59,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [Na oběd](naobed/README.md) | denně | 23. 12. 2026 | 23. 12. 2026 | Nové menu U Marka na 23. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 23. 12. (další den 4. 1. 2027) |
-| [O webu](o-webu/README.md) | týdně | 23. 12. 2026 | 23. 12. 2026 | Sociální sítě: kontrola 14 účtů po lhůtě, Pravoslavná obec 472 a NAŠE PEČKY 570 členů, nová aktivita u 4 účtů; zhlédnutí záznamů zastupitelstva 11 259 |
+| [O webu](o-webu/README.md) | týdně | 23. 12. 2026 | 23. 12. 2026 | Sociální sítě: kontrola všech 53 účtů, nové počty u 6 a nová aktivita u 11; prosincové počty reakcí v Monitoringu Facebooku města k 23. 12. |
 | [Kalendář](kalendar/README.md) | týdně | 23. 12. 2026 | 23. 12. 2026 | Kontrola příspěvků 14 účtů a Aktualit města bez nové akce; k Silvestru v hospůdce 31. 12. doplněn doklad z plakátu 19. 12. |
 | [Jednání](jednani/README.md) | týdně | 21. 12. 2026 | 22. 12. 2026 | Detail jednání: články PečkyBota u 305 Rad a zastupitelstev od 12. 4. 2021 do 30. 11. 2026, přehrávač záznamu, záhlaví webu a odkazy na předchozí a další jednání |
 | [Domů](domu/README.md) | odvozená | — | 20. 12. 2026 | karty jednání mají tlačítko „Článek“; detail jednání ukazuje článek vedle „Stručně“ |
