@@ -2290,6 +2290,29 @@ def render_volby_zastupitele(current_slug):
             + '\n  '.join(items) + '\n</div>')
 
 
+def write_404():
+    """404.html ze šablony content/404.html; GitHub Pages ji vydá pro každou
+    neexistující adresu."""
+    head = '<meta name="robots" content="noindex">'
+    html = read('templates/page.html')
+    # stránka nemá vlastní adresu — bez canonical a og:url
+    html = re.sub(r'<(?:link rel="canonical"|meta property="og:url")[^>]*>\n', '', html)
+    for klic, hodnota in (
+            ('{{TITLE}}', 'Stránka nenalezena — Do Peček . cz'),
+            ('{{DESCRIPTION}}', 'Na této adrese žádná stránka není.'),
+            ('{{SITE_DOMAIN}}', SITE_DOMAIN),
+            ('{{GA_MEASUREMENT_ID}}', GA_MEASUREMENT_ID),
+            ('{{HEAD_SCRIPTS}}', head),
+            ('{{NAV}}', build_nav('404')),
+            ('{{CONTENT}}', read('content/404.html')),
+            ('{{FOOTER}}', apply_active(read('assets/footer.html'), '404')),
+            ('{{SITE_BASE_PATH}}', SITE_BASE_PATH)):
+        html = html.replace(klic, hodnota)
+    out = ROOT / '404.html'
+    out.write_text(apply_base_path(nbsp_html(html)), encoding='utf-8')
+    return ('404', out, '/404.html')
+
+
 def apply_base_path(html):
     """Přepíše kořenově-absolutní interní odkazy (href="/...", src="/...",
     fetch('/...')) tak, aby fungovaly i při nasazení na GitHub Pages
@@ -2772,6 +2795,7 @@ if __name__ == '__main__':
     osoby, osoby_indexed = build_osoby(stav_rows)
     jednani_stranky, jednani_indexed = build_jednani_stranky(stav_rows)
     build_sitemap(written, stav_rows, extra_indexed + osoby_indexed + jednani_indexed)
+    chybova = write_404()
     indexed_slugs = {slug for slug, *_ in extra_indexed}
     hidden_count = len([e for e in extra_written if e[0] not in indexed_slugs])
     print(f'Vygenerováno {len(written)} stránek '
@@ -2782,7 +2806,7 @@ if __name__ == '__main__':
           f'+ sitemap.xml + robots.txt.')
     if '--no-check' not in sys.argv:
         print('Validace (tag balance + JS syntax + údaje ze zápisu k bodům):')
-        ok = validate(written + extra_written + osoby[:1] + jednani_stranky[:1]) and check_js_soubor('assets/jednani-detail.js') and check_ucast_bodu()
+        ok = validate(written + extra_written + osoby[:1] + jednani_stranky[:1] + [chybova]) and check_js_soubor('assets/jednani-detail.js') and check_ucast_bodu()
         if not ok:
             print('NĚKTERÉ STRÁNKY MAJÍ CHYBU — viz výš.')
             sys.exit(1)

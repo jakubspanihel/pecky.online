@@ -85,6 +85,8 @@ Dokumentace neuvádí jinak. Tabulka je řazená podle URL:
 `index.html`** (výstup pro Domů). Místo toho:
 - obsah sekce → `content/<sekce>.html` (jen tělo panelu)
 - sdílená navigace/patička → `assets/nav.html` / `assets/footer.html`
+- stránka „nenalezeno“ → `content/404.html` (build z ní generuje kořenový
+  `404.html`, ten needitovat)
 - sdílené CSS → `assets/styles.css`
 - barvy organizací (uskupení, pořadatelé) → `lide/organizations.json`
   (`color`/`color_bg`); build z nich generuje `assets/org-colors.css`
