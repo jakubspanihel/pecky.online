@@ -77,9 +77,10 @@ při konfliktu neslučuj ručně: vyřeš zdroje a přegeneruj
 (`kalendar/scripts/update-kalendar.py --no-sync`, pak `python3 scripts/build.py`).
 
 **2. Skilly `DoPecek-*`.** Jsou to tenké obálky nad postupy v repu, takže
-téměř vše vyčteš z README sekce a `automation-*.md`. Co se z README dohledá
+téměř vše vyčteš z README sekcí. Co se z README dohledá
 hůř:
-- *Jednání*: postup je v `jednani/automation-kontrola-usneseni-cz.md`.
+- *Jednání*: postup je v `jednani/README.md` → „Detailní postup:
+  kontrola usneseni.cz“.
   Nově přidané jednání (rada, zastupitelstvo, komise, výbory, školská rada)
   dostane shrnutí podle `jednani/INSTRUKCE-shrnuti-schuzky.md` do nového
   souboru `jednani/shrnuti/{datum}-{typ}.md`. Usnesení se křížově ověřují

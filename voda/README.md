@@ -31,6 +31,20 @@ v `years` na rok, nejnovější nahoře; `celkem` = vodné + stočné.
 - Stránka as4u.cz se od cca 3/2026 neaktualizuje (viz CLAUDE.md), proto
   ceník na rok 2026 je potřeba dohledat na pecky.cz.
 
+## Data: `ceny-v-okoli.json`
+Vodné a stočné v obcích ze sekce Pro přespolní (`okolo/README.md`), Kč/m³.
+Na webu se zatím nezobrazuje. `zdroje` je slovník klíč → `label`, `url`,
+`stazeno`; u každé obce pole `vodne` a `stocne`, nejnovější nahoře.
+Záznam platí od `plati_od` do další změny (ceníky se mění i během roku);
+`bez_dph` nebo `dph` může být `null`. Paušální obce mají navíc
+`rocne_na_osobu_s_dph` a `smerne_cislo_m3`. Mezery jsou v `poznamky`.
+- Dobřichov (vodné), Chotutice (stočné), Plaňany: historie je na
+  `energiekolin.cz/qf/cs/ramjet/moje-obec/cenik-vodne-stocne?localPartId=`
+  27804 / 53490 / 121380 (záložky po letech od 2013, u Chotutic od 2016).
+- Vrbčany: PDF po letech na obecvrbcany.cz/kanalizace. Cerhenice:
+  cerhenice.cz/pro-obcany/vodovod/. Tatce: tatce.cz/prakticke-info/kanalizace-1/.
+- Pečky jsou kopie `ceny.json` — při změně tam upravit i zde.
+
 ## Data: `upravna.json`
 Blok „Úpravna vody“ (Úpravna vody Pečky, zdroj Tatce): tabulka základních
 údajů (`summary.facts`), shrnutí (`summary.text`), mezery ve zdrojích

@@ -2716,7 +2716,7 @@ def check_ucast_bodu():
     """Rada/zastupitelstvo se zápisem musí mít u bodů údaje ze zápisu (`vyjadrili`, `predsedajici`, ...).
 
     Doplňuje je `jednani/scripts/doplnit-ucast-bodu.py` hned při zakládání dat nového jednání
-    (jednani/automation-kontrola-usneseni-cz.md, krok 5b.4b). Bez nich by web u bodů bez důvodové
+    (jednani/README.md, krok 5b.4b). Bez nich by web u bodů bez důvodové
     zprávy ukazoval jen hlášku o chybějící zprávě."""
     meetings = json.loads(read('jednani/pecky-jednani.json'))['meetings']
     chybi = [m['label'].replace('\xa0', ' ') for m in meetings

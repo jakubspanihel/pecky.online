@@ -1,5 +1,5 @@
 {
- "_popis": "Stav průchodu sociálních účtů rutinou nove-akce (kalendar/automation-nove-akce.md). Klíč = URL účtu z content/owebu.html. tier: denne | 3dny | tyden (nejdelší přípustné stáří poslední kontroly). events/posts/photos = datum poslední kontroly daného zdroje (RRRR-MM-DD, null = nikdy). photo_marker = id nebo popis první dlaždice na /photos při poslední kontrole (fotky se otevírají, jen když se liší). Aktualizuje se po každém přečtení zdroje, ne až na konci běhu.",
+ "_popis": "Stav průchodu sociálních účtů rutinou nove-akce (kalendar/README.md → „Detailní postup: nové akce“). Klíč = URL účtu z content/owebu.html. tier: denne | 3dny | tyden (nejdelší přípustné stáří poslední kontroly). events/posts/photos = datum poslední kontroly daného zdroje (RRRR-MM-DD, null = nikdy). photo_marker = id nebo popis první dlaždice na /photos při poslední kontrole (fotky se otevírají, jen když se liší). Aktualizuje se po každém přečtení zdroje, ne až na konci běhu.",
  "tiers_dny": {
   "denne": 1,
   "3dny": 3,

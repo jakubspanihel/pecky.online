@@ -2,7 +2,7 @@
 """Přehledy dat Kalendáře pro kontroly. Jen čte, nic nezapisuje.
 
 Nahrazuje jednorázové `python3 -c "…"` v kontrolách (viz
-kalendar/automation-nove-akce.md → „Bezobslužný běh bez potvrzování“).
+kalendar/README.md → „Bezobslužný běh bez potvrzování“).
 Skript se smí povolit v allowlistu jako celek, proto musí zůstat jen pro
 čtení: čte pevně dané soubory z repa, nebere cesty jako argumenty,
 nespouští jiné programy a nepřipojuje se k síti.

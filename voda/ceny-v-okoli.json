@@ -1,0 +1,936 @@
+{
+  "unit": "Kč/m3",
+  "note": "Vodné a stočné v obcích ze sekce Pro přespolní. Záznam platí od data plati_od do další změny, nejnovější nahoře; chybějící období se nedoplňují.",
+  "stav_k": "2026-12-23",
+  "zdroje": {
+    "eag-dobrichov": {
+      "label": "Energie AG Kolín – ceník vodného a stočného, Dobřichov",
+      "url": "https://www.energiekolin.cz/qf/cs/ramjet/moje-obec/cenik-vodne-stocne?localPartId=27804",
+      "stazeno": "2026-12-23"
+    },
+    "eag-chotutice": {
+      "label": "Energie AG Kolín – ceník vodného a stočného, Chotutice",
+      "url": "https://www.energiekolin.cz/qf/cs/ramjet/moje-obec/cenik-vodne-stocne?localPartId=53490",
+      "stazeno": "2026-12-23"
+    },
+    "eag-planany": {
+      "label": "Energie AG Kolín – ceník vodného a stočného, Plaňany",
+      "url": "https://www.energiekolin.cz/qf/cs/ramjet/moje-obec/cenik-vodne-stocne?localPartId=121380",
+      "stazeno": "2026-12-23"
+    },
+    "pecky-2026": {
+      "label": "Pečecké služby, s.r.o. — Vodovody a kanalizace Pečky",
+      "url": "https://pececkesluzby.cz/default/default/20720_pecky",
+      "stazeno": "2026-10-15"
+    },
+    "pecky-2025": {
+      "label": "Ceníky a rozbory vody, pecky.as4u.cz",
+      "url": "https://pecky.as4u.cz/cs/organizace-a-sluzby/pececke-sluzby/ceniky-a-rozbory-vody.html",
+      "stazeno": "2026-10-15"
+    },
+    "pecky-2023": {
+      "label": "Pečecké služby, s.r.o. — Cena vodného a stočného od 1. 1. 2023 (archivní kopie z 16. 6. 2024)",
+      "url": "https://web.archive.org/web/20240616195121/https://www.pececkesluzby.cz/aktuality/60-CENA-VODNEHO-A-STOCNEHO-OD-1-1-2023",
+      "stazeno": "2026-10-25"
+    },
+    "pecky-2022": {
+      "label": "Pečecké noviny 1/2022, s. 3 — Cena vodného a stočného pro rok 2022",
+      "url": "/noviny/Data/PN%202022/2022-01.pdf#page=3",
+      "stazeno": "2026-10-15"
+    },
+    "pecky-2021": {
+      "label": "Pečecké noviny 1/2021, s. 4 — Cena vodného a stočného pro rok 2021",
+      "url": "/noviny/Data/PN%202021/2021-01.pdf#page=4",
+      "stazeno": "2026-10-15"
+    },
+    "pecky-2020": {
+      "label": "Pečecké noviny 7/2020, s. 4 — Cena vodného a stočného od 1. 5. 2020",
+      "url": "/noviny/Data/PN%202020/2020-07.pdf#page=4",
+      "stazeno": "2026-10-15"
+    },
+    "pecky-2019": {
+      "label": "Pečecké noviny 2/2019, s. 4 — informace o ceně na rok 2019 (ZM 19. 12. 2018)",
+      "url": "/noviny/Data/PN%202019/2019-02.pdf#page=4",
+      "stazeno": "2026-10-15"
+    },
+    "pecky-2018": {
+      "label": "Pečecké noviny 2/2018, s. 3 — Cena vodného a stočného pro rok 2018",
+      "url": "/noviny/Data/PN%202018/2018-02.pdf#page=3",
+      "stazeno": "2026-10-15"
+    },
+    "pecky-2017": {
+      "label": "Pečecké noviny 1/2017, s. 3 — informace starosty o ceně na rok 2017 (ZM 14. 12. 2016)",
+      "url": "/noviny/Data/PN%202017/2017-01.pdf#page=3",
+      "stazeno": "2026-10-15"
+    },
+    "pecky-2016": {
+      "label": "Pečecké noviny 2/2016, s. 2 — Proč se zdražilo pro rok 2016 vodné a stočné v Pečkách?",
+      "url": "/noviny/Data/PN%202016/2016-02.pdf#page=2",
+      "stazeno": "2026-10-15"
+    },
+    "pecky-2015": {
+      "label": "Pečecké noviny 5/2015, s. 2 — valná hromada Pečeckých služeb 16. 3. 2015",
+      "url": "/noviny/Data/PN%202015/2015-05.pdf#page=2",
+      "stazeno": "2026-10-15"
+    },
+    "pecky-2014": {
+      "label": "Pečecké noviny 1/2014, s. 3 — valná hromada Pečeckých služeb (9. 12. 2013)",
+      "url": "/noviny/Data/PN%202014/2014-01.pdf#page=3",
+      "stazeno": "2026-10-15"
+    },
+    "pecky-2011": {
+      "label": "Pečecké noviny 1/2011, s. 2 — valná hromada Pečeckých služeb (29. 11. 2010)",
+      "url": "/noviny/Data/PN%202011/2011-01.pdf#page=2",
+      "stazeno": "2026-10-15"
+    },
+    "ps-dobrichov": {
+      "label": "Pečecké služby – kanalizace Dobřichov",
+      "url": "https://pececkesluzby.cz/default/default/20753_dobrichov",
+      "stazeno": "2026-12-23"
+    },
+    "ratenice-2026": {
+      "label": "Obec Ratenice – Oznámení cen vodného a stočného pro rok 2026 (dopis Pečeckých služeb)",
+      "url": "https://www.ratenice.cz/obecni-urad/uredni-deska/oznameni-cen-vodneho-a-stocneho-pro-rok-2026-380.html",
+      "stazeno": "2026-12-23"
+    },
+    "cerhenice-2025": {
+      "label": "Městys Cerhenice – Vodné a stočné pro rok 2025",
+      "url": "https://cerhenice.cz/wp-content/uploads/2025/01/Cena-vodne%CC%81-a-stoc%CC%8Cne%CC%81-2025.pdf",
+      "stazeno": "2026-12-23"
+    },
+    "cerhenice-2026": {
+      "label": "Městys Cerhenice – Vodné a stočné pro rok 2026",
+      "url": "https://cerhenice.cz/wp-content/uploads/2026/07/vodne-a-stocne-2026.pdf",
+      "stazeno": "2026-12-23"
+    },
+    "cerhenice-2027": {
+      "label": "Městys Cerhenice – Vodné a stočné pro rok 2027",
+      "url": "https://cerhenice.cz/wp-content/uploads/2026/12/Vodne-a-stocne-2027.pdf",
+      "stazeno": "2026-12-23"
+    },
+    "chotutice-vodne-2026": {
+      "label": "Obec Chotutice – Cena vodného pro rok 2026",
+      "url": "https://www.chotutice.cz/urad-2/uredni-deska/cena-vodneho-pro-rok-2026-647.html",
+      "stazeno": "2026-12-23"
+    },
+    "tatce-2026": {
+      "label": "Platební portál Středočeského kraje – stočné Tatce",
+      "url": "https://platby.stredoceskykraj.cz/sluzba/kolin/tatce/stocne",
+      "stazeno": "2026-12-23"
+    },
+    "tatce-2027": {
+      "label": "Obec Tatce – stočné a kalkulace ceny pro rok 2027",
+      "url": "https://www.tatce.cz/prakticke-info/kanalizace-1/",
+      "stazeno": "2026-12-23"
+    },
+    "vrbcany-2020": {
+      "label": "Obec Vrbčany – výše stočného na rok 2020",
+      "url": "https://www.obecvrbcany.cz/admin/soubory/texty/66_texty.pdf",
+      "stazeno": "2026-12-23"
+    },
+    "vrbcany-2021": {
+      "label": "Obec Vrbčany – výše stočného na rok 2021",
+      "url": "https://www.obecvrbcany.cz/admin/soubory/texty/67_texty.pdf",
+      "stazeno": "2026-12-23"
+    },
+    "vrbcany-2022": {
+      "label": "Obec Vrbčany – výše stočného na rok 2022",
+      "url": "https://www.obecvrbcany.cz/admin/soubory/texty/81_texty.pdf",
+      "stazeno": "2026-12-23"
+    },
+    "vrbcany-2023": {
+      "label": "Obec Vrbčany – výše stočného na rok 2023",
+      "url": "https://www.obecvrbcany.cz/admin/soubory/texty/82_texty.pdf",
+      "stazeno": "2026-12-23"
+    },
+    "vrbcany-2024": {
+      "label": "Obec Vrbčany – výše stočného na rok 2024",
+      "url": "https://www.obecvrbcany.cz/admin/soubory/texty/83_texty.pdf",
+      "stazeno": "2026-12-23"
+    },
+    "vrbcany-2025": {
+      "label": "Obec Vrbčany – výše stočného na rok 2025",
+      "url": "https://www.obecvrbcany.cz/admin/soubory/texty/85_texty.pdf",
+      "stazeno": "2026-12-23"
+    },
+    "vrbcany-2026": {
+      "label": "Obec Vrbčany – výše stočného na rok 2026",
+      "url": "https://www.obecvrbcany.cz/admin/soubory/texty/9_Vyse-stocneho-na-rok-2026.pdf",
+      "stazeno": "2026-12-23"
+    }
+  },
+  "obce": [
+    {
+      "id": "pecky",
+      "nazev": "Pečky",
+      "vodne": [
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": 73.35,
+          "s_dph": 82.15,
+          "dph": 12,
+          "zdroj": "pecky-2026"
+        },
+        {
+          "plati_od": "2025-01-01",
+          "bez_dph": 70.12,
+          "s_dph": 78.53,
+          "dph": 12,
+          "zdroj": "pecky-2025"
+        },
+        {
+          "plati_od": "2023-01-01",
+          "bez_dph": 47.2,
+          "s_dph": 51.92,
+          "dph": 10,
+          "zdroj": "pecky-2023"
+        },
+        {
+          "plati_od": "2022-01-01",
+          "bez_dph": 40.0,
+          "s_dph": 44.0,
+          "dph": 10,
+          "zdroj": "pecky-2022"
+        },
+        {
+          "plati_od": "2021-01-01",
+          "bez_dph": 38.8,
+          "s_dph": 42.68,
+          "dph": 10,
+          "zdroj": "pecky-2021"
+        },
+        {
+          "plati_od": "2020-01-01",
+          "bez_dph": 37.5,
+          "s_dph": 41.25,
+          "dph": 10,
+          "zdroj": "pecky-2020"
+        },
+        {
+          "plati_od": "2019-01-01",
+          "bez_dph": 36.5,
+          "s_dph": 41.98,
+          "dph": 15,
+          "zdroj": "pecky-2019"
+        },
+        {
+          "plati_od": "2018-01-01",
+          "bez_dph": 35.48,
+          "s_dph": 40.8,
+          "dph": 15,
+          "zdroj": "pecky-2018"
+        },
+        {
+          "plati_od": "2017-01-01",
+          "bez_dph": 34.47,
+          "s_dph": null,
+          "dph": null,
+          "zdroj": "pecky-2017"
+        },
+        {
+          "plati_od": "2016-01-01",
+          "bez_dph": 32.6,
+          "s_dph": 37.49,
+          "dph": 15,
+          "zdroj": "pecky-2016"
+        },
+        {
+          "plati_od": "2015-01-01",
+          "bez_dph": 31.0,
+          "s_dph": 35.65,
+          "dph": 15,
+          "zdroj": "pecky-2015"
+        },
+        {
+          "plati_od": "2014-01-01",
+          "bez_dph": 31.0,
+          "s_dph": 35.65,
+          "dph": 15,
+          "zdroj": "pecky-2014"
+        },
+        {
+          "plati_od": "2011-01-01",
+          "bez_dph": 27.34,
+          "s_dph": 30.08,
+          "dph": 10,
+          "zdroj": "pecky-2011"
+        }
+      ],
+      "stocne": [
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": 55.15,
+          "s_dph": 61.77,
+          "dph": 12,
+          "zdroj": "pecky-2026"
+        },
+        {
+          "plati_od": "2025-01-01",
+          "bez_dph": 52.24,
+          "s_dph": 58.51,
+          "dph": 12,
+          "zdroj": "pecky-2025"
+        },
+        {
+          "plati_od": "2023-01-01",
+          "bez_dph": 47.55,
+          "s_dph": 52.31,
+          "dph": 10,
+          "zdroj": "pecky-2023"
+        },
+        {
+          "plati_od": "2022-01-01",
+          "bez_dph": 40.3,
+          "s_dph": 44.33,
+          "dph": 10,
+          "zdroj": "pecky-2022"
+        },
+        {
+          "plati_od": "2021-01-01",
+          "bez_dph": 38.8,
+          "s_dph": 42.68,
+          "dph": 10,
+          "zdroj": "pecky-2021"
+        },
+        {
+          "plati_od": "2020-01-01",
+          "bez_dph": 37.5,
+          "s_dph": 41.25,
+          "dph": 10,
+          "zdroj": "pecky-2020"
+        },
+        {
+          "plati_od": "2019-01-01",
+          "bez_dph": 36.5,
+          "s_dph": 41.98,
+          "dph": 15,
+          "zdroj": "pecky-2019"
+        },
+        {
+          "plati_od": "2018-01-01",
+          "bez_dph": 33.6,
+          "s_dph": 38.64,
+          "dph": 15,
+          "zdroj": "pecky-2018"
+        },
+        {
+          "plati_od": "2017-01-01",
+          "bez_dph": 32.5,
+          "s_dph": null,
+          "dph": null,
+          "zdroj": "pecky-2017"
+        },
+        {
+          "plati_od": "2016-01-01",
+          "bez_dph": 32.6,
+          "s_dph": 37.49,
+          "dph": 15,
+          "zdroj": "pecky-2016"
+        },
+        {
+          "plati_od": "2015-01-01",
+          "bez_dph": 26.74,
+          "s_dph": 30.75,
+          "dph": 15,
+          "zdroj": "pecky-2015"
+        },
+        {
+          "plati_od": "2014-01-01",
+          "bez_dph": 26.74,
+          "s_dph": 30.75,
+          "dph": 15,
+          "zdroj": "pecky-2014"
+        },
+        {
+          "plati_od": "2011-01-01",
+          "bez_dph": 23.87,
+          "s_dph": 26.25,
+          "dph": 10,
+          "zdroj": "pecky-2011"
+        }
+      ],
+      "poznamky": [
+        "Převzato z voda/ceny.json. Chybí roky 2012, 2013 a 2024."
+      ]
+    },
+    {
+      "id": "cerhenice",
+      "nazev": "Cerhenice",
+      "vodne": [
+        {
+          "plati_od": "2027-01-01",
+          "bez_dph": null,
+          "s_dph": 90.0,
+          "dph": 12,
+          "zdroj": "cerhenice-2027"
+        },
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": null,
+          "s_dph": 70.0,
+          "dph": 12,
+          "zdroj": "cerhenice-2026"
+        },
+        {
+          "plati_od": "2025-01-01",
+          "bez_dph": null,
+          "s_dph": 68.99,
+          "dph": 12,
+          "zdroj": "cerhenice-2025"
+        }
+      ],
+      "stocne": [
+        {
+          "plati_od": "2027-01-01",
+          "bez_dph": null,
+          "s_dph": 75.79,
+          "dph": 12,
+          "zdroj": "cerhenice-2027"
+        },
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": null,
+          "s_dph": 73.0,
+          "dph": 12,
+          "zdroj": "cerhenice-2026"
+        },
+        {
+          "plati_od": "2025-01-01",
+          "bez_dph": null,
+          "s_dph": 71.12,
+          "dph": 12,
+          "zdroj": "cerhenice-2025"
+        }
+      ],
+      "poznamky": [
+        "Dokumenty uvádějí jen ceny s DPH; sazba 12 % je doplněná. Ceny před rokem 2025 nedohledány."
+      ]
+    },
+    {
+      "id": "vrbcany",
+      "nazev": "Vrbčany",
+      "vodne": [],
+      "stocne": [
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": 48.47,
+          "s_dph": 54.29,
+          "dph": 12,
+          "zdroj": "vrbcany-2026",
+          "rocne_na_osobu_s_dph": 1900,
+          "smerne_cislo_m3": 35
+        },
+        {
+          "plati_od": "2025-01-01",
+          "bez_dph": 48.47,
+          "s_dph": 54.29,
+          "dph": 12,
+          "zdroj": "vrbcany-2025",
+          "rocne_na_osobu_s_dph": 1900,
+          "smerne_cislo_m3": 35
+        },
+        {
+          "plati_od": "2024-01-01",
+          "bez_dph": 44.9,
+          "s_dph": 50.29,
+          "dph": 12,
+          "zdroj": "vrbcany-2024",
+          "rocne_na_osobu_s_dph": 1760,
+          "smerne_cislo_m3": 35
+        },
+        {
+          "plati_od": "2023-01-01",
+          "bez_dph": 41.56,
+          "s_dph": 45.72,
+          "dph": 10,
+          "zdroj": "vrbcany-2023",
+          "rocne_na_osobu_s_dph": 1600,
+          "smerne_cislo_m3": 35
+        },
+        {
+          "plati_od": "2022-01-01",
+          "bez_dph": 33.06,
+          "s_dph": 40.0,
+          "dph": null,
+          "zdroj": "vrbcany-2022",
+          "rocne_na_osobu_s_dph": 1400,
+          "smerne_cislo_m3": 35,
+          "poznamka": "Ceny bez DPH a s DPH jsou opsané z dokumentu; jejich poměr neodpovídá sazbě 10 %."
+        },
+        {
+          "plati_od": "2021-01-01",
+          "bez_dph": 34.29,
+          "s_dph": 37.72,
+          "dph": 10,
+          "zdroj": "vrbcany-2021",
+          "rocne_na_osobu_s_dph": 1320,
+          "smerne_cislo_m3": 35
+        },
+        {
+          "plati_od": "2020-01-01",
+          "bez_dph": 34.29,
+          "s_dph": 37.72,
+          "dph": 10,
+          "zdroj": "vrbcany-2020",
+          "rocne_na_osobu_s_dph": 1320,
+          "smerne_cislo_m3": 35
+        }
+      ],
+      "poznamky": [
+        "Stočné se platí paušálem na osobu a rok. Vodné nedohledáno. Cena pro rok 2027 na stránce obce není."
+      ]
+    },
+    {
+      "id": "dobrichov",
+      "nazev": "Dobřichov",
+      "vodne": [
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": 68.66,
+          "s_dph": 76.9,
+          "dph": 12,
+          "zdroj": "eag-dobrichov"
+        },
+        {
+          "plati_od": "2025-01-01",
+          "bez_dph": 67.09,
+          "s_dph": 75.14,
+          "dph": 12,
+          "zdroj": "eag-dobrichov"
+        },
+        {
+          "plati_od": "2024-01-01",
+          "bez_dph": 58.14,
+          "s_dph": 65.12,
+          "dph": 12,
+          "zdroj": "eag-dobrichov"
+        },
+        {
+          "plati_od": "2023-01-01",
+          "bez_dph": 48.15,
+          "s_dph": 52.97,
+          "dph": 10,
+          "zdroj": "eag-dobrichov"
+        },
+        {
+          "plati_od": "2022-01-01",
+          "bez_dph": 45.9,
+          "s_dph": 50.49,
+          "dph": 10,
+          "zdroj": "eag-dobrichov"
+        },
+        {
+          "plati_od": "2021-01-01",
+          "bez_dph": 45.67,
+          "s_dph": 50.24,
+          "dph": 10,
+          "zdroj": "eag-dobrichov"
+        },
+        {
+          "plati_od": "2020-05-01",
+          "bez_dph": 35.71,
+          "s_dph": 39.28,
+          "dph": 10,
+          "zdroj": "eag-dobrichov"
+        },
+        {
+          "plati_od": "2020-01-01",
+          "bez_dph": 35.71,
+          "s_dph": 41.06,
+          "dph": 15,
+          "zdroj": "eag-dobrichov"
+        },
+        {
+          "plati_od": "2019-01-01",
+          "bez_dph": 33.94,
+          "s_dph": 39.03,
+          "dph": 15,
+          "zdroj": "eag-dobrichov"
+        },
+        {
+          "plati_od": "2018-01-01",
+          "bez_dph": 32.21,
+          "s_dph": 37.04,
+          "dph": 15,
+          "zdroj": "eag-dobrichov"
+        },
+        {
+          "plati_od": "2013-01-01",
+          "bez_dph": 30.39,
+          "s_dph": 34.95,
+          "dph": 15,
+          "zdroj": "eag-dobrichov"
+        }
+      ],
+      "stocne": [
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": 55.15,
+          "s_dph": 61.77,
+          "dph": 12,
+          "zdroj": "ps-dobrichov"
+        }
+      ],
+      "poznamky": [
+        "Vodné: Energie AG Kolín; v seznamu ceníků není ceník mezi lety 2013 a 2018.",
+        "Stočné: Pečecké služby, dohledán jen rok 2026."
+      ]
+    },
+    {
+      "id": "tatce",
+      "nazev": "Tatce",
+      "vodne": [],
+      "stocne": [
+        {
+          "plati_od": "2027-01-01",
+          "bez_dph": 64.6,
+          "s_dph": 72.35,
+          "dph": 12,
+          "zdroj": "tatce-2027",
+          "rocne_na_osobu_s_dph": 2604.6,
+          "smerne_cislo_m3": 36
+        },
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": null,
+          "s_dph": 72.35,
+          "dph": 12,
+          "zdroj": "tatce-2026"
+        }
+      ],
+      "poznamky": [
+        "Vodné nedohledáno. Starší ceny stočného nedohledány."
+      ]
+    },
+    {
+      "id": "chotutice",
+      "nazev": "Chotutice",
+      "vodne": [
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": null,
+          "s_dph": 65.3,
+          "dph": 12,
+          "zdroj": "chotutice-vodne-2026",
+          "poznamka": "Oznámení má v názvu rok 2026, v textu „pro odečty v roce 2025“."
+        }
+      ],
+      "stocne": [
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": 63.15,
+          "s_dph": 70.73,
+          "dph": 12,
+          "zdroj": "eag-chotutice"
+        },
+        {
+          "plati_od": "2025-01-01",
+          "bez_dph": 62.85,
+          "s_dph": 70.39,
+          "dph": 12,
+          "zdroj": "eag-chotutice"
+        },
+        {
+          "plati_od": "2024-01-01",
+          "bez_dph": 59.36,
+          "s_dph": 66.48,
+          "dph": 12,
+          "zdroj": "eag-chotutice"
+        },
+        {
+          "plati_od": "2023-01-01",
+          "bez_dph": 41.18,
+          "s_dph": 45.3,
+          "dph": 10,
+          "zdroj": "eag-chotutice"
+        },
+        {
+          "plati_od": "2022-01-01",
+          "bez_dph": 38.13,
+          "s_dph": 41.94,
+          "dph": 10,
+          "zdroj": "eag-chotutice"
+        },
+        {
+          "plati_od": "2021-01-01",
+          "bez_dph": 35.71,
+          "s_dph": 39.28,
+          "dph": 10,
+          "zdroj": "eag-chotutice"
+        },
+        {
+          "plati_od": "2020-05-01",
+          "bez_dph": 32.88,
+          "s_dph": 36.17,
+          "dph": 10,
+          "zdroj": "eag-chotutice"
+        },
+        {
+          "plati_od": "2020-01-01",
+          "bez_dph": 32.88,
+          "s_dph": 37.81,
+          "dph": 15,
+          "zdroj": "eag-chotutice"
+        },
+        {
+          "plati_od": "2019-01-01",
+          "bez_dph": 31.88,
+          "s_dph": 36.66,
+          "dph": 15,
+          "zdroj": "eag-chotutice"
+        },
+        {
+          "plati_od": "2018-01-01",
+          "bez_dph": 27.31,
+          "s_dph": 31.41,
+          "dph": 15,
+          "zdroj": "eag-chotutice"
+        },
+        {
+          "plati_od": "2016-11-01",
+          "bez_dph": 26.52,
+          "s_dph": 30.5,
+          "dph": 15,
+          "zdroj": "eag-chotutice"
+        },
+        {
+          "plati_od": "2016-01-01",
+          "bez_dph": 26.99,
+          "s_dph": 31.04,
+          "dph": 15,
+          "zdroj": "eag-chotutice"
+        }
+      ],
+      "poznamky": [
+        "Stočné: Energie AG Kolín. Vodné: obec, sazba DPH 12 % je doplněná."
+      ]
+    },
+    {
+      "id": "planany",
+      "nazev": "Plaňany",
+      "vodne": [
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": 63.67,
+          "s_dph": 71.32,
+          "dph": 12,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2025-01-01",
+          "bez_dph": 62.49,
+          "s_dph": 69.99,
+          "dph": 12,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2024-01-01",
+          "bez_dph": 59.88,
+          "s_dph": 67.07,
+          "dph": 12,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2023-01-01",
+          "bez_dph": 55.85,
+          "s_dph": 61.43,
+          "dph": 10,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2022-07-01",
+          "bez_dph": 45.85,
+          "s_dph": 50.44,
+          "dph": 10,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2022-01-01",
+          "bez_dph": 45.85,
+          "s_dph": 50.44,
+          "dph": 10,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2021-01-01",
+          "bez_dph": 42.23,
+          "s_dph": 46.45,
+          "dph": 10,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2020-05-01",
+          "bez_dph": 40.54,
+          "s_dph": 44.59,
+          "dph": 10,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2020-01-01",
+          "bez_dph": 40.54,
+          "s_dph": 46.62,
+          "dph": 15,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2019-01-01",
+          "bez_dph": 37.45,
+          "s_dph": 43.07,
+          "dph": 15,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2018-01-01",
+          "bez_dph": 33.98,
+          "s_dph": 39.08,
+          "dph": 15,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2017-01-01",
+          "bez_dph": 33.26,
+          "s_dph": 38.25,
+          "dph": 15,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2013-04-01",
+          "bez_dph": 32.67,
+          "s_dph": 37.57,
+          "dph": 15,
+          "zdroj": "eag-planany"
+        }
+      ],
+      "stocne": [
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": 59.65,
+          "s_dph": 66.81,
+          "dph": 12,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2025-01-01",
+          "bez_dph": 55.65,
+          "s_dph": 62.33,
+          "dph": 12,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2024-01-01",
+          "bez_dph": 51.66,
+          "s_dph": 57.86,
+          "dph": 12,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2023-01-01",
+          "bez_dph": 54.0,
+          "s_dph": 59.4,
+          "dph": 10,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2022-07-01",
+          "bez_dph": 53.0,
+          "s_dph": 58.3,
+          "dph": 10,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2022-01-01",
+          "bez_dph": 47.88,
+          "s_dph": 52.67,
+          "dph": 10,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2021-01-01",
+          "bez_dph": 40.59,
+          "s_dph": 44.65,
+          "dph": 10,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2020-05-01",
+          "bez_dph": 39.13,
+          "s_dph": 43.04,
+          "dph": 10,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2020-01-01",
+          "bez_dph": 39.13,
+          "s_dph": 45.0,
+          "dph": 15,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2019-01-01",
+          "bez_dph": 36.59,
+          "s_dph": 42.08,
+          "dph": 15,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2018-01-01",
+          "bez_dph": 33.53,
+          "s_dph": 38.56,
+          "dph": 15,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2017-01-01",
+          "bez_dph": 33.53,
+          "s_dph": 38.56,
+          "dph": 15,
+          "zdroj": "eag-planany"
+        },
+        {
+          "plati_od": "2013-04-01",
+          "bez_dph": 33.53,
+          "s_dph": 38.56,
+          "dph": 15,
+          "zdroj": "eag-planany"
+        }
+      ],
+      "poznamky": [
+        "Energie AG Kolín; v seznamu ceníků není ceník mezi lety 2013 a 2017."
+      ]
+    },
+    {
+      "id": "radim",
+      "nazev": "Radim",
+      "vodne": [],
+      "stocne": [],
+      "poznamky": [
+        "Vodné i stočné fakturuje obec, sazba na jejím webu není."
+      ]
+    },
+    {
+      "id": "ratenice",
+      "nazev": "Ratenice",
+      "vodne": [
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": 73.35,
+          "s_dph": 82.15,
+          "dph": 12,
+          "zdroj": "ratenice-2026"
+        }
+      ],
+      "stocne": [
+        {
+          "plati_od": "2026-01-01",
+          "bez_dph": 55.15,
+          "s_dph": 61.77,
+          "dph": 12,
+          "zdroj": "ratenice-2026"
+        }
+      ],
+      "poznamky": [
+        "Jde o dopis Pečeckých služeb adresovaný obci; že stejné ceny platí pro domácnosti, ověřeno není."
+      ]
+    }
+  ]
+}

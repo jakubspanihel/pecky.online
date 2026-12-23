@@ -9,7 +9,7 @@ přítomno 7 z 7 radních."); bez těchhle vět vypadá pozdní příchod jako
 celodenní absence. Viz jednani/INSTRUKCE-absence.md §3.
 
 Jednání novější než snímek archivu skript neumí — ta se doplňují ručně
-podle jednani/automation-kontrola-usneseni-cz.md, krok 4.
+podle jednani/README.md („Detailní postup: kontrola usneseni.cz“), krok 4.
 
 Použití:
     python3 jednani/scripts/doplnit-prubeznou-prezenci.py \
@@ -120,7 +120,7 @@ def main(cesta_archiv, cesta_data, zapsat):
     print(f"\nDoplněno {doplneno} jednání, přepsáno {prepsano}.")
     if bez_pokryti:
         print(f"Mimo snímek archivu ({len(bez_pokryti)}) — doplnit ručně podle "
-              f"automation-kontrola-usneseni-cz.md, krok 4:")
+              f"jednani/README.md, krok 4:")
         for x in bez_pokryti:
             print('   ' + x)
 
