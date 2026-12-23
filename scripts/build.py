@@ -19,7 +19,9 @@ Použití:
 import json
 import unicodedata
 import re
+import subprocess
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -354,6 +356,13 @@ README_TO_SLUG = {
 
 def read(path):
     return (ROOT / path).read_text(encoding='utf-8')
+
+
+@lru_cache(maxsize=None)
+def _data(path):
+    """Naparsovaný JSON načtený jen jednou za build — pro funkce volané u každého jednání.
+    Vrácený objekt je sdílený: neměnit ho. Jen pro soubory, které build sám nepřepisuje."""
+    return json.loads(read(path))
 
 
 def esc(s):
@@ -750,7 +759,7 @@ def _volby_hlasy_karty(rok='2026', zdroj=None, vsichni=False):
         if rok == '2026' and not vsichni:
             za = re.sub(r'<span class="tag">zvolen</span>', '', za)
         w = [x for x in jmeno_txt.split(',')[0].split() if not x.endswith('.')]
-        shoda = _lide_podle_jmena(people, w[0], ' '.join(w[1:]))
+        shoda = _lide_podle_jmena(w[0], ' '.join(w[1:]))
         p = next((x for x in shoda if strana in x.get('tags', [])), shoda[0] if len(shoda) == 1 else None)
         fotky = (p or {}).get('photos') or []
         foto = next((f['url'] for f in fotky if str(f.get('year')) == rok), (fotky[0]['url'] if fotky else None))
@@ -831,7 +840,7 @@ def _zm_zvoleni_avatary(podle_funkci=False):
         m = re.search(r'\((\d+)\.\)', n)
         jmeno = re.sub(r'\s+', ' ', re.sub(r'<.*?>', '', n[:m.start()] if m else n).replace('\xa0', ' ')).strip()
         w = [x for x in jmeno.split(',')[0].split() if not x.endswith('.')]
-        shoda = _lide_podle_jmena(people, w[0], ' '.join(w[1:]))
+        shoda = _lide_podle_jmena(w[0], ' '.join(w[1:]))
         p = next((x for x in shoda if strana in x.get('tags', [])), shoda[0] if len(shoda) == 1 else None)
         fotky = (p or {}).get('photos') or []
         foto = next((f['url'] for f in fotky if str(f.get('year')) == '2026'), (fotky[0]['url'] if fotky else None))
@@ -1035,21 +1044,37 @@ def _rel_minule(dny):
     return 'před rokem' if dny < 730 else f'před {max(2, int(dny / 365.25))} lety'
 
 
-def _lide_podle_jmena(people, krestni, prijmeni, norm=lambda s: s):
+def _beze_zmeny(s):
+    return s
+
+
+def _bez_diakritiky(s):
+    return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+
+
+@lru_cache(maxsize=None)
+def _index_jmen(norm):
+    """Osoby z lide/people.json podle (křestní, příjmení): zvlášť dnešní a dřívější příjmení."""
+    dnesni, drivejsi = {}, {}
+    for x in _data('lide/people.json')['people']:
+        jmeno = norm(x['first_name'])
+        for index, prijmeni in ((dnesni, [x['last_name']]), (drivejsi, x.get('former_last_names') or [])):
+            for klic in {(jmeno, norm(re.sub(r'\s+(?:ml|st)\.$', '', ln))) for ln in prijmeni}:
+                index.setdefault(klic, []).append(x)
+    return dnesni, drivejsi
+
+
+def _lide_podle_jmena(krestni, prijmeni, norm=_beze_zmeny):
     """Osoby se jménem „křestní příjmení“ (bez ml./st.). Nenajde-li se nikdo pod dnešním
     příjmením, hledá se i dřívější (`former_last_names`), které stojí ve starších zdrojích."""
-    def shoda(x, ln):
-        return (norm(x['first_name']), norm(re.sub(r'\s+(?:ml|st)\.$', '', ln))) == (krestni, prijmeni)
-    lide = list(people)
-    return ([x for x in lide if shoda(x, x['last_name'])]
-            or [x for x in lide if any(shoda(x, ln) for ln in x.get('former_last_names') or [])])
+    dnesni, drivejsi = _index_jmen(norm)
+    return dnesni.get((krestni, prijmeni)) or drivejsi.get((krestni, prijmeni)) or []
 
 
 def _rada_avatary(m, people, aff, zm=False, odkazy=True):
     """Avatary radních u jednání rady: z docházky (přítomní, za oddělovačem
     omluvení/nepřítomní), u jednání bez docházky podle funkcí platných k datu."""
-    def norm(t):
-        return unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().lower()
+    norm = _bez_diakritiky
     poradi = {'starosta': 0, 'mistostarosta': 1, 'rada': 2}
     if zm:
         poradi['zastupitel'] = 2  # bez docházky (budoucí jednání) všichni zastupitelé platní k datu
@@ -1072,7 +1097,7 @@ def _rada_avatary(m, people, aff, zm=False, odkazy=True):
         klic = (norm(t[-2]), norm(t[-1]))
         # shoda křestní jméno + příjmení (bez ml./st.); při více osobách stejného jména
         # (ml./st., jmenovci) vyhrává ta s funkcí platnou k datu jednání, pak ta s fotkou
-        shoda = [x['id'] for x in _lide_podle_jmena(people.values(), *klic, norm)]
+        shoda = [x['id'] for x in _lide_podle_jmena(*klic, norm)]
         if not shoda:
             return None
         return min(shoda, key=lambda pid: (pid not in role, not (people[pid].get('photos')), pid))
@@ -1700,9 +1725,9 @@ def _zaznam_shrnuti(m, kdo, jen_telo=False):
         t = re.sub(r'„([^“]+)“', r'<em class="zaznam-clanek-citace">„\1“</em>', t)
         return _odkaz_parcely(_odkazy_na_jednani(t, jednani))
 
-    jednani = json.loads(read('jednani/pecky-jednani.json'))['meetings']
-    lide = {x['id']: x for x in json.loads(read('lide/people.json'))['people']}
-    afil = json.loads(read('lide/affiliations.json'))['affiliations']
+    jednani = _data('jednani/pecky-jednani.json')['meetings']
+    lide = {x['id']: x for x in _data('lide/people.json')['people']}
+    afil = _data('lide/affiliations.json')['affiliations']
 
     def uskupeni(pid):
         # uskupení, za které osoba k datu jednání zasedala/kandidovala (stejně jako pcPartyIdAt() v assets/helpers.js)
@@ -2675,25 +2700,29 @@ def check_tag_balance(html, label):
     return True
 
 
-def check_js_syntax(html, label):
-    ok = True
-    for i, m in enumerate(re.finditer(r'<script\b[^>]*>(.*?)</script>', html, flags=re.S)):
-        body = m.group(1)
-        if not body.strip():
-            continue
-        # externí <script src="..."></script> nemá tělo ke kontrole
-        result = __import__('subprocess').run(
-            ['node', '-e', f'new Function({body!r})'],
-            capture_output=True, text=True)
-        if result.returncode != 0:
-            print(f'  CHYBA JS syntaxe ({label}, blok {i}): {result.stderr.strip()[:300]}')
-            ok = False
-    return ok
+def check_js_syntax(stranky):
+    """Syntaxe vložených skriptů u dvojic (label, html), všechny jedním procesem node.
+    Vrací labely stránek s chybou."""
+    bloky = [(label, i, m.group(1))
+             for label, html in stranky
+             for i, m in enumerate(re.finditer(r'<script\b[^>]*>(.*?)</script>', html, flags=re.S))
+             if m.group(1).strip()]  # externí <script src="..."></script> nemá tělo ke kontrole
+    skript = ('const bloky = JSON.parse(require("fs").readFileSync(0, "utf8"));'
+              'console.log(JSON.stringify(bloky.map(b => { try { new Function(b); return null; }'
+              ' catch (e) { return String(e); } })));')
+    result = subprocess.run(['node', '-e', skript], input=json.dumps([b for _, _, b in bloky]),
+                            capture_output=True, text=True, check=True)
+    chybne = set()
+    for (label, i, _), chyba in zip(bloky, json.loads(result.stdout)):
+        if chyba:
+            print(f'  CHYBA JS syntaxe ({label}, blok {i}): {chyba[:300]}')
+            chybne.add(label)
+    return chybne
 
 
 def check_js_soubor(cesta):
     """Syntaxe samostatného skriptu (assets/*.js), který se nevkládá do stránky přímo."""
-    result = __import__('subprocess').run(['node', '-e', f'new Function({read(cesta)!r})'], capture_output=True, text=True)
+    result = subprocess.run(['node', '-e', f'new Function({read(cesta)!r})'], capture_output=True, text=True)
     if result.returncode != 0:
         print(f'  CHYBA JS syntaxe ({cesta}): {result.stderr.strip()[:300]}')
         return False
@@ -2702,14 +2731,14 @@ def check_js_soubor(cesta):
 
 
 def validate(written):
-    all_ok = True
-    for slug, out_path, path in written:
-        html = out_path.read_text(encoding='utf-8')
-        ok1 = check_tag_balance(html, slug)
-        ok2 = check_js_syntax(html, slug)
-        if ok1 and ok2:
+    stranky = [(slug, out_path.read_text(encoding='utf-8')) for slug, out_path, _ in written]
+    chybne_js = check_js_syntax(stranky)
+    all_ok = not chybne_js
+    for (slug, html), (_, _, path) in zip(stranky, written):
+        ok = check_tag_balance(html, slug)
+        if ok and slug not in chybne_js:
             print(f'  OK  {slug:12s} {path}')
-        all_ok = all_ok and ok1 and ok2
+        all_ok = all_ok and ok
     return all_ok
 
 
