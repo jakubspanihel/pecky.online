@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-12-19",
+  "updated": "2026-12-23",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -100931,6 +100931,14 @@
      "label": "Plakát Silvestr v hospůdce (Facebook skupina Hospůdka na hřišti Velké Chvalovice)",
      "published": "2026-12-04",
      "retrieved": "2026-12-08"
+    },
+    {
+     "source": "facebook-group-hospudka-na-hristi",
+     "kind": "plakat",
+     "url": "https://www.facebook.com/photo/?fbid=41929023973363432&set=gm.1885928439085561&idorvanity=302811704063917",
+     "label": "Plakát Silvestr v hospůdce 31. 12. od 17:00 (Facebook skupina Hospůdka na hřišti Velké Chvalovice)",
+     "published": "2026-12-19",
+     "retrieved": "2026-12-23"
     }
    ],
    "added": "2026-12-08"

@@ -58,10 +58,10 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [O webu](o-webu/README.md) | týdně | 23. 12. 2026 | 23. 12. 2026 | Sociální sítě: kontrola 14 účtů po lhůtě, Pravoslavná obec 472 a NAŠE PEČKY 570 členů, nová aktivita u 4 účtů; zhlédnutí záznamů zastupitelstva 11 259 |
+| [Kalendář](kalendar/README.md) | týdně | 23. 12. 2026 | 23. 12. 2026 | Kontrola příspěvků 14 účtů a Aktualit města bez nové akce; k Silvestru v hospůdce 31. 12. doplněn doklad z plakátu 19. 12. |
 | [Na oběd](naobed/README.md) | denně | 22. 12. 2026 | 22. 12. 2026 | Nové menu U Marka a Siňority na 22. 12.; U Stříkačky bez nového menu (nejnovější lístek z 24. 11.); školní jídelna má jídelníček na 22. 12. |
-| [O webu](o-webu/README.md) | týdně | 21. 12. 2026 | 21. 12. 2026 | Sociální sítě: aktualizované počty sledujících a data posledních příspěvků u 55 účtů; nový příspěvek u 22 účtů; Monitoring Facebooku města: obnovené počty reakcí u prosincových příspěvků |
 | [Jednání](jednani/README.md) | týdně | 21. 12. 2026 | 22. 12. 2026 | Detail jednání: články PečkyBota u 305 Rad a zastupitelstev od 12. 4. 2021 do 30. 11. 2026, přehrávač záznamu, záhlaví webu a odkazy na předchozí a další jednání |
-| [Kalendář](kalendar/README.md) | týdně | 21. 12. 2026 | 21. 12. 2026 | Nová akce: uzavření kanceláře Pečeckých služeb 28.–31. 12.; sportovní hala: potvrzené rezervace na začátku ledna a středeční Basket U14 |
 | [Domů](domu/README.md) | odvozená | — | 20. 12. 2026 | karty jednání mají tlačítko „Článek“; detail jednání ukazuje článek vedle „Stručně“ |
 | [Tělocvična](telocvicna/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | Dodatek č. 3 schválen podle zápisu ZM 10/2026; Pečecké noviny 12/2026: práce na hlavní části město předpokládá obnovit v květnu 2027 |
 | [Usnesení](usneseni/README.md) | odvozená | 19. 12. 2026 | 19. 12. 2026 | 12 nových usnesení ZM 10/2026 s termíny a odpovědnými osobami; doplněna data ukončení |
