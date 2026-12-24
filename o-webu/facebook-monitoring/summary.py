@@ -310,7 +310,7 @@ def render_month(idx, ym, s, posts, counts_as_of, events=()):
         meta = f'👍 {num(p["reactions"])} 💬 {num(p["comments"])} ♺ {num(p["shares"])}'
         gi = next((i for i, (_, types, _) in enumerate(TYPE_GROUPS) if p['type'] in types), len(TYPE_GROUPS) - 1)
         rows.append(
-            f'            <li class="fb-card" data-date="{day}" data-g="{gi}"{did}>'
+            f'            <li class="fb-card" data-date="{day}" data-g="{gi}" data-r="{p["reactions"] if p["reactions"] is not None else -1}"{did}>'
             f'<span class="fb-head"><time class="fb-date" datetime="{day}">{cz_date(p["published"])}</time>'
             f'<span class="fb-chip fb-t{gi}">{escape(p["type"])}</span></span>'
             f'<a class="fb-title" href="{escape(p["url"], quote=True)}" target="_blank" rel="noopener">{escape(popis(p))}</a>'
@@ -444,6 +444,13 @@ def render_page(months):
     #panel-fbmonitoring.fb-filtering .fb-years,#panel-fbmonitoring.fb-filtering .fb-split{{display:none !important;}}
     #fb-filter{{margin:22px 0 14px;}}
     .fb-found{{margin:0 0 12px; font-size:13.5px; color:var(--ink-soft);}}
+    /* mobil: stránka nemá rozbalovací nabídku filtru, tlačítka zůstávají vidět v jednom posuvném řádku */
+    @media (max-width:600px){{
+      #fb-filter > .search-bar{{flex:1 0 100%;}}
+      #fb-filter > .segmented-control{{flex:1 0 100%; max-width:100%; margin:0;}}
+      #fb-filter .segmented-group{{overflow-x:auto;}}
+      #fb-filter .segmented-btn:not(.segmented-more-btn){{display:inline-flex; flex:1 0 auto; margin:0; border-bottom:none; white-space:nowrap;}}
+    }}
     #fb-rmore{{margin:14px 0 0;}}
     @media (min-width:768px){{
       #panel-fbmonitoring .fb-years{{display:none;}}
@@ -481,6 +488,15 @@ def render_page(months):
 {typ_btn}
         </div>
       </div>
+      <div class="list-filters">
+        <div class="segmented-control">
+          <span class="segmented-label">Řadit podle</span>
+          <div class="segmented-group" role="group" aria-label="Řadit podle">
+            <button type="button" class="segmented-btn active" data-sort="datum" aria-pressed="true">Data</button>
+            <button type="button" class="segmented-btn" data-sort="reakce" aria-pressed="false">Počtu reakcí</button>
+          </div>
+        </div>
+      </div>
     </div>
     <div id="fb-results" hidden>
       <p class="fb-found" id="fb-found" aria-live="polite"></p>
@@ -491,7 +507,7 @@ def render_page(months):
 
     <p class="fb-total"><strong>Celkem {total} {plural(total)}</strong> ve {len(months)} měsících.</p>
 
-    <p class="meta-note">Data pocházejí z veřejného profilu <a href="{SOURCE_URL}" target="_blank" rel="noopener">facebook.com/mestopecky</a> a řadí se podle data zveřejnění. Počítají se všechny příspěvky profilu v daném měsíci, včetně sdílení příspěvků jiných profilů a změn úvodní fotky. U každého příspěvku je jen krátký popis s odkazem na originál na Facebooku; počty reakcí (👍), komentářů (💬) a sdílení (♺) jsou stav k {counts_cz}. Přehled pokrývá období od {od_txt} do {do_txt}. Dřívější a pozdější měsíce v něm zatím nejsou. Zpět na <a href="/o-webu/#owebu-socialni">Sociální sítě</a>. <span class="stamp">ověřeno</span></p>
+    <p class="meta-note">Data pocházejí z veřejného profilu <a href="{SOURCE_URL}" target="_blank" rel="noopener">facebook.com/mestopecky</a> a ve výchozím stavu se řadí podle data zveřejnění. Lze je seřadit i podle počtu reakcí, v rámci každého měsíce. Počítají se všechny příspěvky profilu v daném měsíci, včetně sdílení příspěvků jiných profilů a změn úvodní fotky. U každého příspěvku je jen krátký popis s odkazem na originál na Facebooku; počty reakcí (👍), komentářů (💬) a sdílení (♺) jsou stav k {counts_cz}. Přehled pokrývá období od {od_txt} do {do_txt}. Dřívější a pozdější měsíce v něm zatím nejsou. Zpět na <a href="/o-webu/#owebu-socialni">Sociální sítě</a>. <span class="stamp">ověřeno</span></p>
 
     <button type="button" class="fb-an-btn" id="fb-an-btn" aria-expanded="false" aria-controls="fb-analyza">Analýza: Co město na Facebooku publikuje <span class="fb-an-arrow" aria-hidden="true">▾</span></button>
 {render_analysis(months)}    <script>
@@ -528,13 +544,13 @@ def render_page(months):
       }});
     }})();
     var fbAll = Array.prototype.map.call(document.querySelectorAll('#panel-fbmonitoring .fb-years .fb-card:not(.fb-event)'), function (el) {{
-      return {{ el: el, g: el.getAttribute('data-g'), t: fbNorm(el.textContent) }};
+      return {{ el: el, g: el.getAttribute('data-g'), r: +el.getAttribute('data-r'), t: fbNorm(el.textContent) }};
     }});
     function fbNorm(x) {{ return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }}
     var fbPanel = document.getElementById('panel-fbmonitoring'), fbIn = document.getElementById('fb-search');
     var fbRes = document.getElementById('fb-results'), fbList = document.getElementById('fb-rlist');
     var fbFound = document.getElementById('fb-found'), fbMoreBtn = document.getElementById('fb-rmore');
-    var fbG = '', fbHits = [], fbShown = 0, fbTimer = null;
+    var fbG = '', fbSort = 'datum', fbHits = [], fbShown = 0, fbTimer = null;
     function fbPl(n) {{ return n === 1 ? 'příspěvek' : (n >= 2 && n <= 4 ? 'příspěvky' : 'příspěvků'); }}
     function fbMore() {{
       var n = Math.min(fbHits.length, fbShown + 100);
@@ -546,7 +562,9 @@ def render_page(months):
       fbShown = n;
       fbMoreBtn.hidden = n >= fbHits.length;
       fbMoreBtn.textContent = 'Zobrazit dalších ' + Math.min(100, fbHits.length - n);
-      fbFound.textContent = fbHits.length ? 'Nalezeno ' + fbHits.length + ' ' + fbPl(fbHits.length) + (n < fbHits.length ? ' (zobrazeno ' + n + ')' : '') + '.' : 'Nic nenalezeno.';
+      var shown = n < fbHits.length ? ' (zobrazeno ' + n + ')' : '';
+      var order = fbSort === 'reakce' ? ', od nejvyššího počtu reakcí' : '';
+      fbFound.textContent = fbHits.length ? 'Nalezeno ' + fbHits.length + ' ' + fbPl(fbHits.length) + order + shown + '.' : 'Nic nenalezeno.';
     }}
     function fbFilter() {{
       var hledac = hHledac(fbIn.value), terms = hledac.slova;
@@ -557,11 +575,31 @@ def render_page(months):
       fbHits = fbAll.filter(function (x) {{
         return (fbG === '' || x.g === fbG) && hledac.test(x.t);
       }});
+      // fbAll je od nejnovějšího; řazení je stabilní, takže při shodě reakcí zůstane novější výš
+      if (fbSort === 'reakce') fbHits.sort(function (a, b) {{ return b.r - a.r; }});
       fbList.textContent = ''; fbShown = 0; fbMore();
+    }}
+    // řazení příspěvků uvnitř každého měsíce (na desktopu i toho přesunutého do pravého sloupce); milník zůstává dole
+    var fbLists = Array.prototype.map.call(document.querySelectorAll('#panel-fbmonitoring .fb-years .fb-cards'), function (ul) {{
+      return Array.prototype.slice.call(ul.children);
+    }});
+    function fbOrder() {{
+      fbLists.forEach(function (items) {{
+        var ul = items[0].parentNode, list = items.slice();
+        if (fbSort === 'reakce') list.sort(function (a, b) {{ return (b.hasAttribute('data-r') ? +b.getAttribute('data-r') : -2) - (a.hasAttribute('data-r') ? +a.getAttribute('data-r') : -2); }});
+        list.forEach(function (li) {{ ul.appendChild(li); }});
+      }});
+    }}
+    function fbMark(attr, val) {{
+      document.querySelectorAll('#fb-filter .segmented-btn[' + attr + ']').forEach(function (b) {{
+        var on = b.getAttribute(attr) === val;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      }});
     }}
     function fbReset() {{
       fbIn.value = ''; fbG = '';
-      document.querySelectorAll('#fb-filter .segmented-btn').forEach(function (b) {{ b.classList.toggle('active', b.getAttribute('data-g') === ''); }});
+      fbMark('data-g', '');
       fbFilter();
     }}
     fbIn.addEventListener('input', function () {{ clearTimeout(fbTimer); fbTimer = setTimeout(function () {{ fbFilter(); hHashZapis('', fbIn.value); }}, 150); }});
@@ -571,10 +609,18 @@ def render_page(months):
       if (q === null && (location.hash || !fbIn.value)) return false;
       fbIn.value = q || ''; fbFilter(); return true;
     }}
-    document.querySelectorAll('#fb-filter .segmented-btn').forEach(function (b) {{
+    document.querySelectorAll('#fb-filter .segmented-btn[data-g]').forEach(function (b) {{
       b.addEventListener('click', function () {{
         fbG = b.getAttribute('data-g');
-        document.querySelectorAll('#fb-filter .segmented-btn').forEach(function (x) {{ x.classList.toggle('active', x === b); }});
+        fbMark('data-g', fbG);
+        fbFilter();
+      }});
+    }});
+    document.querySelectorAll('#fb-filter .segmented-btn[data-sort]').forEach(function (b) {{
+      b.addEventListener('click', function () {{
+        fbSort = b.getAttribute('data-sort');
+        fbMark('data-sort', fbSort);
+        fbOrder();
         fbFilter();
       }});
     }});
