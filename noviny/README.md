@@ -161,7 +161,7 @@ jen sejmutí popisných přípisků v původním názvu souboru (`(1st page)`,
 | Obálky vydání (náhledy v gridu) | `noviny/img/{slug}.jpg` | JPG, 1. strana, `pdftoppm -r 46 -jpegopt quality=75` (~380 px šířka, odpovídá `aspect-ratio:380/538` v CSS); u stránek jiné fyzické velikosti než A4 (viz „Dávka 2001/2005/2006") místo pevného DPI `-scale-to-x 380 -scale-to-y -1` |
 | Fulltext obsahu pro vyhledávání | `noviny/pecky-noviny.json` | JSON: `{meta, editions:[{label, year, url, file, slug, pages:[string], page_count}]}`, extrakce `pdftotext -layout`; u 46 vydání (`2001-06`, `2006-01` a celá dávka 2012–2015, 44 vydání) OCR přes `tesseract -l ces` místo toho, viz „Dávka 2001/2005/2006" a „Dávka 2012–2015" |
 | Přímé PDF odkazy na pecky.cz | `url` pole v `noviny/pecky-noviny.json` — `null` u vydání 2001, 2005–2006 a 2008–2019 (nejsou na pecky.cz, viz mezery výše) | — |
-| **Lokální kopie všech PDF** | `noviny/Data/PN {rok}/{slug}.pdf` (**pozor:** v HTML/JS hrefech se mezera v `PN {rok}` píše jako `PN%20{rok}`, na disku je to reálná mezera ve jménu složky) | PDF, ~1,8 GB (68 staženo `noviny/download.py`, 137 z lokálního archivu — 2001, 2005–2006, 2008–2019; skenované PDF dávky 2012–2015 jsou výrazně větší na vydání než textové PDF zbytku archivu) |
+| **Lokální kopie všech PDF** (mimo git, na webu z R2) | `noviny/Data/PN {rok}/{slug}.pdf` (**pozor:** v HTML/JS hrefech se mezera v `PN {rok}` píše jako `PN%20{rok}`, na disku je to reálná mezera ve jménu složky) | PDF, ~1,8 GB (68 staženo `noviny/download.py`, 137 z lokálního archivu — 2001, 2005–2006, 2008–2019; skenované PDF dávky 2012–2015 jsou výrazně větší na vydání než textové PDF zbytku archivu) |
 | **Náhledy jednotlivých stránek** (pro preview ve výsledcích hledání) | `noviny/pages/{slug}/{page}.jpg` | JPG, **všechny** strany, 40 DPI/kvalita 60 (~32 KB/strana, ~100 MB/3140 stran), vygenerováno `noviny/render_pages.py` |
 
 `slug` = `{RRRR}-{MM}` (`{RRRR}-{MM}-{MM}` pro červenec–srpen dvojčíslo,
@@ -287,7 +287,9 @@ Claude Code lokálně.
    červenec–srpen dvojčíslo, např. `2026-09`).
 2. Stáhnout PDF do `noviny/Data/PN {rok}/{slug}.pdf` (přímý `curl`, bez bot
    ochrany — viz výše), případně přes `noviny/download.py` po
-   doplnění záznamu do `noviny/pecky-noviny.json`.
+   doplnění záznamu do `noviny/pecky-noviny.json`. Pak **nahrát do R2**:
+   `python3 noviny/upload-r2.py` (PDF nejsou v gitu, bez nahrání odkaz
+   na webu nefunguje).
 3. Extrahovat text (`pdftotext -layout`) a přidat `edition` objekt do
    `noviny/pecky-noviny.json` (`label`, `year`, `url`, `file`, `slug`,
    `pages`, `page_count`) a zvýšit `meta.editions_count`/`meta.pages_total`.
@@ -373,7 +375,8 @@ Když uživatel dodá další skupinu PDF mimo pecky.cz, postup:
    dvojčíslo — **ověřit z názvu, jestli jde skutečně o dvojčíslo, ne
    předpokládat** — červenec/srpen bývají v různých letech samostatně
    i spojeně, viz mezery výše).
-3. Zkopírovat PDF do `Data/PN {rok}/{slug}.pdf`, extrahovat text `pdftotext -layout`
+3. Zkopírovat PDF do `Data/PN {rok}/{slug}.pdf` (a nahrát do R2 přes
+   `noviny/upload-r2.py`), extrahovat text `pdftotext -layout`
    (normalizace: ořezat okraje řádků, sloučit vícenásobné mezery, zahodit
    prázdné řádky — viz co dělal skript použitý pro dávku 2016–2019).
 4. Vygenerovat obálku (`pdftoppm -r 46 -jpegopt quality=75 -f 1 -l 1`) do
@@ -484,10 +487,10 @@ přenos dat zdarma; Worker 100 000 požadavků denně.
   kontrola `python3 noviny/upload-r2.py --overit <adresa Workeru>`.
 - Nasazení Workeru po úpravě: v `noviny/worker/`
   `../../peckybot/worker/node_modules/.bin/wrangler deploy`.
-- **PDF jsou zatím i v repu.** Vyřazení: do `.gitignore` přidat
-  `noviny/Data/**/*.pdf` a `git rm -r --cached -- 'noviny/Data/*.pdf'`.
-  V tomto klonu soubory na disku zůstanou, v ostatních klonech je
-  `git pull` smaže.
+- **PDF nejsou v gitu** (`.gitignore`): originály leží v R2 a v pracovním
+  klonu v `noviny/Data/`. Čerstvý klon je nemá; stáhnout je lze z adresy
+  Workeru (seznam v `noviny/r2-manifest.json`). `r2-manifest.json` se
+  commituje s každým novým číslem.
 
 ## Postupy rutin (jeden zdroj pravdy)
 
