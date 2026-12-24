@@ -567,3 +567,11 @@ Zápis a usnesení ZM 10/2026 potvrdily přijetí Dodatku č. 3 (UZ-105-10/26, 1
 ## Doplněno 19. 12. 2026: Pečecké noviny 12/2026
 
 Do časové osy přidán článek odboru investic a rozvoje (s. 6): práce pozastaveny, obnovení hlavní části města předpokládá při příznivém průběhu v květnu 2027.
+
+## Doplněno 24. 12. 2026: blok „Z facebooku města“
+
+`content/telocvicna.html`: nová tabulka s 16 příspěvky Facebooku města
+(1. 7. 2020 – 26. 11. 2026), nejnovější nahoře. Výběr z monitoringu: „tělocvič“
+v popisu nebo textu (bez příspěvku o železniční výluce a dvou o Sokolu) a k tomu
+tři příspěvky o stavbě bez toho slova (23. 9. 2026, 1. 6. 2026, 11. 11. 2025).
+Zdroje se znovu neprocházely.

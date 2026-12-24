@@ -47,6 +47,10 @@ běhu.
    - citace/postoj radnice → **„Co přesně říká radnice“**
    - co zápis nezodpovídá (dopad na termín, konečná cena, odpovědnost)
      → **„Otevřené otázky“** jako přiznaná mezera
+   - nový příspěvek Facebooku města o tělocvičně nebo stavbě u ZŠ (podle
+     monitoringu, `o-webu/facebook-monitoring/facebook-mestopecky/*.json`)
+     → řádek nahoře v tabulce **„Z facebooku města“** (datum a `popis`
+     s odkazem na příspěvek)
 4. **Ověřenost.** Co je doložené zápisem, označ `.stamp` „ověřeno“
    s uvedením jednání a data. Co je tvrzení jedné strany (politik,
    Facebook), drž jako jednostranné tvrzení pod jménem, ne jako závěr.
