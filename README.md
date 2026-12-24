@@ -59,11 +59,11 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [Tělocvična](telocvicna/README.md) | týdně | 24. 12. 2026 | 24. 12. 2026 | Nový blok „Z facebooku města“: příspěvky města o tělocvičně a stavbě u základní školy |
-| [O webu](o-webu/README.md) | týdně | 24. 12. 2026 | 24. 12. 2026 | Monitoring Facebooku města: příspěvky jdou řadit podle data nebo počtu reakcí; na mobilu jsou znovu vidět tlačítka filtru typu; přibylo vánoční přání z 23. 12. |
+| [O webu](o-webu/README.md) | týdně | 24. 12. 2026 | 24. 12. 2026 | Sociální sítě: kontrola příspěvků 15 účtů po lhůtě, Pečky NEXT 337 sledujících a nová aktivita 24. 12., Město Pečky poslední příspěvek 23. 12.; Monitoring Facebooku města: řazení podle data nebo počtu reakcí |
 | [Voda](voda/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | Graf ceny vody srovnává Pečky s okolními obcemi (srovnání jde vypnout); doplněno stočné 2024 a ceny s DPH za 2017 |
 | [Okolo Peček](okolo/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | sekce přejmenována z „Pro přespolní“; na mapě je nově 15 sousedních obcí (světlejší, bez znaku) kolem devíti obcí správního obvodu |
 | [Na oběd](naobed/README.md) | denně | 24. 12. 2026 | 23. 12. 2026 | Nové menu U Marka na 23. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 23. 12. (další den 4. 1. 2027) |
-| [Kalendář](kalendar/README.md) | týdně | 23. 12. 2026 | 23. 12. 2026 | Kontrola příspěvků 14 účtů a Aktualit města bez nové akce; k Silvestru v hospůdce 31. 12. doplněn doklad z plakátu 19. 12. |
+| [Kalendář](kalendar/README.md) | týdně | 24. 12. 2026 | 23. 12. 2026 | Kontrola příspěvků 14 účtů a Aktualit města bez nové akce; k Silvestru v hospůdce 31. 12. doplněn doklad z plakátu 19. 12. |
 | [Jednání](jednani/README.md) | týdně | 21. 12. 2026 | 22. 12. 2026 | Detail jednání: články PečkyBota u 305 Rad a zastupitelstev od 12. 4. 2021 do 30. 11. 2026, přehrávač záznamu, záhlaví webu a odkazy na předchozí a další jednání |
 | [Domů](domu/README.md) | odvozená | — | 20. 12. 2026 | karty jednání mají tlačítko „Článek“; detail jednání ukazuje článek vedle „Stručně“ |
 | [Usnesení](usneseni/README.md) | odvozená | 19. 12. 2026 | 19. 12. 2026 | 12 nových usnesení ZM 10/2026 s termíny a odpovědnými osobami; doplněna data ukončení |
