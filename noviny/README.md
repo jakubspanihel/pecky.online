@@ -466,6 +466,29 @@ navíc teď žijí sdíleně v `assets/helpers.js`.
   nalezena (žádné vyplňování mezer domněnkou)
 - Interpretace/komentář k obsahu novin nad rámec věcného shrnutí témat
 
+## PDF v Cloudflare R2
+
+PDF mají 1,9 GB a publikovaný web na GitHub Pages smí mít nejvýš 1 GB.
+Proto je vydává Worker `noviny/worker/`
+(`https://pecky-noviny.dopecek.workers.dev`) z bucketu R2 `pecky-noviny`
+na stejných cestách (`/noviny/Data/…`). Limity free tarifu (stav
+k 23. 12. 2026): 10 GB úložiště, 1 mil. zápisů a 10 mil. čtení měsíčně,
+přenos dat zdarma; Worker 100 000 požadavků denně.
+
+- Adresu drží `PDF_BASE_URL` v `assets/common.js`: build přepíše odkazy
+  na PDF v HTML, odkazy skládané JavaScriptem přepíše `assets/common.js`
+  a odkazy vedoucí odjinud přesměruje `404.html` (až PDF na webu nebudou).
+  Prázdná hodnota = zpět na PDF z webu.
+- **Každé nové číslo** po uložení do `Data/` nahrát:
+  `python3 noviny/upload-r2.py` (eviduje `noviny/r2-manifest.json`),
+  kontrola `python3 noviny/upload-r2.py --overit <adresa Workeru>`.
+- Nasazení Workeru po úpravě: v `noviny/worker/`
+  `../../peckybot/worker/node_modules/.bin/wrangler deploy`.
+- **PDF jsou zatím i v repu.** Vyřazení: do `.gitignore` přidat
+  `noviny/Data/**/*.pdf` a `git rm -r --cached -- 'noviny/Data/*.pdf'`.
+  V tomto klonu soubory na disku zůstanou, v ostatních klonech je
+  `git pull` smaže.
+
 ## Postupy rutin (jeden zdroj pravdy)
 
 Postupy rutin této sekce žijí jen tady. Skilly `DoPecek-*` v `_claude_skills/` jsou jen spouštěče s odkazem sem a naplánované běhy Muse drží jen orchestraci (čas, schvalování, evidence, hlášení) s odkazem sem — postup se nikde jinde neduplikuje. Mění-li se postup, mění se jen v této sekci.

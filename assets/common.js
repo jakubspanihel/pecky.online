@@ -589,3 +589,19 @@ document.addEventListener('click', e => {
   window.addEventListener('resize', set);
   window.addEventListener('load', set);
 })();
+
+// ===== PDF Pečeckých novin z úložiště =====
+// Odkazy v HTML přepisuje build (PDF_BASE_URL); odkazy, které skládají skripty
+// nebo přicházejí z dat, se přepíšou tady, těsně před použitím.
+// Adresu odtud čte i scripts/build.py; prázdná = PDF z webu.
+(function () {
+  const PDF_BASE_URL = 'https://pecky-noviny.dopecek.workers.dev';
+  if (!PDF_BASE_URL) return;
+  const prepis = e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (a && a.host === location.host && a.pathname.indexOf('/noviny/Data/') === 0) {
+      a.href = PDF_BASE_URL + a.pathname + a.hash;
+    }
+  };
+  ['pointerdown', 'focusin', 'click', 'auxclick', 'contextmenu'].forEach(t => document.addEventListener(t, prepis, true));
+})();

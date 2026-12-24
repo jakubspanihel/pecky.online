@@ -1,0 +1,8 @@
+# PDF Pečeckých novin z úložiště R2. Postup: noviny/README.md → „PDF v Cloudflare R2“.
+name = "pecky-noviny"
+main = "index.js"
+compatibility_date = "2026-09-01"
+
+[[r2_buckets]]
+binding = "PDF"
+bucket_name = "pecky-noviny"

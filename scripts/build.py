@@ -36,6 +36,12 @@ ROOT = Path(__file__).resolve().parent.parent
 # (https://jakubspanihel.github.io/pecky.online/) bez vlastní domény —
 # proto SITE_BASE_PATH pořád existuje jako přepínač pro tenhle stav.
 SITE_BASE_PATH = ''
+
+# Adresa, ze které se vydávají PDF Pečeckých novin (Worker nad Cloudflare R2,
+# noviny/worker/). Jediné místo, kde se zadává, je assets/common.js, aby ji měly
+# i odkazy skládané skripty. Prázdné = PDF leží na webu a nic se nepřepisuje.
+PDF_BASE_URL = re.search(r"const PDF_BASE_URL = '([^']*)';",
+                         (ROOT / 'assets/common.js').read_text(encoding='utf-8')).group(1)
 SITE_DOMAIN = 'https://dopecek.cz'
 
 # Google Analytics 4 (gtag.js), vkládá se do templates/page.html na každé stránce.
@@ -2290,10 +2296,21 @@ def render_volby_zastupitele(current_slug):
             + '\n  '.join(items) + '\n</div>')
 
 
+def apply_pdf_url(html):
+    """Odkazy na PDF Pečeckých novin přesměruje na PDF_BASE_URL (je-li vyplněné)."""
+    if not PDF_BASE_URL:
+        return html
+    return html.replace('href="/noviny/Data/', f'href="{PDF_BASE_URL}/noviny/Data/')
+
+
 def write_404():
     """404.html ze šablony content/404.html; GitHub Pages ji vydá pro každou
-    neexistující adresu."""
+    neexistující adresu. Je-li vyplněné PDF_BASE_URL, odkazy na PDF, které skládá
+    JavaScript nebo vedou odjinud, přesměruje tam i s #page=."""
     head = '<meta name="robots" content="noindex">'
+    if PDF_BASE_URL:
+        head += ("\n<script>if (location.pathname.indexOf('/noviny/Data/') === 0) "
+                 f"location.replace({json.dumps(PDF_BASE_URL)} + location.pathname + location.hash);</script>")
     html = read('templates/page.html')
     # stránka nemá vlastní adresu — bez canonical a og:url
     html = re.sub(r'<(?:link rel="canonical"|meta property="og:url")[^>]*>\n', '', html)
@@ -2321,6 +2338,7 @@ def apply_base_path(html):
     tagy (rx="1.5"/><line .../>, kde "/" hned za uvozovkou není odkaz).
     Beze změny, pokud SITE_BASE_PATH == '' (vlastní doména na kořeni).
     """
+    html = apply_pdf_url(html)
     if not SITE_BASE_PATH:
         return html
     html = re.sub(
