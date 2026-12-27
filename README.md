@@ -58,8 +58,8 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [O webu](o-webu/README.md) | týdně | 27. 12. 2026 | 27. 12. 2026 | Monitoring Facebooku města doplněn k 27. 12.: přibyl příspěvek z 24. 12. a aktualizovány prosincové počty reakcí |
 | [Tělocvična](telocvicna/README.md) | týdně | 24. 12. 2026 | 24. 12. 2026 | Nový blok „Z facebooku města“: příspěvky města o tělocvičně a stavbě u základní školy |
-| [O webu](o-webu/README.md) | týdně | 24. 12. 2026 | 24. 12. 2026 | Monitoring Facebooku města: příspěvky jdou řadit podle data nebo počtu reakcí; na mobilu jsou znovu vidět tlačítka filtru typu; přibylo vánoční přání z 23. 12. |
 | [Voda](voda/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | Graf ceny vody srovnává Pečky s okolními obcemi (srovnání jde vypnout); doplněno stočné 2024 a ceny s DPH za 2017 |
 | [Okolo Peček](okolo/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | sekce přejmenována z „Pro přespolní“; na mapě je nově 15 sousedních obcí (světlejší, bez znaku) kolem devíti obcí správního obvodu |
 | [Na oběd](naobed/README.md) | denně | 23. 12. 2026 | 23. 12. 2026 | Nové menu U Marka na 23. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 23. 12. (další den 4. 1. 2027) |
