@@ -107,6 +107,41 @@ async function loadDoc(env: Env, index: Index, path: string): Promise<any> {
   return data;
 }
 
+// ---------- kontext nástrojů (chat i MCP) ----------
+
+const archivLoader = (env: Env, indexes: Record<Src, Index | undefined>) => async () =>
+  (indexes.archiv = await getIndex(env, "archiv"));
+
+function makeToolContext(
+  env: Env,
+  today: string,
+  cite: ToolContext["cite"],
+  index: Index,
+  indexes: Record<Src, Index | undefined>,
+): ToolContext {
+  const getArchiv = archivLoader(env, indexes);
+  return {
+    today,
+    cite,
+    load: (file) => loadData(env, index, file),
+    loadDoc: (path) => loadDoc(env, index, path),
+    async searchText(dotaz, typ) {
+      const re = typFilter(typ);
+      const only = isArchivTyp(typ);
+      const found = await searchAll(index, getArchiv, dotaz, re ? 60 : 6, { today, ...(only ? { archiv: "only" as const } : {}) });
+      const chunkOf = (h: Hit) => indexes[h.src ?? "main"]!.chunks[h.id];
+      const sel = re ? found.filter((h) => re.test(chunkOf(h).t)).slice(0, 6) : found;
+      const tx = await getTexts(env, indexes, sel);
+      return sel.map((h) => ({ title: chunkOf(h).t, url: chunkOf(h).u, text: tx.get(h) ?? "" }));
+    },
+  };
+}
+
+export async function buildToolContext(env: Env, today: string, cite: ToolContext["cite"]): Promise<ToolContext> {
+  const index = await getIndex(env);
+  return makeToolContext(env, today, cite, index, { main: index, archiv: undefined });
+}
+
 export async function recordSpend(env: Env, month: string, model: string, inTok: number, outTok: number) {
   const [pin, pout] = PRICES[model] ?? FALLBACK_PRICE;
   const micro = Math.round(inTok * pin + outTok * pout); // USD/1M tokenů × tokeny = mikro-USD
@@ -143,7 +178,7 @@ export async function answer(env: Env, messages: ChatMessage[], month: string): 
   const index = await getIndex(env);
   // archiv se načte jen na požádání (searchAll ho volá jen při dotazu do minulosti nebo slabé shodě)
   const indexes: Record<Src, Index | undefined> = { main: index, archiv: undefined };
-  const getArchiv = async () => (indexes.archiv = await getIndex(env, "archiv"));
+  const getArchiv = archivLoader(env, indexes);
   const found0 = await searchAll(index, getArchiv, query, TOP_K, { context, today });
   // slabá shoda (nesmyslný nebo mimotematický dotaz): model nedostane náhodné úryvky
   const hits = isWeak(found0) ? [] : found0;
@@ -164,20 +199,7 @@ export async function answer(env: Env, messages: ChatMessage[], month: string): 
     registry.push({ n: registry.length + 1, title, url });
     return registry.length;
   };
-  const toolCtx: ToolContext = {
-    today,
-    cite,
-    load: (file) => loadData(env, index, file),
-    loadDoc: (path) => loadDoc(env, index, path),
-    async searchText(dotaz, typ) {
-      const re = typFilter(typ);
-      const only = isArchivTyp(typ);
-      const found = await searchAll(index, getArchiv, dotaz, re ? 60 : 6, { today, ...(only ? { archiv: "only" as const } : {}) });
-      const sel = re ? found.filter((h) => re.test(chunkOf(h).t)).slice(0, 6) : found;
-      const tx = await getTexts(env, indexes, sel);
-      return sel.map((h) => ({ title: chunkOf(h).t, url: chunkOf(h).u, text: tx.get(h) ?? "" }));
-    },
-  };
+  const toolCtx = makeToolContext(env, today, cite, index, indexes);
 
   const last = messages[messages.length - 1];
   const apiMessages: any[] = [

@@ -54,5 +54,14 @@ do `ALLOWED_ORIGINS` a do `config.json` dát `http://localhost:8787/chat`.
 - KV počítadla nejsou atomická, odhad útraty se může při souběhu lehce rozejít; proto rezerva ve stropu a tvrdý limit u Anthropic.
 - Zhroutí-li se kvůli limitu CPU na Free plánu načtení indexu (v logu chyba „exceeded CPU“), přejít na Workers Paid (5 USD/měsíc) nebo zmenšit index (`MAX_CHUNK`, `MIN_CHUNK` v `scripts/build_peckybot_index.py`).
 
+## MCP server
+Nasazuje se spolu s Workerem (`npx wrangler deploy`), vazbu `MCP_LIMIT` z `wrangler.toml` není třeba předem vytvářet. Po nasazení ověřit:
+
+```bash
+curl -s https://peckybot.dopecek.workers.dev/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Popis je v `../README.md` → „MCP server“.
+
 ## Testy
 `npm test` (Node 22+) — vyhledávání nad skutečným indexem, shoda tokenizace s Pythonem, odpověď se zdroji, limity na IP, měsíční rozpočet, neplatný vstup. `npm run typecheck` — TypeScript.

@@ -278,10 +278,10 @@
   "expect": {
    "titleRegex": "^Web — Tělocvična",
    "inTop": 3,
-   "textRegex": "211,5"
+   "textRegex": "211,(5|47)"
   },
   "category": "Tělocvična",
-  "note": "211,5 mil. Kč po dodatku č. 1"
+  "note": "cena díla po dodatku č. 1: 211,47 mil. Kč s DPH"
  },
  {
   "q": "Proč je zastavená stavba tělocvičny?",
@@ -332,14 +332,14 @@
   "note": "52,36 %"
  },
  {
-  "q": "Kdy jsou komunální volby 2026?",
+  "q": "Kdy byly komunální volby 2026?",
   "expect": {
-   "titleRegex": "^(Web — Volby 2026|Kalendář — Volby do zastupitelstva)",
+   "titleRegex": "^Web — Volby 2026",
    "inTop": 3,
-   "textRegex": "9\\. ?(10\\. 2026|října)|9\\.\\W+10\\. října"
+   "textRegex": "10\\. 10\\. 2026|9\\.\\W+10\\. (10\\. 2026|října)"
   },
   "category": "Volby",
-  "note": "9.–10. října 2026"
+  "note": "po volbách; kalendář bot nezná"
  },
  {
   "q": "Kolik uskupení kandiduje ve volbách 2026?",
@@ -432,24 +432,6 @@
   "note": "plán 2016–2026"
  },
  {
-  "q": "Jaké akce budou tento týden v Pečkách?",
-  "expect": {
-   "titleRegex": "^Kalendář — ",
-   "inTop": 8
-  },
-  "category": "Kalendář",
-  "note": "kalendar/udalosti.json (akce, kurzy) (zdroj už je v indexu; titulek ověřen)"
- },
- {
-  "q": "Kdy je svoz plastů a popelnic?",
-  "expect": {
-   "titleRegex": "^Kalendář — svoz odpadu",
-   "inTop": 8
-  },
-  "category": "Kalendář",
-  "note": "kalendar/svoz-odpadu.json (zdroj už je v indexu; titulek ověřen)"
- },
- {
   "q": "Kdy se schází stavebně dopravní komise?",
   "expect": {
    "titleRegex": "^Stavebně-dopravní komise — zápis",
@@ -477,15 +459,6 @@
   "note": "jednani/skolska-rada.json (zdroj už je v indexu; titulek ověřen)"
  },
  {
-  "q": "Kdy je otevřený sběrný dvůr?",
-  "expect": {
-   "titleRegex": "^Kalendář — Sběrný dvůr",
-   "inTop": 8
-  },
-  "category": "Kalendář",
-  "note": "kalendar/sberny-dvur.json (zdroj už je v indexu; titulek ověřen)"
- },
- {
   "q": "Pečecké noviny 12/2018",
   "expect": {
    "titleRegex": "^Pečecké noviny Prosinec 2018",
@@ -502,24 +475,6 @@
   },
   "category": "Na oběd",
   "note": "naobed/menu.json (zdroj už je v indexu; titulek ověřen)"
- },
- {
-  "q": "Kdy hraje AFK Pečky doma?",
-  "expect": {
-   "titleRegex": "^Kalendář — (Fotbal|AFK)",
-   "inTop": 8
-  },
-  "category": "Kalendář",
-  "note": "kalendar/afk-zapasy.json (zdroj už je v indexu; titulek ověřen)"
- },
- {
-  "q": "Kdo pořádá hospodský kvíz o Pečkách?",
-  "expect": {
-   "titleRegex": "^Kalendář — Hospodský kvíz",
-   "inTop": 8
-  },
-  "category": "Kalendář",
-  "note": "kalendar akce 6. 10. 2026, pořadatel NAŠE PEČKY (zdroj už je v indexu; titulek ověřen)"
  },
  {
   "q": "Jaký je kontakt na městskou knihovnu?",
@@ -623,33 +578,6 @@
   "note": "bez diakritiky"
  },
  {
-  "q": "popelnice kdy vyvazeji papir",
-  "expect": {
-   "titleRegex": "^Kalendář — svoz odpadu",
-   "inTop": 3
-  },
-  "category": "Iter2: kolokviální/jednoslovné",
-  "note": "synonymum popelnice/odpad"
- },
- {
-  "q": "sberny dvur",
-  "expect": {
-   "titleRegex": "^Kalendář — Sběrný dvůr",
-   "inTop": 3
-  },
-  "category": "Iter2: kolokviální/jednoslovné",
-  "note": "bez diakritiky"
- },
- {
-  "q": "kdy jedou plasty",
-  "expect": {
-   "titleRegex": "^Kalendář — svoz odpadu",
-   "inTop": 3
-  },
-  "category": "Iter2: kolokviální/jednoslovné",
-  "note": "hovorově"
- },
- {
   "q": "co mají k obědu",
   "expect": {
    "titleRegex": "^Na oběd — ",
@@ -701,10 +629,10 @@
   "expect": {
    "titleRegex": "^Složení — finančního výboru",
    "inTop": 3,
-   "textRegex": "Krištoufek"
+   "textRegex": "Zedník"
   },
   "category": "Iter2: skupiny a role v čase",
-  "note": "členové FV v zápisech"
+  "note": "složení po volbách 2026 (ZM 8/2026)"
  },
  {
   "q": "kdo je v kontrolním výboru",
@@ -787,10 +715,10 @@
   "expect": {
    "titleRegex": "^Web — Tělocvična",
    "inTop": 3,
-   "textRegex": "211,5"
+   "textRegex": "211,(5|47)"
   },
   "category": "Iter2: ceny a čísla",
-  "note": "211,5 mil. Kč; „škola“ místo tělocvična"
+  "note": "cena díla po dodatku č. 1: 211,47 mil. Kč s DPH"
  },
  {
   "q": "schválená částka za dostavbu tělocvičny dodatek č. 1",
@@ -858,33 +786,6 @@
   "note": "zkratka AFK; (kalendář má také zápasy)"
  },
  {
-  "q": "co je tento víkend",
-  "expect": {
-   "titleRegex": "^Kalendář — .*(10\\. 10\\. 2026|11\\. 10\\. 2026)",
-   "inTop": 8
-  },
-  "category": "Iter2: organizace a události",
-  "note": "datově závislé: dnes 7. 10. 2026, víkend 10.–11. 10. (Burčákový pochod, fotbal)"
- },
- {
-  "q": "kdy hraje AFK doma",
-  "expect": {
-   "titleRegex": "^Kalendář — (Fotbal|AFK)",
-   "inTop": 3
-  },
-  "category": "Iter2: organizace a události",
-  "note": "zápasy AFK v kalendáři"
- },
- {
-  "q": "kdy je příští zastupitelstvo",
-  "expect": {
-   "titleRegex": "^Kalendář — Příští (jednání|zasedání)",
-   "inTop": 3
-  },
-  "category": "Iter2: organizace a události",
-  "note": "datově nezávislé: úryvek „Příští jednání / Příští zasedání“ (s today=2026-10-07 ukazuje Radu 36/2026; ZM 7/2026 už proběhlo) — POZOR datově závislé: chunk „Kalendář — Příští jednání/zasedání“ vzniká jen když kalendář obsahuje budoucí jednání; k 25. 10. 2026 žádné není, proto selhává (ne chyba hledání)."
- },
- {
   "q": "noviny září 2026",
   "expect": {
    "titleRegex": "^Pečecké noviny Září 2026",
@@ -931,24 +832,6 @@
   },
   "category": "Skutečné dotazy",
   "note": "současná redaktorka Alena Brantová"
- },
- {
-  "q": "Kdy se hraje fotbal",
-  "expect": {
-   "titleRegex": "^Kalendář — (Fotbal|AFK)",
-   "inTop": 3
-  },
-  "category": "Skutečné dotazy",
-  "note": "kalendář zápasů AFK Pečky"
- },
- {
-  "q": "Co se děje v Pečkách?",
-  "expect": {
-   "titleRegex": "^Kalendář",
-   "inTop": 5
-  },
-  "category": "Skutečné dotazy",
-  "note": "obecný dotaz; kalendář nejbližších akcí (dnes 7. 10. 2026)"
  },
  {
   "q": "Jaká jsou místa k pronájmu v pečkách?",
@@ -1009,56 +892,11 @@
  {
   "q": "Co se probíralo na poslední radě?",
   "expect": {
-   "titleRegex": "^(RM 3[6-9]/2026 — přehled jednání|Shrnutí jednání — Rada města 3[6-9]/2026)",
+   "titleRegex": "^(RM 4[4-6]/2026 — přehled jednání|Shrnutí jednání — Rada města 4[4-6]/2026)",
    "inTop": 3
   },
   "category": "Skutečné dotazy",
-  "note": "očekává se nejnovější rada (neměnit na pevné číslo); v novém designu odpoví nástroj cti_dokument"
- },
- {
-  "q": "Kdy bude svoz odpadů?",
-  "expect": {
-   "titleRegex": "^Kalendář — svoz odpadu",
-   "inTop": 3
-  },
-  "category": "Svoz odpadu",
-  "note": "dotaz bez lokality"
- },
- {
-  "q": "Kdy svážejí papír, plasty a bio odpad?",
-  "expect": {
-   "titleRegex": "^Kalendář — svoz odpadu",
-   "inTop": 3
-  },
-  "category": "Svoz odpadu",
-  "note": "druhy odpadu"
- },
- {
-  "q": "Kdy je svoz popelnic na sídlišti?",
-  "expect": {
-   "titleRegex": "^Kalendář — svoz odpadu",
-   "inTop": 3
-  },
-  "category": "Svoz odpadu",
-  "note": "lokalita sídliště"
- },
- {
-  "q": "Kdy jedou popelnice v Pečkách jih?",
-  "expect": {
-   "titleRegex": "^Kalendář — svoz odpadu",
-   "inTop": 3
-  },
-  "category": "Svoz odpadu",
-  "note": "lokalita jih"
- },
- {
-  "q": "Kdy je svoz odpadu ve Velkých Chvalovicích?",
-  "expect": {
-   "titleRegex": "^Kalendář — svoz odpadu",
-   "inTop": 3
-  },
-  "category": "Svoz odpadu",
-  "note": "lokalita sever + Chvalovice"
+  "note": "poslední rada k 27. 12. 2026"
  },
  {
   "q": "Které obce patří do správního obvodu Peček?",
@@ -1091,24 +929,13 @@
   "note": "od 1. 1. 2026 vodné 82,15, stočné 61,77 Kč/m³ s DPH"
  },
  {
-  "q": "kdy se sváží papír Pečky jih",
-  "expect": {
-   "titleRegex": "^Kalendář — svoz odpadu: (Pečky jih|papír)",
-   "inTop": 3,
-   "textRegex": "pátek"
-  },
-  "category": "Iter6: nový obsah",
-  "note": "Plast a papír první pátek v měsíci"
- },
- {
   "q": "shrnutí poslední rady města",
   "expect": {
-   "titleRegex": "^Shrnutí jednání — Rada města 37/2026",
-   "inTop": 3,
-   "textRegex": "19\\. 10\\. 2026"
+   "titleRegex": "^Shrnutí jednání — Rada města 4[4-6]/2026",
+   "inTop": 3
   },
   "category": "Iter6: nový obsah",
-  "note": "RM 37/2026 19. 10. 2026 (shrnuti/2026-10-19-rada.md); datově závislé – po nové radě aktualizovat"
+  "note": "nejnovější shrnutí rady k 27. 12. 2026"
  },
  {
   "q": "o čem jednala rada 19. října 2026",

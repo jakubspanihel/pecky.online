@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { searchAll, type Hit, type Index, type Src } from "../src/search.ts";
 
-const TODAY = "2026-10-07"; // pevné datum, aby byly dotazy na víkend/dnes deterministické
+const TODAY = "2026-12-27"; // pevné datum, aby byly dotazy na víkend/dnes deterministické
 const K = 8; // stejné jako TOP_K v src/index.ts
 const root = new URL("../../", import.meta.url);
 const load = (base: string): Index => JSON.parse(readFileSync(new URL(`${base}index.json`, root), "utf8"));

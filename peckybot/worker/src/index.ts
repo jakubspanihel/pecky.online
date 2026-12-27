@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { answer } from "./answer.ts";
+import { handleMcp } from "./mcp.ts";
 import {
   HttpError,
   MAX_ASSISTANT_CHARS,
@@ -109,6 +110,8 @@ export default {
   async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const origin = request.headers.get("Origin") ?? "";
     const allowed = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim());
+    // MCP klienti Origin neposílají, proto se /mcp řeší dřív než kontrola pro chat
+    if (new URL(request.url).pathname === "/mcp") return handleMcp(request, env, allowed);
     if (!allowed.includes(origin)) {
       return new Response("Forbidden", { status: 403 });
     }

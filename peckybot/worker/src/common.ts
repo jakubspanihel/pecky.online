@@ -4,6 +4,7 @@ export interface Env {
   LOG?: D1Database; // anonymní záznamy a cache odpovědí (schema.sql); bez něj Worker jen odpovídá
   EVAL_TOKEN?: string; // secret: hlavička X-Eval-Token obejde limit na IP a cache (měření kvality)
   MODEL?: string;
+  MCP_LIMIT?: RateLimit; // dotazy přes MCP na jednu IP za minutu (přibližně, po lokalitách)
   SITE_URL: string;
   ALLOWED_ORIGINS: string;
   MONTHLY_BUDGET_USD: string;

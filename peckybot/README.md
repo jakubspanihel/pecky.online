@@ -99,7 +99,7 @@ Pravidla pro model jsou v `worker/src/prompt.ts` (odpovídat jen ze zdrojů, uv�
 ### Ověření
 - `cd peckybot/worker && npm test` — vyhledávání, shoda tokenizace s Pythonem, limity, rozpočet (volání Claude API je v testu napodobené).
 - `npm run typecheck`.
-- `npm run eval` — offline měření kvality hledání: 59 dotazů v `worker/eval/queries.json` s očekávaným zdrojem mezi prvními osmi (výsledek podle kategorií a MRR; stav 6. 10. 2026: 41/46 běžných a 12/13 dotazů na nové zdroje). Po každé změně indexu nebo `src/search.ts` pustit a hlídat, že čísla neklesla; nový typ dotazu, který selhal, přidat do `queries.json`.
+- `npm run eval` — offline měření kvality hledání: 101 dotazů v `worker/eval/queries.json` s očekávaným zdrojem mezi prvními výsledky (výsledek podle kategorií a MRR; stav 27. 12. 2026: 93/101, MRR@8 0,745). Pevné „dnes“ je `TODAY` v `eval/run.mts`; očekávání vázaná na „poslední radu“ se posouvají spolu s ním. Po každé změně indexu nebo `src/search.ts` pustit a hlídat, že čísla neklesla; nový typ dotazu, který selhal, přidat do `queries.json`. Známé mezery: starší jednání z archivu, když hlavní rejstřík najde podobný novější bod (#23, #24, #29, #30); datum voleb a počet uskupení na stránce Volby 2026; součet dotací (Pokladna); Strategický plán proti stejnojmenným bodům jednání.
 
 ### Hledání
 `worker/src/search.ts`: slova bez diakritiky zkrácená na 6 znaků, váha TF-IDF, titulek má dvojnásobnou váhu. Navíc synonyma (`src/synonyms.ts`, 18 skupin, váha 0,5), předpony pro tvary slov, zvýhodnění podle záměru dotazu (kontakt, „kdo je“, kalendář, číslo jednání, datum) a nejvýš 4 výsledky ze stejného jednání. `tokenize()` musí zůstat shodná s Pythonem (hlídá test).
@@ -113,3 +113,20 @@ Měření skutečného provozu (databáze Cloudflare D1 `peckybot-log`, vazba `L
 - **Vyhodnocení**: `cd worker && npm run stats [-- --days 7]` vypíše dotazy po dnech, podíl „nevím“ a cache, náklady, nástroje, nejčastější dotazy, poslední „nevím“ a odpovědi s 👎. `npm run export-failures` zapíše do `worker/eval/candidates.json` dotazy (`{q, reason: "nevim"|"hlas-"}`), které ještě nejsou v `eval/queries.json`. Oba příkazy volají `wrangler d1 execute --remote`.
 - Na stránce `/peckybot/` je u pole pro dotaz upozornění, že se dotazy anonymně ukládají 90 dní.
 
+## MCP server (`/mcp`)
+
+Tentýž Worker nabízí data PečkyBota i jako MCP server na adrese `https://peckybot.dopecek.workers.dev/mcp`, takže se na ně lze ptát přímo z Claude nebo jiného klienta s podporou MCP. Kód je v `worker/src/mcp.ts`.
+
+- **Nástroje** jsou tytéž jako v chatu (`hledej_text`, `osoba`, `slozeni`, `jednani`, `cti_dokument`, `uredni_deska`, `pocet_bodu`), jen pro čtení. Ke každému výsledku je přiložen seznam `zdroje` s úplnými odkazy.
+- **Bez Claude API:** odpověď skládá model na straně klienta, takže se nečerpá měsíční rozpočet. Do D1 ani KV se nic neukládá.
+- **Bez přihlášení**, data jsou veřejná na webu. Limit je 60 volání nástrojů za minutu na IP (`MCP_LIMIT` ve `wrangler.toml`); je přibližný a počítá se zvlášť v každé lokalitě Cloudflare. Denní strop není; platí denní limit požadavků bezplatného tarifu, společný s chatem.
+- **Protokol:** Streamable HTTP bez relací, verze 2026-07-28 i starší s `initialize`.
+- Prohlížeč smí volat jen z domén v `ALLOWED_ORIGINS`; klienti bez hlavičky `Origin` projdou.
+
+Připojení v Claude Code:
+
+```bash
+claude mcp add --transport http peckybot https://peckybot.dopecek.workers.dev/mcp
+```
+
+V aplikaci Claude: Nastavení → Konektory → přidat vlastní konektor s toutéž adresou.

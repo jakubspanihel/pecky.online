@@ -149,6 +149,7 @@ export interface Intent {
   history: boolean; // minulost: roky, „byl“, „po revoluci“, „dříve“
   calendar: boolean;
   namesPerson: boolean; // v dotazu je slovo s velkým písmenem mimo začátek (jméno)
+  electionYear: string | null; // „volby 2026“ -> "2026"
   refs: string[]; // např. "RM 5/2026"
   dates: string[]; // ISO RRRR-MM-DD (z dotazu)
   calDates: string[]; // ISO data odvozená z „dnes/zítra/víkend/týden“
@@ -221,6 +222,7 @@ export function detectIntent(query: string, today?: string): Intent {
     pub: /\b(pivo|piva|pivko|hospod\w*|hospud\w*|najist|najez\w*|restaurac\w*|kavarn\w*)\b/.test(q),
     history: /\b(byl\w*|\d{4}|revoluc\w*|drive|historie|minul\w*|davn\w*|predchozi)\b/.test(q),
     calendar: CALENDAR_RE.test(q),
+    electionYear: /\bvolb\w*|\bvolebn\w*/.test(q) ? (q.match(/\b20(14|18|22|26)\b/)?.[0] ?? null) : null,
     namesPerson: words.some((w) => /^\p{Lu}\p{Ll}{2,}/u.test(w)),
     refs,
     dates,
@@ -237,7 +239,7 @@ export interface SearchOptions {
 const DEFAULT_CAP = 4;
 const DOMINANT = 0.8; // úryvek se skóre >= 80 % nejlepšího se do limitu nepočítá
 
-const MEETING_DATE_RE = /-(\d{4})-(\d{2})-(\d{2})$/;
+const MEETING_DATE_RE = /^\/jednani\/(\d{4})-(\d{2})-(\d{2})-/; // /jednani/RRRR-MM-DD-typ/
 const RECENCY_MAX = 1.35; // jen když v čele výsledků jsou samá jednání
 const RECENCY_STATUS = 1.3; // dotaz na stav („už je hotový“, „aktuálně“) // nejnovější jednání ×1.3, po 4 letech ×1
 const RECENCY_DAYS = 540;
@@ -247,6 +249,7 @@ const HISTORY_PENALTY = 0.55; // „historie…“ při dotazu na aktuální cen
 const RENT_BOOST = 1.5;
 const RENT_RECENT_BOOST = 1.5; // čerstvá jednání o pronájmu (záměr, nájemní smlouva)
 const PUB_BOOST = 2;
+const ELECTION_BOOST = 1.6;
 
 function daysAgo(u: string, today: string): number | null {
   const m = u.match(MEETING_DATE_RE);
@@ -276,6 +279,8 @@ function chunkBoost(c: { u: string; t: string }, it: Intent, today?: string, qto
     const age = daysAgo(c.u, today);
     if (age !== null && age >= -14 && age <= 150) f *= RENT_RECENT_BOOST;
   }
+  // „volby 2026“: stránka těch voleb má přednost před profily uskupení
+  if (it.electionYear && c.t.startsWith(`Web — Volby ${it.electionYear}`)) f *= ELECTION_BOOST;
   if (it.pub && /^Organizace — Restaurace/.test(c.t)) f *= PUB_BOOST;
   const isPerson = c.t.startsWith("Lidé —");
   const isMeeting = c.t.startsWith("RM ") || c.t.startsWith("ZM ");
