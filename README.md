@@ -58,8 +58,8 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [O webu](o-webu/README.md) | týdně | 26. 12. 2026 | 26. 12. 2026 | Sociální sítě: kontrola příspěvků 11 účtů po lhůtě, nová aktivita 25. 12. u Spolku železničních modelářů a skupiny Máme rádi Pečky, 23. 12. u Volejbalu Pečky (366 sledujících); TJ Sokol 256 sledujících |
-| [Kalendář](kalendar/README.md) | týdně | 26. 12. 2026 | 25. 12. 2026 | Kontrola příspěvků 11 účtů a Aktualit města bez nové akce; u Vánočního šipkového turnaje 25. 12. opraveno startovné na 130 Kč podle příspěvku z 24. 12. |
+| [O webu](o-webu/README.md) | týdně | 27. 12. 2026 | 27. 12. 2026 | Sociální sítě: kontrola příspěvků 8 účtů po lhůtě, nová aktivita 26. 12. u skupiny Máme rádi Pečky; počty sledujících beze změny |
+| [Kalendář](kalendar/README.md) | týdně | 27. 12. 2026 | 25. 12. 2026 | Kontrola příspěvků 11 účtů a Aktualit města bez nové akce; u Vánočního šipkového turnaje 25. 12. opraveno startovné na 130 Kč podle příspěvku z 24. 12. |
 | [Tělocvična](telocvicna/README.md) | týdně | 24. 12. 2026 | 24. 12. 2026 | Nový blok „Z facebooku města“: příspěvky města o tělocvičně a stavbě u základní školy |
 | [Voda](voda/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | Graf ceny vody srovnává Pečky s okolními obcemi (srovnání jde vypnout); doplněno stočné 2024 a ceny s DPH za 2017 |
 | [Okolo Peček](okolo/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | sekce přejmenována z „Pro přespolní“; na mapě je nově 15 sousedních obcí (světlejší, bez znaku) kolem devíti obcí správního obvodu |
