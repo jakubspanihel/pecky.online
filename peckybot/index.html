@@ -113,6 +113,29 @@
     .pb-send:hover{filter:brightness(1.15);}
     .pb-send[disabled]{opacity:.55; cursor:default; filter:none;}
     #pb-status[hidden], .pb-examples[hidden]{display:none;}
+    /* Tmavý režim automaticky podle systému — jen stránka PečkyBota */
+    @media (prefers-color-scheme: dark){
+      :root:has(#panel-peckybot){
+        color-scheme:dark;
+        --material:#12161c;
+        --material-deep:#1c232d;
+        --material-soft:#171d25;
+        --ink:#e8eaed;
+        --ink-deep:#f5f7fa;
+        --ink-soft:#a7b0ba;
+        --line:#333c46;
+        --burgundy:#e5536b;
+        --burgundy-deep:#c92a44;
+        --cyan:#38b6d9;
+        --cyan-deep:#5cc8e8;
+        --burgundy-soft:#3a1f28;
+        --cyan-soft:#17333d;
+      }
+      .pb-row input{background:var(--material-soft);}
+      .pb-bubble mark.pb-kc{background:#5c4d00; color:#ffe97a;}
+      .pb-error .pb-bubble{background:rgba(229,83,107,0.12);}
+      .pb-send{background:var(--burgundy-deep);}
+    }
   </style>
 
   <script>
