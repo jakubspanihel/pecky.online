@@ -16,6 +16,16 @@ odesláním ověřují na živém webu, ne z paměti.
   včetně patičky s odkazem na příslušnou sekci webu. Do Story se
   nepřidává žádný další text, nálepka ani odkaz, pokud to uživatel
   výslovně nezadá.
+- **Story se publikuje jen na Instagram.** Od 24. 12. 2026 je
+  v Centru účtů zapnuté automatické sdílení příběhů z @peckybot na
+  Facebook Pečky Bot (sdílení příspěvků je vypnuté), takže se každá
+  Story na Facebook propíše sama. Přímo na Facebook se Story nikdy
+  neposílá podruhé — Facebook publikování nemá trvalé povolení, jen
+  jednorázové schvalovací karty. Po publikování se přítomnost Story
+  na Facebooku ověří a výsledek se hlásí zvlášť za každý účet;
+  chybějící sdílení je chyba, ne důvod poslat Story přímo bez pokynu
+  uživatele. Příspěvky do feedu se dál publikují přímo na obě
+  platformy.
 - **Jeden text pro obě platformy.** Facebook a Instagram dostanou
   stejný popisek; jediný rozdíl jsou hashtagy, které patří jen na
   Instagram. Na Facebooku se hashtagy nepíšou.
@@ -108,11 +118,11 @@ odesláním ověřují na živém webu, ne z paměti.
   - Popisek: **ne** (Story); patička karty „Celé menu na
     dopecek.cz/naobed“. Kuchyně bez menu se přeskočí; oznámení
     (zavřeno apod.) vychází jako Story místo menu, rovněž bez popisku.
-  - Schvalování: automaticky bez jednotlivého schválení. Na Instagram
-    publikuje běh kontroly menu, do výběru „Na oběd“, který drží
-    úvod + jen aktuální den. Na Facebook publikuje samostatný
-    naplánovaný úkol, aby povolovací karta Facebooku neblokovala
-    kontroly menu ani publikaci na Instagram.
+  - Schvalování: automaticky bez jednotlivého schválení. Publikuje
+    běh kontroly menu jen na Instagram, do výběru „Na oběd“, který
+    drží úvod + jen aktuální den; na Facebook se Story propíše
+    automatickým sdílením (viz obecná pravidla) a běh její přítomnost
+    na Facebooku ověří a zapíše do evidence.
 
 - **Pečecké noviny — příspěvek**
   - Platformy: Instagram + Facebook. Formát: příspěvek 3:4 z
@@ -126,8 +136,9 @@ odesláním ověřují na živém webu, ne z paměti.
     uživatele 22. 12. 2026). Zdroj Pečecké noviny v plánovači je
     zapnutý; archiv na dopecek.cz/noviny se kontroluje denně ráno
     proti poslednímu publikovanému číslu a nové číslo se hned
-    vygeneruje a publikuje, nejdřív na Instagram, pak na Facebook —
-    povolovací karta Facebooku nesmí blokovat Instagram. Nic nového
+    vygeneruje a publikuje přímo na obě platformy, nejdřív na
+    Instagram, pak na Facebook — případná povolovací karta Facebooku
+    nesmí blokovat Instagram. Nic nového
     = žádný příspěvek ani hlášení. Prosincové číslo 2026 už vyšlo
     20. 12. 2026, další příspěvek patří až dalšímu novému číslu.
 
@@ -140,6 +151,10 @@ odesláním ověřují na živém webu, ne z paměti.
     nepublikuje.
   - Schvalování: vždy jednotlivě a předem — připravit, ukázat,
     nechat uživatele vybrat platformu, nic neposílat před jeho volbou.
+    Při zapnutém automatickém sdílení jde Story z Instagramu vždy
+    i na Facebook; volba „jen Instagram“ by vyžadovala sdílení pro
+    tu Story vypnout, volba „jen Facebook“ přímé publikování
+    se schvalovací kartou.
 
 ## Článek u jednání RM/ZM v popisku
 

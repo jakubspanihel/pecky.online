@@ -55,15 +55,15 @@ Claudovy.
   týká. Platí pro nově připravované i už naplánované návrhy (zadal
   uživatel 17. 12. 2026).
 - Denní Story z Kalendáře Insta (9:16) se odesílá automaticky každý
-  den ve 20:00 Europe/Prague na další den, nejdřív na Instagram
-  @peckybot a pak na Facebook Pečky Bot. Automatické odesílání
-  schválil uživatel 14. 12. 2026, čas a posílání večer předem změnil
-  16. 12. 2026, aby byl vzhůru u facebookové schvalovací karty.
-  Instagram má pro tento naplánovaný úkol trvalé povolení; Facebook
-  v nastavení konektoru volbu Allow nemá, takže se karta může ptát
-  znovu, dokud na ní uživatel nezvolí povolení pro naplánovaný úkol.
-  Plně automatické odeslání na Facebook se proto neslibuje a výsledek
-  se hlásí zvlášť za každý účet.
+  den ve 20:00 Europe/Prague na další den, jen na Instagram
+  @peckybot; na Facebook Pečky Bot se propíše automatickým sdílením
+  příběhů zapnutým 24. 12. 2026 (mechanismus a ověření přítomnosti
+  viz `jednani/instrukce-prispevek-na-socialni-site.md`). Přímo na
+  Facebook se Story neposílá. Automatické odesílání schválil uživatel
+  14. 12. 2026, čas a posílání večer předem změnil 16. 12. 2026.
+  Instagram má pro tento naplánovaný úkol trvalé povolení, takže
+  žádná schvalovací karta nevzniká; výsledek se přesto hlásí zvlášť
+  za každý účet.
 - Těsně před odesláním vždy znovu ověřit živou kartu na dopecek.cz —
   obsah se nikdy netvrdí z paměti. Když se zdroj od přípravy změnil,
   obrázek přegenerovat a odeslat automaticky. Prázdný den = žádná Story.
@@ -84,14 +84,15 @@ i pozvánka z jednání vyžaduje jeho jednotlivé schválení.
   dopecek.cz/jednani, samotná Insta karta zápis neprokazuje),
   připravit z `jednani/insta.html#rada-RRRR-MM-DD` nebo
   `#zastupitelstvo-RRRR-MM-DD` příspěvek 3:4 a Story 9:16 téhož
-  jednání pro Instagram i Facebook. Oba skutečné obrázky ukázat
-  společně ke schválení. Starší jednání se zpětně nepublikují,
-  pokud o to uživatel výslovně nepožádá.
+  jednání: příspěvek pro Instagram i Facebook, Story jen na
+  Instagram (na Facebook se propíše automatickým sdílením). Oba
+  skutečné obrázky ukázat společně ke schválení. Starší jednání se
+  zpětně nepublikují, pokud o to uživatel výslovně nepožádá.
 - Story z jednání zařadit do instagramového výběru „Rada“, resp.
   „Zastupitelstvo“, v pořadí konání jednání.
 - Pozvánku na zastupitelstvo posílat jako Story 9:16 dva dny předem,
-  den předem i v den konání, pokaždé po schválení, na Instagram
-  i Facebook a do výběru „Zastupitelstvo“.
+  den předem i v den konání, pokaždé po schválení, jen na Instagram
+  (na Facebook automatickým sdílením) a do výběru „Zastupitelstvo“.
 - Na @peckybot držet připnutý nejnovější příspěvek z konané rady
   a nejnovější z konaného zastupitelstva. Připínání jde jen
   v mobilní aplikaci, takže po publikování Muse uživateli

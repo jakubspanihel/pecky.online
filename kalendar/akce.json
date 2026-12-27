@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -100897,8 +100897,8 @@
    "place": "Hospoda na Hřišti, Pečky",
    "organizer": "hospoda-na-hristi-pecky",
    "organizer_name": null,
-   "description": "Šipkový turnaj od 15:00, hraje se 501 do Soft. Startovné 100 Kč za hráče, občerstvení v ceně. Odměněna budou první tři místa, nejlepší žena, nejvyšší zavření, nejvícekrát hozené bingo a nejlepší neregistrovaný hráč.",
-   "note": "Podle plakátu na Instagramu Hospody na Hřišti z 21. 11. 2026. Plakát neuvádí způsob přihlášení.",
+   "description": "Šipkový turnaj od 15:00, hraje se 501 do Soft. Startovné 130 Kč za hráče, občerstvení v ceně. Registrace do 14:30 na místě, nejvýše 48 hráčů. Odměněna budou první tři místa, nejlepší žena, nejvyšší zavření, nejvícekrát hozené bingo a nejlepší neregistrovaný hráč.",
+   "note": "Podle plakátu na Instagramu Hospody na Hřišti z 21. 11. 2026; startovné, registraci a počet hráčů upřesnil příspěvek téhož účtu z 24. 12. 2026 (plakát uváděl startovné 100 Kč a způsob přihlášení neuváděl).",
    "evidence": [
     {
      "source": "instagram-hospoda-na-hristi-pecky",
@@ -100907,6 +100907,20 @@
      "label": "Plakát Vánoční šipkový turnaj (Instagram Hospoda na hřišti)",
      "published": "2026-11-21",
      "retrieved": "2026-11-23"
+    },
+    {
+     "source": "instagram-hospoda-na-hristi-pecky",
+     "kind": "prispevek",
+     "url": "https://www.instagram.com/p/DhVFmemg8uw/",
+     "label": "Příspěvek Vánoční šipkový turnaj (Instagram Hospoda na hřišti)",
+     "published": "2026-12-24",
+     "retrieved": "2026-12-25"
+    }
+   ],
+   "changes": [
+    {
+     "date": "2026-12-25",
+     "text": "Startovné opraveno ze 100 Kč na 130 Kč a doplněna registrace do 14:30 na místě a nejvýše 48 hráčů podle příspěvku Hospody na hřišti na Instagramu z 24. 12. 2026."
     }
    ],
    "added": "2026-11-23"
