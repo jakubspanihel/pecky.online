@@ -121,11 +121,14 @@ i pozvánka z jednání vyžaduje jeho jednotlivé schválení.
   nezakládají). Lokální klon je trvale na `main` srovnaném
   s `origin/main`.
 - **Publikování jen se souhlasem uživatele, pokaždé zvlášť**, kromě
-  dvou rutin s předem schváleným rozsahem: **Na oběd** (od
+  tří rutin s předem schváleným rozsahem: **Na oběd** (od
   23. 12. 2026 jen menu/oznámení/checked/školní jídelna a buildem
-  vygenerované soubory z těchto změn) a **kontrola sociálních sítí**
+  vygenerované soubory z těchto změn), **kontrola sociálních sítí**
   (od 23. 12. 2026 jen změny této rutiny podle postupů v README
-  sekcí). Tyto dvě rutiny smí bez jednotlivého schválení commitnout
+  sekcí) a **Prolet nad Pečkami** (od 28. 12. 2026, jen do
+  4. 1. 2027: jen soubor `hra/index.html` synchronizovaný
+  z prostoru prolet-nad-peckami po přidání denní pamětihodnosti).
+  Tyto tři rutiny smí bez jednotlivého schválení commitnout
   a pushnout přímo na `main`, jen diff omezený na jejich změny;
   push přes helper custom.github-pecky-online s hlídaným očekávaným
   headem. Před commitem `git fetch origin main`, lokální `main`
