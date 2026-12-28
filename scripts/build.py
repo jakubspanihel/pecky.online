@@ -2799,6 +2799,13 @@ def check_ucast_bodu():
     return not chybi
 
 
+def check_stitky_usneseni():
+    """Štítek výsledku usnesení musí sedět s textem (scripts/kontrola-stitku.js)."""
+    result = subprocess.run(['node', str(ROOT / 'scripts/kontrola-stitku.js')], capture_output=True, text=True)
+    print('  ' + (result.stdout + result.stderr).strip())
+    return result.returncode == 0
+
+
 if __name__ == '__main__':
     nezname = [a for a in sys.argv[1:] if a != '--no-check']
     if nezname:  # --help i překlep: jen nápověda, nic se negeneruje
@@ -2825,6 +2832,7 @@ if __name__ == '__main__':
     if '--no-check' not in sys.argv:
         print('Validace (tag balance + JS syntax + údaje ze zápisu k bodům):')
         ok = validate(written + extra_written + osoby[:1] + jednani_stranky[:1] + [chybova]) and check_js_soubor('assets/jednani-detail.js') and check_ucast_bodu()
+        ok = check_stitky_usneseni() and ok
         if not ok:
             print('NĚKTERÉ STRÁNKY MAJÍ CHYBU — viz výš.')
             sys.exit(1)

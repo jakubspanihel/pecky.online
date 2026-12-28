@@ -198,9 +198,12 @@ function jRenderResBlock(r, m){
 // (jen přijatá usnesení, jak je vede usneseni.cz) nemá číslo ani odkaz,
 // jen text návrhu a výsledek hlasování. Viz jednani/README.md → "Zamítnuté návrhy usnesení".
 function jRenderRejectedVote(rv){
-  // stejně jako u přijatých usnesení (jRenderResItem) je vše uvnitř rozbalovacího bloku;
-  // stav ukazuje ve sbaleném řádku jen kroužek za názvem bodu
-  return `<div class="agenda-res"><div class="info-toggle-text" hidden>${jVotesBlockHtml(rv, null, '<span class="tag res-outcome zamitnuto">Nepřijato</span>', {telo: jResBodyHtml(rv.text)})}</div></div>`;
+  // stejná stavba jako u přijatého usnesení (jRenderResItem): štítek a zkrácené hlasování jsou v šedém bloku
+  // s textem, klik na něj zobrazí/skryje hlasování
+  const kratce = jPoctyHlasuKratce(rv, null);
+  const stav = '<span class="tag res-outcome zamitnuto">Nepřijato</span>' + (kratce ? `<span class="res-stav-hlasy">${kratce}</span>` : '');
+  const telo = jResBodyHtml(rv.text, '', stav).replace('<div class="res-telo">', '<div class="res-telo" tabindex="0" aria-expanded="false" title="Klikněte pro hlasování">');
+  return `<div class="agenda-res agenda-res--toggle"><div class="info-toggle-text" hidden>${jVotesBlockHtml(rv, null, '', {telo})}</div></div>`;
 }
 
 

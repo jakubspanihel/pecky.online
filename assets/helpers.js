@@ -583,15 +583,28 @@ const J_OUTCOME_PATTERNS = [
   [jWordRe('rozhoduje|rozhodlo|rozhodla'), 'Rozhodnuto', 'hotovo'],
   [jWordRe('předkládá'), 'Předloženo', 'probiha'],
 ];
+// Rozhoduje sloveso, které je v textu první („schvaluje … a ruší se“ = Schváleno).
+// „Projednala“ a „předkládá“ jen uvozují vlastní výsledek („… projednala a nedoporučuje“),
+// platí proto jen tehdy, když v textu jiné sloveso není.
+const J_OUTCOME_UVODNI = ['Projednáno', 'Předloženo'];
 function jClassifyOutcome(text){
   const t = text || '';
   let best = null;
   for (const [re, label, cls] of J_OUTCOME_PATTERNS) {
     const m = re.exec(t);
-    if (m && (best === null || m.index < best.index)) best = {label, cls};
+    if (!m) continue;
+    const uvodni = J_OUTCOME_UVODNI.includes(label);
+    if (best === null || (best.uvodni && !uvodni) || (best.uvodni === uvodni && m.index < best.index))
+      best = {label, cls, index: m.index, uvodni};
   }
-  return best;
+  // usnesení o více částech: „I. bere na vědomí … III. vydává“ — rozhoduje část, která něco schvaluje nebo vydává
+  if (best && best.label === 'Vzato na vědomí') {
+    const cast = J_OUTCOME_CAST_RE.exec(t);
+    if (cast) return {label: cast[1].toLowerCase() === 'vydává' ? 'Vydáno' : 'Schváleno', cls: 'hotovo'};
+  }
+  return best && {label: best.label, cls: best.cls};
 }
+const J_OUTCOME_CAST_RE = /(?<![\p{L}\p{N}_])(?:[IVX]+|\d)\.\s*(schvaluje|vydává)(?![\p{L}\p{N}_])/iu;
 
 // "Rada města revokuje usnesení UR-228-24/26 ..." → vytáhne cílové číslo usnesení
 const J_REVOKE_TARGET_RE = /revokuje\s+(?:své\s+)?(?:usnesení\s+)?(?:č(?:íslo|\.)?\s*)?((?:UZ|UR)-\d+-\d+\/\d{2,4})/gi;

@@ -771,6 +771,51 @@ o kterém se reálně hlasovalo a neprošel.
 z `archive/` (81 nalezených případů) — vědomě
 odložené, viz zadání uživatele 25. 9. 2026.
 
+## Štítky výsledku usnesení
+
+Štítek (Schváleno, Zrušeno, Doporučeno…) musí vždy odpovídat textu usnesení.
+Nesprávný štítek je horší než žádný.
+
+- Štítek počítá `jClassifyOutcome()` v `assets/helpers.js`: rozhoduje sloveso,
+  které je v textu první. Jinde se výsledek z textu neodvozuje.
+- `scripts/build.py` spouští `scripts/kontrola-stitku.js`. Bez dalšího projde
+  jen jednoznačný případ: sloveso stojí hned za názvem orgánu a v textu není
+  jiné rozhodující sloveso (schvaluje, neschvaluje, ruší, zamítá, odvolává,
+  nedoporučuje, nesouhlasí, vydává). Zároveň hlídá, že přijaté usnesení má
+  většinu (zastupitelstvo 11 pro, rada 3) a nepřijatý návrh ji nemá.
+- **Když build ohlásí nejednoznačný štítek:** přečíst celý text usnesení
+  (i na mesto-pecky.usneseni.cz nebo v zápise). Sedí-li štítek, zapsat ho do
+  `jednani/stitky-overene.json` (`node scripts/kontrola-stitku.js --navrh`
+  vypíše otisk, štítek a začátek textu). Nesedí-li, opravit pravidlo
+  v `assets/helpers.js`; do seznamu nikdy nezapisovat štítek, který
+  s textem nesouhlasí.
+- Po každé změně pravidel projít všechna usnesení, kterým se štítek změnil.
+  Hlášku „štítek X, ověřeno Y“ neobcházet přepsáním seznamu bez přečtení textu.
+
+## Porovnání usnesení s usneseni.cz
+
+**Povinné při každé kontrole nových jednání** (i když žádné nepřibylo).
+Porovnávají se všechna usnesení rady a zastupitelstva: číslo, bod programu,
+text, počty hlasů a jména. **Přednost má vždy usneseni.cz:** liší-li se naše
+data, opraví se podle zdroje.
+
+1. `python3 jednani/scripts/porovnat-usneseni.py priprav --vystup <scratchpad>/expected.json`
+2. V Claude in Chrome otevřít stránku usnesení kteréhokoli jednání
+   (`links.resolutions`) a obsah `jednani/scripts/porovnat-usneseni.js` spustit
+   přes `javascript_tool`.
+3. `expected.json` nahrát přes `file_upload` do políčka „porovnani-vstup“,
+   pak spustit `UZ.spust()`.
+4. Průběh ukazuje `UZ.stav()`. Trvá zhruba 35 minut (jedna stránka na jednání,
+   6 s pauza). Karta musí zůstat vidět, na pozadí ji Chrome zpomalí.
+5. **Pomalu a po dávkách.** Pauzu nezkracovat. Po odpovědi 429 skript sám čeká
+   3 minuty. Přímé stahování (curl, Python) server odmítá; ochranu neobcházet.
+6. Rozdíly jsou v `UZ.rozdily`. Každý před opravou ověřit na stránce (chyba může
+   být i v porovnávání), opravit data jednání, přegenerovat odvozené soubory
+   a projít štítky (`scripts/kontrola-stitku.js`).
+7. Do výpisu běhu uvést počet porovnaných usnesení, počet rozdílů a jednání,
+   která se porovnat nepodařilo (`UZ.stav().chyby`). Neúplné porovnání označit
+   jako „NEÚPLNÉ“.
+
 ## Upozornění na chybějící zápis (od 4. 9. 2026)
 
 Sbalený řádek jednání, které už proběhlo (datum v minulosti, ne dnes),
@@ -1670,6 +1715,8 @@ nemlčet.
 ### Detailní postup: kontrola usneseni.cz
 
 ### Kontrola nových/doplněných jednání na usneseni.cz (Claude in Chrome)
+
+Součástí každého běhu je i „Porovnání usnesení s usneseni.cz“ (výše).
 
 Lehký, poloautomatický postup pro pravidelnou kontrolu, jestli na
 [mesto-pecky.usneseni.cz/verejne/](https://mesto-pecky.usneseni.cz/verejne/)

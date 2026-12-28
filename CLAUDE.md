@@ -178,6 +178,12 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
 - **Než se upraví styly, sdílené komponenty nebo vznikne nová stránka, přečíst
   `assets/README.md`** (detail usnesení, bannery, popupy se „Zavřít“, stav
   načítání, vyhledávání). Pravidla tam platí stejně jako tento dokument.
+- **Výsledek usnesení na webu musí vždy sedět s textem usnesení.** Build to
+  kontroluje (`scripts/kontrola-stitku.js`). Data z usneseni.cz mají přednost:
+  při každé kontrole jednání se všechna usnesení rady a zastupitelstva pomalu
+  po dávkách porovnají se zdrojem (`jednani/README.md` → „Porovnání usnesení
+  s usneseni.cz“); kontrolu neobcházet ani
+  nevypínat, postup je v `jednani/README.md` → „Štítky výsledku usnesení“.
 - Žádná vymyšlená data — každý fakt buď označit jako ověřený (.stamp),
   nebo přiznat jako mezeru (.callout)
 - Needit vygenerované stránky přímo (viz sekce Struktura výše) — vždy
