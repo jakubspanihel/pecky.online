@@ -101,8 +101,14 @@
   #finishCard p,#startCard p{margin:4px 0 0;font-size:15px;color:#cfe9f5;line-height:1.45}
   #startDaily{display:inline-block;margin-top:16px;background:rgba(255,215,106,.16);color:#ffd76a;
     border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;line-height:1.35}
+  #startBest{width:fit-content;max-width:100%;margin:10px auto 0;background:rgba(126,226,168,.16);color:#7ee2a8;
+    border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:800;line-height:1.35;font-variant-numeric:tabular-nums}
+  #startBest[hidden]{display:none}
   #finishTime{font-size:clamp(34px,8vw,48px);font-weight:900;color:#ffd76a;font-variant-numeric:tabular-nums;margin:10px 0 2px;line-height:1}
   #finishCard .timeLabel{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9fd3e8;font-weight:700}
+  #finishBest{width:fit-content;max-width:100%;margin:14px auto 0;background:rgba(244,251,255,.1);color:#cfe9f5;
+    border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}
+  #finishBest.record{background:rgba(126,226,168,.18);color:#7ee2a8}
   #finishAgain,#startBtn{margin-top:18px;font-size:16px;padding:13px 34px}
   #startBtn{display:block;margin-left:auto;margin-right:auto}
   @media (max-width:640px){
@@ -110,7 +116,7 @@
     #finishCard,#startCard{padding:22px 24px 20px;border-radius:20px}
     #finishCard .trophy{font-size:40px}
     #finishCard p,#startCard p{font-size:13.5px}
-    #startDaily{font-size:12.5px}
+    #startDaily,#startBest,#finishBest{font-size:12.5px}
   }
 </style>
 </head>
@@ -151,6 +157,7 @@
     <h2>Prolet nad Pečkami</h2>
     <p>Přetahováním prstem nebo myší, na desktopu i šipkami, proleť všemi 10 kruhy nad Pečkami v náhodném pořadí — další kruh vždy svítí červeně, nebo zapni Autopilota a kochej se.</p>
     <div id="startDaily">Každý den přibude jedno nové místo.</div>
+    <div id="startBest" hidden></div>
     <button id="startBtn">Start</button>
   </div>
 </div>
@@ -162,6 +169,7 @@
     <p>Proletěl jsi všech 10 kruhů nad Pečkami v náhodném pořadí.</p>
     <div id="finishTime">0:00</div>
     <div class="timeLabel">Celkový čas proletu</div>
+    <div id="finishBest" role="status"></div>
     <button id="finishAgain">Znovu</button>
   </div>
 </div>
@@ -1290,6 +1298,42 @@ function fmtTime(sec){
   var m=Math.floor(sec/60), s2=Math.floor(sec%60);
   return m+':'+(s2<10?'0':'')+s2;
 }
+/* Nejlepší čas jen pro tuto session: drží se v paměti stránky,
+   po jejím zavření nebo obnovení se zapomene. */
+var bestTime=null;
+var startBest=document.getElementById('startBest');
+var finishBest=document.getElementById('finishBest');
+function fmtDiff(sec){
+  if(sec<60)return Math.round(sec)+' s';
+  return fmtTime(sec)+' min';
+}
+function updateStartBest(){
+  if(bestTime===null){ startBest.hidden=true; startBest.textContent=''; return; }
+  startBest.hidden=false;
+  startBest.textContent='Nejlepší čas v této session: '+fmtTime(bestTime);
+}
+function recordFinishTime(time){
+  var previous=bestTime;
+  finishBest.className='';
+  if(previous===null){
+    bestTime=time;
+    finishBest.className='record';
+    finishBest.textContent='Nejlepší čas v této session: '+fmtTime(bestTime);
+  }else if(time<previous){
+    bestTime=time;
+    finishBest.className='record';
+    finishBest.textContent='Nový nejlepší čas v této session!'+
+      (previous-time>=1?' O '+fmtDiff(previous-time)+' rychlejší než předtím.':'');
+  }else if(time>previous){
+    finishBest.textContent='Nejlepší čas v této session: '+fmtTime(previous)+
+      (time-previous>=1?' · tentokrát o '+fmtDiff(time-previous)+' pomalejší'
+                       :' · tentokrát jen o kousek pomalejší');
+  }else{
+    finishBest.className='record';
+    finishBest.textContent='Vyrovnal jsi nejlepší čas v této session: '+fmtTime(bestTime);
+  }
+  updateStartBest();
+}
 var lastOrderKey='';
 function reset(){
   finishOverlay.classList.remove('open');
@@ -1445,7 +1489,7 @@ function restart(){
   document.body.classList.add('intro');
   document.getElementById('routePanel').classList.remove('open');
   assist=false; assistBtn.setAttribute('aria-checked','false');
-  dragging=false; keys={}; waveT=0; pausedRendered=false;
+  dragging=false; keys={}; pausedRendered=false;
   showInfo('Vítej nad Pečkami','Stiskni Start a proleť všemi '+LANDMARKS.length+' kruhy.');
 }
 document.getElementById('resetBtn').addEventListener('click',restart);
@@ -1481,7 +1525,7 @@ function angleLerp(a,b,t){
 var camPos=new THREE.Vector3(-220,52,180);
 var clock=new THREE.Clock();
 
-var waveT=0, pausedRendered=false;
+var pausedRendered=false;
 function step(){
   var dt=Math.min(clock.getDelta(),0.05);
   var t=clock.elapsedTime;
@@ -1499,7 +1543,6 @@ function step(){
     renderer.render(scene,camera);
     return;
   }
-  waveT+=dt;
   if(!state.finished)state.time+=dt;
 
   if(keys['ArrowLeft']||keys['a'])state.targetYaw+=dt*1.5;
@@ -1559,6 +1602,7 @@ function step(){
       if(wasLast){
         state.finished=true; chime(true);
         document.getElementById('finishTime').textContent=fmtTime(state.time);
+        recordFinishTime(state.time);
         finishOverlay.classList.add('open');
         showInfo('Celá trasa proletěná!',
           'Proletěl jsi všech '+LANDMARKS.length+' kruhů nad Pečkami za '+fmtTime(state.time)+'. Další hra pořadí kruhů zamíchá znovu.');
@@ -1592,28 +1636,21 @@ function step(){
     var gs=1+Math.sin(t*2.6)*0.16; g2.scale.set(gs,gs,1);
   }});
   if(ringLight.visible)ringLight.intensity=2.4+Math.sin(t*3.4)*1.1;
-  /* PečkyBot se pohupuje a občas se otočí a zamává hráči do kamery:
-     každých 16 s se na 3,6 s otočí čelem vzad (poprvé po 5 s letu) */
-  var wavePhase=(waveT+11)%16, turn=0;
-  if(wavePhase<3.6){
-    var tk=Math.min(Math.min(1,wavePhase/0.7),
-      Math.min(1,Math.max(0,(3.6-wavePhase)/0.7)));
-    turn=tk*tk*(3-2*tk); /* hladký náběh i návrat */
-  }
+  /* PečkyBot sedí v kokpitu čelem dopředu jako původně: jen se
+     jemně pohupuje, mává zdviženou rukou a hlavou vyrovnává náklon */
   var robot=plane.userData.robot;
-  robot.rotation.y=turn*Math.PI;
+  robot.rotation.y=0;
   if(!reduced){
-    robot.position.y=0.42+Math.sin(t*2.1)*0.05+turn*0.5;
-    plane.userData.waveArm.rotation.z=
-      2.25+Math.sin(t*(3.1+turn*4.2))*(0.32+turn*0.3);
-    plane.userData.restArm.rotation.z=-0.35-turn*1.2;
+    robot.position.y=0.42+Math.sin(t*2.1)*0.05;
+    plane.userData.waveArm.rotation.z=2.25+Math.sin(t*3.1)*0.32;
+    plane.userData.restArm.rotation.z=-0.35;
     plane.userData.robotHead.rotation.z=
-      -state.bank*0.35*(1-turn)+Math.sin(t*1.7)*0.04+turn*Math.sin(t*5.2)*0.09;
-    plane.userData.robotHead.rotation.y=turn*Math.sin(t*2.6)*0.14;
+      -state.bank*0.35+Math.sin(t*1.7)*0.04;
+    plane.userData.robotHead.rotation.y=0;
   }else{
-    robot.position.y=0.42+turn*0.25;
-    plane.userData.waveArm.rotation.z=2.25+turn*Math.sin(t*3.4)*0.35;
-    plane.userData.restArm.rotation.z=-0.35-turn*1.2;
+    robot.position.y=0.42;
+    plane.userData.waveArm.rotation.z=2.25;
+    plane.userData.restArm.rotation.z=-0.35;
     plane.userData.robotHead.rotation.z=0;
     plane.userData.robotHead.rotation.y=0;
   }
