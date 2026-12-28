@@ -127,7 +127,8 @@ i pozvánka z jednání vyžaduje jeho jednotlivé schválení.
   (od 23. 12. 2026 jen změny této rutiny podle postupů v README
   sekcí) a **Prolet nad Pečkami** (od 28. 12. 2026, jen do
   4. 1. 2027: jen soubor `hra/index.html` synchronizovaný
-  z prostoru prolet-nad-peckami po přidání denní pamětihodnosti).
+  z prostoru prolet-nad-peckami po přidání denní pamětihodnosti; po zápisu exportu vrátit meta
+  robots a značky pro sdílení podle `hra/README.md`).
   Tyto tři rutiny smí bez jednotlivého schválení commitnout
   a pushnout přímo na `main`, jen diff omezený na jejich změny;
   push přes helper custom.github-pecky-online s hlídaným očekávaným

@@ -58,6 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Domů](domu/README.md) | odvozená | — | 28. 12. 2026 | banner na hru Prolet nad Pečkami |
 | [Obchvat](obchvat/README.md) | na vyžádání | 28. 12. 2026 | 28. 12. 2026 | nový titulek a úvod, seznam úkolů v banneru, výkup v kartě s grafem (107 parcel, rozdělení parcely 531), časová osa s jednáními z let 2022–2025 a sborem zástupců pro pozemkové úpravy |
 | [Jednání](jednani/README.md) | týdně | 28. 12. 2026 | 28. 12. 2026 | Všechna usnesení rady a zastupitelstva porovnána s usneseni.cz, texty 8 usnesení z roku 2026 opraveny podle zdroje; opraveny chybné štítky výsledku a zobrazení nepřijatých návrhů |
 | [Voda](voda/README.md) | na vyžádání | 28. 12. 2026 | 28. 12. 2026 | Úpravna vody a vodojem: doplněny údaje z jednání zastupitelstva od května 2022 do srpna 2023 podle strojového přepisu |
@@ -66,7 +67,6 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [Kalendář](kalendar/README.md) | týdně | 28. 12. 2026 | 28. 12. 2026 | Nová akce: výroční zasedání valné hromady AFK Pečky 16. 1. 2027 v Městském kulturním středisku; Aktuality města bez položky novější než 17. 12. |
 | [Na oběd](naobed/README.md) | denně | 28. 12. 2026 | 28. 12. 2026 | Nové menu U Marka na 28. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 28. 12. (další den 4. 1. 2027) |
 | [Okolo Peček](okolo/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | sekce přejmenována z „Pro přespolní“; na mapě je nově 15 sousedních obcí (světlejší, bez znaku) kolem devíti obcí správního obvodu |
-| [Domů](domu/README.md) | odvozená | — | 20. 12. 2026 | karty jednání mají tlačítko „Článek“; detail jednání ukazuje článek vedle „Stručně“ |
 | [Usnesení](usneseni/README.md) | odvozená | 19. 12. 2026 | 19. 12. 2026 | 12 nových usnesení ZM 10/2026 s termíny a odpovědnými osobami; doplněna data ukončení |
 | [Pečecké noviny](noviny/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | číslo 12/2026 v archivu a článek o 9. zasedání zastupitelstva v přehledu Pečecké noviny vs. DoPeček.cz |
 | [Prostory](prostory/README.md) | odvozená | 17. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |

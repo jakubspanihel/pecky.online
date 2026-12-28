@@ -2202,6 +2202,19 @@ def _dash_temata():
     return f'<nav class="tema-karty" aria-label="Hlavní témata">{karty}</nav>'
 
 
+def _dash_hra():
+    """Banner na hru Prolet nad Pečkami (/hra/) nad bloky na Domů."""
+    return ('<aside class="banner banner--sky banner--media dash-hra">\n'
+            '  <div class="banner-body">\n'
+            '    <h3 class="banner-title">Pojďte se proletět!</h3>\n'
+            '    <p class="banner-text">PečkyBot létá nad Pečkami a sbírá kroužky, každý den přibude jedno místo.</p>\n'
+            '    <div class="banner-actions"><a class="banner-cta" href="/hra/">Chci hrát</a></div>\n'
+            '  </div>\n'
+            '  <a class="dash-hra-img" href="/hra/" tabindex="-1" aria-hidden="true">'
+            '<img src="/hra/banner-pilot.webp" width="600" height="604" alt=""></a>\n'
+            '</aside>')
+
+
 def render_dashboard(stav_rows):
     from datetime import date
     dnes = date.today().isoformat()
@@ -2213,6 +2226,7 @@ def render_dashboard(stav_rows):
     konec = [_dash_jednani(dnes), _dash_spolky()]   # až na konci stránky, pod kartami témat
     sloupec = lambda karty: '<div class="dash-col">\n' + '\n'.join(karty) + '\n</div>'
     return (zm + '\n'
+            + _dash_hra() + '\n'
             # .dash-vrch drží horní bloky a pás jednání pohromadě, ať jde na mobilu pás před noviny
             + '<div class="dash-vrch">\n'
             + f'<div class="dash-grid dash-bento">\n'
