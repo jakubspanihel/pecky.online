@@ -54,6 +54,32 @@
   #assistBtn[aria-checked="true"] .track{background:#1d8a4e}
   #assistBtn[aria-checked="true"] .track::after{transform:translateX(16px)}
   button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:default}
+  #soundBtn{width:46px;padding:10px 0;display:grid;place-items:center}
+  #soundBtn svg{display:block}
+  #soundBtn .waves{display:block}
+  #soundBtn .muteLine{display:none}
+  #soundBtn[aria-pressed="false"] .waves{display:none}
+  #soundBtn[aria-pressed="false"] .muteLine{display:block}
+  #boostBtn{position:fixed;left:12px;z-index:6;display:inline-flex;align-items:center;gap:7px;
+    bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(180deg,#ffe27a,#ffc61a)}
+  #boostBtn.active{background:linear-gradient(180deg,#ffb35c,#ff8a3c);color:#fff}
+  body.intro #boostBtn{display:none}
+  #speedFx{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;visibility:hidden;
+    background:radial-gradient(ellipse at center,transparent 50%,rgba(230,246,255,.18) 82%,rgba(150,205,240,.4) 100%);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    -webkit-mask-image:radial-gradient(ellipse at center,transparent 48%,black 88%);
+    mask-image:radial-gradient(ellipse at center,transparent 48%,black 88%)}
+  #speedFx::before{content:"";position:absolute;inset:-12%;
+    background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 5deg,rgba(255,255,255,.13) 5deg 5.7deg,transparent 5.7deg 11deg);
+    -webkit-mask-image:radial-gradient(ellipse at center,transparent 54%,black 92%);
+    mask-image:radial-gradient(ellipse at center,transparent 54%,black 92%)}
+  #ringArrow{position:fixed;left:0;top:0;z-index:6;width:46px;height:46px;border-radius:50%;
+    background:rgba(216,17,45,.92);box-shadow:0 4px 16px rgba(10,38,52,.4);
+    display:none;place-items:center;pointer-events:none;will-change:transform}
+  #ringArrow.show{display:grid}
+  #ringArrow svg{display:block}
   #routePanel{position:fixed;top:0;right:0;bottom:0;width:min(86vw,340px);z-index:8;background:rgba(250,252,248,.97);
     box-shadow:-12px 0 40px rgba(10,38,52,.3);display:none;flex-direction:column;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -101,6 +127,9 @@
     #routeList b{font-size:13px}
     #routeList span{font-size:11px}
     #err{bottom:58px;font-size:12px}
+    #soundBtn{width:40px;padding:7px 0}
+    #boostBtn{left:8px;bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #ringArrow{width:42px;height:42px}
   }
   #credit{position:fixed;right:10px;bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:4;
     font-size:10px;color:rgba(20,48,60,.75);background:rgba(244,251,255,.55);border-radius:999px;padding:2px 8px;pointer-events:none}
@@ -127,7 +156,7 @@
   #finishAgain,#startBtn{margin-top:18px;font-size:16px;padding:13px 34px}
   #startBtn{display:block;margin-left:auto;margin-right:auto}
   @media (max-width:640px){
-    #credit{left:8px;right:auto;bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:9px}
+    #credit{left:8px;right:auto;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:9px}
     #finishCard,#startCard{padding:22px 24px 20px;border-radius:20px}
     #finishCard .trophy{font-size:40px}
     #finishCard p,#startCard p{font-size:13.5px}
@@ -137,6 +166,9 @@
 </head>
 <body class="intro">
 <div id="scene" aria-label="3D prolet nad Pečkami. Přetahováním řídíš letadlo."></div>
+<div id="speedFx" aria-hidden="true"></div>
+<div id="ringArrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 4 L19 12 L5 20 L8.5 12 Z" fill="#fff6da"/></svg></div>
+<button id="boostBtn" aria-label="Boost: krátké zrychlení"><svg width="15" height="19" viewBox="0 0 15 19" aria-hidden="true"><path d="M9 0 L1 11 L6 11 L4.5 19 L14 7 L8.5 7 Z" fill="#b3540a"/></svg><span id="boostLabel">Boost ×3</span></button>
 
 <div class="hud">
   <div class="plate" id="nextBox">
@@ -152,6 +184,7 @@
 
 <div class="bar">
   <div class="btns">
+    <button id="soundBtn" class="secondary" aria-pressed="true" aria-label="Zvuk zapnutý" title="Zvuk"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h3.5L12 19V5L6.5 9.5H3z" fill="#f4fbff"/><path class="waves" d="M15 9c1.2 1.6 1.2 4.4 0 6M17.6 6.8c2.3 3 2.3 7.4 0 10.4" fill="none" stroke="#f4fbff" stroke-width="2" stroke-linecap="round"/><path class="muteLine" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="#ff9d8a" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <button id="assistBtn" class="secondary" role="switch" aria-checked="false">Autopilot<span class="track" aria-hidden="true"></span></button>
     <button id="routeBtn">Trasa</button>
     <button id="resetBtn" class="secondary">Znovu</button>
@@ -170,7 +203,7 @@
   <div id="startCard">
     <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="#e8112d" stroke-width="7"/><path d="M14 44 L50 20 L38 50 L31 39 Z" fill="#ffd76a"/><path d="M31 39 L50 20" stroke="#e8a812" stroke-width="2.5"/></svg>
     <h2>Prolet nad Pečkami</h2>
-    <p>Přetahováním prstem nebo myší, na desktopu i šipkami, proleť všemi 10 kruhy nad Pečkami v náhodném pořadí — další kruh vždy svítí červeně, nebo zapni Autopilota a kochej se.</p>
+    <p>Přetahováním prstem nebo myší, na desktopu i šipkami, proleť všemi 10 kruhy nad Pečkami v náhodném pořadí — další vždy svítí červeně, boost (mezerník, dvojklik nebo tlačítko) tě na chvíli zrychlí a za každý kruh jeden přibude, nebo zapni Autopilota a kochej se živým městem s vlaky, auty a třpytivou vodou.</p>
     <div id="startDaily">Každý den přibude jedno nové místo.</div>
     <div id="startBest" hidden></div>
     <button id="startBtn">Start</button>
@@ -236,6 +269,8 @@ var renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate=false;   /* stíny stačí ob snímek */
+renderer.shadowMap.needsUpdate=true;
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.05;
@@ -347,9 +382,39 @@ function ptsOf(flat){
   for(var i=0;i<flat.length;i+=2)pts.push([flat[i],flat[i+1]]);
   return pts;
 }
+/* animovaná voda: hladina s pomalu putujícími vlnkami a odlesky,
+   shader jen míchá odstín podle polohy ve světě a času */
+var waterMats=[];
+var waterMatShared=null;
+function makeWaterMaterial(hex){
+  if(waterMatShared)return waterMatShared;
+  var m=new THREE.MeshPhongMaterial({color:hex,shininess:150,
+    specular:0xcfeeff,transparent:true,opacity:0.95});
+  m.onBeforeCompile=function(shader){
+    shader.uniforms.uTime={value:0};
+    shader.vertexShader='varying vec2 vWaterXZ;\n'+shader.vertexShader.replace(
+      '#include <begin_vertex>',
+      '#include <begin_vertex>\n vWaterXZ=position.xz;');
+    shader.fragmentShader='varying vec2 vWaterXZ;\nuniform float uTime;\n'+
+      shader.fragmentShader.replace('#include <color_fragment>',
+      '#include <color_fragment>\n'+
+      ' float wv1=sin(vWaterXZ.x*2.1+uTime*1.7+sin(vWaterXZ.y*1.6-uTime*1.15)*1.5);\n'+
+      ' float wv2=sin((vWaterXZ.x+vWaterXZ.y)*3.4-uTime*2.3);\n'+
+      ' float sparkle=smoothstep(0.88,1.0,sin(vWaterXZ.x*6.3+uTime*2.7)*sin(vWaterXZ.y*5.6-uTime*2.2));\n'+
+      ' diffuseColor.rgb=mix(diffuseColor.rgb*0.80,'+
+      'diffuseColor.rgb*1.16+vec3(0.04,0.08,0.09),0.5+0.30*wv1+0.20*wv2);\n'+
+      ' diffuseColor.rgb+=sparkle*vec3(0.30,0.38,0.42);');
+    m.userData.shader=shader;
+  };
+  waterMats.push(m);
+  waterMatShared=m;
+  return m;
+}
 /* plochy: pole, parky, voda, hřiště, náměstí */
 (function(){
   var pos=[],nor=[],colArr=[];
+  var wpos=[],wnor=[];                 /* vodní plochy zvlášť, animované */
+  var curPos=pos,curNor=nor,curCol=colArr;
   OSM_AREAS.forEach(function(a){
     var pts=ptsOf(a[2]);
     var contour=pts.map(function(p){return new THREE.Vector2(p[0],p[1]);});
@@ -359,6 +424,9 @@ function ptsOf(flat){
     /* plocha kopíruje terén; velké trojúhelníky se dělí, ať svah
        neprokukuje skrz. Voda (kategorie 16) zůstává vodorovná. */
     var flatY=null;
+    curPos=a[0]===16?wpos:pos;
+    curNor=a[0]===16?wnor:nor;
+    curCol=a[0]===16?null:colArr;
     if(a[0]===16){
       var cx=0,cz=0;
       pts.forEach(function(v){cx+=v[0];cz+=v[1];});
@@ -384,9 +452,9 @@ function ptsOf(flat){
       var nx2=uy*vz-uz*vy, ny2=uz*vx-ux*vz, nz2=ux*vy-uy*vx;
       var nl=Math.hypot(nx2,ny2,nz2)||1;
       vs.forEach(function(v){
-        pos.push(v[0],v[1],v[2]);
-        nor.push(nx2/nl,ny2/nl,nz2/nl);
-        colArr.push(col.r,col.g,col.b);
+        curPos.push(v[0],v[1],v[2]);
+        curNor.push(nx2/nl,ny2/nl,nz2/nl);
+        if(curCol)curCol.push(col.r,col.g,col.b);
       });
     }
     faces.forEach(function(f){
@@ -402,16 +470,24 @@ function ptsOf(flat){
   g.setAttribute('color',new THREE.Float32BufferAttribute(colArr,3));
   var m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));
   m.receiveShadow=true; scene.add(m);
+  var wg=new THREE.BufferGeometry();
+  wg.setAttribute('position',new THREE.Float32BufferAttribute(wpos,3));
+  wg.setAttribute('normal',new THREE.Float32BufferAttribute(wnor,3));
+  var wm=new THREE.Mesh(wg,makeWaterMaterial(0x3f9fd2));
+  wm.receiveShadow=true; scene.add(wm);
 })();
 /* linie: silnice s obrubníky a vodorovným značením, železnice se
    štěrkovým ložem, pražci, kolejnicemi a trolejí, vodní toky a cesty */
 (function(){
   var pos=[],nor=[],colArr=[];
-  function quad(a,b,c,d,y,hex){
+  var wpos=[],wnor=[];                 /* vodní toky zvlášť, animované */
+  function quad(a,b,c,d,y,hex,sink){
     col.set(hex);
     [a,b,c,a,c,d].forEach(function(v){
-      pos.push(v[0],terrainH(v[0],v[1])+y,v[1]);
-      nor.push(0,1,0); colArr.push(col.r,col.g,col.b);
+      if(sink){ sink.pos.push(v[0],terrainH(v[0],v[1])+y,v[1]);
+        sink.nor.push(0,1,0); }
+      else{ pos.push(v[0],terrainH(v[0],v[1])+y,v[1]);
+        nor.push(0,1,0); colArr.push(col.r,col.g,col.b); }
     });
   }
   /* dlouhé úseky zhustit, ať pás kopíruje svah */
@@ -425,7 +501,7 @@ function ptsOf(flat){
     }
     return out;
   }
-  function ribbon(pts,halfW,y,hex,offset){
+  function ribbon(pts,halfW,y,hex,offset,sink){
     pts=densify(pts);
     offset=offset||0;
     var left=[],right=[];
@@ -438,7 +514,7 @@ function ptsOf(flat){
       right.push([cx-nx*halfW,cz-nz*halfW]);
     });
     for(var j=0;j<pts.length-1;j++)
-      quad(left[j],right[j],right[j+1],left[j+1],y,hex);
+      quad(left[j],right[j],right[j+1],left[j+1],y,hex,sink);
   }
   function dashes(pts,y,hex,halfW,dash,gap){
     var period=dash+gap;
@@ -538,6 +614,8 @@ function ptsOf(flat){
     }else if(cat===41){                                   /* cyklostezka */
       ribbon(pts,half,y,0x9db894);
       dashes(pts,y+0.03,0xf2f4ea,0.06,0.9,1.1);
+    }else if(cat===16||cat===39){                         /* Výrovka a potoky */
+      ribbon(pts,half,y,0x55aed6,0,{pos:wpos,nor:wnor});
     }else{
       ribbon(pts,half,y,OSM_PAL[cat]);
     }
@@ -577,6 +655,11 @@ function ptsOf(flat){
   var m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({
     vertexColors:true,side:THREE.DoubleSide}));
   m.receiveShadow=true; scene.add(m);
+  var wg=new THREE.BufferGeometry();
+  wg.setAttribute('position',new THREE.Float32BufferAttribute(wpos,3));
+  wg.setAttribute('normal',new THREE.Float32BufferAttribute(wnor,3));
+  var wm=new THREE.Mesh(wg,makeWaterMaterial(0x55aed6));
+  wm.receiveShadow=true; scene.add(wm);
 
   /* pražce pod kolejemi (na přejezdech vynechané) */
   var sleeperXforms=[];
@@ -746,6 +829,392 @@ for(var ci=0;ci<28;ci++){
 }
 
 
+/* ---------- Živé město: vlaky, auta, voda ---------- */
+var cityT=0;
+var pondBoat=null;
+
+/* trasa jako lomená čára s délkami úseků; posAt umí i extrapolovat
+   za konce, aby vlak plynule vjížděl zpoza okraje mapy */
+function makePath(points){
+  var cum=[0], total=0;
+  for(var i=1;i<points.length;i++){
+    total+=Math.hypot(points[i][0]-points[i-1][0],
+                       points[i][1]-points[i-1][1]);
+    cum.push(total);
+  }
+  var path={pts:points,cum:cum,total:total,stopS:0};
+  /* zastávka: nejbližší bod trasy k nádražní budově */
+  var best=1e18;
+  for(var j=0;j<points.length-1;j++){
+    var a=points[j], b=points[j+1];
+    var dx=b[0]-a[0], dz=b[1]-a[1], len2=dx*dx+dz*dz;
+    var tt=Math.max(0,Math.min(1,
+      ((LANDMARKS[0].x-a[0])*dx+(LANDMARKS[0].z-a[1])*dz)/len2));
+    var px=a[0]+dx*tt, pz=a[1]+dz*tt;
+    var d=Math.hypot(px-LANDMARKS[0].x,pz-LANDMARKS[0].z);
+    if(d<best){best=d;path.stopS=cum[j]+Math.sqrt(len2)*tt;}
+  }
+  path.posAt=function(s){
+    var i2=0;
+    while(i2<points.length-2&&s>cum[i2+1])i2++;
+    var a2=points[i2], b2=points[i2+1];
+    var segLen=cum[i2+1]-cum[i2]||1;
+    var t2=(s-cum[i2])/segLen;
+    return {x:a2[0]+(b2[0]-a2[0])*t2, z:a2[1]+(b2[1]-a2[1])*t2,
+            dx:(b2[0]-a2[0])/segLen, dz:(b2[1]-a2[1])/segLen};
+  };
+  return path;
+}
+/* hlavní trať Praha–Kolín podle skutečných kolejí z OSM: každým
+   směrem se jezdí po vlastní koleji (vpravo), jako ve skutečnosti */
+var railEast=makePath([[-620,-224.5],[-490.7,-179],[-487.1,-177.7],
+  [-440.4,-160.7],[-373.1,-135.9],[-304.6,-112.1],[41.2,8.9],
+  [136.7,42.6],[143,44.8],[271.1,90.1],[282.7,94.2],[440.4,150],
+  [470,160.4]]);
+var railWest=makePath([[470,159],[440.4,148.6],[283.1,92.9],
+  [271.5,88.8],[143.5,43.3],[137.3,41.1],[62.1,14.7],[-285,-106.9],
+  [-372.3,-137.3],[-440.4,-162.3],[-486.9,-179.2],[-490.2,-180.3],
+  [-620,-226]]);
+
+var TRAIN_CARS=4, TRAIN_CAR_LEN=10.6, TRAIN_GAP=0.7;
+var TRAIN_LEN=TRAIN_CARS*TRAIN_CAR_LEN+(TRAIN_CARS-1)*TRAIN_GAP;
+function buildTrain(){
+  var group=new THREE.Group(), cars=[];
+  var headMat=new THREE.MeshBasicMaterial({color:0xfff2b0});
+  var tailMat=new THREE.MeshBasicMaterial({color:0xff3524});
+  for(var i=0;i<TRAIN_CARS;i++){
+    var car=new THREE.Group();
+    car.add(box(1.62,1.55,TRAIN_CAR_LEN,0xe8edf0,0,1.55,0));   /* skříň */
+    car.add(box(1.5,0.5,10.2,0x2c343a,0,0.55,0));              /* spodek */
+    car.add(box(1.66,0.42,TRAIN_CAR_LEN+0.02,0x00549f,0,1.08,0)); /* modrý pás ČD */
+    car.add(box(1.66,0.62,9.6,0x1d2f3d,0,1.86,0));             /* okna */
+    car.add(box(1.45,0.28,10,0xb9c2c8,0,2.45,0));              /* střecha */
+    car.add(box(0.9,0.22,2.6,0x9aa6ae,0,2.68,-1.6));          /* klimatizace */
+    [-3.6,3.6].forEach(function(bz){
+      car.add(box(1.25,0.5,2.2,0x1c2126,0,0.32,bz));           /* podvozky */
+      [-0.84,0.84].forEach(function(dx){
+        car.add(box(0.06,1.5,1.1,0x9fd0ee,dx,1.45,bz));       /* dveře */
+      });
+    });
+    if(i===1||i===2){                                          /* sběrač */
+      [-0.62,0.62].forEach(function(az){
+        var arm=cyl(0.045,0.045,1.25,0x2c343a,0,3.02,az*0.72,6);
+        arm.rotation.x=az>0?-0.72:0.72; car.add(arm);
+      });
+      car.add(box(1.15,0.08,0.34,0x2c343a,0,3.44,0));
+    }
+    if(i===0){                                                 /* čelo */
+      car.add(box(1.62,1.72,0.5,0xf2b821,0,1.5,5.42));
+      var shield=box(1.35,0.78,0.16,0x14242f,0,1.98,5.68);
+      shield.rotation.x=-0.16; car.add(shield);
+      [-0.52,0.52].forEach(function(hx){
+        var hl=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.3,0.12),headMat);
+        hl.position.set(hx,1.02,5.7); car.add(hl);
+      });
+    }
+    if(i===TRAIN_CARS-1){                                      /* záď */
+      car.add(box(1.62,1.72,0.5,0x00549f,0,1.5,-5.42));
+      [-0.52,0.52].forEach(function(hx){
+        var tl=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.3,0.12),tailMat);
+        tl.position.set(hx,1.02,-5.7); car.add(tl);
+      });
+    }
+    car.rotation.order='YXZ';
+    group.add(car); cars.push(car);
+  }
+  scene.add(group);
+  return {group:group,cars:cars,yaws:[0,0,0,0],path:railEast,
+          s:0,speed:0,cruise:12.5,stopped:false,dwell:0,wait:0};
+}
+var trains=[buildTrain(),buildTrain()];
+/* jeden vlak se blíží k Pečkám od západu, druhý od východu, ať je
+   na trati skoro pořád co vidět; oba v Pečkách zastavují */
+trains[0].path=railEast;
+trains[0].s=railEast.stopS+18-95;
+trains[0].speed=trains[0].cruise;
+trains[1].path=railWest;
+trains[1].s=railWest.stopS+18-300;
+trains[1].speed=trains[1].cruise;
+trains.forEach(function(tr){
+  tr.cars.forEach(function(car,i){
+    var p=tr.path.posAt(tr.s-TRAIN_CAR_LEN/2-i*(TRAIN_CAR_LEN+TRAIN_GAP));
+    tr.yaws[i]=Math.atan2(p.dx,p.dz);
+  });
+});
+function updateTrain(tr,dt){
+  if(tr.wait>0){
+    tr.wait-=dt;
+    if(tr.wait<=0){            /* z opačného konce vyjíždí další vlak */
+      tr.path=(tr.path===railEast)?railWest:railEast;
+      tr.s=-8; tr.speed=tr.cruise*0.72;
+      tr.stopped=false; tr.dwell=0; tr.group.visible=true;
+      tr.cars.forEach(function(car,i){
+        var p=tr.path.posAt(tr.s-TRAIN_CAR_LEN/2-i*(TRAIN_CAR_LEN+TRAIN_GAP));
+        tr.yaws[i]=Math.atan2(p.dx,p.dz);
+      });
+    }
+    return;
+  }
+  var cruise=tr.cruise*(reduced?0.62:1);
+  var target=cruise;
+  var stopFront=tr.path.stopS+18;   /* vlak zastaví středem u budovy */
+  if(!tr.stopped){
+    var d=stopFront-tr.s;
+    if(d<=0.4&&tr.speed<1.4){
+      tr.s=stopFront; tr.speed=0; tr.dwell=5; tr.stopped=true;
+    }else if(d<140){
+      target=Math.min(cruise,Math.max(0.9,Math.sqrt(2*1.05*Math.max(d,0))));
+    }
+  }else if(tr.dwell>0){
+    tr.dwell-=dt; target=0; tr.speed=0;
+  }
+  if(tr.dwell<=0){
+    if(tr.speed<target)tr.speed=Math.min(target,tr.speed+1.5*dt);
+    else tr.speed=Math.max(target,tr.speed-2.4*dt);
+    tr.s+=tr.speed*dt;
+  }
+  if(tr.s-TRAIN_LEN>tr.path.total+14){
+    tr.wait=5; tr.group.visible=false; return;
+  }
+  tr.cars.forEach(function(car,i){
+    var cs=tr.s-TRAIN_CAR_LEN/2-i*(TRAIN_CAR_LEN+TRAIN_GAP);
+    var p=tr.path.posAt(cs);
+    tr.yaws[i]=angleLerp(tr.yaws[i],Math.atan2(p.dx,p.dz),
+      Math.min(1,dt*3.2));
+    var ahead=tr.path.posAt(cs+4), behind=tr.path.posAt(cs-4);
+    var slope=Math.atan2(
+      terrainH(ahead.x,ahead.z)-terrainH(behind.x,behind.z),8);
+    car.position.set(p.x,terrainH(p.x,p.z)+0.38,p.z);
+    car.rotation.set(-slope,tr.yaws[i],0);
+  });
+}
+
+/* auta jezdí po skutečné silniční síti z OSM: na křižovatkách
+   si vybírají další ulici (raději rovně a po hlavní), drží se
+   vpravo a do zatáček zpomalují */
+var carSegs=[], carAdj={};
+(function(){
+  function key(x,z){return Math.round(x*10)+','+Math.round(z*10);}
+  OSM_LINES.forEach(function(l){
+    if(l[0]!==15&&l[0]!==0&&l[0]!==1&&l[0]!==42)return;
+    var pts=ptsOf(l[3]);
+    for(var i=0;i<pts.length-1;i++){
+      var a=pts[i], b=pts[i+1];
+      var len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      if(len<0.6)continue;
+      var seg={a:a,b:b,cat:l[0],len:len,
+               aKey:key(a[0],a[1]),bKey:key(b[0],b[1])};
+      var idx=carSegs.length; carSegs.push(seg);
+      (carAdj[seg.aKey]=carAdj[seg.aKey]||[]).push(idx);
+      (carAdj[seg.bKey]=carAdj[seg.bKey]||[]).push(idx);
+    }
+  });
+})();
+function carOffset(cat){
+  return cat===15?0.74:cat===0?0.66:cat===42?0.5:0.54;
+}
+function carCruise(cat){
+  return cat===15?7.4:cat===0?6.8:cat===42?5.6:5.0;
+}
+function orientSeg(idx,sign){
+  var seg=carSegs[idx];
+  var from=sign>0?seg.a:seg.b, to=sign>0?seg.b:seg.a;
+  var dx=(to[0]-from[0])/seg.len, dz=(to[1]-from[1])/seg.len;
+  return {idx:idx,sign:sign,seg:seg,from:from,to:to,dx:dx,dz:dz,
+          rx:-dz,rz:dx,offset:carOffset(seg.cat),len:seg.len,
+          toKey:sign>0?seg.bKey:seg.aKey};
+}
+function chooseNextCarSeg(cur){
+  var cands=carAdj[cur.toKey]||[], best=null, bestScore=-1e9;
+  cands.forEach(function(idx){
+    if(idx===cur.idx)return;
+    var seg=carSegs[idx];
+    var sign=(seg.aKey===cur.toKey)?1:-1;
+    var o=orientSeg(idx,sign);
+    var dot=o.dx*cur.dx+o.dz*cur.dz;
+    var score=dot*2.2+Math.random()*1.5+
+      (seg.cat===15||seg.cat===0?0.9:seg.cat===42?0.4:0);
+    if(dot<-0.55)score-=4;               /* otočka jen když není zbytí */
+    if(score>bestScore){bestScore=score;best=o;}
+  });
+  return best||orientSeg(cur.idx,-cur.sign);   /* slepá ulice: otočit se */
+}
+var CAR_TYPES=[
+  {len:2.7,wid:1.22,bodyH:0.52,bodyY:0.58,cabLen:1.35,cabH:0.5,cabY:1.06,cabZ:-0.12},
+  {len:3.0,wid:1.24,bodyH:0.5,bodyY:0.57,cabLen:1.45,cabH:0.48,cabY:1.04,cabZ:-0.28},
+  {len:2.45,wid:1.16,bodyH:0.56,bodyY:0.6,cabLen:1.25,cabH:0.52,cabY:1.1,cabZ:-0.18},
+  {len:3.1,wid:1.3,bodyH:1.05,bodyY:0.85,cabLen:0.85,cabH:0.58,cabY:1.14,cabZ:1.02}
+];
+var CAR_COLORS=[0xc23b2e,0x2e6fc2,0xe8e8e6,0x3a4148,0x7a8894,0x2e8a5b,
+  0xe0a51e,0xd8d8d8,0x24303c,0xb5563c,0x4a7fa8,0x8a4a7a,0xf0f0ee,
+  0x5a6e46,0xc2c8cc,0x7a2e2e];
+var cars=[];
+(function(){
+  var centers=[[0,-20],[0,-20],[0,-20],[0,-20],[0,-20],[0,-20],
+               [0,-20],[0,-20],[0,-20],[0,-20],[0,-20],[0,-20],
+               [0,-20],[53,352],[53,352],[-397,-385]];
+  centers.forEach(function(center,ci){
+    var chosen=null;
+    for(var attempt=0;attempt<60&&!chosen;attempt++){
+      var totalW=0, weights=carSegs.map(function(seg){
+        var mx=(seg.a[0]+seg.b[0])/2, mz=(seg.a[1]+seg.b[1])/2;
+        var dist=Math.hypot(mx-center[0],mz-center[1]);
+        var w=Math.exp(-dist/230)*(seg.cat===1?1:2.6)*Math.min(seg.len,26);
+        totalW+=w; return w;
+      });
+      var pick=Math.random()*totalW, idx=0;
+      while(idx<weights.length-1&&pick>weights[idx]){pick-=weights[idx];idx++;}
+      var seg=carSegs[idx];
+      var sign=Math.random()<0.5?1:-1;
+      var cur=orientSeg(idx,sign);
+      var s=cur.len*(0.15+Math.random()*0.7);
+      var x=cur.from[0]+cur.dx*s+cur.rx*cur.offset;
+      var z=cur.from[1]+cur.dz*s+cur.rz*cur.offset;
+      var clash=cars.some(function(o){
+        return Math.hypot(o.x-x,o.z-z)<26;
+      });
+      if(!clash||attempt>40){
+        var type=CAR_TYPES[ci%4===3?3:Math.floor(Math.random()*3)];
+        chosen={cur:cur,next:chooseNextCarSeg(cur),s:s,
+          speed:carCruise(seg.cat)*0.7,factor:0.85+Math.random()*0.3,
+          type:type,x:x,z:z,y:terrainH(x,z)+0.3,
+          yaw:Math.atan2(cur.dx,cur.dz),slope:0,spin:Math.random()*6,
+          color:type===CAR_TYPES[3]
+            ?[0xf0f0ee,0xd8dde0,0xb9c4cc][ci%3]
+            :CAR_COLORS[Math.floor(Math.random()*CAR_COLORS.length)]};
+      }
+    }
+    if(chosen)cars.push(chosen);
+  });
+})();
+var NCARS=cars.length;
+function carInstanced(geo,material,count,shadow){
+  var m=new THREE.InstancedMesh(geo,material,count);
+  m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  if(shadow)m.castShadow=true;
+  m.frustumCulled=false;
+  scene.add(m); return m;
+}
+var carBodyMesh=carInstanced(new THREE.BoxGeometry(1,1,1),
+  new THREE.MeshStandardMaterial({roughness:0.45,metalness:0.15}),NCARS,true);
+var carCabMesh=carInstanced(new THREE.BoxGeometry(1,1,1),
+  new THREE.MeshStandardMaterial({color:0x223645,roughness:0.25,
+    metalness:0.3}),NCARS,true);
+var wheelGeo=new THREE.CylinderGeometry(0.21,0.21,0.16,12);
+wheelGeo.rotateZ(Math.PI/2);
+var carWheelMesh=carInstanced(wheelGeo,mat(0x1c2126,0.9),NCARS*4,false);
+var carHeadMesh=carInstanced(new THREE.BoxGeometry(1,1,1),
+  new THREE.MeshBasicMaterial({color:0xfff3b8}),NCARS,false);
+var carTailMesh=carInstanced(new THREE.BoxGeometry(1,1,1),
+  new THREE.MeshBasicMaterial({color:0xd81f26}),NCARS,false);
+cars.forEach(function(car,i){carBodyMesh.setColorAt(i,col.setHex(car.color));});
+if(carBodyMesh.instanceColor)carBodyMesh.instanceColor.needsUpdate=true;
+function carBlendR(car){
+  if(!car.next)return 0;
+  return Math.min(3.4,car.cur.len*0.45,car.next.len*0.45);
+}
+function carPosition(car){
+  var cur=car.cur, r=carBlendR(car);
+  if(car.next&&r>0.05&&car.s>cur.len-r){
+    var u=Math.max(0,Math.min(1,(car.s-(cur.len-r))/(2*r)));
+    var p0=[cur.to[0]-cur.dx*r+cur.rx*cur.offset,
+            cur.to[1]-cur.dz*r+cur.rz*cur.offset];
+    var p1=[cur.to[0]+cur.rx*cur.offset,cur.to[1]+cur.rz*cur.offset];
+    var p2=[cur.to[0]+car.next.dx*r+car.next.rx*car.next.offset,
+            cur.to[1]+car.next.dz*r+car.next.rz*car.next.offset];
+    var a=(1-u)*(1-u), b=2*(1-u)*u, c=u*u;
+    var x=a*p0[0]+b*p1[0]+c*p2[0], z=a*p0[1]+b*p1[1]+c*p2[1];
+    var dx=2*(1-u)*(p1[0]-p0[0])+2*u*(p2[0]-p1[0]);
+    var dz=2*(1-u)*(p1[1]-p0[1])+2*u*(p2[1]-p1[1]);
+    var dl=Math.hypot(dx,dz)||1;
+    return {x:x,z:z,dx:dx/dl,dz:dz/dl};
+  }
+  return {x:cur.from[0]+cur.dx*car.s+cur.rx*cur.offset,
+          z:cur.from[1]+cur.dz*car.s+cur.rz*cur.offset,
+          dx:cur.dx,dz:cur.dz};
+}
+function updateCars(dt){
+  cars.forEach(function(car){
+    var target=carCruise(car.cur.seg.cat)*car.factor*(reduced?0.65:1);
+    if(car.next){
+      var dist=car.cur.len-car.s;
+      if(dist<12){
+        var dot=car.next.dx*car.cur.dx+car.next.dz*car.cur.dz;
+        var turn=(1-dot)/2;
+        target*=1-0.55*turn*Math.max(0,1-Math.max(dist,0)/12);
+      }
+    }
+    /* nejet do auta před sebou */
+    var hx=Math.sin(car.yaw), hz=Math.cos(car.yaw);
+    cars.forEach(function(other){
+      if(other===car)return;
+      var rx=other.x-car.x, rz=other.z-car.z;
+      var fwd=rx*hx+rz*hz, lat=Math.abs(rx*hz-rz*hx);
+      if(fwd>0&&fwd<5.2&&lat<1.15)
+        target=Math.min(target,other.speed*0.92);
+    });
+    if(car.speed<target)car.speed=Math.min(target,car.speed+2.2*dt);
+    else car.speed=Math.max(target,car.speed-4.2*dt);
+    car.s+=car.speed*dt;
+    car.spin+=car.speed*dt/0.21;
+    for(var guard=0;guard<5;guard++){
+      var r=carBlendR(car);
+      if(car.next&&car.s>=car.cur.len+r){
+        car.s-=car.cur.len;
+        car.cur=car.next;
+        car.next=chooseNextCarSeg(car.cur);
+      }else break;
+    }
+    var p=carPosition(car);
+    car.x=p.x; car.z=p.z;
+    car.yaw=angleLerp(car.yaw,Math.atan2(p.dx,p.dz),Math.min(1,dt*5));
+    car.y=terrainH(p.x,p.z)+0.3;
+    car.slope=Math.atan2(
+      terrainH(p.x+p.dx*1.6,p.z+p.dz*1.6)-
+      terrainH(p.x-p.dx*1.6,p.z-p.dz*1.6),3.2);
+  });
+  function setPart(mesh,idx,car,lx,ly,lz,sx,sy,sz,spin){
+    var cy=Math.cos(car.yaw), sy2=Math.sin(car.yaw);
+    dummy.position.set(car.x+lx*cy+lz*sy2,car.y+ly,
+      car.z-lx*sy2+lz*cy);
+    dummy.rotation.set((spin||0)-car.slope,car.yaw,0,'YXZ');
+    dummy.scale.set(sx,sy,sz);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(idx,dummy.matrix);
+  }
+  cars.forEach(function(car,i){
+    var t=car.type;
+    setPart(carBodyMesh,i,car,0,t.bodyY,0,t.wid,t.bodyH,t.len);
+    setPart(carCabMesh,i,car,0,t.cabY,t.cabZ,t.wid*0.88,t.cabH,t.cabLen);
+    setPart(carHeadMesh,i,car,0,0.52,t.len/2+0.02,t.wid*0.72,0.15,0.08);
+    setPart(carTailMesh,i,car,0,0.56,-t.len/2-0.02,t.wid*0.72,0.15,0.08);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(wpos,wi){
+      setPart(carWheelMesh,i*4+wi,car,wpos[0]*(t.wid/2-0.03),0.21,
+        wpos[1]*t.len*0.33,1,1,1,car.spin);
+    });
+  });
+  [carBodyMesh,carCabMesh,carWheelMesh,carHeadMesh,carTailMesh]
+    .forEach(function(m){m.instanceMatrix.needsUpdate=true;});
+}
+function updateCity(dt){
+  cityT+=dt;
+  waterMats.forEach(function(m){
+    if(m.userData.shader)
+      m.userData.shader.uniforms.uTime.value=cityT*(reduced?0.35:1);
+  });
+  trains.forEach(function(tr){updateTrain(tr,dt);});
+  updateCars(dt);
+  clouds.forEach(function(cl,i){
+    cl.position.x+=dt*(1.1+(i%3)*0.4)*(reduced?0.4:1);
+    if(cl.position.x>520)cl.position.x=-670;
+  });
+  if(pondBoat){
+    pondBoat.position.y=0.3+Math.sin(cityT*1.3)*0.09;
+    pondBoat.rotation.z=Math.sin(cityT*1.1)*0.035;
+    pondBoat.rotation.x=Math.cos(cityT*0.9)*0.025;
+  }
+}
+
 /* ---------- Modely pamětihodností ---------- */
 function windows(group,w,h,d,rows,cols,c){
   var wm=mat(c||0x33566b,0.4);
@@ -788,11 +1257,13 @@ function buildLandmark(idx){
     g.add(box(52,1,7,0xb9bcb4,0,0.5,13));           /* nástupiště */
     var canopy=box(46,0.35,6.4,0x4e7d5b,0,6.4,13.4); canopy.rotation.x=0.1; g.add(canopy);
     for(var px=-20;px<=20;px+=8)g.add(cyl(0.22,0.22,6,0x3d5c48,px,3,15.6,8));
-    var train=new THREE.Group();
-    train.add(box(34,4.6,4.6,0x2e7d5b,0,3.4,0));
-    train.add(box(34,1.2,4.8,0xe8e8e8,0,5.9,0));
-    train.add(box(30,1.4,0.2,0x22303a,0,4.3,2.35));
-    train.position.set(-4,0,21); g.add(train);
+    /* lavičky a modrá staniční tabule; vlak tu zastavuje živý */
+    [-14,0,14].forEach(function(bx){
+      g.add(box(5,0.35,1.4,0x8a6a4a,bx,1.6,11.5));
+      g.add(box(5,1.1,0.3,0x8a6a4a,bx,2.3,10.9));
+    });
+    g.add(box(9,2.2,0.35,0x00549f,-8,4.6,15.8));
+    g.add(box(7.6,1.1,0.4,0xf4f8fa,-8,4.6,15.8));
   }else if(idx===1){ /* cukrovar: cihlové haly a sila, komíny už nestojí */
     g.add(box(34,15,18,0xc98d64,-4,7.5,0));
     var r=roof(20,6,36,0x7d6a58); r.rotation.y=Math.PI/2; r.position.set(-4,15,0); g.add(r);
@@ -962,6 +1433,7 @@ function buildLandmark(idx){
     boat.add(box(5.4,1.1,2,0xb5563c,0,0.55,0));
     boat.add(box(4.4,0.5,1.5,0xf3e6cf,0,1.2,0));
     boat.position.set(4,0.3,-4); boat.rotation.y=0.7; g.add(boat);
+    pondBoat=boat;   /* loďka se houpe na animované hladině */
   }else if(idx===8){ /* sportovní hala v parku Svobody */
     g.add(box(36,11,24,0xeef0ea,0,5.5,0));
     g.add(box(36.4,2.2,24.4,0xc98d64,0,1.1,0));      /* cihlový sokl */
@@ -1369,6 +1841,8 @@ function reset(){
   state.targetYaw=state.yaw; state.targetPitch=0;
   state.done=LANDMARKS.map(function(){return false;});
   state.finished=false; state.time=0;
+  state.boosts=3; state.boostT=0; state.speedMul=1;
+  if(typeof updateBoostBtn==='function')updateBoostBtn();
   if(state.paused===undefined)state.paused=true;
   rings.forEach(function(r){r.material.color.setHex(0xf2b821);r.material.emissive.setHex(0x9a6a00);r.visible=true;});
   /* kruhy natočit proti příletu z předchozí zastávky, popisky přečíslovat */
@@ -1426,14 +1900,57 @@ function buildRouteList(){
   });
 }
 
-/* ---------- Zvuk ---------- */
-var audioCtx=null;
+/* ---------- Zvuk ----------
+   Vše se spouští až po interakci hráče (Start, klik, klávesa),
+   jak prohlížeče vyžadují. Tlačítko Zvuk vypne zvuk i vibrace. */
+var audioCtx=null, masterGain=null, engine=null, soundOn=true;
 function ensureAudio(){
-  if(!audioCtx){ try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} }
+  if(!audioCtx){
+    try{
+      audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      masterGain=audioCtx.createGain();
+      masterGain.gain.value=soundOn?0.9:0;
+      masterGain.connect(audioCtx.destination);
+      /* motor: nízký pilový tón přes filtr, vrtule ho přerušuje
+         amplitudovou modulací; výška roste s rychlostí a boostem */
+      var osc=audioCtx.createOscillator(); osc.type='sawtooth';
+      osc.frequency.value=62;
+      var sub=audioCtx.createOscillator(); sub.type='square';
+      sub.frequency.value=31;
+      var filter=audioCtx.createBiquadFilter();
+      filter.type='lowpass'; filter.frequency.value=340; filter.Q.value=2;
+      var eGain=audioCtx.createGain(); eGain.gain.value=0;
+      var lfo=audioCtx.createOscillator(); lfo.type='sine';
+      lfo.frequency.value=12.5;
+      var lfoGain=audioCtx.createGain(); lfoGain.gain.value=0.011;
+      lfo.connect(lfoGain); lfoGain.connect(eGain.gain);
+      osc.connect(filter); sub.connect(filter);
+      filter.connect(eGain); eGain.connect(masterGain);
+      osc.start(); sub.start(); lfo.start();
+      engine={osc:osc,sub:sub,lfo:lfo,gain:eGain,filter:filter};
+    }catch(e){}
+  }
   if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
 }
+function updateEngine(){
+  if(!engine||!audioCtx)return;
+  var t=audioCtx.currentTime;
+  var intensity=Math.max(0,Math.min(1,(state.speedMul-1)/0.78));
+  var target=(!state.paused&&soundOn)?0.03+0.026*intensity:0;
+  engine.gain.gain.setTargetAtTime(target,t,0.18);
+  var freq=60+26*intensity-state.pitch*16;
+  engine.osc.frequency.setTargetAtTime(freq,t,0.12);
+  engine.sub.frequency.setTargetAtTime(freq/2,t,0.12);
+  engine.lfo.frequency.setTargetAtTime(12+8*intensity,t,0.12);
+  engine.filter.frequency.setTargetAtTime(340+520*intensity,t,0.15);
+}
+function buzz(pattern){
+  if(soundOn&&navigator.vibrate){
+    try{navigator.vibrate(pattern);}catch(e){}
+  }
+}
 function chime(finale){
-  if(!audioCtx)return;
+  if(!audioCtx||!soundOn)return;
   var notes=finale?[523,659,784,1047]:[784,1047];
   notes.forEach(function(f,i){
     var o=audioCtx.createOscillator(), gn=audioCtx.createGain();
@@ -1442,17 +1959,42 @@ function chime(finale){
     gn.gain.setValueAtTime(0.0001,t0);
     gn.gain.exponentialRampToValueAtTime(0.16,t0+0.03);
     gn.gain.exponentialRampToValueAtTime(0.0001,t0+0.55);
-    o.connect(gn); gn.connect(audioCtx.destination);
+    o.connect(gn); gn.connect(masterGain||audioCtx.destination);
     o.start(t0); o.stop(t0+0.6);
   });
+}
+function whoosh(){
+  if(!audioCtx||!soundOn)return;
+  var dur=0.75, rate=audioCtx.sampleRate;
+  var buf=audioCtx.createBuffer(1,rate*dur,rate);
+  var data=buf.getChannelData(0);
+  for(var i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
+  var src=audioCtx.createBufferSource(); src.buffer=buf;
+  var bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=1.1;
+  var t0=audioCtx.currentTime;
+  bp.frequency.setValueAtTime(420,t0);
+  bp.frequency.exponentialRampToValueAtTime(1700,t0+dur*0.7);
+  var gn=audioCtx.createGain();
+  gn.gain.setValueAtTime(0.0001,t0);
+  gn.gain.exponentialRampToValueAtTime(0.14,t0+0.12);
+  gn.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  src.connect(bp); bp.connect(gn); gn.connect(masterGain);
+  src.start();
 }
 
 /* ---------- Ovládání přetahováním ---------- */
 var dragging=false,lastX=0,lastY=0,assist=false;
+var lastTapT=0,lastTapX=0,lastTapY=0;
 container.addEventListener('pointerdown',function(e){
   if(state.paused)return;
   dragging=true; lastX=e.clientX; lastY=e.clientY;
   container.setPointerCapture(e.pointerId); ensureAudio();
+  var now=performance.now();
+  if(now-lastTapT<330&&Math.hypot(e.clientX-lastTapX,e.clientY-lastTapY)<70){
+    lastTapT=0; tryBoost();          /* dvojklik / dvojí ťuknutí */
+  }else{
+    lastTapT=now; lastTapX=e.clientX; lastTapY=e.clientY;
+  }
 });
 container.addEventListener('pointermove',function(e){
   if(!dragging)return;
@@ -1469,6 +2011,11 @@ var keys={};
 window.addEventListener('keydown',function(e){
   if(state.paused){
     if(e.key==='Enter'||e.key===' '){e.preventDefault();startGame();}
+    return;
+  }
+  if(e.key===' '||e.code==='Space'){
+    e.preventDefault();
+    if(!e.repeat){ensureAudio();tryBoost();}
     return;
   }
   if(e.key.indexOf('Arrow')===0)e.preventDefault();
@@ -1496,6 +2043,29 @@ assistBtn.addEventListener('click',function(){
   showInfo(assist?'Autopilot zapnutý':'Autopilot vypnutý',
     assist?'Letadlo samo míří k dalšímu kruhu. Přetahováním ho můžeš kdykoli převzít.':'Řídíš zase jen ty — přetahuj prstem nebo myší, na desktopu i šipkami.');
 });
+var boostBtn=document.getElementById('boostBtn');
+var boostLabel=document.getElementById('boostLabel');
+function updateBoostBtn(){
+  boostLabel.textContent='Boost ×'+state.boosts;
+  boostBtn.disabled=state.boosts<=0;
+  boostBtn.classList.toggle('active',state.boostT>0);
+}
+function tryBoost(){
+  if(state.paused||state.boostT>0||state.boosts<=0)return;
+  state.boosts--; state.boostT=2.6;
+  updateBoostBtn(); whoosh(); buzz(22);
+}
+boostBtn.addEventListener('click',function(){ensureAudio();tryBoost();});
+var soundBtn=document.getElementById('soundBtn');
+soundBtn.addEventListener('click',function(){
+  soundOn=!soundOn;
+  soundBtn.setAttribute('aria-pressed',soundOn?'true':'false');
+  soundBtn.setAttribute('aria-label',soundOn?'Zvuk zapnutý':'Zvuk vypnutý');
+  ensureAudio();
+  if(masterGain)
+    masterGain.gain.setTargetAtTime(soundOn?0.9:0,audioCtx.currentTime,0.05);
+  if(soundOn)buzz(15);
+});
 function restart(){
   /* Znovu = zpět na začátek v pauze, včetně úvodního panelu */
   reset();
@@ -1504,7 +2074,7 @@ function restart(){
   document.body.classList.add('intro');
   document.getElementById('routePanel').classList.remove('open');
   assist=false; assistBtn.setAttribute('aria-checked','false');
-  dragging=false; keys={}; pausedRendered=false;
+  dragging=false; keys={};
   showInfo('Vítej nad Pečkami','Stiskni Start a proleť všemi '+LANDMARKS.length+' kruhy.');
 }
 document.getElementById('resetBtn').addEventListener('click',restart);
@@ -1522,8 +2092,10 @@ document.getElementById('startBtn').addEventListener('click',startGame);
 
 /* ---------- Smyčka ---------- */
 function resize(){
-  pausedRendered=false;
   var w=window.innerWidth,h=window.innerHeight;
+  /* strop celkového počtu pixelů, ať velké displeje nezahltí GPU */
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35,
+    Math.sqrt(1700000/Math.max(w*h,1))));
   renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix();
   /* na úzkém displeji menší 3D popisek, ať nezakrývá výhled */
   var labelScale=w<=640?0.5:(w<=900?0.8:1);
@@ -1539,17 +2111,32 @@ function angleLerp(a,b,t){
 }
 var camPos=new THREE.Vector3(-220,52,180);
 var clock=new THREE.Clock();
+var speedFx=document.getElementById('speedFx');
+var ringArrow=document.getElementById('ringArrow');
+var tmpV=new THREE.Vector3(), tmpV2=new THREE.Vector3(),
+    tmpDir=new THREE.Vector3();
+var pausedAcc=1, frameCount=0;
 
-var pausedRendered=false;
 function step(){
   var dt=Math.min(clock.getDelta(),0.05);
   var t=clock.elapsedTime;
+  frameCount++;
+  if(frameCount%2===0)renderer.shadowMap.needsUpdate=true;
   if(state.paused){
-    if(pausedRendered)return;
-    pausedRendered=true;
-    /* hra je pausnutá, dokud hráč nestiskne Start: jen statický pohled */
+    /* za úvodním panelem stačí městu 15 snímků za sekundu */
+    pausedAcc+=dt;
+    if(pausedAcc<1/15)return;
+    dt=Math.min(pausedAcc,0.1); pausedAcc=0;
+    /* hra je pausnutá, dokud hráč nestiskne Start, ale město žije:
+       vlaky i auta jezdí a voda se třpytí i za úvodním panelem */
+    updateCity(dt);
+    updateEngine();
+    ringArrow.classList.remove('show');
+    speedFx.style.opacity='0'; speedFx.style.visibility='hidden';
     plane.position.copy(state.pos);
     plane.rotation.set(0,0,0); plane.rotateY(state.yaw);
+    if(!reduced)
+      plane.userData.waveArm.rotation.z=2.25+Math.sin(cityT*3.1)*0.32;
     camera.position.copy(camPos);
     var lookP=state.pos.clone();
     lookP.x+=Math.sin(state.yaw)*34; lookP.z+=Math.cos(state.yaw)*34;
@@ -1582,11 +2169,21 @@ function step(){
   var targetBank=Math.max(-0.85,Math.min(0.85,-turnRate*0.55));
   state.bank+=(targetBank-state.bank)*Math.min(1,dt*4);
 
+  /* boost a rychlejší sestup: rychlost se mění plynule */
+  if(state.boostT>0){
+    state.boostT-=dt;
+    if(state.boostT<=0)updateBoostBtn();
+  }
+  var diveBonus=state.pitch<-0.12
+    ?Math.min(0.22,(-state.pitch-0.12)*0.55):0;
+  var targetMul=state.boostT>0?1.78:1+diveBonus;
+  state.speedMul+=(targetMul-state.speedMul)*Math.min(1,dt*2.4);
+
   var fwd=new THREE.Vector3(
     Math.sin(state.yaw)*Math.cos(state.pitch),
     Math.sin(state.pitch),
     Math.cos(state.yaw)*Math.cos(state.pitch));
-  state.pos.addScaledVector(fwd,SPEED*dt);
+  state.pos.addScaledVector(fwd,SPEED*state.speedMul*dt);
   /* měkké hranice světa, bez srážek */
   state.pos.y=Math.max(Math.max(11,terrainH(state.pos.x,state.pos.z)+7),
     Math.min(80,state.pos.y));
@@ -1602,7 +2199,7 @@ function step(){
   plane.rotateY(state.yaw);
   plane.rotateX(-state.pitch);
   plane.rotateZ(state.bank);
-  plane.userData.prop.rotation.z+=dt*42;
+  plane.userData.prop.rotation.z+=dt*42*(0.7+0.5*state.speedMul);
 
   /* kruh: proletění i těsné minutí středu se počítá */
   if(!state.finished){
@@ -1611,9 +2208,11 @@ function step(){
     nextDist.textContent='Vzdálenost ke kruhu: '+Math.round(dist*M_PER_UNIT)+' m';
     if(dist<9.5){
       state.done[state.current]=true;
+      state.boosts=Math.min(3,state.boosts+1); updateBoostBtn();
       var ring=rings[state.current];
       ring.material.color.setHex(0x35c26e); ring.material.emissive.setHex(0x14663a);
       var wasLast=state.step===LANDMARKS.length-1;
+      buzz(wasLast?[45,70,45,70,90]:38);
       if(wasLast){
         state.finished=true; chime(true);
         document.getElementById('finishTime').textContent=fmtTime(state.time);
@@ -1669,19 +2268,62 @@ function step(){
     plane.userData.robotHead.rotation.z=0;
     plane.userData.robotHead.rotation.y=0;
   }
-  clouds.forEach(function(cl,i){
-    cl.position.x+=dt*(1.1+(i%3)*0.4);
-    if(cl.position.x>520)cl.position.x=-670;
-  });
+  updateCity(dt);
 
-  /* kamera za letadlem */
+  /* kamera za letadlem; při boostu ustoupí, rozšíří zorné pole
+     a jemně se nakloní do zatáčky spolu s letadlem */
+  var boostI=Math.max(0,Math.min(1,(state.speedMul-1)/0.78));
   var back=new THREE.Vector3(Math.sin(state.yaw),0,Math.cos(state.yaw));
-  var desiredCam=state.pos.clone().addScaledVector(back,-27).add(new THREE.Vector3(0,9.5,0));
+  var desiredCam=state.pos.clone()
+    .addScaledVector(back,-(27+4.5*boostI))
+    .add(new THREE.Vector3(0,9.5+1.2*boostI,0));
   desiredCam.y=Math.max(desiredCam.y,terrainH(desiredCam.x,desiredCam.z)+5);
   camPos.lerp(desiredCam,1-Math.pow(0.001,dt));
   camera.position.copy(camPos);
   var look=state.pos.clone().addScaledVector(fwd,34); look.y+=1.5;
   camera.lookAt(look);
+  if(!reduced)camera.rotateZ(state.bank*0.32);
+  var fovTarget=58+(reduced?0:9*boostI);
+  if(Math.abs(camera.fov-fovTarget)>0.02){
+    camera.fov+=(fovTarget-camera.fov)*Math.min(1,dt*5);
+    camera.updateProjectionMatrix();
+  }
+  /* rychlostní rozmazání okrajů */
+  if(reduced||boostI<0.03){
+    speedFx.style.opacity='0'; speedFx.style.visibility='hidden';
+  }else{
+    speedFx.style.visibility='visible';
+    speedFx.style.opacity=(boostI*0.9).toFixed(3);
+  }
+  /* šipka na okraji obrazovky, když další kruh není vidět */
+  if(state.finished){
+    ringArrow.classList.remove('show');
+  }else{
+    camera.updateMatrixWorld();
+    var ringPos=LANDMARKS[state.current].ringPos;
+    var inFront=tmpV.copy(ringPos).sub(camera.position)
+      .dot(camera.getWorldDirection(tmpDir))>0;
+    var proj=tmpV2.copy(ringPos).project(camera);
+    var nx=proj.x, ny=proj.y;
+    if(!inFront){
+      nx=-nx; ny=-ny;
+      if(Math.abs(nx)<0.08)nx=nx<0?-0.08:0.08;
+    }
+    if(inFront&&Math.abs(nx)<0.8&&Math.abs(ny)<0.74){
+      ringArrow.classList.remove('show');
+    }else{
+      var halfW=window.innerWidth/2, halfH=window.innerHeight/2;
+      var edgeScale=Math.min(
+        (halfW-42)/Math.max(Math.abs(nx),0.001),
+        (halfH-66)/Math.max(Math.abs(ny),0.001));
+      var ax=halfW+nx*edgeScale, ay=halfH-ny*edgeScale;
+      var ang=Math.atan2(-ny,nx)*180/Math.PI;
+      ringArrow.style.transform='translate('+(ax-23)+'px,'+(ay-23)+
+        'px) rotate('+ang+'deg)';
+      ringArrow.classList.add('show');
+    }
+  }
+  updateEngine();
 
   renderer.render(scene,camera);
 }
