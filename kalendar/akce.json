@@ -1,7 +1,7 @@
 {
  "meta": {
   "description": "Kulturní a společenské akce v Pečkách a okolí. U každé akce je pořadatel (id do lide/organizations.json) a doklady, ze kterých je přepsaná (evidence[] — zdroj je id do kořenového sources.json). Zdroj sekce Kalendář — do udalosti.json a kalendar.ics je promítá kalendar/scripts/update-kalendar.py.",
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "note": "Jednání rady a zastupitelstva do tohohle souboru nepatří, i když je plakát KD uvádí — ta má kalendář z jednani/pecky-jednani.json a zapsáním sem by v mřížce vznikly duplicity. Pořadatel je vždy ten, kdo akci pořádá, ne ten, od koho o ní víme — to je evidence[].source."
  },
  "events": [
@@ -38233,6 +38233,37 @@
     }
    ],
    "added": "2026-09-22"
+  },
+  {
+   "id": "akce-2027-01-16-vyrocni-zasedani-valne-hromady",
+   "title": "Výroční zasedání valné hromady AFK Pečky",
+   "date": "2027-01-16",
+   "time": "16:00",
+   "category": "akce",
+   "place": "Městské kulturní středisko Pečky",
+   "organizer": "afk-pecky",
+   "organizer_name": null,
+   "description": "Tradiční výroční zasedání valné hromady AFK Pečky; v programu mimo jiné vyhodnocení nejúspěšnějších sportovců v sezóně 2025/2026 a zprávy o činnosti a hospodaření za rok 2026.",
+   "note": null,
+   "evidence": [
+    {
+     "source": "web-afkpecky-cz",
+     "kind": "web",
+     "url": "https://www.afkpecky.cz/a-tym/novinky/pozvanka-na-vyrocni-zasedani-afk-pecky/",
+     "label": "afkpecky.cz — Pozvánka na výroční zasedání AFK Pečky",
+     "published": null,
+     "retrieved": "2026-12-28"
+    },
+    {
+     "source": "facebook-afk-pecky",
+     "kind": "prispevek",
+     "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02p81Ca6Ckd3grkPCQVXNqEYxgLg4aQCXHsD8ErAq3v9Sta2jr9BTbHunwRXntfHHol&id=100057262787888",
+     "label": "Facebook AFK Pečky — pozvánka na výroční zasedání valné hromady",
+     "published": "2026-12-28",
+     "retrieved": "2026-12-28"
+    }
+   ],
+   "added": "2026-12-28"
   },
   {
    "id": "kurz-2027-01-16-tanecni-kurz-pro-mladez-vecerni",
