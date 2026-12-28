@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_from": "jednani/pecky-jednani.json (306 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4082 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (373 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (426 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
+  "generated_from": "jednani/pecky-jednani.json (306 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4084 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (373 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (426 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
   "updated": "2026-12-28"
  },
  "org_sources": {
@@ -67,7 +67,7 @@
    {
     "name": "Facebook — Městská knihovna Svatopluka Čecha v Pečkách",
     "url": "https://www.facebook.com/knihovnapecky",
-    "n": 30
+    "n": 31
    },
    {
     "name": "Pečecké noviny — měsíčník města Pečky",
@@ -89,7 +89,7 @@
    {
     "name": "Facebook — TJ Sokol Pečky",
     "url": "https://www.facebook.com/tjsokolpecky",
-    "n": 135
+    "n": 136
    },
    {
     "name": "Facebook — PEČKY město v Polabí",
@@ -186,7 +186,7 @@
    {
     "name": "Facebook skupina — Hospůdka na hřišti Velké Chvalovice",
     "url": "https://www.facebook.com/groups/302811704063917",
-    "n": 4
+    "n": 5
    }
   ],
   "msmasinka-pecky": [
@@ -57718,6 +57718,35 @@
    "source_ref": "akce-2026-12-23-vanocni-prazdniny"
   },
   {
+   "id": "akce-2026-12-24-knihovna-uzavrena",
+   "title": "Knihovna uzavřena",
+   "date": "2026-12-23",
+   "date_end": "2027-01-03",
+   "time": null,
+   "all_day": true,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=1676319667857096&set=pb.100064372374316.-2207520000",
+   "description": "Městská knihovna je od 23. 12. 2026 do 3. 1. 2027 uzavřena, znovu otevřeno v pondělí 4. 1. 2027. Boxy na vracení knih (biblioboxy) v té době nebudou obsluhovány.",
+   "place": "Knihovna",
+   "organizer": "mestska-knihovna-pecky",
+   "organizer_name": "Městská knihovna",
+   "image": null,
+   "note": "Podle plakátu „Vánoční otevírací doba“ na Facebooku knihovny; plakát uvádí uzavření od 23. 12. 2026.",
+   "zdroje": [
+    [
+     "facebook-knihovna-pecky",
+     "https://www.facebook.com/photo/?fbid=1676319667857096&set=pb.100064372374316.-2207520000",
+     "Plakát Vánoční otevírací doba (Facebook Městské knihovny)"
+    ],
+    [
+     "facebook-knihovna-pecky",
+     "https://www.facebook.com/photo/?fbid=1671723811650015",
+     "Plakát Vánoční otevírací doba (Facebook Městské knihovny)"
+    ]
+   ],
+   "source_ref": "akce-2026-12-24-knihovna-uzavrena"
+  },
+  {
    "id": "sberny-dvur-2026-12-23",
    "title": "Sběrný dvůr",
    "tag": "",
@@ -57753,30 +57782,6 @@
    "image": null,
    "note": null,
    "source_ref": "hala-2026-12-23-1700-soukroma-akce"
-  },
-  {
-   "id": "akce-2026-12-24-knihovna-uzavrena",
-   "title": "Knihovna uzavřena",
-   "date": "2026-12-24",
-   "date_end": "2027-01-03",
-   "time": null,
-   "all_day": true,
-   "category": "akce",
-   "link": "https://www.facebook.com/photo/?fbid=1671723811650015",
-   "description": "Městská knihovna je od 24. 12. 2026 do 3. 1. 2027 uzavřena. Boxy na vracení knih (biblioboxy) v té době nebudou obsluhovány.",
-   "place": "Knihovna",
-   "organizer": "mestska-knihovna-pecky",
-   "organizer_name": "Městská knihovna",
-   "image": null,
-   "note": "Podle plakátu „Vánoční otevírací doba“ na Facebooku knihovny z 16. 12. 2026.",
-   "zdroje": [
-    [
-     "facebook-knihovna-pecky",
-     "https://www.facebook.com/photo/?fbid=1671723811650015",
-     "Plakát Vánoční otevírací doba (Facebook Městské knihovny)"
-    ]
-   ],
-   "source_ref": "akce-2026-12-24-knihovna-uzavrena"
   },
   {
    "id": "astronomie-uplnek-2026-12-24",
@@ -57959,22 +57964,22 @@
    "id": "akce-2026-12-28-kancelar-pececke-sluzby-zavrena",
    "title": "Kancelář Pečeckých služeb uzavřena",
    "date": "2026-12-28",
-   "date_end": "2026-12-31",
+   "date_end": "2027-01-01",
    "time": null,
    "all_day": true,
    "category": "akce",
-   "link": "https://www.facebook.com/pececkesluzby/",
-   "description": "Kancelář Pečeckých služeb (pokladna, objednávky a vyřizování dalších záležitostí) je od 28. do 31. 12. 2026 z důvodu omezení provozu uzavřena. Podněty lze posílat e-mailem, budou vyřešeny po Novém roce.",
+   "link": "https://www.facebook.com/pececkesluzby/posts/pfbid02A2McHWeivLkVrX57nyYv8kBamGN65YZfwr6QMWhcrvUNRncwwW2LASZDLvLpPqp7l",
+   "description": "Kancelář Pečeckých služeb je od 28. 12. 2026 do 1. 1. 2027 uzavřena. Svoz komunálního a tříděného odpadu probíhá podle běžného harmonogramu. Sběrný dvůr je otevřen v úterý 29. 12. a ve čtvrtek 31. 12. 2026 od 8:00 do 12:00, v sobotu 2. 1. 2027 je uzavřen. V případě havárie volejte 603 521 021.",
    "place": "Pečecké služby, Třída Jana Švermy 49, Pečky",
    "organizer": "pececke-sluzby",
    "organizer_name": "Pečecké služby",
    "image": null,
-   "note": "Podle příspěvku „Omezení provozu ve dnech 28. 12. 2026 – 31. 12. 2026“ na Facebooku Pečeckých služeb z 21. 12. 2026.",
+   "note": "Podle příspěvku „Omezení provozu ve dnech 28. 12. 2026 – 1. 1. 2027“ na Facebooku Pečeckých služeb z 21. 12. 2026.",
    "zdroje": [
     [
      "facebook-pececke-sluzby",
-     "https://www.facebook.com/pececkesluzby/",
-     "Facebook Pečeckých služeb: Omezení provozu 28. – 31. 12. 2026 (21. 12. 2026)"
+     "https://www.facebook.com/pececkesluzby/posts/pfbid02A2McHWeivLkVrX57nyYv8kBamGN65YZfwr6QMWhcrvUNRncwwW2LASZDLvLpPqp7l",
+     "Facebook Pečeckých služeb: Omezení provozu 28. 12. 2026 – 1. 1. 2027 (21. 12. 2026)"
     ]
    ],
    "source_ref": "akce-2026-12-28-kancelar-pececke-sluzby-zavrena"
@@ -58154,6 +58159,31 @@
    "source_ref": "kurz-2026-12-29-tvoriva-dilna"
   },
   {
+   "id": "akce-2026-12-29-volne-hrani-pro-deti",
+   "title": "Volné hraní pro děti",
+   "date": "2026-12-29",
+   "date_end": null,
+   "time": "14:00",
+   "time_end": "17:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo?fbid=122302839320080927&set=pb.61552427812291.-2207520000",
+   "description": "Volné hraní pro děti v sokolovně od 14:00 do 17:00. Vstupné 50 Kč za dítě, děti do 6 let pouze s doprovodem dospělého.",
+   "place": "Sokolovna",
+   "organizer": "tj-sokol-pecky",
+   "organizer_name": "TJ Sokol Pečky",
+   "image": null,
+   "note": "Podle plakátu v příspěvku TJ Sokol Pečky na Facebooku z 28. 12. 2026.",
+   "zdroje": [
+    [
+     "facebook-tj-sokol-pecky",
+     "https://www.facebook.com/photo?fbid=122302839320080927&set=pb.61552427812291.-2207520000",
+     "Plakát Volné hraní pro děti (Facebook TJ Sokol Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2026-12-29-volne-hrani-pro-deti"
+  },
+  {
    "id": "sberny-dvur-2026-12-30",
    "title": "Sběrný dvůr",
    "tag": "",
@@ -58310,7 +58340,7 @@
   },
   {
    "id": "sberny-dvur-2027-01-02",
-   "title": "Sběrný dvůr",
+   "title": "[zavřeno] Sběrný dvůr",
    "tag": "",
    "date": "2027-01-02",
    "date_end": null,
@@ -58319,37 +58349,13 @@
    "all_day": false,
    "category": "svoz",
    "link": "https://pececkesluzby.cz/default/default/20745_sberny-dvur",
-   "description": "Otevřeno 08:00–14:00",
+   "description": "Zavřeno",
    "place": "Sběrný dvůr, Pečecké služby, s.r.o.",
    "organizer": "pececke-sluzby",
    "organizer_name": "Pečecké služby",
    "image": null,
-   "note": null,
+   "note": "V sobotu 2. 1. 2027 bude sběrný dvůr uzavřen; otevřen je v úterý 29. 12. a ve čtvrtek 31. 12. 2026 od 8:00 do 12:00 (příspěvek Pečeckých služeb na Facebooku, 21. 12. 2026).",
    "source_ref": "sberny-dvur-2027-01-02"
-  },
-  {
-   "id": "akce-2027-01-03-trikralovy-koncert",
-   "title": "Tříkrálový koncert",
-   "date": "2027-01-03",
-   "date_end": null,
-   "time": null,
-   "all_day": true,
-   "category": "akce",
-   "link": "https://www.facebook.com/photo/?fbid=1451249973842025",
-   "description": "Koncert k Tříkrálové sbírce.",
-   "place": null,
-   "organizer": "maminky-sobe",
-   "organizer_name": "Pramínek Dobřichov",
-   "image": null,
-   "note": "Plakát neuvádí čas, místo ani výslovně pořadatele; koncert je v prosincovém programu Komunitního centra Pramínek.",
-   "zdroje": [
-    [
-     "facebook-komunitni-centrum-praminek",
-     "https://www.facebook.com/photo/?fbid=1451249973842025",
-     "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)"
-    ]
-   ],
-   "source_ref": "akce-2027-01-03-trikralovy-koncert"
   },
   {
    "id": "hala-2027-01-03-1500-tenis",
@@ -58368,6 +58374,36 @@
    "image": null,
    "note": null,
    "source_ref": "hala-2027-01-03-1500-tenis"
+  },
+  {
+   "id": "akce-2027-01-03-trikralovy-koncert",
+   "title": "Tříkrálový koncert",
+   "date": "2027-01-03",
+   "date_end": null,
+   "time": "16:30",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo?fbid=1921646039386394&set=pb.100046230498645.-2207520000",
+   "description": "Koncert k Tříkrálové sbírce. Zazpívá Svatotomášský sbor z Prahy, Malé Strany, řídí Pavel Verner; adventní a vánoční písně a koledy evropských národů. Vstupné dobrovolné, poputuje do kasičky Tříkrálové sbírky Charity Česká republika.",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "maminky-sobe",
+   "organizer_name": "Pramínek Dobřichov",
+   "image": null,
+   "note": "Čas, místo a účinkující podle plakátu v příspěvku Města Pečky z 28. 12. 2026; prosincový program Komunitního centra Pramínek je neuváděl.",
+   "zdroje": [
+    [
+     "facebook-mestopecky",
+     "https://www.facebook.com/photo?fbid=1921646039386394&set=pb.100046230498645.-2207520000",
+     "Plakát Tříkrálový koncert (Facebook Město Pečky)"
+    ],
+    [
+     "facebook-komunitni-centrum-praminek",
+     "https://www.facebook.com/photo/?fbid=1451249973842025",
+     "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-03-trikralovy-koncert",
+   "link_sdileno": true
   },
   {
    "id": "hala-2027-01-03-1700-volejbal",
@@ -61017,21 +61053,27 @@
    "time": null,
    "all_day": true,
    "category": "akce",
-   "link": "https://www.facebook.com/photo/?fbid=1451249973842025",
-   "description": "Tříkrálové koledování. Dobrovolníci se mohou hlásit v Komunitním centru Pramínek.",
+   "link": "https://www.facebook.com/mestopecky/posts/pfbid02jRxia1X4DMjPR7E7mNpRB6KMPreE5NLdUfz9Ncg4izsyHj5TUCRTnQwdPM57r3cvl",
+   "description": "Tříkrálové koledování v Pečkách, Dobřichově a Cerhenicích; v Dobřichově koledníci obcházejí navíc 5. 1. 2027 mezi 17. a 19. hodinou. Hledají se koledníci, přihlásit se lze u Míši Brčákové na tel. 777 296 131. Přispět lze do kasičky, DMS KOLEDA 30 na číslo 87 777 nebo online na trikralovasbirka.cz; část výtěžku pomůže pořídit nová okna v komunitním centru Pramínek.",
    "place": null,
    "organizer": "maminky-sobe",
    "organizer_name": "Pramínek Dobřichov",
    "image": null,
-   "note": "Podle plakátu budou v Dobřichově koledovat Zálesáci už 5. 1. 2027. Plakát neuvádí čas ani místa koledování.",
+   "note": "Údaje podle příspěvku Města Pečky z 28. 12. 2026; plakát v témže příspěvku uvádí pro Dobřichov 5. 1. 2027 mezi 17. a 20. hodinou.",
    "zdroje": [
+    [
+     "facebook-mestopecky",
+     "https://www.facebook.com/mestopecky/posts/pfbid02jRxia1X4DMjPR7E7mNpRB6KMPreE5NLdUfz9Ncg4izsyHj5TUCRTnQwdPM57r3cvl",
+     "Facebook Města Pečky: Tříkrálová sbírka 2027 (28. 12. 2026)"
+    ],
     [
      "facebook-komunitni-centrum-praminek",
      "https://www.facebook.com/photo/?fbid=1451249973842025",
      "Plakát Prosinec v komunitním centru Pramínek (Facebook Komunitní centrum Dobřichov Pramínek)"
     ]
    ],
-   "source_ref": "akce-2027-01-09-trikralova-sbirka-koledovani"
+   "source_ref": "akce-2027-01-09-trikralova-sbirka-koledovani",
+   "link_sdileno": true
   },
   {
    "id": "sberny-dvur-2027-01-09",
@@ -69481,6 +69523,30 @@
    "image": null,
    "note": null,
    "source_ref": "sberny-dvur-2027-02-06"
+  },
+  {
+   "id": "akce-2027-02-06-turnaj-prsi",
+   "title": "Turnaj prší",
+   "date": "2027-02-06",
+   "date_end": null,
+   "time": "14:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=1172059525534717&set=g.302811704063917",
+   "description": "Turnaj v prší od 14:00, pouze pro hráče 18+. Startovné 150 Kč, občerstvení zajištěno. Rezervace na tel. 722 605 292 nebo na výčepu.",
+   "place": "Hospůdka na hřišti, Velké Chvalovice",
+   "organizer": "hospudka-na-hristi-velke-chvalovice",
+   "organizer_name": "Hospůdka Velké Chvalovice",
+   "image": null,
+   "note": "Podle plakátu ve facebookové skupině Hospůdka na hřišti Velké Chvalovice z 27. 12. 2026.",
+   "zdroje": [
+    [
+     "facebook-group-hospudka-na-hristi",
+     "https://www.facebook.com/photo/?fbid=1172059525534717&set=g.302811704063917",
+     "Plakát Turnaj prší 6. 2. 2027 (Facebook skupina Hospůdka na hřišti Velké Chvalovice)"
+    ]
+   ],
+   "source_ref": "akce-2027-02-06-turnaj-prsi"
   },
   {
    "id": "hala-2027-02-07-1500-tenis",
