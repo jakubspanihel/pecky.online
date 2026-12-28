@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<script>
+  // Analytics jen na ostré doméně (ne na localhostu ani v náhledech).
+  if (/(^|\.)dopecek\.cz$/.test(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){dataLayer.push(arguments);};
+    gtag('js', new Date());
+    gtag('config', 'G-1CW9XK1VJY');
+    var ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-1CW9XK1VJY';
+    document.head.appendChild(ga);
+  }
+</script>
 <meta name="description" content="PečkyBot létá nad Pečkami a sbírá kroužky.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DoPeček.cz">
