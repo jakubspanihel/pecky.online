@@ -2,6 +2,10 @@
 
 Změn: 9, k ověření: 1.
 
+Odstraněné váhací zvuky („eh“, „ehm“): 8.
+
+Sloučená zdvojená slova (spojky, předložky): 12.
+
 ## Provedené změny
 
 | Čas | Původně | Po úpravě | Pravidlo |

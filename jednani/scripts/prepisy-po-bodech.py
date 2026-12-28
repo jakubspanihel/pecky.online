@@ -31,11 +31,16 @@ def cas_slov(jmeno, od, fraze):
     for e in data.get('events', []):
         for s in e.get('segs', []):
             ms = e.get('tStartMs', 0) + s.get('tOffsetMs', 0)
-            proud += [(w, ms // 1000) for w in slova(s.get('utf8', ''))]
-    hledat = slova(fraze)[:5]
-    for i, (_, t) in enumerate(proud):
-        if t >= od and [w for w, _ in proud[i:i + len(hledat)]] == hledat:
-            return t
+            # váhací zvuky opravit-prepisy.py z textu odstraňuje, fráze je proto neobsahuje
+            proud += [(w, ms // 1000) for w in slova(s.get('utf8', '')) if not re.fullmatch(r'e+h+m*|e{2,}m*', w)]
+    # zdvojené spojky a předložky opravit-prepisy.py slučuje, hledá se proto v proudu bez opakování
+    zdvojene = set('a aby ale do i já je jsme k která které který na o po pro protože s se takže to u v ve z za že'.split())
+    proud = [x for i, x in enumerate(proud) if not (i and x[0] in zdvojene and x[0] == proud[i - 1][0])]
+    for k in (5, 4, 3, 2):   # názvy opravené v textu se v surových titulcích neshodují, proto i kratší začátek
+        hledat = slova(fraze)[:k]
+        for i, (_, t) in enumerate(proud):
+            if t >= od and [w for w, _ in proud[i:i + len(hledat)]] == hledat:
+                return t
     return None
 
 

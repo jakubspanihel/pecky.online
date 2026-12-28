@@ -1406,7 +1406,9 @@ v titulku na YouTube.
 
 ## Přepisy záznamů zastupitelstva (`prepisy/`)
 
-Strojové přepisy z automatických českých titulků YouTube. Na webu je u jednání
+Strojové přepisy z automatických českých titulků YouTube; záznam z 25. 5. 2022,
+který titulky nemá, je přepsaný ze zvuku modelem Whisper large-v3 (`mlx-whisper`,
+stejný formát souborů; vymyšlené věty typu „Titulky vytvořil JohnyX.“ vypuštěné). Na webu je u jednání
 rozdělených po bodech (viz níže) v rozbaleném bodu odkaz „Textový přepis“;
 PečkyBot přepisy nečte. Přepis lze použít k doplnění souboru
 `shrnuti/{datum}-zastupitelstvo.md` (pravidla v `INSTRUKCE-shrnuti-schuzky.md` →
@@ -1421,9 +1423,6 @@ PečkyBot přepisy nečte. Přepis lze použít k doplnění souboru
   přeskočí, `--znovu` stáhne vše znovu). Spouští se při každé kontrole
   Jednání (`detailní postup kontroly usneseni.cz v tomto README` → krok 7b) a nakonec sám
   opraví přepisy, které opravenou verzi ještě nemají.
-- Stav k 1. 12. 2026: 25 přepisů z 35 videí (26. 4. 2023 a od 20. 9. 2023
-  do 25. 11. 2026). Titulky nemají záznamy 25. 5., 15. 6., 10. 8., 21. 9.,
-  20. 10., 23. 11., 14. 12. 2022, 15. 2., 21. 6. a 9. 8. 2023.
 - Dlouhá mezera v textu nemusí být chyba: 2. 4. 2025 byl při bodu
   o čestném občanství vypnutý zvuk (oznámeno v záznamu).
 - **Opravy:** `python3 jednani/scripts/opravit-prepisy.py <datum>` (nebo
@@ -1437,12 +1436,14 @@ PečkyBot přepisy nečte. Přepis lze použít k doplnění souboru
   a velikost písmen vlastního jména ve víceslovném názvu; jiné koncovky (skloňování) a obecně znějící názvy
   („naše Pečky“) nemění. Datumy, které titulky zapsaly číslicemi bez teček, převádí na zápis „16. 9. 2026“
   („169 2026“, „313. 2026“, „3112.2022“, „k 3112 24“), po předložce (dne, k, do, od, ze dne) i bez roku („k 3112“ → „k 31. 12.“);
+  Zkomoleniny „Velké Chvalovice“ a „Pečecké noviny“ opravuje ve všech pádech (hovorové koncovky nechává);
   nejednoznačné případy („212 2024“ = 2. 12. nebo 21. 2.) se rozhodnou podle jednání z `pecky-jednani.json`, jinak zůstanou
-  beze změny a jsou v `….zmeny.md` v části „K ověření“. Mluvené tvary a ostatní čísla neupravuje.
+  beze změny a jsou v `….zmeny.md` v části „K ověření“. U titulků YouTube odstraňuje váhací zvuky („eh“, „ehm“, „ee“;
+  „hm“ a „mhm“ nechává) a slučuje zdvojené spojky a předložky („a a“, „že že“; „ne ne“, „tak tak“, „jo jo“ a čísla ne);
+  v seznamu změn jsou jen počty. Mluvené tvary, výplňová slova a ostatní čísla neupravuje.
   Opakovanou chybu doplnit do `vsude`, jednorázovou do `jednani` s časem
-  odstavce. 1. 12. 2026
-  spuštěn na všech 25 přepisech; po nich zkontrolovány automatické opravy
-  jmen v krátkém kontextu, ostatní text ne.
+  odstavce.
+  Po opravě zkontrolovat automatické opravy jmen v krátkém kontextu.
 - **Přepis po bodech na webu:** začátky bodů se zapisují do
   `prepisy-body.json` (klíč = id jednání; u bodu čas odstavce v opraveném
   přepisu a první slova bodu, v `konec` poslední slova jednání – vše za nimi,
@@ -1461,11 +1462,10 @@ PečkyBot přepisy nečte. Přepis lze použít k doplnění souboru
 - U jednání se zápisem pomáhá `agenda[].video_ts` (pozice bodu ve videu):
   u ZM 8/2026 seděla na ohlášení v přepisu; začátek se i tak zapisuje podle
   věty, kterou bod začíná.
-- Rozděleno je všech 25 zastupitelstev s přepisem (26. 4. 2023 a od 20. 9. 2023). Začátky bodů 4. 11. a 25. 11. 2026 jsou psané ručně, ostatní navrhl
-  `python3 jednani/scripts/prepisy-zacatky-bodu.py <datum> […]` (`--nahled` nic nezapíše): hledá ohlášení „bod číslo N“ podle pořadí programu a očekávané polohy
+- Začátky bodů navrhuje `python3 jednani/scripts/prepisy-zacatky-bodu.py <datum> […]` (`--nahled` nic nezapíše): hledá ohlášení „bod číslo N“ podle pořadí programu a očekávané polohy
   (`agenda[].video_ts`, jinak začátek předchozího bodu + `duration_seconds`); bod bez ohlášení padne na nejbližší začátek odstavce (příznak „odhad“,
   zhruba 4 až 6 bodů na jednání, hranice může být o desítky sekund vedle). Bod, který by začal na stejném místě jako předchozí, se vynechá a nemá přepis (ZM 22. 4. 2026 body 8 a 9 byly stažené z programu; ZM 20. 9. 2023 body 13, 17 a 18 vyřazené nebo stažené, bez přepisu). Výsledek je v `prepisy-body.json`, pak `prepisy-po-bodech.py`.
-  Jednání bez titulků (25. 5.–14. 12. 2022, 15. 2., 21. 6., 9. 8. 2023) přepis nemají.
+  Stejně jsou přepsaná jednání 15. 6., 10. 8., 21. 9., 20. 10., 23. 11. a 14. 12. 2022, 15. 2., 21. 6. a 9. 8. 2023 skriptem `jednani/scripts/whisper-prepisy.py <datum> <složka pro zvuk>` (má-li jednání MP3 v `jednani/Data/audio-sync/`, bere zvuk z něj).
 - Přepis (i opravený) obsahuje chyby, hlavně ve jménech a názvech. Citaci, jméno ani
   číslo z něj nepřebírat bez ověření ve videu.
 

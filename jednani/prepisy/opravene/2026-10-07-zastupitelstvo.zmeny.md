@@ -2,6 +2,10 @@
 
 Změn: 10, k ověření: 1.
 
+Odstraněné váhací zvuky („eh“, „ehm“): 86.
+
+Sloučená zdvojená slova (spojky, předložky): 16.
+
 ## Provedené změny
 
 | Čas | Původně | Po úpravě | Pravidlo |
@@ -21,4 +25,4 @@ Změn: 10, k ověření: 1.
 
 | Čas | V přepisu | Návrh nebo poznámka |
 |---|---|---|
-| [0:28:06](https://www.youtube.com/watch?v=EkRg1mXMSpk&t=1686s) | Hořanská | Hrázská? (chybí jasný kontext) – „…tam eh vlastně hospodaří Hořanská aová společnost a j…“ |
+| [0:28:06](https://www.youtube.com/watch?v=EkRg1mXMSpk&t=1686s) | Hořanská | Hrázská? (chybí jasný kontext) – „…eď tam vlastně hospodaří Hořanská aová společnost a j…“ |

@@ -1,6 +1,10 @@
 # Úpravy přepisu 2025-11-12
 
-Změn: 26, k ověření: 7.
+Změn: 27, k ověření: 7.
+
+Odstraněné váhací zvuky („eh“, „ehm“): 238.
+
+Sloučená zdvojená slova (spojky, předložky): 32.
 
 ## Provedené změny
 
@@ -17,6 +21,7 @@ Změn: 26, k ověření: 7.
 | [0:31:22](https://www.youtube.com/watch?v=e-GH5gk8op8&t=1882s) | v pečkách | v Pečkách | slovník |
 | [0:34:56](https://www.youtube.com/watch?v=e-GH5gk8op8&t=2096s) | v pečkách | v Pečkách | slovník |
 | [0:49:43](https://www.youtube.com/watch?v=e-GH5gk8op8&t=2983s) | velkých Valovicích | Velkých Chvalovicích | slovník |
+| [0:53:10](https://www.youtube.com/watch?v=e-GH5gk8op8&t=3190s) | velkých valovic | Velkých Chvalovic | místní název |
 | [1:00:24](https://www.youtube.com/watch?v=e-GH5gk8op8&t=3624s) | soulladu | souladu | slovník |
 | [1:01:11](https://www.youtube.com/watch?v=e-GH5gk8op8&t=3671s) | soulladu | souladu | slovník |
 | [1:01:54](https://www.youtube.com/watch?v=e-GH5gk8op8&t=3714s) | Katonoška | Katrnoška | jméno: Jiří Katrnoška |
@@ -39,7 +44,7 @@ Změn: 26, k ověření: 7.
 |---|---|---|
 | [0:18:52](https://www.youtube.com/watch?v=e-GH5gk8op8&t=1132s) | Moravě | Moravec? (chybí jasný kontext) – „…vjezdním zasedání DSO na Moravě, tak prostě tam ty…“ |
 | [0:25:39](https://www.youtube.com/watch?v=e-GH5gk8op8&t=1539s) | Švejnhová | Švejnohová? (chybí jasný kontext) – „…u žádných otázek, ale na Švejnhová se hláí.…“ |
-| [0:29:00](https://www.youtube.com/watch?v=e-GH5gk8op8&t=1740s) | Vosickou | Voseckou? (víc možných osob) – „…010. Eh s omluvenou paní Vosickou, která teda dlouhod…“ |
+| [0:29:00](https://www.youtube.com/watch?v=e-GH5gk8op8&t=1740s) | Vosickou | Voseckou? (víc možných osob) – „…i 3010. S omluvenou paní Vosickou, která teda dlouhod…“ |
 | [0:34:56](https://www.youtube.com/watch?v=e-GH5gk8op8&t=2096s) | Švermovi | Švárovi? (chybí jasný kontext) – „…ídy 5. května plus ulici Švermovi, ne, ne, ne. Bezruč…“ |
 | [0:42:47](https://www.youtube.com/watch?v=e-GH5gk8op8&t=2567s) | Pošíkovou | Peškovou? (chybí jasný kontext) – „…á tady vítám paní Ingrku Pošíkovou, která kvůli tomuhl…“ |
 | [1:21:11](https://www.youtube.com/watch?v=e-GH5gk8op8&t=4871s) | Kryštoufkovi | Krištoufkovi? (chybí jasný kontext) – „…>> Děkuju Karlu Kryštoufkovi a hlásí se o slovo…“ |

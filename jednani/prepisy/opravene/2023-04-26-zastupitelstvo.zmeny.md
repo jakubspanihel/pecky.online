@@ -1,6 +1,10 @@
 # Úpravy přepisu 2023-04-26
 
-Změn: 3, k ověření: 6.
+Změn: 13, k ověření: 6.
+
+Odstraněné váhací zvuky („eh“, „ehm“): 148.
+
+Sloučená zdvojená slova (spojky, předložky): 100.
 
 ## Provedené změny
 
@@ -8,7 +12,17 @@ Změn: 3, k ověření: 6.
 |---|---|---|---|
 | [1:15:52](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=4552s) | 313 2022 | 31. 3. 2022 | datum |
 | [2:10:57](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=7857s) | k 313 | k 31. 3. | datum |
+| [2:20:29](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=8429s) | chvalovicích | Chvalovicích | místní název |
+| [2:46:42](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=10002s) | chvalovicích | Chvalovicích | místní název |
+| [2:49:45](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=10185s) | chvalovicích | Chvalovicích | místní název |
+| [2:52:48](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=10368s) | velkejch chvalovicích | Velkejch Chvalovicích | místní název |
+| [2:55:49](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=10549s) | Velkých valovicova | Velkých Chvalovicích | místní název |
+| [3:03:31](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=11011s) | chvalovicích | Chvalovicích | místní název |
 | [3:15:45](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=11745s) | 306 2023 | 30. 6. 2023 | datum |
+| [3:20:18](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=12018s) | pečecký novinách | Pečecký novinách | název novin |
+| [3:40:25](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=13225s) | chvalovicích | Chvalovicích | místní název |
+| [3:41:55](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=13315s) | chvalovicích | Chvalovicích | místní název |
+| [3:41:55](https://www.youtube.com/watch?v=bQqzTzSB4_4&t=13315s) | chvalovicích | Chvalovicích | místní název |
 
 ## K ověření (beze změny)
 

@@ -1,6 +1,10 @@
 # Úpravy přepisu 2026-06-24
 
-Změn: 60, k ověření: 11.
+Změn: 61, k ověření: 11.
+
+Odstraněné váhací zvuky („eh“, „ehm“): 441.
+
+Sloučená zdvojená slova (spojky, předložky): 54.
 
 ## Provedené změny
 
@@ -66,6 +70,7 @@ Změn: 60, k ověření: 11.
 | [4:16:03](https://www.youtube.com/watch?v=N2XJHwhb4VY&t=15363s) | do 107 | do 10. 7. | datum |
 | [4:22:47](https://www.youtube.com/watch?v=N2XJHwhb4VY&t=15767s) | Dekiska | Dekiská | jméno: Michala Dekiská |
 | [4:27:35](https://www.youtube.com/watch?v=N2XJHwhb4VY&t=16055s) | v pečkách | v Pečkách | slovník |
+| [4:28:44](https://www.youtube.com/watch?v=N2XJHwhb4VY&t=16124s) | Chválovicích | Chvalovicích | místní název |
 
 ## K ověření (beze změny)
 

@@ -1,6 +1,10 @@
 # Úpravy přepisu 2025-06-25
 
-Změn: 45, k ověření: 5.
+Změn: 52, k ověření: 5.
+
+Odstraněné váhací zvuky („eh“, „ehm“): 461.
+
+Sloučená zdvojená slova (spojky, předložky): 84.
 
 ## Provedené změny
 
@@ -12,11 +16,13 @@ Změn: 45, k ověření: 5.
 | [0:01:21](https://www.youtube.com/watch?v=chTwfacJ29U&t=81s) | Stenadovou | Strnadovou | jméno: Eva Strnadová |
 | [0:03:44](https://www.youtube.com/watch?v=chTwfacJ29U&t=224s) | v pečkách | v Pečkách | slovník |
 | [0:18:37](https://www.youtube.com/watch?v=chTwfacJ29U&t=1117s) | v pečkách | v Pečkách | slovník |
+| [0:35:59](https://www.youtube.com/watch?v=chTwfacJ29U&t=2159s) | Chválovicích | Chvalovicích | místní název |
 | [0:40:12](https://www.youtube.com/watch?v=chTwfacJ29U&t=2412s) | kostelní lhoty | Kostelní Lhoty | slovník |
 | [1:01:35](https://www.youtube.com/watch?v=chTwfacJ29U&t=3695s) | velkých Valovicích | Velkých Chvalovicích | slovník |
 | [1:01:35](https://www.youtube.com/watch?v=chTwfacJ29U&t=3695s) | do peček | do Peček | slovník |
 | [1:03:56](https://www.youtube.com/watch?v=chTwfacJ29U&t=3836s) | v pečkách | v Pečkách | slovník |
 | [1:03:56](https://www.youtube.com/watch?v=chTwfacJ29U&t=3836s) | v pečkách | v Pečkách | slovník |
+| [1:03:56](https://www.youtube.com/watch?v=chTwfacJ29U&t=3836s) | chvalovice | Chvalovice | místní název |
 | [1:11:38](https://www.youtube.com/watch?v=chTwfacJ29U&t=4298s) | Dekisku | Dekiskou | jméno: Michala Dekiská |
 | [1:12:56](https://www.youtube.com/watch?v=chTwfacJ29U&t=4376s) | Velkých Valovicích | Velkých Chvalovicích | slovník |
 | [1:23:37](https://www.youtube.com/watch?v=chTwfacJ29U&t=5017s) | 313. 20025 | 31. 3. 2025 | datum |
@@ -34,11 +40,16 @@ Změn: 45, k ověření: 5.
 | [2:06:38](https://www.youtube.com/watch?v=chTwfacJ29U&t=7598s) | Nejbertová | Najbrtová | jméno: Jana Najbrtová |
 | [2:07:50](https://www.youtube.com/watch?v=chTwfacJ29U&t=7670s) | Najíbertová | Najbrtová | jméno: Jana Najbrtová |
 | [2:09:21](https://www.youtube.com/watch?v=chTwfacJ29U&t=7761s) | Vodíčka | Vodička | jméno: Tomáš Vodička |
+| [2:21:57](https://www.youtube.com/watch?v=chTwfacJ29U&t=8517s) | velkejch Chvalovicích | Velkejch Chvalovicích | místní název |
 | [2:21:57](https://www.youtube.com/watch?v=chTwfacJ29U&t=8517s) | Zendrová | Zindrová | jméno: Jana Zindrová |
+| [2:23:28](https://www.youtube.com/watch?v=chTwfacJ29U&t=8608s) | velkejch valovicích | Velkejch Chvalovicích | místní název |
 | [2:26:59](https://www.youtube.com/watch?v=chTwfacJ29U&t=8819s) | v pečkách | v Pečkách | slovník |
 | [2:28:13](https://www.youtube.com/watch?v=chTwfacJ29U&t=8893s) | Šveohový | Švejnohový | jméno: Alena Švejnohová |
 | [2:32:07](https://www.youtube.com/watch?v=chTwfacJ29U&t=9127s) | v pečkách | v Pečkách | slovník |
 | [2:33:38](https://www.youtube.com/watch?v=chTwfacJ29U&t=9218s) | v pečkách | v Pečkách | slovník |
+| [2:35:06](https://www.youtube.com/watch?v=chTwfacJ29U&t=9306s) | pečeckým novinám | Pečeckým novinám | název novin |
+| [2:35:06](https://www.youtube.com/watch?v=chTwfacJ29U&t=9306s) | pečecké noviny | Pečecké noviny | název novin |
+| [2:37:39](https://www.youtube.com/watch?v=chTwfacJ29U&t=9459s) | pečeckým novinám | Pečeckým novinám | název novin |
 | [2:41:33](https://www.youtube.com/watch?v=chTwfacJ29U&t=9693s) | Kryštoufek | Krištoufek | jméno: Karel Krištoufek |
 | [2:58:28](https://www.youtube.com/watch?v=chTwfacJ29U&t=10708s) | do diskue | do diskuze | slovník |
 | [3:03:18](https://www.youtube.com/watch?v=chTwfacJ29U&t=10998s) | Velkých Valovicích | Velkých Chvalovicích | slovník |

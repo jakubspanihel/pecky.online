@@ -1,6 +1,10 @@
 # Úpravy přepisu 2026-04-22
 
-Změn: 36, k ověření: 2.
+Změn: 41, k ověření: 2.
+
+Odstraněné váhací zvuky („eh“, „ehm“): 372.
+
+Sloučená zdvojená slova (spojky, předložky): 62.
 
 ## Provedené změny
 
@@ -22,6 +26,7 @@ Změn: 36, k ověření: 2.
 | [0:31:03](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=1863s) | Švejnová | Švejnohová | jméno: Alena Švejnohová |
 | [0:32:20](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=1940s) | Švinnohová | Švejnohová | jméno: Alena Švejnohová |
 | [0:36:12](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=2172s) | Kuporová | Kuprová | jméno: Hana Kuprová |
+| [0:49:31](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=2971s) | Chválovic | Chvalovic | místní název |
 | [1:06:46](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=4006s) | Švejnhová | Švejnohová | jméno: Alena Švejnohová |
 | [1:14:41](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=4481s) | v pečkách | v Pečkách | slovník |
 | [1:17:20](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=4640s) | v pečkách | v Pečkách | slovník |
@@ -31,6 +36,7 @@ Změn: 36, k ověření: 2.
 | [1:26:26](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=5186s) | Meteláko | Metelák | jméno: Lubomír Metelák |
 | [1:28:00](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=5280s) | 313. 2026 | 31. 3. 2026 | datum |
 | [1:52:34](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=6754s) | Vodíčkovi | Vodičkovi | jméno: Tomáš Vodička |
+| [2:01:55](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=7315s) | velké chválový | Velké Chvalovice | místní název |
 | [2:06:27](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=7587s) | Fejfer | Fejfar | jméno: Zdeněk Fejfar |
 | [2:28:26](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=8906s) | v pečkách | v Pečkách | slovník |
 | [2:29:31](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=8971s) | v pečkách | v Pečkách | slovník |
@@ -38,6 +44,9 @@ Změn: 36, k ověření: 2.
 | [2:34:12](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=9252s) | Vodíčka | Vodička | jméno: Tomáš Vodička |
 | [2:51:50](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=10310s) | velkých Valovicích | Velkých Chvalovicích | slovník |
 | [2:54:15](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=10455s) | Velkých Valovicích | Velkých Chvalovicích | slovník |
+| [2:54:43](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=10483s) | velké Chvalovice | Velké Chvalovice | místní název |
+| [2:56:50](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=10610s) | velkých Chvalovic | Velkých Chvalovic | místní název |
+| [2:56:50](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=10610s) | velkých Chvalovicích | Velkých Chvalovicích | místní název |
 | [3:05:36](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=11136s) | v pečkách | v Pečkách | slovník |
 | [3:07:26](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=11246s) | soulladu | souladu | slovník |
 | [3:07:26](https://www.youtube.com/watch?v=zdWhpmq9Yow&t=11246s) | v pečkách | v Pečkách | slovník |

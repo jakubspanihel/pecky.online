@@ -8,12 +8,15 @@ Surový přepis se nemění. Vzniká:
 1. ruční slovník jednani/prepisy-opravy.json (celá slova a přesné fráze),
 2. názvy sdružení a organizací podle lide/organizations.json (např. „Lidé pro pičky“ → „Lidé pro Pečky“):
    opraví se slovo, které se od názvu liší o jedno písmeno; jiné velikosti písmen u běžně znějících
-   názvů („naše Pečky“) se nemění,
+   názvů („naše Pečky“) se nemění; zkomoleniny „Velké Chvalovice“ a „Pečecké noviny“ se opravují
+   ve všech pádech,
 3. datumy zapsané číslicemi bez teček („169 2026“ → „16. 9. 2026“, „k 3112“ → „k 31. 12.“),
 4. zkomolená příjmení podle adresáře lide/ – automaticky jen při jednoznačné
    shodě s kontextem, jinak se jen vypíší k ověření.
 
-Mluvené tvary, výplňová slova, čísla a stavbu vět neupravuje.
+U titulků YouTube navíc odstraní váhací zvuky („eh“, „ehm“) a slučuje zdvojené spojky a předložky („a a“),
+v seznamu změn jsou jen počty.
+Mluvené tvary, výplňová slova („jako“, „prostě“), čísla a stavbu vět neupravuje.
 
 Použití: python3 jednani/scripts/opravit-prepisy.py 2026-11-25 [další data…]
          python3 jednani/scripts/opravit-prepisy.py --vse
@@ -380,6 +383,74 @@ def oprav_datumy(odstavce, datum, zmeny, overit):
             odstavce[i] = (cas, novy)
 
 
+# váhací zvuky v titulcích YouTube („eh“, „ehm“, „ee“); „hm“ a „mhm“ zůstávají, bývají odpovědí
+VYPLN = r'(?<![\w-])(?:e+h+m*|e{2,}m*)(?![\w-])'
+
+
+def vyhod_vyplne(odstavce):
+    """Odstraní váhací zvuky i s čárkou kolem nich. Vrátí počet odstraněných."""
+    pocet = 0
+    for i, (cas, text) in enumerate(odstavce):
+        novy, n = re.subn(VYPLN, '\x00', text, flags=re.I)
+        if not n:
+            continue
+        pocet += n
+        novy = re.sub(r'\x00(?:[ ,…]*\x00)+', '\x00', novy)
+        # zvuk jako celá věta mizí i s tečkou
+        novy = re.sub(r'(^|[.?!]|>>) *\x00 *(?:\.\.\.|[.?!…])', r'\1', novy)
+        # na začátku věty: další slovo převezme velké písmeno
+        novy = re.sub(r'(^|[.?!] |>> )\x00[ ,…]*(\w?)', lambda m: m[1] + m[2].upper(), novy)
+        novy = re.sub(r',? *\x00(?=[.?!])', '', novy)
+        novy = re.sub(r'(,)? *\x00(,)?', lambda m: ',' if m[1] or m[2] else '', novy)
+        novy = re.sub(r' {2,}', ' ', novy).strip()
+        odstavce[i] = (cas, novy)
+    odstavce[:] = [(c, t) for c, t in odstavce if t.strip('> .,')]
+    return pocet
+
+
+# spojky, předložky a podobná krátká slova, jejichž zdvojení v titulcích je jen zaváhání; „ne“, „tak“, „jo“ a čísla se neslučují
+ZDVOJENE = ('a aby ale do i já je jsme k která které který na o po pro protože s se takže to u v ve z za že').split()
+ZDVOJENE_RX = r'(?<![\w-])(' + '|'.join(ZDVOJENE) + r')(?: +\1(?![\w-]))+'
+
+
+def sluc_zdvojene(odstavce):
+    """„a a“ → „a“ (jen bez interpunkce mezi nimi). Vrátí počet odstraněných slov."""
+    pocet = 0
+    for i, (cas, text) in enumerate(odstavce):
+        novy = re.sub(ZDVOJENE_RX, r'\1', text, flags=re.I)
+        pocet += len(text.split()) - len(novy.split())
+        odstavce[i] = (cas, novy)
+    return pocet
+
+
+# známé názvy, které přepisy komolí: Velké Chvalovice (i „Velkých Válovic“, „chválovice“) a Pečecké noviny
+_CHVAL = re.compile(r'(?<!\w)(?:(velk(?:é|ý|ých|ým|ými|ýma|ej|ejch)) +((?:ch)?v[aá]l[ou]v\w*)|()([Cc]hv[aá]lov(?:ice|ic|icích|icím|icemi|icema)))(?!\w)', re.I)
+_NOVINY = re.compile(r'(?<!\w)(?:pečeck|pičeck|pětck|petčeck)(é|ý|ých|ým|ými|ej|ejch) +(novin(?:y|ám|ách|ami|ama)?)(?!\w)', re.I)
+
+
+def oprav_mistni_nazvy(odstavce, zmeny):
+    for i, (cas, text) in enumerate(odstavce):
+        def chvalovice(m):
+            prid, jm = m.group(1), m.group(2) or m.group(4)
+            konec = re.search(r'(?i)v[aá]l[ou]v(.*)$', jm).group(1).lower()
+            if konec not in ('ice', 'ic', 'icích', 'icím', 'icemi', 'icema'):   # nedořečený nebo zkomolený konec
+                pad = prid.lower()[4:]
+                v_kom = re.search(r'(?i)(?<!\w)ve? +$', m.string[:m.start()])
+                konec = 'icích' if konec == 'icova' or v_kom else 'ice' if pad in ('é', 'ý', 'ej') else 'ic'
+            nove = (prid[0].upper() + prid[1:].lower() + ' ' if prid else '') + 'Chvalov' + konec
+            if nove != m.group(0):
+                zmeny.append((cas, m.group(0), nove, 'místní název'))
+            return nove
+
+        def noviny(m):
+            nove = f'Pečeck{m.group(1).lower()} {m.group(2).lower()}'
+            if nove != m.group(0):
+                zmeny.append((cas, m.group(0), nove, 'název novin'))
+            return nove
+
+        odstavce[i] = (cas, _NOVINY.sub(noviny, _CHVAL.sub(chvalovice, text)))
+
+
 def sekundy(cas):
     h, m, s = map(int, cas.split(':'))
     return h * 3600 + m * 60 + s
@@ -394,7 +465,10 @@ def zpracuj(cesta, nahled):
         m = re.match(r'\[(\d+:\d\d:\d\d)\] (.*)', blok, re.S)
         odstavce.append((m.group(1), m.group(2)))
     zmeny, overit, nepouzite = [], [], []
+    vyplne = vyhod_vyplne(odstavce) if 'titulky YouTube' in hlava else 0
+    zdvojene = sluc_zdvojene(odstavce) if 'titulky YouTube' in hlava else 0
     oprav_slovnikem(odstavce, datum, zmeny, nepouzite)
+    oprav_mistni_nazvy(odstavce, zmeny)
     oprav_organizace(odstavce, datum, zmeny, overit)
     oprav_datumy(odstavce, datum, zmeny, overit)
     oprav_jmena(odstavce, datum, zmeny, overit)
@@ -407,9 +481,11 @@ def zpracuj(cesta, nahled):
         return '| ' + ' | '.join(str(b).replace('|', '\\|').replace('\n', ' ') for b in bunky) + ' |'
 
     def odkaz(cas):
-        return f'[{cas}]({video}&t={sekundy(cas)}s)'
+        return f'[{cas}]({video}#t={sekundy(cas)})' if '.mp3' in video else f'[{cas}]({video}&t={sekundy(cas)}s)'
 
     zprava = [f'# Úpravy přepisu {datum}', '', f'Změn: {len(zmeny)}, k ověření: {len(overit)}.', '',
+              *([f'Odstraněné váhací zvuky („eh“, „ehm“): {vyplne}.', ''] if vyplne else []),
+              *([f'Sloučená zdvojená slova (spojky, předložky): {zdvojene}.', ''] if zdvojene else []),
               '## Provedené změny', '', '| Čas | Původně | Po úpravě | Pravidlo |', '|---|---|---|---|']
     zprava += [radek(odkaz(c), a, b, r) for c, a, b, r in zmeny]
     zprava += ['', '## K ověření (beze změny)', '', '| Čas | V přepisu | Návrh nebo poznámka |', '|---|---|---|']

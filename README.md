@@ -58,19 +58,19 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Obchvat](obchvat/README.md) | na vyžádání | 28. 12. 2026 | 28. 12. 2026 | nový titulek a úvod, seznam úkolů v banneru, výkup v kartě s grafem (107 parcel, rozdělení parcely 531), časová osa s jednáními z let 2022–2025 a sborem zástupců pro pozemkové úpravy |
 | [Jednání](jednani/README.md) | týdně | 28. 12. 2026 | 28. 12. 2026 | Všechna usnesení rady a zastupitelstva porovnána s usneseni.cz, texty 8 usnesení z roku 2026 opraveny podle zdroje; opraveny chybné štítky výsledku a zobrazení nepřijatých návrhů |
+| [Voda](voda/README.md) | na vyžádání | 28. 12. 2026 | 28. 12. 2026 | Úpravna vody a vodojem: doplněny údaje z jednání zastupitelstva od května 2022 do srpna 2023 podle strojového přepisu |
+| [Tělocvična](telocvicna/README.md) | týdně | 28. 12. 2026 | 28. 12. 2026 | Doplněno, co o tělocvičně zaznělo na zastupitelstvech od června 2022 do února 2023 (podle strojového přepisu) |
 | [O webu](o-webu/README.md) | týdně | 28. 12. 2026 | 28. 12. 2026 | Sociální sítě: kontrola příspěvků 17 účtů po lhůtě, nová aktivita 28. 12. u AFK Pečky a 27. 12. u skupiny Máme rádi Pečky; ZŠ Pečky 260 sledujících |
 | [Kalendář](kalendar/README.md) | týdně | 28. 12. 2026 | 28. 12. 2026 | Nová akce: výroční zasedání valné hromady AFK Pečky 16. 1. 2027 v Městském kulturním středisku; Aktuality města bez položky novější než 17. 12. |
 | [Na oběd](naobed/README.md) | denně | 28. 12. 2026 | 28. 12. 2026 | Nové menu U Marka na 28. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 28. 12. (další den 4. 1. 2027) |
-| [Tělocvična](telocvicna/README.md) | týdně | 24. 12. 2026 | 24. 12. 2026 | Nový blok „Z facebooku města“: příspěvky města o tělocvičně a stavbě u základní školy |
-| [Voda](voda/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | Graf ceny vody srovnává Pečky s okolními obcemi (srovnání jde vypnout); doplněno stočné 2024 a ceny s DPH za 2017 |
 | [Okolo Peček](okolo/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | sekce přejmenována z „Pro přespolní“; na mapě je nově 15 sousedních obcí (světlejší, bez znaku) kolem devíti obcí správního obvodu |
 | [Domů](domu/README.md) | odvozená | — | 20. 12. 2026 | karty jednání mají tlačítko „Článek“; detail jednání ukazuje článek vedle „Stručně“ |
 | [Usnesení](usneseni/README.md) | odvozená | 19. 12. 2026 | 19. 12. 2026 | 12 nových usnesení ZM 10/2026 s termíny a odpovědnými osobami; doplněna data ukončení |
 | [Pečecké noviny](noviny/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | číslo 12/2026 v archivu a článek o 9. zasedání zastupitelstva v přehledu Pečecké noviny vs. DoPeček.cz |
 | [Prostory](prostory/README.md) | odvozená | 17. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
 | [Zakázky](zakazky/README.md) | týdně | 19. 12. 2026 | 14. 12. 2026 | nová zakázka: oprava místní komunikace Přátelství, 1 499 807 Kč; Hlídač uvádí 195 výsledků |
-| [Obchvat](obchvat/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | do časové osy přibyl řádek ze zastupitelstva 25. 11. 2026 (projekce se posouvá k žádosti o stavební povolení, pracovní výbor s krajem; podle strojového přepisu) |
 | [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | banner nad záložkami přepsán po ustavujícím zasedání (ZM 8/2026, 4. 11. 2026): starosta Paluska, místostarostové Fejfar a Trčková |
 | [Lidé](lide/README.md) | na vyžádání | 30. 11. 2026 | 30. 11. 2026 | nový profil Niny Vlčkové (referentka odboru investic a rozvoje) s poznámkou, že možná jde o Ninu Husovou, což není ověřené |
 | [Volby 2018](volby/2018/README.md) | uzavřené | — | 30. 11. 2026 | karta kandidátky Ivety Minaříkové (dnes Dvořáková) má fotku a odkaz na profil |

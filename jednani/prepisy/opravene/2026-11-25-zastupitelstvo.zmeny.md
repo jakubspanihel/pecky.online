@@ -1,6 +1,10 @@
 # Úpravy přepisu 2026-11-25
 
-Změn: 62, k ověření: 7.
+Změn: 64, k ověření: 7.
+
+Odstraněné váhací zvuky („eh“, „ehm“): 300.
+
+Sloučená zdvojená slova (spojky, předložky): 38.
 
 ## Provedené změny
 
@@ -12,16 +16,17 @@ Změn: 62, k ověření: 7.
 | [0:01:15](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=75s) | Ingen Petr Zedník | inženýr Petr Zedník | slovník pro jednání |
 | [0:02:31](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=151s) | Petr Dír | Petr Dürr | slovník pro jednání |
 | [0:02:38](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=158s) | Lebruška | Lebduška | jméno: Tadeáš Lebduška |
-| [0:03:08](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=188s) | chvalovice | Chvalovice | název organizace |
-| [0:03:08](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=188s) | velké | Velké | název organizace |
+| [0:03:08](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=188s) | velké chvalovice | Velké Chvalovice | místní název |
 | [0:03:08](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=188s) | pečky | Pečky | název organizace |
 | [0:06:56](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=416s) | statecké statického | statického | slovník pro jednání |
 | [0:06:56](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=416s) | základní školy pečky | základní školy Pečky | slovník |
 | [0:08:20](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=500s) | Ing.ra íra Pavlase | inženýra Pavlase | slovník pro jednání |
 | [0:09:27](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=567s) | Nimburská | Nymburská | slovník |
+| [0:10:58](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=658s) | Chválovicích | Chvalovicích | místní název |
 | [0:13:52](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=832s) | Švilnohový | Švejnohový | jméno: Alena Švejnohová |
 | [0:18:33](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=1113s) | inýringa jednání | inženýring a jednání | slovník pro jednání |
 | [0:18:33](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=1113s) | velkými Chválovicemi | Velkými Chvalovicemi | slovník |
+| [0:18:33](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=1113s) | Velký Chválovice | Velký Chvalovice | místní název |
 | [0:21:23](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=1283s) | velkých Valovicích | Velkých Chvalovicích | slovník |
 | [0:27:21](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=1641s) | Nejbertové | Najbrtové | jméno: Jana Najbrtová |
 | [0:27:46](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=1666s) | Leb Duška | Lebduška | slovník pro jednání |
@@ -49,6 +54,7 @@ Změn: 62, k ověření: 7.
 | [1:42:52](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=6172s) | zahazuj za zahajuji | zahajuji | slovník pro jednání |
 | [1:42:52](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=6172s) | do diskue | do diskuze | slovník |
 | [1:42:52](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=6172s) | Stenadová | Strnadová | jméno: Eva Strnadová |
+| [1:44:06](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=6246s) | velký chvalovic | Velký Chvalovic | místní název |
 | [1:45:10](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=6310s) | v pečkách | v Pečkách | slovník |
 | [1:47:28](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=6448s) | Ondra Šul | Ondra Šulc | slovník pro jednání |
 | [1:52:51](https://www.youtube.com/watch?v=Q-MbEdYt7lM&t=6771s) | obyvatele peček | obyvatele Peček | slovník |
