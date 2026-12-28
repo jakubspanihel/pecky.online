@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_from": "jednani/pecky-jednani.json (306 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4081 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (373 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (426 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
-  "updated": "2026-12-25"
+  "generated_from": "jednani/pecky-jednani.json (306 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4082 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (373 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (426 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
+  "updated": "2026-12-28"
  },
  "org_sources": {
   "pececke-sluzby": [
@@ -309,6 +309,23 @@
     "n": 1
    }
   ],
+  "afk-pecky": [
+   {
+    "name": "AFK Pečky — oficiální web fotbalového klubu",
+    "url": "https://www.afkpecky.cz/",
+    "n": 2
+   },
+   {
+    "name": "Facebook — AFK Pečky",
+    "url": "https://www.facebook.com/p/AFK-Pe%C4%8Dky-100057262787888",
+    "n": 1
+   },
+   {
+    "name": "Instagram — AFK Pečky",
+    "url": "https://www.instagram.com/afk_pecky/",
+    "n": 0
+   }
+  ],
   "szm-pecky": [
    {
     "name": "Spolek železničních modelářů Pečky — web",
@@ -319,23 +336,6 @@
     "name": "Facebook — Spolek železničních modelářů Pečky",
     "url": "https://www.facebook.com/szmp.cz",
     "n": 1
-   }
-  ],
-  "afk-pecky": [
-   {
-    "name": "AFK Pečky — oficiální web fotbalového klubu",
-    "url": "https://www.afkpecky.cz/",
-    "n": 1
-   },
-   {
-    "name": "Facebook — AFK Pečky",
-    "url": "https://www.facebook.com/p/AFK-Pe%C4%8Dky-100057262787888",
-    "n": 0
-   },
-   {
-    "name": "Instagram — AFK Pečky",
-    "url": "https://www.instagram.com/afk_pecky/",
-    "n": 0
    }
   ],
   "minigolfclub-dracata-pecky": [
@@ -63704,6 +63704,35 @@
     ]
    ],
    "source_ref": "kurz-2027-01-16-tanecni-kurz-pro-mladez-odpoledni"
+  },
+  {
+   "id": "akce-2027-01-16-vyrocni-zasedani-valne-hromady",
+   "title": "Výroční zasedání valné hromady AFK Pečky",
+   "date": "2027-01-16",
+   "date_end": null,
+   "time": "16:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.afkpecky.cz/a-tym/novinky/pozvanka-na-vyrocni-zasedani-afk-pecky/",
+   "description": "Tradiční výroční zasedání valné hromady AFK Pečky; v programu mimo jiné vyhodnocení nejúspěšnějších sportovců v sezóně 2025/2026 a zprávy o činnosti a hospodaření za rok 2026.",
+   "place": "Městské kulturní středisko Pečky",
+   "organizer": "afk-pecky",
+   "organizer_name": "AFK Pečky",
+   "image": null,
+   "note": null,
+   "zdroje": [
+    [
+     "web-afkpecky-cz",
+     "https://www.afkpecky.cz/a-tym/novinky/pozvanka-na-vyrocni-zasedani-afk-pecky/",
+     "afkpecky.cz — Pozvánka na výroční zasedání AFK Pečky"
+    ],
+    [
+     "facebook-afk-pecky",
+     "https://www.facebook.com/permalink.php?story_fbid=pfbid02p81Ca6Ckd3grkPCQVXNqEYxgLg4aQCXHsD8ErAq3v9Sta2jr9BTbHunwRXntfHHol&id=100057262787888",
+     "Facebook AFK Pečky — pozvánka na výroční zasedání valné hromady"
+    ]
+   ],
+   "source_ref": "akce-2027-01-16-vyrocni-zasedani-valne-hromady"
   },
   {
    "id": "kurz-2027-01-16-tanecni-kurz-pro-mladez-vecerni",
