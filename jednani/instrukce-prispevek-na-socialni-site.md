@@ -16,16 +16,19 @@ odesláním ověřují na živém webu, ne z paměti.
   včetně patičky s odkazem na příslušnou sekci webu. Do Story se
   nepřidává žádný další text, nálepka ani odkaz, pokud to uživatel
   výslovně nezadá.
-- **Story se publikuje jen na Instagram.** Od 24. 12. 2026 je
-  v Centru účtů zapnuté automatické sdílení příběhů z @peckybot na
-  Facebook Pečky Bot (sdílení příspěvků je vypnuté), takže se každá
-  Story na Facebook propíše sama. Přímo na Facebook se Story nikdy
-  neposílá podruhé — Facebook publikování nemá trvalé povolení, jen
-  jednorázové schvalovací karty. Po publikování se přítomnost Story
-  na Facebooku ověří a výsledek se hlásí zvlášť za každý účet;
-  chybějící sdílení je chyba, ne důvod poslat Story přímo bez pokynu
-  uživatele. Příspěvky do feedu se dál publikují přímo na obě
-  platformy.
+- **Story se publikuje na Instagram a přímo i na Facebook.**
+  Automatické sdílení příběhů z @peckybot na Facebook Pečky Bot
+  zapnuté 24. 12. 2026 se při publikování přes konektor nespouští
+  (ověřeno 24.–28. 12. 2026), takže se Story na Facebook propíše
+  sama jen výjimečně. Rozhodnutí uživatele 28. 12. 2026: Story
+  vždy posílat i přímo na Facebook — nejdřív ověřit nepřítomnost
+  v aktivních příbězích, pak odeslat; Facebook publikování nemá
+  trvalé povolení, jen jednorázové schvalovací karty, uživatel
+  s kartou pokaždé počítá. Když karta vyprší nebo není schválena,
+  znovu se neposílá bez ověření nepřítomnosti a hlásí se to jako
+  chyba. Výsledek se hlásí zvlášť za každý účet a nikdy se znovu
+  neposílá na účet, kde Story už vyšla. Příspěvky do feedu se dál
+  publikují přímo na obě platformy.
 - **Jeden text pro obě platformy.** Facebook a Instagram dostanou
   stejný popisek; jediný rozdíl jsou hashtagy, které patří jen na
   Instagram. Na Facebooku se hashtagy nepíšou.
@@ -119,10 +122,12 @@ odesláním ověřují na živém webu, ne z paměti.
     dopecek.cz/naobed“. Kuchyně bez menu se přeskočí; oznámení
     (zavřeno apod.) vychází jako Story místo menu, rovněž bez popisku.
   - Schvalování: automaticky bez jednotlivého schválení. Publikuje
-    běh kontroly menu jen na Instagram, do výběru „Na oběd“, který
-    drží úvod + jen aktuální den; na Facebook se Story propíše
-    automatickým sdílením (viz obecná pravidla) a běh její přítomnost
-    na Facebooku ověří a zapíše do evidence.
+    běh kontroly menu na Instagram, do výběru „Na oběd“, který
+    drží úvod + jen aktuální den, a vždy i přímo na Facebook
+    (viz obecná pravidla, rozhodnutí uživatele 28. 12. 2026); běh
+    přítomnost na obou účtech ověří a zapíše do evidence.
+    Kontroly menu probíhají jen 8:30–13:00, po 13:00 už ne
+    (rozhodnutí uživatele 28. 12. 2026).
 
 - **Pečecké noviny — příspěvek**
   - Platformy: Instagram + Facebook. Formát: příspěvek 3:4 z
