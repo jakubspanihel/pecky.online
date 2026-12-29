@@ -58,6 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Smlouvy](smlouvy/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | do tabulky „Nejnovější smlouvy“ doplněny 2 smlouvy z 7. a 16. 12. 2026; souhrnná čísla ponechána, Hlídač státu teď u skupiny vrací méně záznamů (162 místo 189) |
 | [Domů](domu/README.md) | odvozená | — | 28. 12. 2026 | banner na hru Prolet nad Pečkami |
 | [Obchvat](obchvat/README.md) | na vyžádání | 28. 12. 2026 | 28. 12. 2026 | nový titulek a úvod, seznam úkolů v banneru, výkup v kartě s grafem (107 parcel, rozdělení parcely 531), časová osa s jednáními z let 2022–2025 a sborem zástupců pro pozemkové úpravy |
 | [Jednání](jednani/README.md) | týdně | 28. 12. 2026 | 28. 12. 2026 | Všechna usnesení rady a zastupitelstva porovnána s usneseni.cz, texty 8 usnesení z roku 2026 opraveny podle zdroje; opraveny chybné štítky výsledku a zobrazení nepřijatých návrhů |
@@ -74,7 +75,6 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [Volby 2026](volby/2026/README.md) | na vyžádání | 3. 12. 2026 | 3. 12. 2026 | banner nad záložkami přepsán po ustavujícím zasedání (ZM 8/2026, 4. 11. 2026): starosta Paluska, místostarostové Fejfar a Trčková |
 | [Lidé](lide/README.md) | na vyžádání | 30. 11. 2026 | 30. 11. 2026 | nový profil Niny Vlčkové (referentka odboru investic a rozvoje) s poznámkou, že možná jde o Ninu Husovou, což není ověřené |
 | [Volby 2018](volby/2018/README.md) | uzavřené | — | 30. 11. 2026 | karta kandidátky Ivety Minaříkové (dnes Dvořáková) má fotku a odkaz na profil |
-| [Smlouvy](smlouvy/README.md) | týdně | 28. 11. 2026 | 24. 11. 2026 | souhrn skupiny přepsán na 189 smluv / 105,7 mil. Kč (Hlídač státu už počítá smlouvu z 12. 11. 2026 — dotace Středočeského kraje na bezplatné stravování, MŠ Mašinka, 72 420 Kč); úřad beze změny (51 smluv / 34,8 mil. Kč) |
 | [Dotace od města](dotace/README.md) | na vyžádání | 25. 10. 2026 | 20. 11. 2026 | nová stránka `/dotace/`: sloupcový graf dotací po letech 2016–2026 a příjemcích (77 smluv, 17,94 mil. Kč), investiční akce Sokola 2019 a tabulka dodatků ke smlouvám |
 | [Plán](plan/README.md) | na vyžádání | 25. 10. 2026 | 25. 10. 2026 | projity všechny dokumenty strategického plánu na pecky.cz: nový výklad plnění plánu (Excel 2020: 197 z 339 úkolů 2016–2020 splněno), čísla 697 úkolů / 558,5 mil. Kč po aktualizaci 2020, tabulka dalších položek Akčního plánu 2024–2026 a srovnání částek |
 | [Pozemky](pozemky/README.md) | odvozená | 17. 12. 2026 | 18. 10. 2026 | fulltextové vyhledávání v tabulkách Nákup/Prodej (`?q=` v URL, Kopírovat odkaz); doplněno 133 bodů ze starších jednání 2013–3/2021 (nákup 95, prodej 44 unikátních obchodů) |
