@@ -126,6 +126,14 @@ odesláním ověřují na živém webu, ne z paměti.
     drží úvod + jen aktuální den, a vždy i přímo na Facebook
     (viz obecná pravidla, rozhodnutí uživatele 28. 12. 2026); běh
     přítomnost na obou účtech ověří a zapíše do evidence.
+    Při publikování nové obědové Story běh na obou účtech
+    zkontroluje, zda je ještě aktivní obědová Story předchozího
+    dne — ta už není relevantní (rozhodnutí uživatele
+    29. 12. 2026) — a pokud ano, po publikování dnešní ji smaže:
+    na Instagramu archivací aktivní Story a odebráním z výběru,
+    na Facebooku smazáním v přihlášeném rozhraní, když to
+    umožňuje, jinak přesnou Story a její expiraci nahlásí.
+    Kalendářní ani jiná než obědová Story se takto nemaže.
     Kontroly menu probíhají jen 8:30–13:00, po 13:00 už ne
     (rozhodnutí uživatele 28. 12. 2026).
 
