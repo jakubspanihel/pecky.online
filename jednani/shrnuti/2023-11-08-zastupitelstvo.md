@@ -21,6 +21,7 @@ Vyhláška o poplatku za obecní systém odpadového hospodářství platí od 1
 Rozpočtové opatření č. 9/2023 zvyšuje výdaje na nákup pozemků o 1,7 mil. Kč a na kabiny AFK o 1,5 mil. Kč a snižuje výdaje na park o 3,2 mil. Kč (UZ-45-6/23; 19 : 0 : 1). Zápis kontrolního výboru projednávalo zastupitelstvo 40 min, nejdéle ze všech bodů. Předsedkyně uvedla, že výbor zjistil nedodržení pravidel pro zakázky malého rozsahu u střechy fotbalového hřiště a opravy schodiště smuteční síně.
 ### Informace vedení města
 Kulturní středisko je po rekonstrukci otevřeno a za první víkend ho podle ředitele navštívilo zhruba 1 000 lidí. Na úpravně vody mají v prosinci začít technologické zkoušky. Tomáš Vodička upozornil, že u více než 15 z 37 položek investic je čerpání nulové.
++ Související: jednani:2023-11-08-zastupitelstvo#bod-3, jednani:2023-11-08-zastupitelstvo#bod-4
 ### Průběh jednání
 Přítomno bylo 18 z 21 zastupitelů, Iveta Dvořáková a Martin Jedlička přišli později. Program zastupitelé schválili jednomyslně (UZ-39-6/23; 18 : 0 : 0).
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

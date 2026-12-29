@@ -18,7 +18,7 @@ Zastupitelé prodali nově zaměřený pozemek parc. č. 2024/5 o výměře 16 m
 + Související: pozemky
 ### Informace vedení města
 Rekonstrukce kulturního střediska je dokončena a uvolnilo se zádržné. Rekonstrukce kabin AFK je ve fázi demolic, kde se objevují nedostatky projektové dokumentace. Úpravna vody je pod střechou a fasádou; technologické zkoušky mají začít do 14 dnů a dokončení se plánuje na jaro 2024. Pozvánky: křest knihy Top 100 Peček ==12. 12.== od 17:00 v kulturním středisku a pietní akt u hrobu Štěpána Hovorky 1. 12. v 10:00.
-+ Související: voda
++ Související: jednani:2023-11-29-zastupitelstvo#bod-3, voda
 ### Průběh jednání
 Přítomno bylo 17 z 21 zastupitelů, čtyři byli omluveni. Program zastupitelé schválili jednomyslně (UZ-51-7/23; 17 : 0 : 0).
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

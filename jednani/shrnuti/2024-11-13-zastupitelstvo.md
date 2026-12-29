@@ -21,6 +21,7 @@ Zastupitelé schválili plán společných zařízení pozemkových úprav v k. 
 Zastupitelé schválili desetiletou péči o dvacet slivoní u silnice ve Velkých Chvalovicích s organizací Sázíme stromy (UZ-50-5/24; 11 pro, 10 se zdrželo). Vedení odhadlo náklady na pět let na 72 600 Kč. Bod o třech lipách odložili na prosinec a uložili vytipovat místa (UZ-57-5/24). Uložili vedení jednat s orgány a správcem silnice II/329 o bezpečnosti přechodu u hřbitova (UZ-56-5/24; 21 : 0 : 0). Schválili rozpočtová opatření č. 12/2024 s předfinancováním dotace MŠ Mašinka 680 000 Kč (UZ-48-5/24) a zvolili členkou kontrolního výboru Jaroslavu Voseckou (UZ-47-5/24; 13 : 4 : 4).
 ### Informace vedení města
 Nový vodovod na Bačově je hotový a přepojený, plot MŠ dokončen. S dodavatelem kabin AFK byla podepsána dohoda o narovnání. Podle vedení bude stavba stezky ve Velkých Chvalovicích dokončena do listopadu 2025. Pozvánka: 17. 11. 2024, 35 let od sametové revoluce.
++ Související: jednani:2024-11-13-zastupitelstvo#bod-4
 ### Průběh jednání
 Přítomno bylo všech 21 zastupitelů, několik z nich během jednání krátce odešlo. Program zastupitelé schválili jednomyslně (UZ-45-5/24).
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

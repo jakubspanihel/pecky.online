@@ -55,6 +55,17 @@ Zápis a usnesení nejsou zveřejněny, výsledky hlasování jsou jen podle toh
 - Výpovědi lékařek – citlivé a snadno zkomolitelné.
 - Rozpočet 2026 (schodek 70 mil. Kč, 120–150 mil. Kč na tělocvičnu) a závazek 10 % v energetice – rozpětí a odhady.
 
+## [ZM 30. 3. 2022](/jednani/2022-03-30-zastupitelstvo/)
+- Přepis modelem Whisper ze zvukového záznamu (MP3); začátky bodů a mluvčí nejsou ověřené poslechem, všechny časy jsou ve zvukovém záznamu.
+- Citace Tomáše Vodičky (0:40:23) a Karla Krištoufka (2:50:09) – znění i mluvčího ověřit; Vodička je určen jen ze souvislostí diskuse.
+- VPK Suchý: příspěvek 2 060 000 Kč a splátky po etapách (1:13:39–1:14:46) a 40/80 parkovacích stání (1:10:30) – ústní čísla, úvod „dva miliony šedesát tisíc“ je v přepisu zkomolený.
+- Počet bytů: 44 v prezentaci, 43 v návrhu na změnu územního plánu (1:59:39); podle platného plánu „25 bytových domů“ (1:15:57), zřejmě bytů; v článku počty nejsou. Zkomolená je i cena pozemků („60 000“, 1:13:39).
+- Parkování na Třídě 5. května: 9 navržených míst, až 17 dnes včetně špatně stojících aut (0:31:31–0:32:36); termíny stavby 2023–2025 (0:28:21).
+- 131 příchozích z Ukrajiny (1:28:58) a 300 keřů pod Rejnokem (1:30:25).
+- Obchvat (1:25:09): jméno „paní Charouzová“ a „pan Hrázský“ ověřit; v článku nejsou.
+- Elektroinstalace v ZŠ: částky „3–4 miliony“ (2:32:16) a „2,5 milionu“ v rozpočtu (2:35:35) jsou nejasné, v článku nejsou.
+- Jména zkomolená v přepisu: zpracovatel dopravní studie „inženýr Fot“ (0:11:00), architekt VPK „Štěpán Mančík“ (1:03:44), pořizovatelka „Klenerová“ (1:51:52), „paní Ternici“ u kontroly úkolů (2:45:37), „paní Koříková“ (2:06:47); v článku nejsou.
+
 ## [ZM 25. 5. 2022](/jednani/2022-05-25-zastupitelstvo/)
 - Přepis modelem Whisper ze zvuku; začátky bodů a mluvčí nejsou ověřené poslechem.
 - Citace Martina Jedličky (1:32) a Milana Palusky (1:43) – znění i mluvčího ověřit ve videu.
@@ -168,6 +179,84 @@ Zápis a usnesení nejsou zveřejněny, výsledky hlasování jsou jen podle toh
 - Směna orné půdy „u asfaltového hřiště u chatiček“ a změna územního plánu do tří let (0:48:42) – místo ověřit.
 - Pozvánka hasičů (1:02:16): v přepisu „140. 5. výročí“ (zřejmě 145.); koncert „Pečecký zužbent“ (zřejmě ZUŠ band, 1:03:44).
 
+## [ZM 9. 2. 2022](/jednani/2022-02-09-zastupitelstvo/)
+- Přepis modelem Whisper ze zvukového záznamu (MP3); začátky bodů a mluvčí nejsou ověřené poslechem, všechny časy jsou ve zvukovém záznamu.
+- Citace Martina Jedličky (0:42:01) a Aleny Švejnohové (0:14:54) – znění i mluvčího ověřit; mluvčí jsou určeni ze souvislostí a z programu.
+- Protihluková stěna: „třeba 6 milionů“ (0:17:19) a úsek asi 200 metrů (0:14:54) – ústní odhady; není jisté, kdo částku vyslovil.
+- Dešťovka: 1 mil. Kč na program, 50 000 Kč pro právnické osoby a SVJ (0:26:07) a 250 000 m³ na čistírně ročně (0:28:34) – ústní čísla, v přepisu částečně zkomolená.
+- Pravidla FRB: půjčka 200 000 → 400 000 Kč (0:50:41); nová doba splácení je v přepisu jako „0 let“ (dříve 5), v článku číslo není.
+- Obchodní centrum necelé 3 000 m² (0:05:53) a bytový dům se 46 byty (0:03:32) – ústní čísla; název firmy („RioCart“, 0:03:32, resp. „bytový rezort Pečky“, 0:04:39) a popis ochranného pásma („pálce Marčovky“, 0:05:53) jsou zkomolené.
+- Rozpočtové opatření: částka pro knihovnu, 400 000 Kč na vybavení kulturního střediska a změna schodku „18 000“ (0:22:56) jsou nejasné, v článku nejsou.
+- Spartak 90 000 Kč nevyčerpané dotace (0:54:55) – ústní číslo.
+- Velké Chvalovice: nedostupné zařízení („ECHO vody“, „tank“, 1:07:13), které má nahradit úpravna vody – o co jde, není z přepisu jasné; v článku ani v sekci Voda to není.
+- Zpráva o budoucnosti provozu využívaného dětmi (1:13:22–1:14:24, „pan Kejpar“, „hryzemy“) je nesrozumitelná, v článku není.
+- Termín městských trhů (1:16:39, „28.1. v neděli“, „paní Jana Hrdová“) je zjevně zkomolený, v článku není.
+- Nehody v souvislosti s náledím a chybějící značkou (1:20:00–1:22:07): místo není z přepisu jasné.
+
+## [ZM 8. 12. 2021](/jednani/2021-12-08-zastupitelstvo/)
+- Přepis modelem Whisper ze zvukového záznamu (MP3); začátky bodů a mluvčí nejsou ověřené poslechem, všechny časy jsou ve zvukovém záznamu.
+- Citace Karla Krištoufka (1:23:30, 2:18:50) a Milana Palusky (0:24:55) – znění ověřit; mluvčí jsou určeni ze souvislostí.
+- Investice 2019–2021 „83 mil. Kč“ a plán 97 mil. Kč (1:13:24–1:14:40) – ústní čísla z tabulky; údaj za rok 2020 je v přepisu neúplný.
+- Vodné a stočné 40 Kč (2:06:27): elektřina 1 425 → 4 295 Kč/MWh (2:07:38); uvedené meziroční zvýšení „2,70 Kč“ nesedí na součet dvou sazeb (2,40 Kč bez DPH), v článku není.
+- Mlýnský náhon: 20 000 Kč využitých z vyčleněné částky (1:28:14) – řečník není z přepisu jasný, v článku není jmenován.
+- Profesor „Doutlík“ / „Doudlík“ (0:54:01–0:55:21) – pravopis příjmení ověřit; „český občan“ v přepisu čten jako „čestný občan“ (i pan Cíhler, 1:00:53).
+- Slavnostní odhalení lavičky „na 1. dubna“ (2:02:10) – rok v přepisu nezazněl, v článku je 2022.
+- Hodnota převáděného majetku od firmy Architektika „8 651 853 Kč“ (1:47:08) – ověřit proti usnesení, v článku není.
+- „Paní Mukařůsta“ (1:33:59, zřejmě Mukařovská) a „firma Silver Stream“ (0:29:28) – neopraveno, v článku nejsou.
+
+## [ZM 10. 11. 2021](/jednani/2021-11-10-zastupitelstvo/)
+- Přepis modelem Whisper ze zvukového záznamu (MP3) je místy velmi nekvalitní; začátky bodů a mluvčí nejsou ověřené poslechem, všechny časy jsou ve zvukovém záznamu. Citace v článku není.
+- KUTA: dřívější nabídky a snížení ceny „o 37 %“ (0:25:07–0:26:09) – částky jsou nečitelné, v článku nejsou. Začátek jednání „na jaře loňského roku“ je v článku jako jaro 2020.
+- KUTA: náklady na komunikace a sítě 10–13 mil. Kč (0:33:11–0:35:37, 0:52:30) – ústní odhady; rozšíření parku „800 000 metrů“ (0:30:47) vs. „8 000 metrů“ (0:44:49), výměra v článku není.
+- Městská policie: příjem „343 tisíc Kč za rok“ (1:10:30) a sazba 750 Kč (1:15:44, jednotka nezazněla zřetelně); názvy obcí v přepisu (1:08:20) jsou zkomolené, v článku jsou podle usnesení.
+- Lavička: cena cesty 80 000 Kč (0:15:04, 0:18:08); celková cena zazněla různě (200 000–290 000 Kč, 0:12:55–0:19:10), v článku není.
+- Finanční výpomoc klientům Bohemia Energy do 30 000 Kč a splatnost (0:06:33–0:07:41) – ověřit znění podmínek.
+- Nový odbor: datum vzniku v přepisu „od 1. 11. 2022“ (1:24:01) zjevně nesedí, v článku není; vedoucí odboru byl jmenován od 1. 2. 2022 (UR-309-31/21).
+- Začátek bodu 7 (rozpočtové opatření č. 11/2021, 1:03:39) je odhad; k bodu není usnesení a z přepisu není zřejmé, co obsahoval.
+
+## [ZM 20. 10. 2021](/jednani/2021-10-20-zastupitelstvo/)
+- Přepis modelem Whisper ze zvukového záznamu (MP3) je velmi nekvalitní; začátky bodů a mluvčí nejsou ověřené poslechem, všechny časy jsou ve zvukovém záznamu.
+- Citace Aleny Švejnohové (0:37:50) – znění i mluvčí; určeno ze souvislostí a z programu.
+- Obchvat: kdo vznesl námitky k příloze č. 1 (0:26:23–0:36:46) a riziko „30 milionů za pozemky“ (0:39:18) – podle programu nejspíš Karel Krištoufek, v článku není jmenován. Podmínky výkupu a protihlukové stěny (0:22:25–0:25:09) jsou v přepisu zkomolené; údaj je i v sekci Obchvat.
+- Poplatek za odpad 700 Kč, maximum 1 200 Kč a osvobození (1:06:40–1:08:03) – ústní čísla; u zdravotního postižení („ZTT lm. B“) je znění nečitelné.
+- Kulturní středisko: 31,5 / 38,4 / 34 mil. Kč (0:45:35–0:53:23) – ústní čísla; podíl města „18 na 4“ a „18 milionů“ (0:53:23–0:57:28) je nesrozumitelný, v článku není.
+- Křižovatka: dotace „1,6 milionů“ (1:01:58) a celkové náklady „47 milionů“ (1:00:45, zřejmě 4,7) – v článku jen dotace.
+- Městská policie: 79 přestupků, 32 dopravních, 5 vraků (1:18:06–1:19:06); zmíněné období „od 20. července do 20. března“ zjevně nesedí.
+- Pečecká desítka: limit 750 startujících (0:06:29–0:07:55); termín v přepisu („27.10.2022“) je chybný, v článku není.
+- Směna pozemků: výměry 526 a 263 m² (0:20:55) nejasné, v článku nejsou. Začátky bodů 4, 5 a 13 (0:12:35, 1:12:27) jsou odhad.
+- Nejistá jména: „pan měnokrátník“ (0:01:02), „paní Lučkova“ (0:51:19), „pan Vidov“ (0:37:50), „paní Čířka Užičková“ (1:16:02); termín pro investiční návrhy „do 27.“ (1:13:38).
+
+## [ZM 15. 9. 2021](/jednani/2021-09-15-zastupitelstvo/)
+- Přepis modelem Whisper ze zvukového záznamu (MP3); začátky bodů a mluvčí nejsou ověřené poslechem, všechny časy jsou ve zvukovém záznamu.
+- Citace Milana Palusky (2:05:50), Martina Jedličky (2:15:41) a Věry Křížové (3:38:41) – znění i mluvčí; určeno ze souvislostí a z programu.
+- Hlasování o pronájmu pozemku 8 : 7 : 6 (2:08:00) – zaznělo jen od jednoho z řečníků, v usneseních není; je i v tématech a titulku článku.
+- Nabídka nájmu (1:45:34–1:46:47): v přepisu „700 000 Kč měsíčně“, v článku jako ročně; 1 mil. Kč bez DPH ročně ověřit.
+- Náklady na uvolněného radního 51 703 Kč, 750 000 Kč ročně a samospráva 1,7 / 3,1 / 3,8 mil. Kč (3:33:35–3:36:11) – čísla opozičního řečníka, jeho jméno v přepisu nezazní; navýšení 120 000 Kč v roce 2021 (3:24:44).
+- Protinávrh na živičný povrch a zábrany 55 cm (0:50:51–0:56:34) – kdo ho podal, není z přepisu jisté; úbytek tří parkovacích míst (0:38:10) je odhad.
+- Družstvo: členský vklad v přepisu „5 000“ a „3 000 Kč“ (2:28:01, 2:32:33), v usnesení 30 000 Kč (v článku podle usnesení); příspěvek 34 000 Kč ročně (2:30:26). Začátek bodu 12 (2:23:05) v přepisu chybí ohlášení a čísla parcel (1449, 185, 830/11) jsou nejasná.
+- Opravená jména se slabší oporou: „Žilku Štofkovi“ → Krištoufek (0:37:00), „panu Přilipištov“ → Pospíšil (1:12:00); „pan Blučko“ (1:25:05, veřejná doprava) a „paní Hráčková“ (3:39:42) neopraveny. Fond rozvoje bydlení je v přepisu zkomolený (1:25:05).
+
+## [ZM 16. 6. 2021](/jednani/2021-06-16-zastupitelstvo/)
+- Přepis modelem Whisper ze zvukového záznamu (MP3); začátky bodů a mluvčí nejsou ověřené poslechem, všechny časy jsou ve zvukovém záznamu.
+- Citace Aleny Švejnohové (0:08:04, čtený dopis), Libora Vodičky (0:33:47, v přepisu jen „kolega Vodička z redakční rady“, jméno podle programu) a Karla Krištoufka (1:05:55) – znění i mluvčí.
+- Pečecké noviny (0:28:27–0:29:27): roční cena tisku „170 280 Kč bez DPH“ nesedí s „17 280 Kč měsíčně“ × 11; v článku není. Počet schránek 1 963 (0:19:34).
+- Městská policie (0:15:00): 78 událostí a 65 přestupků, ve stejné pasáži „celkový počet 60 přestupků, 12 pokutou“ – v článku jen 78 událostí.
+- Kabiny AFK: podíl města 4–5 mil. Kč (1:05:55) neodpovídá přesně 30 % z 10–13 mil. Kč; ceny z Plaňan a částky 120 a 7 mil. Kč za tělocvičnu jsou tvrzení zastupitele (1:05:55–1:08:22), tu druhou uvádí i sekce Tělocvična.
+- Přechod u Obuvi: 150 000 Kč (1:15:24) vs. 400 000 Kč, 250 000 a „380 nebo 90“ tisíc (1:17:28) – nejasné, v článku jen 150 000 Kč. Změna příspěvku pečovatelské službě „o 36 000 Kč“ (1:14:01) v článku není.
+- Očkování (0:04:33): poděkování „paní doktorce Poukertové a Šance Norinové“ – jména zkomolená, neopravena. Neopravena zůstala i jména „Čířek/Číšek“ (odešlý vedoucí odboru, 0:17:06, 0:24:13), „Žirka Macháčková“ (0:24:13) a „Volkovi“ u lavičky (0:43:38).
+- Úvod záznamu (0:00:00) mluví o „třetím“ zasedání v roce 2021, web vede jednání jako ZM 1/2021 (archiv usneseni.cz začíná v dubnu 2021).
+- Kontrolní výbor se podle tajemnice nesešel „od jara“ předchozího roku (0:46:51) – rok je v přepisu zkomolený.
+
+## Doplněné informace vedení města (29. 12. 2026)
+
+Text z bodu „Informace vedení města“ doplněný podle strojového přepisu. Ověřit hlavně:
+
+- [ZM 26. 4. 2023](/jednani/2023-04-26-zastupitelstvo/): váha lávky (3 t), rok 2014 u hladiny 100 cm, praskliny na sloupech vodárny, dotační soutěž s odměnou 300 000 Kč, překročené limity ovzduší v prosinci 2022.
+- [ZM 15. 2. 2023](/jednani/2023-02-15-zastupitelstvo/): 145 let hasičů a 110 let od vysvěcení kostela.
+- [ZM 21. 6. 2023](/jednani/2023-06-21-zastupitelstvo/): odhad ceny vody ve třetím čtvrtletí.
+- [ZM 15. 5. 2024](/jednani/2024-05-15-zastupitelstvo/): osminásobek odhadní ceny u výkupu, poměr míchání vody 1 : 1, asfalt 350 m od firmy GasNet, spor o kroniku.
+- [ZM 25. 6. 2025](/jednani/2025-06-25-zastupitelstvo/): stavba v Letohradské ulici a oprava propadlé silnice v záruce.
+
 ## Ostatní zastupitelstva
 U jednání z let 2023–2024 a ZM 3/2026 a 5/2026 platí obecné upozornění z poznámky na konci shrnutí; konkrétní seznam nebyl veden. Důvod je stejný: strojový přepis komolí jména a čísla.
 
@@ -179,6 +268,7 @@ Důvod: údaje jsou jen ústní informace vedení, zápisy ani usnesení je neob
 - ZM 10. 8. 2022: 4,5 → 8,1 mil. Kč a 7,07 mil. Kč s DPH na projektovou dokumentaci (1:01:01–1:17:43) – čísla z přepisu.
 
 ## Sekce Voda a Obchvat (řádky „podle přepisu“)
+- Voda, Úpravna vody: [15. 9. 2021](/jednani/2021-09-15-zastupitelstvo/) (změna č. 1 územního plánu umožňuje úpravnu na části plochy hřbitova, 2:24:12) – ústní zdůvodnění, usnesení UZ-16-2/21 účel neuvádí.
 - Voda, Úpravna vody: [16. 9. 2026](/jednani/2026-09-16-zastupitelstvo/) (vydatnost zdroje v Tatcích 9 vs. 12 l/s, doplňování vody z Kolína – odhad místostarosty) a [25. 11. 2026](/jednani/2026-11-25-zastupitelstvo/) (120–140 m³ denně z Radimi, místa úniků, přivaděč čeká na dohodu s vlastníkem – ústní údaje vedení).
 - Obchvat, časová osa: [25. 11. 2026](/jednani/2026-11-25-zastupitelstvo/) (posun projekce k žádosti o stavební povolení, pracovní výbor s krajem – nejasná formulace v diskusi).
 - ZM 23. 11. 2022, Úpravna vody: spor s fondem o vlastníka infrastruktury a převod majetku (0:23:20–0:30:00).

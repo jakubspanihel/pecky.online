@@ -575,3 +575,7 @@ Do časové osy přidán článek odboru investic a rozvoje (s. 6): práce pozas
 v popisu nebo textu (bez příspěvku o železniční výluce a dvou o Sokolu) a k tomu
 tři příspěvky o stavbě bez toho slova (23. 9. 2026, 1. 6. 2026, 11. 11. 2025).
 Zdroje se znovu neprocházely.
+
+## Doplněno 29. 12. 2026: Rada 46/2026
+
+Do časové osy přidána informace vedení města o opravě střechy nad školní družinou (RM 21. 12. 2026, bod 3, bez usnesení). Jiný bod k dostavbě Rada 46/2026 neměla.

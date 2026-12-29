@@ -35,7 +35,7 @@ Zastupitelé rozšířili bezplatně užívaný majetek Pečovatelské služby o
 ### Informace vedení města a městská policie
 Podle strojového přepisu se představil nový ředitel ZŠ od 1. 8. 2026 ==Tibor Flašík==, který uvedl, že strategii školy předloží za 9 až 12 měsíců. Starosta uvedl, že statik požaduje u tělocvičny doplnit pilotáž o mikropiloty, jejich dopad na cenu není vyčíslen a kontrolní dny jsou každý čtvrtek. Oznámil také rezignaci jednatelky Pečeckých služeb k 25. 8. 2026 a vypsání nového výběrového řízení.
 Ve zprávě městské policie zazněla za dva měsíce data o 33 blokových událostech, 3 odchytech psů a 2 nalezených injekčních stříkačkách; policie jedná ve třech strážnících. Po víkendovém výpadku vody vedení uvedlo, že elektrocentrála na úpravně a prameništi je nekompatibilní. Čerpadla v Tatcích nejsou v dobrém stavu a oprava je plánována na ==13. 7. 2026==. Údaje jsou z přepisu a je třeba je ověřit ve videu.
-+ Související: voda
++ Související: jednani:2026-06-24-zastupitelstvo#bod-3, jednani:2026-06-24-zastupitelstvo#bod-4, voda
 ### Různé a průběh jednání
 Starosta oznámil schůzku s náměstkem hejtmanky a zástupci KSÚS o dopravě a obchvatu na 13. 7. 2026. Zazněla také pozvánka na letní slavnost v Kulturním domě 26. 6. 2026 a dětský den ve Velkých Chvalovicích 27. 6. 2026.
 Přítomno bylo 19 z 21 zastupitelů, Ladislav Kejda a Jaroslava Vosecká byli omluveni. Program schválili jednomyslně (UZ-17-4/26).

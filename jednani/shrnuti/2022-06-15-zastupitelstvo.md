@@ -37,13 +37,14 @@ Zbylé dvě třetiny patří dvěma fyzickým osobám, které chce vedení oslov
 Ředitelka Pečovatelské služby Petra Čermáková informovala, že krajská dotace má být o ==793 000 Kč== nižší. S dražšími pohonnými hmotami a energiemi může chybět téměř milion korun. Služba zajišťuje i mimořádně náročnou péči pro jednu rodinu v Plaňanech, na niž mají Plaňany schválit bezúročnou půjčku. Martin Jedlička žádal, aby tyto náklady nezůstaly na Pečkách.
 Starostka Alena Švejnohová oznámila dotaci ==3,4 mil. Kč== na první etapu projektu Dešťovka, tedy podzemní nádrže na dešťovou vodu pro zálivku zeleně. Na druhou etapu úprav kulturního střediska město získalo ==20 mil. Kč==. Projekt za odhadovaných 38 mil. Kč musí mít dodavatele do konce září 2022 a být hotový do konce roku 2023.
 Místostarostka informovala o adaptační skupině pro 8 ukrajinských dětí ve věku 3 až 6 let, která funguje od 6. června do 24. srpna. Ministerstvo školství na ni dalo 174 000 Kč a organizace Člověk v tísni 40 000 Kč.
++ Související: jednani:2022-06-15-zastupitelstvo#bod-3
 ### Obchvat
 Vedení informovalo, že s projektanty jednalo o žádosti spolku, který chce místo protihlukové stěny jiné řešení. Starostka stěnu označila za nejpraktičtější možnost. V další fázi projektování má vzniknout aktualizovaná hluková studie a zápis z jednání zastupitelé dostanou.
-+ Související: obchvat
++ Související: jednani:2022-06-15-zastupitelstvo#bod-3, obchvat
 ### Dotazy a další termíny
 Milan Paluska se ptal, zda by městská policie mohla o víkendech zasáhnout proti popíjení zhruba 15 lidí před prodejnou na sídlišti. Odpověď v přepisu nezazněla. Zaznělo také, že se stále čeká na vyhlášení dotační výzvy z Integrovaného regionálního operačního programu pro tělocvičnu.
 Vedení pozvalo na ukrajinský food festival 25. 6. 2022 u kostela od 11 do 19 hodin. Další zasedání bylo předběžně plánováno na 10. 8. 2022.
-+ Související: telocvicna
++ Související: jednani:2022-06-15-zastupitelstvo#bod-7, jednani:2022-06-15-zastupitelstvo#bod-8, telocvicna
 ### Průběh jednání
 Přítomno bylo ==18 z 21 zastupitelů==, omluveni byli Martin Homan, Věra Křížová a Jaroslav Martinec. Program zastupitelé doplnili o rozpočtové opatření č. 9/2022 (UZ-45-4/22; 18 : 0 : 0).
 *Článek vychází z programu, usnesení a strojového přepisu záznamu, který obsahuje chyby; citace a údaje z přepisu je třeba ověřit ve videu.*

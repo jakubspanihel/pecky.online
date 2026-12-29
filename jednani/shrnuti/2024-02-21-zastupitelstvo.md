@@ -26,6 +26,7 @@ Zastupitelé schválili dodatek č. 1 k dohodě o spolupráci s firmou General P
 Nabídky na dopravní automobil pro jednotku hasičů převýšily částku v rozpočtu. Zastupitelé proto schválili rozpočtové opatření č. 3/2024 (UZ-13-1/24) a závazek dofinancovat rozdíl mezi cenou a dotací z vlastních zdrojů (UZ-14-1/24); obě 18 : 0 : 0. Rozpočtové opatření č. 2/2024 schválili také jednomyslně (UZ-2-1/24).
 ### Informace vedení a diskuse
 Městská policie za leden řešila 31 událostí. V diskusi zazněl spor o splnění usnesení k obousměrnému provozu v ulici Kaštánky; vedení uvedlo, že usnesení splnilo vyvěšením oznámení na úřední desce. Pozvánky: Pečecká desítka a akce Ukliďme Česko ==23. 3. 2024==.
++ Související: jednani:2024-02-21-zastupitelstvo#bod-3, jednani:2024-02-21-zastupitelstvo#bod-21
 ### Průběh jednání
 Přítomno bylo 18 z 21 zastupitelů, Šárka Horynová a Lenka Třísková byly omluveny. Program zastupitelé schválili s doplněním bodu o dražbě poměrem 16 : 1 : 1 (UZ-1-1/24).
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

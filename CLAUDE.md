@@ -180,8 +180,8 @@ příslušný `content/<sekce>.html` a přepsat všechny odkazy, pak spustit
   načítání, vyhledávání). Pravidla tam platí stejně jako tento dokument.
 - **Výsledek usnesení na webu musí vždy sedět s textem usnesení.** Build to
   kontroluje (`scripts/kontrola-stitku.js`). Data z usneseni.cz mají přednost:
-  při každé kontrole jednání se všechna usnesení rady a zastupitelstva pomalu
-  po dávkách porovnají se zdrojem (`jednani/README.md` → „Porovnání usnesení
+  usnesení nově přidaného jednání (nebo nově doplněného zápisu) se porovnají
+  se zdrojem, celý archiv se znovu neporovnává (`jednani/README.md` → „Porovnání usnesení
   s usneseni.cz“); kontrolu neobcházet ani
   nevypínat, postup je v `jednani/README.md` → „Štítky výsledku usnesení“.
 - Žádná vymyšlená data — každý fakt buď označit jako ověřený (.stamp),

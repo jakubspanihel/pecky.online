@@ -27,12 +27,15 @@ Zastupitelé schválili odkoupení podílů na pozemcích ve Velkých Chvalovic�
 Zastupitelé schválili mimořádné odměny členům jednotky JSDH Pečky JPO II za zásahy při tlakové níži Boris od 11. 9. do 31. 12. 2024, celkem ==49 000 Kč== (UZ-39-3/25; 17 : 0 : 0). Zdrojem je dotace Ministerstva vnitra a odměny se vyplatí nejpozději do 31. 12. 2025. Zastupitelka kritizovala, že bod nebyl zařazen řádně; program se rozšířil o bod odměn a o informaci o konkursu (UZ-30-3/25; 17 : 0 : 0).
 ### Informace o konkursu na ředitele ZŠ
 Předsedkyně konkursní komise popsala průběh: ze dvou uchazečů se na prvním místě umístil dosavadní ředitel, rada ho na šestileté období těsným rozdílem nejmenovala. Ředitel byl pověřen vedením školy na dobu určitou a nový konkurs se uskuteční v červnu 2026. Zastupitelka se ptala na postup rady a na reakci na dopis většiny zaměstnanců školy; zazněly různé názory členů rady na výsledek hlasování. Bod trval 16 min.
++ Související: jednani:2025-06-25-zastupitelstvo#bod-24
 ### Stavby, tělocvična a obchvat
 Podle přepisu je dokončena 1. a 2. etapa rekonstrukce Bačova a na 3. a 4. etapu proběhlo výběrové řízení. V ulici Milčická ve Velkých Chvalovicích probíhá stavba cyklostezky. Zastupitelka upozornila, že ze 22 velkých akcí je 16 s plněním do 5 %. Vedení vysvětlilo, že se rozpočet čerpá se zpožděním a část akcí vyšla levněji: cyklostezka a chodník ve Velkých Chvalovicích byly vysoutěženy asi za 16 mil. Kč bez DPH proti plánovaným 30 mil. Kč.
 Místostarosta ==Zdeněk Fejfar== uvedl, že se asi tři měsíce dává dohromady projektová dokumentace zdi k sousedním pozemkům jako podmínky zahájení stavby tělocvičny. Město neuspělo se žádostmi o dotace a Národní sportovní agentura má na podzim vypsat stejný titul. K obchvatu zastupitel uvedl informaci z úřadu v Kolíně, že územní rozhodnutí mělo být vydáno během týdne. Údaje jsou z přepisu a je třeba je ověřit ve videu.
-+ Související: telocvicna, obchvat
+Vedení dále uvedlo, že se začne stavět v Letohradské ulici u bytové výstavby, propadlou silnici má opravit zhotovitel v záruce se semaforem a rekonstruují se ordinace ve zdravotním středisku.
++ Související: jednani:2025-06-25-zastupitelstvo#bod-4, jednani:2025-06-25-zastupitelstvo#bod-6, telocvicna, obchvat
 ### Městská policie a různé
 Městská policie od února měří rychlost, eviduje vyšší počet přestupků a řešila jedno použití donucovacích prostředků bez zranění. Zastupitelka upozornila na možný prodej alkoholu a nikotinových sáčků nezletilým v jednom provozu; kontroly policie ho podle vedení neprokázaly. V bodu Různé zazněla údržba zeleně na sídlišti, likvidace invazivního pajasanu, stav vodojemu, kde posouzení betonu nenaznačilo okamžité ohrožení, ale sanace je potřeba, a dotaz na nádraží, k němuž město nedostalo od Správy železnic žádnou nabídku.
++ Související: jednani:2025-06-25-zastupitelstvo#bod-5, jednani:2025-06-25-zastupitelstvo#bod-22
 ### Průběh jednání
 Na začátku bylo přítomno 17 z 21 zastupitelů; Šárka Horynová, Martin Jedlička, Milan Pečenka a Jaroslava Vosecká byli omluveni. Program zastupitelé schválili 17 hlasy (UZ-30-3/25).
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

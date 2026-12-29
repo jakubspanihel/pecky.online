@@ -25,12 +25,14 @@ Zastupitelé schválili dodatek č. 1 k dohodě o spolupráci o vybudování př
 Podle přepisu se na Bačově klade žulová dlažba a asfalt je plánován na přelom března a dubna. U vodojemu probíhá stavebnětechnický průzkum, protože se nedochovala část projektové dokumentace se statikou. Čtyři dny trvala porucha vodovodu v ulici Jiřího z Poděbrad a sídliště bylo několik hodin bez vody.
 Vznikl nový odbor investic a rozvoje a bylo vyhlášeno konkursní řízení s přihláškami do 31. 3. K obchvatu starosta uvedl, že žádost je u stavebního úřadu v Kolíně, který žádá upřesnit parcely pro uložení ornice. Informace trvaly 30 min.
 Kontrola investičních akcí trvala 21 min; zastupitelé se ptali na zateplení budovy prvního stupně, jez na Výrovce, jehož vlastníka se nepodařilo dohledat, a pozemek u mlýnského náhonu. Zazněla informace o Infrastrukturním fondu Středočeského kraje s příjmem žádostí od konce dubna do poloviny května.
-+ Související: voda, obchvat
++ Související: jednani:2025-02-26-zastupitelstvo#bod-4, jednani:2025-02-26-zastupitelstvo#bod-5, voda, obchvat
 ### Oslavy 100 let povýšení Peček na město
 Slavnostní zastupitelstvo se má konat ==26. 4. 2025==; návrhy na čestné občanství se přijímají do 15. 3. a dubnové zasedání se kvůli tomu posouvá na 2. 4. Vodička upozornil na neúplný seznam akcí a na to, že se do příprav nezapojily některé spolky. Zazněly také připomínky k výročím konce války a příchodu železnice.
++ Související: jednani:2025-02-26-zastupitelstvo#bod-4
 ### Městská policie, diskuse a různé
 Městská policie od 1. 1. do 18. 2. 2025 řešila 28 událostí, jednou předala případ státní policii a třikrát odchytila psy. Bude se více zaměřovat na dětská hřiště. ==Milan Urban== upozornil na parkování na sídlišti při rekonstrukci Bačova; vedení uvedlo, že bez dopravní studie je řešení omezené. Bod trval 10 min.
 Diskuse občanů trvala 20 min. Zazněl dotaz na úpravu polní cesty u Kysibelky, kde vedení připustilo provizorní úpravu, ale ne štěrk, a návrh na péči o pamětní kameny Stolpersteine. Pozvánky: pečecká desítka ==8. 3. 2025== (45. ročník).
++ Související: jednani:2025-02-26-zastupitelstvo#bod-6, jednani:2025-02-26-zastupitelstvo#bod-15
 ### Průběh jednání
 Na začátku bylo přítomno 18 z 21 zastupitelů, Šárka Horynová a Jaroslava Vosecká byly omluveny. Milan Pečenka přišel v 17:42.
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

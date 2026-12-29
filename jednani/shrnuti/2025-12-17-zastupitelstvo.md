@@ -31,8 +31,10 @@ Zastupitelé dále uložili starostovi předložit podmínky zadání dopravní 
 ### Městská policie a informace vedení města
 V roce 2025 do 3. 12. řešila městská policie ==204 událostí== (v roce 2024: 279, v roce 2023: 255). Pokuty na místě dosáhly 81 000 Kč a nezaplacené na místě 40 000 Kč, v roce 2024 to bylo 177 000 Kč a 123 000 Kč. Strážníci jsou čtyři. Zastupitelé požadovali doplnit směrové značení objížďky v ulici Lobňanská a kontroly v časných ranních hodinách.
 Vedení informovalo, že přes Pečky vede objízdná trasa kvůli rekonstrukci mostu mezi Pískovou Lhotou a Kostelní Lhotou, předpoklad je do června až července 2026. Starosta uvedl, že dvě praktické lékařky dostaly výpověď, jedna už skončila a město jedná se společností Mediklinik o náhradě. Termíny zasedání zastupitelstva v roce 2026 jsou ==4. 3., 22. 4., 24. 6. a 16. 9.== od 16:30. Údaje jsou ze strojového přepisu a je třeba je ověřit ve videu.
++ Související: jednani:2025-12-17-zastupitelstvo#bod-3, jednani:2025-12-17-zastupitelstvo#bod-5
 ### Kontrolní výbor, diskuse a závěr
 Kontrolní výbor se sešel 19. 11. 2025 a podle zprávy předsedkyně ==Aleny Švejnohové== bez zásadních připomínek; zastupitelka navrhla, aby členové rady nebyli členy kontrolního výboru. V diskusi se zastupitelé ptali na nová pravidla pro zveřejňování příspěvků na komunikačních kanálech města, schválená 1. 12. 2025, podle nichž se zveřejňují akce, které město finančně podporuje nebo má nad nimi záštitu; vedení slíbilo prověřit zákonnost a doplnit pravidla. Doplnění schválila rada 12. 1. 2026. Dosavadní jednatel Pečeckých služeb ==Adam Brand== se po téměř sedmi letech ve funkci rozloučil se zastupitelstvem.
++ Související: jednani:2025-12-17-zastupitelstvo#bod-16, jednani:2025-12-17-zastupitelstvo#bod-19
 ### Průběh jednání
 Na začátku bylo přítomno 20 z 21 zastupitelů, Šárka Horynová byla omluvena. Program zastupitelé schválili jednomyslně (UZ-56-6/25).
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

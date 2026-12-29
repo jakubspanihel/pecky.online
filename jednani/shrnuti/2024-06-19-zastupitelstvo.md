@@ -25,6 +25,7 @@ Zastupitelé schválili novou zřizovací listinu Pečovatelské služby od 1. 7
 ### Informace vedení města
 Podle vedení je stavba kabin AFK ve skluzu a měla být dokončena za zhruba tři týdny. Obce z dobrovolného svazku žádají o obnovení služby strážníka. Vedení chce vyčíslit roční náklady na jednoho nebo dva strážníky.
 Zazněl dotaz na nefunkční výtah v budově ZUŠ. Pozvánka: letní slavnost u Benešáku ==30. 6. 2024==; příští zasedání je 11. 9. 2024.
++ Související: jednani:2024-06-19-zastupitelstvo#bod-4
 ### Průběh jednání
 Přítomno bylo 17 z 21 zastupitelů, čtyři byli omluveni. Program zastupitelé schválili jednomyslně (UZ-26-3/24; 17 : 0 : 0).
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

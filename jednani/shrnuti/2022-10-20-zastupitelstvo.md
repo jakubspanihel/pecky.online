@@ -36,6 +36,7 @@ Alena Švejnohová v diskusi navrhla, aby všichni zastupitelé měli přístup 
 ### Sociální programy, akce a rozloučení
 Iveta Dvořáková se ptala, zda nové vedení bude pokračovat v sociálních programech, a uvedla, že pro rozpočet 2023 chtěli navrhnout ==dva terénní sociální pracovníky== pro práci s mládeží. Z vedení zaznělo, že se v projektech nejdřív musí zorientovat a konkrétní odpověď zatím dát nemůže.
 V diskusi zazněly pozvánky na sázení krokusů, na sázení stromů u silnice na Kostelní Lhotu 5. 11. a na přednášky v evangelickém kostele. Martin Jedlička se ptal, zda je výsadba dohodnutá se správou silnic, a dostal odpověď, že ano. Bývalý starosta František Pospíšil vyzval k navázání na rozpracované projekty a k jednotě.
++ Související: jednani:2022-10-20-zastupitelstvo#bod-17
 ### Průběh jednání
 Zastupitelé složili slib, ověřili platnost voleb a jednomyslně schválili program (UZ-83-7/22). Zvolili také volební komisi (UZ-85-7/22) a mandátovou a návrhovou komisi (UZ-86-7/22). Jednání trvalo ==2 h 6 min==, z toho volba členů finančního výboru 19 minut a kontrolního 22 minut.
 *Článek vychází z programu, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje a citace z přepisu je třeba ověřit ve videu.*

@@ -34,13 +34,16 @@ Rada smlouvu doporučila usnesením UR-349-41/26. Částku pro rozpočet vedení
 ### Prodej části pozemku u plotu
 Zastupitelé zamítli prodej části pozemku parc. č. 1468/170 v Pečkách o výměře asi ==45 m²== (0 : 19 : 2). Žadatelé nabízeli ==300 Kč za m²== (13 500 Kč) a chtěli jím rozšířit sousední pozemek. Rada prodej nedoporučila kvůli nízké ceně a proto, že jde o veřejné prostranství, které nelze oplotit.
 Starosta uvedl, že žadatelé cenu podle jeho slov převzali z internetu. Schulz upozornil na věcné břemeno ČEZ a na omezení budoucího vedení sítí. V pozdější diskusi zazněl názor, že je pozemek pro město bezvýznamný a žadatelům by se měla nabídnout adekvátní cena.
++ Související: jednani:2026-11-25-zastupitelstvo#bod-15
 ### Informace vedení: tělocvična, voda a nutrie
 Starosta informoval, že na stavbě tělocvičny probíhá zakonzervování před zimou a provizorní zateplení fasády. Město má nabídku návrhu statického řešení odlehčení konstrukce a doufá v pokračování stavby na jaře. Soudní znalec spolupracuje s právničkou města na posudku, který může sloužit jako podklad pro trestní oznámení nebo žalobu. Podle odpovědi starosty změna řešení nevyžaduje změnu stavebního povolení.
 Po sérii nočních měření se podařilo najít velký únik vody na rohu ulic Prodloužená Nymburská a Kaštánky a další dva úniky. Město přesto dál dokupuje od obce Radim zhruba ==120 až 140 m³== vody denně. Starosta poděkoval jednateli Pečeckých služeb ==Michalu Pavlasovi==.
 S mysliveckým spolkem město chytá nutrie. Zastupitel ==Lubomír Metelák== uvedl, že do jedné klece ve Velkých Chvalovicích se za 11 dní chytilo 47 nutrií. Švejnohová požádala o doplnění těchto informací do zápisu; starosta to slíbil.
++ Související: jednani:2026-11-25-zastupitelstvo#bod-3
 ### Investice a obchvat
 K tabulce investičních akcí vedení města uvedlo, že vodovodní přivaděč Tatce–Pečky čeká na dohodu s posledním vlastníkem pozemku a že se znovu vypíše výběrové řízení na rekonstrukci vodojemu, doplněné o studii mobilního vodojemu a nového vodojemu.
 Lebduška se ptal na obchvat. Vedení města uvedlo, že projekční kancelář žádá o vyjádření, protože se projekt posouvá od územního rozhodnutí k žádosti o stavební povolení, a že město chce svolat pracovní výbor s krajem. Švejnohová se ptala na strategii výkupu zbylých pozemků; vedení odpovědělo, že vlastníci chtěli výměnu za pozemky v centru města a že by měl aktivně jednat investor.
++ Související: jednani:2026-11-25-zastupitelstvo#bod-4
 ### Městská policie a personální body
 Velitel městské policie ==Oto Poidinger== uvedl, že policie má od srpna plný stav čtyř strážníků. Od 18. 8. do 18. 11. 2026 evidovala ==56 událostí== a na místě vyřešila 70 přestupků: 34 domluvou a 36 pokutami v celkové výši ==29 400 Kč==. Zadržela pachatele krádeže a díky kamerám objasnila dvě nehody s ujetím řidiče.
 Řízením městské policie zastupitelstvo pověřilo zastupitele ==Martina Jedličku== (UZ-89-9/26; 21 : 0 : 0). Starostu v nepřítomnosti zastupuje první místostarosta ==Zdeněk Fejfar==; právní předpisy obce podepisuje starosta a oba místostarostové (UZ-90-9/26; 21 : 0 : 0). Další oddávající jsou ==Alena Švejnohová== a ==Dušan Říha== (UZ-94-9/26; 20 : 0 : 1).
@@ -48,10 +51,12 @@ Velitel městské policie ==Oto Poidinger== uvedl, že policie má od srpna pln�
 Zastupitelstvo nepřijalo návrh Švejnohové, aby starosta do 10 dnů zajistil členům kontrolního výboru čtecí přístup k podkladům rady v systému Usneseni.cz (7 : 2 : 12). Švejnohová, předsedkyně výboru, chce spustit modul kontrolního výboru, aby členové nemuseli procházet papírové šanony na radnici.
 > Alena Švejnohová (svejnohovaa), zastupitelka a předsedkyně kontrolního výboru: „žádala jsem o to, abychom prostě administrativně usnadnili členům kontrolního výboru dělat to, na co mají podle zákona nárok“
 Tajemnice uvedla, že podle ministerstva vnitra má kontrolní výbor kontrolovat plnění usnesení a na všechny podklady nárok nemá. Fejfar navrhl, aby předsedové výborů předložili změnu jednacího řádu. Starosta po hlasování slíbil sjednat schůzku s pracovníkem, který modul připravuje, pozvat Švejnohovou a připravit řešení na další zastupitelstvo.
++ Související: jednani:2026-11-25-zastupitelstvo#bod-18
 ### Kontrola plnění usnesení a diskuse
 Nesplněné zůstaly dva úkoly: hlasování starosty na valné hromadě dobrovolného svazku obcí, které čeká na založení společenství (zatím 13 z potřebných 15 obcí), a hlídání ekonomické výhodnosti dostavby tělocvičny finančním výborem, který se sešel 24. 11.
 Krejčí v diskusi žádal hřiště pro starší děti. Vedení města uvedlo, že projekt workoutu, boulderů a lezecké stěny u rybníka Benešák je téměř ve fázi povolování a dokončí se na přelomu roku. ==Petr Zedník== oznámil, že finanční výbor projednal návrh rozpočtu a výhled a podklady zastupitelé dostanou před prosincovým zasedáním.
 Z chatu YouTube se ptal ==Michal Miller==, zda lze promítat projednávané tabulky i do přenosu. Starosta slíbil prověřit technické možnosti a další dotazy k obchvatu a Bačovu zodpovědět písemně. Na závěr pozval zastupitele na zahájení adventu ve Velkých Chvalovicích v sobotu 28. 11. 2026.
++ Související: jednani:2026-11-25-zastupitelstvo#bod-16, jednani:2026-11-25-zastupitelstvo#bod-17
 ### Průběh jednání
 Zasedání trvalo 2 h 23 min, přítomno bylo všech 21 zastupitelů a přijato 10 usnesení (UZ-86-9/26 až UZ-95-9/26). Neprošly tři návrhy: protinávrh k příspěvkům, prodej pozemku a úkol pro kontrolní výbor. Příští zasedání (ZM 10/2026) je 16. 12. 2026 a hlavním bodem bude rozpočet na rok 2027.
 *Článek vychází z programu, důvodových zpráv, zápisu, usnesení a strojového přepisu záznamu, který obsahuje chyby; citace, jména mluvčích a údaje z přepisu je třeba ověřit ve videu.*

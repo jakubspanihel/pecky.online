@@ -1713,6 +1713,42 @@ def _souvisejici_html(radek, jednani):
     return ('<div class="zaznam-clanek-souvisejici"><span>Související</span>' + ''.join(out) + '</div>') if out else ''
 
 
+def _odkazy_na_body(m, radky):
+    """Do oddílů článku zastupitelstva doplní do „Související“ odkazy na body programu téhož jednání.
+    Bod se určí z čísel usnesení v textu oddílu (resolutions[].item = agenda[].t). Oddíl bez usnesení má odkaz
+    zapsaný ručně v souboru. Nejvýš tři body na oddíl; ručně zapsané mají přednost."""
+    jid = f'{m["date"]}-zastupitelstvo'
+    klic = lambda t: re.sub(r'\W+', '', (t or '').lower())   # názvy se liší v mezerách a uvozovkách
+    cisla = {klic(a['t']): a['n'] for a in m.get('agenda') or []}
+    bod_usn = {r['n']: cisla[klic(r.get('item'))] for r in m.get('resolutions') or [] if klic(r.get('item')) in cisla}
+    vlastni = f'jednani:{jid}#bod-'
+    oddily = [[]]
+    for l in radky:
+        if l.startswith(('### ', '*')) and not l.startswith('**'):   # mezititulek nebo závěrečná poznámka
+            oddily.append([])
+        oddily[-1].append(l)
+    out = []
+    for oddil in oddily:
+        if not oddil or not oddil[0].startswith('### '):
+            out += oddil
+            continue
+        souv = [t.strip() for l in oddil if l.startswith('+ Související:')
+                for t in l.partition(':')[2].split(',') if t.strip()]
+        rucne = [int(t[len(vlastni):]) for t in souv if t.startswith(vlastni)]
+        for n in rucne:
+            if n not in cisla.values():
+                raise SystemExit(f'Související: {jid} nemá bod {n}')
+        text = ' '.join(l for l in oddil if not l.startswith('+ Související:'))
+        # průběh a účast žádnému bodu neodpovídají (číslo usnesení tam patří jen ke schválení programu)
+        auto = [] if oddil[0] in ('### Průběh jednání', '### Účast') else [bod_usn[u] for u in re.findall(r'UZ-\d+-\d+/\d+', text) if u in bod_usn]
+        body = sorted(list(dict.fromkeys(rucne + auto))[:3])
+        souv = [vlastni + str(n) for n in body] + [t for t in souv if not t.startswith(vlastni)]
+        out += [l for l in oddil if not l.startswith('+ Související:')]
+        if souv:
+            out.append('+ Související: ' + ', '.join(souv))
+    return out
+
+
 def _zaznam_shrnuti(m, kdo, jen_telo=False):
     """Celý blok „## Článek“ (starší soubory „## Shrnutí“) ze souboru jednani/shrnuti/{datum}-{typ}.md: odstavce, odrážky
     a závěrečná poznámka kurzívou. Výchozí podoba je okno s článkem ke kartě proběhlého jednání se zápisem (Domů);
@@ -1773,6 +1809,8 @@ def _zaznam_shrnuti(m, kdo, jen_telo=False):
         if radky and not radky[0].startswith(('- ', '*')):
             out.append(f'<p class="zaznam-clanek-perex">{radek(radky[0])}</p>')
             radky = radky[1:]
+    if m['type'] == 'Zastupitelstvo':
+        radky = _odkazy_na_body(m, radky)
     for odstavec in radky + ['']:
         if odstavec.startswith('+ Související:'):   # odkazy na jiné části webu pod oddílem
             if body:

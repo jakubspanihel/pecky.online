@@ -13,7 +13,7 @@ Zastupitelstvo města Pečky vydalo 20. 9. 2023 změnu č. 2 územního plánu a
 Zastupitelé vzali na vědomí odůvodnění změny č. 2 územního plánu včetně vyhodnocení námitek a připomínek a změnu vydali (UZ-35-5/23; 20 : 0 : 0). Bod trval 9 min. Schválili také aktualizovaný jednací řád zastupitelstva, ze kterého odpadl zápis stručného průběhu rozpravy a doplnil se zvukový záznam (UZ-34-5/23; 20 : 0 : 0).
 ### Dopravní studie města
 Studie má být financovaná v letech 2024 a 2025 a odhad ceny je asi ==4 mil. Kč== bez DPH. Část zastupitelů označila cenu za vysokou a porovnávala ji se zakázkou jiného města za zhruba 1 mil. Kč; další uvedli, že studie pomůže při žádostech o dotace. Bod trval 25 min a skončil bez usnesení.
-+ Související: zakazky
++ Související: jednani:2023-09-20-zastupitelstvo#bod-6, zakazky
 ### Mlýnský náhon a rozpočet
 Zastupitelé zrušili usnesení UZ-18-2/23 o odkupu části Mlýnského náhonu, protože vlastník smlouvu nepodepsal (UZ-36-5/23; 20 : 0 : 0). Schválili rozpočtová opatření č. 6/2023 poměrem 14 : 4 : 2 (UZ-37-5/23); příjmy rostou o dotaci na kabiny AFK, asi ==4,75 mil. Kč==, a výdaje o 2 mil. Kč, mj. na opravy chodníků a dopravní ostrůvek ve Velkých Chvalovicích.
 + Související: pozemky
@@ -22,7 +22,7 @@ Program zastupitelé schválili bez dvou doplňujících bodů o dotacích na Pa
 ### Informace vedení města
 Podle vedení se na úpravně vody přepojoval přivaděč a stavba má zhruba týden zpoždění. Rekonstrukce kabin AFK má začít v listopadu. K tělocvičně vedení uvedlo, že se připomínkuje projektová dokumentace pro provedení stavby a že Národní sportovní agentura vypíše od 1. do 31. 10. 2023 výzvu na školní tělocvičny do ==30 mil. Kč==.
 Městská policie za tři měsíce odchytila 17 psů a vybrala 35 500 Kč na pokutách. Investiční akce projednávalo zastupitelstvo 26 min.
-+ Související: telocvicna
++ Související: jednani:2023-09-20-zastupitelstvo#bod-3, jednani:2023-09-20-zastupitelstvo#bod-7, jednani:2023-09-20-zastupitelstvo#bod-8, telocvicna
 ### Průběh jednání
 Přítomno bylo 20 z 21 zastupitelů, Lenka Třísková byla omluvena a Alena Švejnohová odešla ve 20:24.
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

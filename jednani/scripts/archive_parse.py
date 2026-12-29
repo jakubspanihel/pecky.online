@@ -88,6 +88,10 @@ def _find_heads(lines):
                 joined = ' '.join(x.strip() for x in lines[i:i + span])
                 m = HEAD.match(joined)
                 if m:
+                    # řádek ve vypsaném programu („6. … (bod číslo 7)“) není nadpis bodu: za nadpisem jde Předkladatel / Projednávání
+                    after = [x.strip() for x in lines[i + span:] if x.strip()][:1]
+                    if after and re.match(r'^\d+\. ', after[0]):
+                        break
                     heads.append((i, span, joined, m))
                     i += span - 1
                     break

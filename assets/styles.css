@@ -1337,8 +1337,9 @@
   .meeting-row--other .meeting-row-main a.tag.meeting-video-stary{background:var(--white); border-color:var(--white); color:var(--ink);}
   /* zapnutý chip (v detailu je video místo programu): žlutý s křížkem, dalším klikem zpět na program */
   /* Video a Audio: kulatá tlačítka (CTA) jako v bannerech; pod body „Stručně“, bez nich v záhlaví karty */
-  #jednani-results a.meeting-cta{display:inline-flex; align-items:center; gap:var(--space-3); margin:0; padding:var(--space-4) var(--space-8); background:var(--white); color:var(--mr-accent,var(--ink)); font-weight:var(--fw-bold); font-size:var(--fs-10); line-height:1.3; border-radius:var(--radius-pill); text-decoration:none; box-shadow:var(--shadow-cta); transition:transform .15s; white-space:nowrap;}
-  #jednani-results a.meeting-cta:hover{transform:translateY(-1px); background:var(--material); text-decoration:none;}
+  #jednani-results :is(a,button).meeting-cta{display:inline-flex; align-items:center; gap:var(--space-3); margin:0; padding:var(--space-4) var(--space-8); background:var(--white); color:var(--mr-accent,var(--ink)); font-weight:var(--fw-bold); font-size:var(--fs-10); line-height:1.3; border-radius:var(--radius-pill); text-decoration:none; box-shadow:var(--shadow-cta); transition:transform .15s; white-space:nowrap;}
+  #jednani-results :is(a,button).meeting-cta:hover{transform:translateY(-1px); background:var(--material); text-decoration:none;}
+  #jednani-results button.meeting-cta{border:0; font-family:inherit; cursor:pointer;}
   .meeting-cta img, .meeting-cta svg.meeting-zvuk{width:16px; height:16px; object-fit:contain; flex:none;}
   .meeting-cta > svg:not(.meeting-zvuk){width:14px; height:14px; flex:none;}
   .jd-cta{display:flex; flex-direction:column; align-items:flex-start; gap:var(--space-4); margin:0 0 var(--space-6);}
@@ -1559,7 +1560,7 @@
     #jednani-results .jd-temata-blok:has(.audio-mini--cta) > :is(h4, ul, p){margin-left:var(--space-7); margin-right:var(--space-7);}
     #jednani-results .jd-temata-blok:has(.audio-mini--cta) > h4{margin-top:var(--space-7);}
     #jednani-results .jd-cta:has(.audio-mini--cta) > *{margin-left:var(--space-7);}
-    #jednani-results .jd-cta:has(.audio-mini--cta) > a{margin-bottom:var(--space-4);}
+    #jednani-results .jd-cta:has(.audio-mini--cta) > :is(a,button){margin-bottom:var(--space-4);}
     #jednani-results .jd-cta:has(.audio-mini--cta) > .audio-mini--cta{--audio-okraj:calc(2 * var(--space-7)); position:sticky; top:calc(var(--nav-h,0px) + var(--j-mesic-h,40px) + var(--j-titul-zaklad)); z-index:8; margin-bottom:var(--space-6); box-shadow:var(--shadow-cta);}
     #jednani-results .jd--sloupce:has(.audio-mini--cta){padding-bottom:calc(var(--space-6) + 40px);}   /* místo pod kartou Program: přehrávač ji provází celou, než se uvolní */
     /* blok přehrávače má pozadí barvy karty jednání přes celou její šířku; bílá karta Programu tak končí pod ním */

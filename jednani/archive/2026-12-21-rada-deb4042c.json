@@ -1,37 +1,848 @@
 {
- "uuid": "deb4042c-f88a-11f1-8f00-0242c0a80002",
- "body_type_raw": "Rada",
- "label_raw": "46/2026 (21. 12. 2026)",
- "number": 46,
- "year": 2026,
- "date_iso": "2026-12-21",
- "links": {
-  "invitation": "https://mesto-pecky.usneseni.cz/verejne/?uuid=deb4042c-f88a-11f1-8f00-0242c0a80002&do=printPublicInvitation",
-  "minutes": null,
-  "signed_minutes_pdf": null,
-  "resolutions": null,
-  "audio": null
- },
- "link_texts": {
-  "invitation": "Pozvánka"
- },
- "status": "ok",
- "invitation": {
+  "uuid": "deb4042c-f88a-11f1-8f00-0242c0a80002",
+  "body_type_raw": "Rada",
+  "label_raw": "46/2026 (21. 12. 2026)",
+  "number": 46,
+  "year": 2026,
+  "date_iso": "2026-12-21",
+  "links": {
+    "invitation": "https://mesto-pecky.usneseni.cz/verejne/?uuid=deb4042c-f88a-11f1-8f00-0242c0a80002&do=printPublicInvitation",
+    "minutes": "https://mesto-pecky.usneseni.cz/verejne/deb4042c-f88a-11f1-8f00-0242c0a80002/zapis/",
+    "signed_minutes_pdf": "https://mesto-pecky.usneseni.cz/verejne/?meetingReportControl-uuid=deb4042c-f88a-11f1-8f00-0242c0a80002&do=meetingReportControl-getSignedReportPdf",
+    "resolutions": "https://mesto-pecky.usneseni.cz/verejne/deb4042c-f88a-11f1-8f00-0242c0a80002/usneseni/",
+    "audio": null
+  },
+  "link_texts": {
+    "invitation": "Pozvánka",
+    "minutes": "zápis",
+    "signed_minutes_pdf": "podepsaný zápis",
+    "resolutions": "přijatá usnesení"
+  },
   "status": "ok",
-  "url": "https://mesto-pecky.usneseni.cz/verejne/?uuid=deb4042c-f88a-11f1-8f00-0242c0a80002&do=printPublicInvitation",
-  "fetched_at": "2026-12-17T17:20:50.143Z",
-  "pages": 1,
-  "full_text": "                                           Pozvánka\n                     na schůzi rady města č. 46/2026,\n             která se bude konat 21. 12. 2026 v 15:00 hodin.\n                    Místo konání: obřadní síň, radnice\n\n\nProgram jednání:\n  1. Určení zapisovatelů, předsedajícího, příp. ověřovatelů\n  2. Schválení programu jednání\n  3. Aktuální informace vedení města\n  4. Rozpočtové opatření 13/2026\n  5. Zveřejnění záměru na pronájem části pozemku č. parc. 1934/3 (lokalita sídliště)\n  6. Změna termínu plnění Usnesení č. UR-274-30/26 (bod číslo 7)\n  7. Uzavření Dodatku č. 1 k \"Pachtovní smlouvě-vodovodní síť Pečky\"\n  8. Uzavření Dodatku č. 1 k „Pachtovní smlouvě-kanalizace\"\n  9. Zadání VZMR \"IP audio systém Harmonys\"\n 10. Sazebník úhrad pro účetní období roku 2027\n 11. Kontrola plnění usnesení\n 12. Diskuse, různé\n 13. Úkoly vyplývající z jednání rady města\n\n\n\n\nPodpisy odpovědných osob:\n\n\n\n                                                                 Milan Paluska - starosta(ka) v. r.\n\n\n\n\n                                                      1/1\n                            17. 12. 2026 14:05:36 vygeneroval systém Usnesení.cz © 2015 - 2026\n\f"
- },
- "minutes": {
-  "status": "missing_on_site",
-  "url": null,
-  "fetched_at": "2026-12-17T17:20:50.143Z"
- },
- "resolutions": {
-  "status": "ok",
-  "url": "https://mesto-pecky.usneseni.cz/verejne/deb4042c-f88a-11f1-8f00-0242c0a80002/usneseni/",
-  "fetched_at": "2026-12-17T17:20:50.143Z",
-  "items": []
- }
+  "invitation": {
+    "status": "error",
+    "url": "https://mesto-pecky.usneseni.cz/verejne/?uuid=deb4042c-f88a-11f1-8f00-0242c0a80002&do=printPublicInvitation",
+    "fetched_at": "2026-12-29T09:48:40.883Z",
+    "pages": null,
+    "full_text": null
+  },
+  "minutes": {
+    "status": "ok",
+    "url": "https://mesto-pecky.usneseni.cz/verejne/deb4042c-f88a-11f1-8f00-0242c0a80002/zapis/",
+    "fetched_at": "2026-12-29T09:48:40.883Z",
+    "title_raw": "ZÁPIS ze schůze rady č. 46/2026 Město Pečky datum: 21. 12. 2026, čas: 15:00​",
+    "date_raw": "21. 12. 2026",
+    "date_iso": "2026-12-21",
+    "time_raw": "15:00",
+    "presence": {
+      "raw_text": "Úvodní prezence:\nPřítomni:\n(6) Zdeněk Fejfar, Ing. Martin Jedlička, Ing. Hana Kuprová, Milan Paluska, Ivana Trčková, Ing. Petr Zedník\nOmluveni:\n(1) Ing. Petr Dürr\nNepřítomni:\n(0)\nDalší přítomní a hosté:\n\n\nPřítomno je 6 z 7 členů a rada je usnášeníschopná.\n\nJednání zahájeno 21.12.2026 v 15:05:08",
+      "pritomni": {
+        "count": 6,
+        "names": [
+          "Zdeněk Fejfar",
+          "Ing. Martin Jedlička",
+          "Ing. Hana Kuprová",
+          "Milan Paluska",
+          "Ivana Trčková",
+          "Ing. Petr Zedník"
+        ],
+        "raw": "(6) Zdeněk Fejfar, Ing. Martin Jedlička, Ing. Hana Kuprová, Milan Paluska, Ivana Trčková, Ing. Petr Zedník"
+      },
+      "omluveni": {
+        "count": 1,
+        "names": [
+          "Ing. Petr Dürr"
+        ],
+        "raw": "(1) Ing. Petr Dürr"
+      },
+      "nepritomni": {
+        "count": 0,
+        "names": [],
+        "raw": "(0)"
+      },
+      "predsedajici": null,
+      "quorum_raw": "Přítomno je 6 z 7 členů a rada je usnášeníschopná."
+    },
+    "header_raw": "Úvodní prezence:\nPřítomni:\n(6) Zdeněk Fejfar, Ing. Martin Jedlička, Ing. Hana Kuprová, Milan Paluska, Ivana Trčková, Ing. Petr Zedník\nOmluveni:\n(1) Ing. Petr Dürr\nNepřítomni:\n(0)\nDalší přítomní a hosté:\n\n\nPřítomno je 6 z 7 členů a rada je usnášeníschopná.\n\nJednání zahájeno 21.12.2026 v 15:05:08",
+    "agenda_items": [
+      {
+        "number": 1,
+        "title_raw": "Určení zapisovatelů, předsedajícího, příp. ověřovatelů",
+        "heading_raw": "1. Určení zapisovatelů, předsedajícího, příp. ověřovatelů (bod číslo 1)",
+        "predkladatel": "Milan Paluska",
+        "votes": [],
+        "resolution_numbers_mentioned": [],
+        "raw_text": "Předkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nPředsedající navrhl jednotlivé členy pracovních komisí\n\nPředsedající:\nMilan Paluska\nZapisovatelé:\nPavlína Nepovímová\nZápis podepisující osoba:\nIng. Hana Kuprová, Ing. Martin Jedlička\n\nBod byl přijat bez hlasování.\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska\nProjednávání bodu bylo ukončeno"
+      },
+      {
+        "number": 2,
+        "title_raw": "Schválení programu jednání",
+        "heading_raw": "2. Schválení programu jednání (bod číslo 2)",
+        "predkladatel": "Milan Paluska",
+        "votes": [
+          {
+            "raw_text": "pro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0",
+            "pro": {
+              "count": 6,
+              "names": null,
+              "raw": "6"
+            },
+            "proti": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "zdrzel_se": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "nehlasoval": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "result_raw": "Návrh A. byl přijat jako usnesení číslo: UR-404-46/26",
+            "adopted_resolution_number": "UR-404-46/26"
+          }
+        ],
+        "resolution_numbers_mentioned": [
+          "UR-274-30/26",
+          "UR-404-46/26"
+        ],
+        "raw_text": "Předkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nProgram jednání\n1. Určení zapisovatelů, předsedajícího, příp. ověřovatelů\n2. Schválení programu jednání\n3. Aktuální informace vedení města\n4. Rozpočtové opatření 13/2026\n5. Zveřejnění záměru na pronájem části pozemku č. parc. 1934/3 (lokalita sídliště)\n6. Změna termínu plnění Usnesení č. UR-274-30/26 (bod číslo 7)\n7. Uzavření Dodatku č. 1 k \"Pachtovní smlouvě-vodovodní síť Pečky\"\n8. Uzavření Dodatku č. 1 k „Pachtovní smlouvě-kanalizace\"\n9. Zadání VZMR \"IP audio systém Harmonys\"\n10. Sazebník úhrad pro účetní období roku 2027\n11. Kontrola plnění usnesení\n12. Diskuse, různé\n13. Úkoly vyplývající z jednání rady města\n\n\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Milan Paluska\n\nRada města schvaluje návrh programu jednání.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-404-46/26\nzodpovídá:\n\ntermín:\nIHNED (21. 12. 2026)\nProjednávání bodu bylo ukončeno"
+      },
+      {
+        "number": 3,
+        "title_raw": "Aktuální informace vedení města",
+        "heading_raw": "3. Aktuální informace vedení města (bod číslo 3)",
+        "predkladatel": "Milan Paluska",
+        "votes": [],
+        "resolution_numbers_mentioned": [],
+        "raw_text": "Předkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nstarosta města\n\n- informace o termínech zasedání ZM v roce 2027: 10.3., 9.6., 8.9., 10.11., 15.12.\n\n- identifikované poruchy vodovodního řadu v minulém týdnu, byly odstraněny dvě poruchy vody\n\n- informace o opravě střechy nad školní družinou\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska\n\nRada bere informace k bodu č. 3 - Aktuální informace vedení města na vědomí.\n\nProjednávání bodu bylo ukončeno"
+      },
+      {
+        "number": 4,
+        "title_raw": "Rozpočtové opatření 13/2026",
+        "heading_raw": "4. Rozpočtové opatření 13/2026 (bod číslo 4)",
+        "predkladatel": "Milan Paluska",
+        "votes": [
+          {
+            "raw_text": "pro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0",
+            "pro": {
+              "count": 6,
+              "names": null,
+              "raw": "6"
+            },
+            "proti": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "zdrzel_se": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "nehlasoval": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "result_raw": "Návrh A. byl přijat jako usnesení číslo: UR-405-46/26",
+            "adopted_resolution_number": "UR-405-46/26"
+          }
+        ],
+        "resolution_numbers_mentioned": [
+          "UR-405-46/26"
+        ],
+        "raw_text": "Předkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nPředkládáme rozpočtová opatření v kompetenci RM.\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Milan Paluska\n\nRada města schvaluje rozpočtová opatření č. 13/2026.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-405-46/26\nzodpovídá:\n\ntermín:\nIHNED (7. 12. 2026)\nProjednávání bodu bylo ukončeno"
+      },
+      {
+        "number": 5,
+        "title_raw": "Zveřejnění záměru na pronájem části pozemku č. parc. 1934/3 (lokalita sídliště)",
+        "heading_raw": "5. Zveřejnění záměru na pronájem části pozemku č. parc. 1934/3 (lokalita sídliště) (bod číslo 5)",
+        "predkladatel": "Jana Najbrtová",
+        "votes": [
+          {
+            "raw_text": "pro:\n0\nproti\n5\nzdržel se:\n1\nnehlasoval:\n0",
+            "pro": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "proti": {
+              "count": 5,
+              "names": null,
+              "raw": "5"
+            },
+            "zdrzel_se": {
+              "count": 1,
+              "names": null,
+              "raw": "1"
+            },
+            "nehlasoval": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "result_raw": "Návrh nebyl přijat",
+            "adopted_resolution_number": null
+          }
+        ],
+        "resolution_numbers_mentioned": [],
+        "raw_text": "Předkladatel: Jana Najbrtová\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nPředkládáme radě města žádost █​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​, který požaduje pronájem části pozemku č. parc. 1934/3 v k.ú. Pečky-lokalita sídliště. Na tento pozemek by chtěl umístit zahradní domek, kde by uskladnil 3-kolový elektrický vozík. Na základě této žádosti navrhujeme zveřejnit záměr (za stejných podmínek jako u plechové garáže v majetku █​█​█​█​█​█​█​█​█​ u čp. 746-748).\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Ing. Martin Jedlička, Milan Paluska\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Jana Najbrtová\n\nRada města Pečky schvaluje zveřejnit záměr na pronájem části pozemku č. parc. 1934/3 (cca do 10 m2) v obci a k.ú. Pečky u bytového domu čp. 794-796 za těchto podmínek:\n\n-pronájem se týká části pozemku na stavbu zahradního domku u bytového domu čp. 794-796 (cca do 10 m2)\n\n-nájem činí 200,- Kč/stání/měsíc (tzn. 2.400,- Kč/rok)\n\n-nájemní smlouva bude uzavřena od 1.2. 2027 na dobu neurčitou s výpovědní lhůtou 3 měsíce\n\n-pronajímatel zajistí sepsání nájemní smlouvy\n\nHlasování\npro:\n0\nproti\n5\nzdržel se:\n1\nnehlasoval:\n0\nNávrh nebyl přijat\nProjednávání bodu bylo ukončeno"
+      },
+      {
+        "number": 6,
+        "title_raw": "Změna termínu plnění Usnesení č. UR-274-30/26 (bod číslo 7)",
+        "heading_raw": "6. Změna termínu plnění Usnesení č. UR-274-30/26 (bod číslo 7) (bod číslo 6)",
+        "predkladatel": "Jana Najbrtová",
+        "votes": [
+          {
+            "raw_text": "pro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0",
+            "pro": {
+              "count": 6,
+              "names": null,
+              "raw": "6"
+            },
+            "proti": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "zdrzel_se": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "nehlasoval": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "result_raw": "Návrh A. byl přijat jako usnesení číslo: UR-406-46/26",
+            "adopted_resolution_number": "UR-406-46/26"
+          }
+        ],
+        "resolution_numbers_mentioned": [
+          "UR-274-30/26",
+          "UR-406-46/26"
+        ],
+        "raw_text": "Předkladatel: Jana Najbrtová\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nDovolujeme si požádat o prodloužení termínu plnění úkolu vyplývajícího z Usnesení RM č. UR-274-30/26 (Žádost o odkoupení pozemku č. parc. 1467/1 v obci a k.ú. Pečky-█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​). Důvodem prodloužení termínu je další předložená žádost na tento pozemek (█​█​█​█​█​█​█​█​. Oba žadatele obdrželi písemné vyrozumění, že jejich požadavek bude předložen na prvním zasedání ZM v roce 2027.\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska, Ing. Hana Kuprová, Ing. Martin Jedlička\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Jana Najbrtová\n\nRada města schvaluje prodloužení termínu plnění usnesení UR-274-30/26 z termínu 31.12. 2026 na termín 30.6. 2027.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-406-46/26\nzodpovídá:\nJana Najbrtová\ntermín:\n30. 6. 2027\nProjednávání bodu bylo ukončeno"
+      },
+      {
+        "number": 7,
+        "title_raw": "Uzavření Dodatku č. 1 k \"Pachtovní smlouvě-vodovodní síť Pečky\"",
+        "heading_raw": "7. Uzavření Dodatku č. 1 k \"Pachtovní smlouvě-vodovodní síť Pečky\" (bod číslo 7)",
+        "predkladatel": "Jana Najbrtová",
+        "votes": [
+          {
+            "raw_text": "pro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0",
+            "pro": {
+              "count": 6,
+              "names": null,
+              "raw": "6"
+            },
+            "proti": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "zdrzel_se": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "nehlasoval": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "result_raw": "Návrh A. byl přijat jako usnesení číslo: UR-407-46/26",
+            "adopted_resolution_number": "UR-407-46/26"
+          }
+        ],
+        "resolution_numbers_mentioned": [
+          "UR-407-46/26"
+        ],
+        "raw_text": "Předkladatel: Jana Najbrtová\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nDle Pachtovní smlouvy ze dne 22.12. 2025, čl.5, bod 5.3 si jako Propachtovatel vyhrazujeme právo jednostranně navýšit Pachtovné pro následující kalendářní rok, a to o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se bude navyšovat vždy k prvnímu měsíci toho kterého kalendářního roku trvání této smlouvy s tím, že Propachtovatel tuto skutečnost bez zbytečného odkladu oznámí písemně Pachtýři. Míra inflace k 31.10. 2026 činí 2,4%. tzn. 6,366.000,-Kč/rok (nájem hrazený za rok 2026) x 1,024 = 6,518.784,-kč/rok (+DPH).\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Ivana Trčková, Milan Paluska, Zdeněk Fejfar, Ing. Petr Zedník\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Jana Najbrtová\n\nRada města schvaluje uzavřít Dodatek č. 1 k „Pachtovní smlouvě-vodovodní síť Pečky“ ze dne 22.12. 2025 mezi Městem Pečky a Pečeckými službami, s.r.o.. Předmětem dodatku bude navýšení Pachtovného o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se od 1.1. 2027 zvyšuje na 6,518.784,-Kč/rok+DPH.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-407-46/26\nzodpovídá:\nJana Najbrtová\ntermín:\n28. 2. 2027\nProjednávání bodu bylo ukončeno"
+      },
+      {
+        "number": 8,
+        "title_raw": "Uzavření Dodatku č. 1 k „Pachtovní smlouvě-kanalizace\"",
+        "heading_raw": "8. Uzavření Dodatku č. 1 k „Pachtovní smlouvě-kanalizace\" (bod číslo 8)",
+        "predkladatel": "Jana Najbrtová",
+        "votes": [
+          {
+            "raw_text": "pro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0",
+            "pro": {
+              "count": 6,
+              "names": null,
+              "raw": "6"
+            },
+            "proti": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "zdrzel_se": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "nehlasoval": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "result_raw": "Návrh A. byl přijat jako usnesení číslo: UR-408-46/26",
+            "adopted_resolution_number": "UR-408-46/26"
+          }
+        ],
+        "resolution_numbers_mentioned": [
+          "UR-408-46/26"
+        ],
+        "raw_text": "Předkladatel: Jana Najbrtová\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nDle Pachtovní smlouvy ze dne 22.12.2025, čl.5, bod 5.3 si jako Propachtovatel vyhrazujeme právo jednostranně navýšit Pachtovné pro následující kalendářní rok, a to o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se bude navyšovat vždy k prvnímu měsíci toho kterého kalendářního roku trvání této smlouvy s tím, že Propachtovatel tuto skutečnost bez zbytečného odkladu oznámí písemně Pachtýři. Míra inflace k 31.10. 2026 činí 2,4%. tzn. 5,595.000,-Kč/rok (nájem hrazený za rok 2026) x 1,024 = 5,729.280,-kč/rok (+DPH).\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska, Zdeněk Fejfar\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Jana Najbrtová\n\nRada města schvaluje uzavřít Dodatek č. 1 k „Pachtovní smlouvě-kanalizace\" ze dne 22.12. 2025 mezi Městem Pečky a Pečeckými službami, s.r.o. Předmětem dodatku bude navýšení Pachtovného o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se od 1.1. 2027 zvyšuje na 5,729.280,-Kč/rok+DPH.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-408-46/26\nzodpovídá:\nJana Najbrtová\ntermín:\n28. 2. 2027\nProjednávání bodu bylo ukončeno"
+      },
+      {
+        "number": 9,
+        "title_raw": "Zadání VZMR \"IP audio systém Harmonys\"",
+        "heading_raw": "9. Zadání VZMR \"IP audio systém Harmonys\" (bod číslo 9)",
+        "predkladatel": "Michala Dekiská",
+        "votes": [
+          {
+            "raw_text": "pro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0",
+            "pro": {
+              "count": 6,
+              "names": null,
+              "raw": "6"
+            },
+            "proti": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "zdrzel_se": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "nehlasoval": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "result_raw": "Návrh A. byl přijat jako usnesení číslo: UR-409-46/26",
+            "adopted_resolution_number": "UR-409-46/26"
+          },
+          {
+            "raw_text": "pro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0",
+            "pro": {
+              "count": 6,
+              "names": null,
+              "raw": "6"
+            },
+            "proti": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "zdrzel_se": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "nehlasoval": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "result_raw": "Návrh B. byl přijat jako usnesení číslo: UR-410-46/26",
+            "adopted_resolution_number": "UR-410-46/26"
+          }
+        ],
+        "resolution_numbers_mentioned": [
+          "UR-409-46/26",
+          "UR-410-46/26"
+        ],
+        "raw_text": "Předkladatel: Michala Dekiská\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nZákladní škola Pečky, okres Kolín, IČ: 49862456, příspěvková organizace Města Pečky, jako zadavatel, provedla za účelem zadání VZMR na dodávky k akci \"IP audio systém Harmonys\" průzkum trhu.\n\nNa základě doručených nabídek navrhuje zadavatel uzavření objednávky mezi Základní školou Pečky, okres Kolín a vybraným dodavatelem VISTECH s.r.o., se sídlem: Újezdská 296, 252 43 Průhonice, IČ: 07781806, za cenu 471 942,00 Kč bez DPH, tj. 571 049,82 Kč včetně DPH.\n\nV souladu s ust. čl. 4. bodu 4) Pravidel k zadávání VZMR v platném znění předkládá zadavatel úmysl zadat objednávku RM ke schválení.\n\nDále Základní škola Pečky, okres Kolín žádá o souhlas s převodem finančních prostředků ve výši 360 000,00 Kč z rezervního fondu do fondu investic a následné čerpání investičního fondu ve výši 571 049,82 Kč na pořízení IP audio systému Harmonys.\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska, Ing. Martin Jedlička, Ing. Hana Kuprová, Zdeněk Fejfar\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Michala Dekiská\n\nRada města schvaluje uzavření objednávky mezi Základní školou Pečky, okres Kolín a vybraným dodavatelem VISTECH s.r.o., se sídlem: Újezdská 296, 252 43 Průhonice, IČ: 07781806, na plnění veřejné zakázky malého rozsahu na dodávky k akci \"IP audio systém Harmonys\" za cenu 471 942,00 Kč bez DPH, tj. 571 049,82 Kč včetně DPH.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-409-46/26\nzodpovídá:\nMichala Dekiská\ntermín:\n31. 12. 2026\n\nPředsedající zahájil hlasování o návrhu usnesení \"B\" v tomto znění:\n\nNavrhovatel: Michala Dekiská\n\nRada města schvaluje Základní škole Pečky, okres Kolín převod finančních prostředků ve výši 360 000,00 Kč z rezervního fondu do fondu investic a následné čerpání investičního fondu ve výši 571 049,82 Kč na pořízení IP audio systému Harmonys.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh B. byl přijat jako usnesení číslo: UR-410-46/26\nzodpovídá:\nMichala Dekiská\ntermín:\n31. 3. 2027\nProjednávání bodu bylo ukončeno"
+      },
+      {
+        "number": 10,
+        "title_raw": "Sazebník úhrad pro účetní období roku 2027",
+        "heading_raw": "10. Sazebník úhrad pro účetní období roku 2027 (bod číslo 10)",
+        "predkladatel": "Milan Paluska",
+        "votes": [
+          {
+            "raw_text": "pro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0",
+            "pro": {
+              "count": 6,
+              "names": null,
+              "raw": "6"
+            },
+            "proti": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "zdrzel_se": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "nehlasoval": {
+              "count": 0,
+              "names": null,
+              "raw": "0"
+            },
+            "result_raw": "Návrh A. byl přijat jako usnesení číslo: UR-411-46/26",
+            "adopted_resolution_number": "UR-411-46/26"
+          }
+        ],
+        "resolution_numbers_mentioned": [
+          "UR-411-46/26"
+        ],
+        "raw_text": "Předkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nPodle zákona č.106/1999 Sb., o svobodném přístupu k informacím, může fyzická nebo právnická osoba požádat Městský úřad Pečky a jeho orgány o informaci. Pokud jde o obsáhlejší informaci spojenou s vyhledáváním archivních podkladů, lze po žadateli požadovat finanční úhradu. Sazebník úhrad stanovuje výši nákladů na přípravu a zpracování informace, jakož i náklady na mimořádně rozsáhlé vyhledání informace. Kopírování dokumentů v oboustranném formátu. Sazba je odvozena z nákladů na platy a ostatní osobní náklady s vyhledáním informace spojené.\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Milan Paluska\n\nRada města schvaluje upravený Sazebník úhrad pro rok 2027. Sazba za hodinu výkonu se zvyšuje na 370 Kč.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-411-46/26\nzodpovídá:\n\ntermín:\nIHNED (21. 12. 2026)\nProjednávání bodu bylo ukončeno"
+      },
+      {
+        "number": 11,
+        "title_raw": "Kontrola plnění usnesení",
+        "heading_raw": "11. Kontrola plnění usnesení (bod číslo 11)",
+        "predkladatel": "Milan Paluska",
+        "votes": [],
+        "resolution_numbers_mentioned": [],
+        "raw_text": "Předkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska, Pavlína Nepovímová\nProjednávání bodu bylo ukončeno"
+      },
+      {
+        "number": 12,
+        "title_raw": "Diskuse, různé",
+        "heading_raw": "12. Diskuse, různé (bod číslo 12)",
+        "predkladatel": "Milan Paluska",
+        "votes": [],
+        "resolution_numbers_mentioned": [],
+        "raw_text": "Předkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska, Ing. Hana Kuprová\n\nRada bere informace k bodu č. 12 - Diskuse, různé na vědomí.\n\nProjednávání bodu bylo ukončeno"
+      },
+      {
+        "number": 13,
+        "title_raw": "Úkoly vyplývající z jednání rady města",
+        "heading_raw": "13. Úkoly vyplývající z jednání rady města (bod číslo 13)",
+        "predkladatel": "Milan Paluska",
+        "votes": [],
+        "resolution_numbers_mentioned": [],
+        "raw_text": "Předkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska\n\nRada bere informace k bodu č. 13 - Úkoly vyplývající z jednání rady města na vědomí.\n\nProjednávání bodu bylo ukončeno\n\nJednání ukončeno 21.12.2026 v 15:53:48\n\n\nOvěřeno ověřovateli:\n1)   22. 12. 2026 11:23\nIng. Martin Jedlička\n2)   22. 12. 2026 10:38\nIng. Hana Kuprová"
+      }
+    ],
+    "full_text": "ZÁPIS ze schůze rady č. 46/2026\nMěsto Pečky\ndatum: 21. 12. 2026, čas: 15:00​\nÚvodní prezence:\nPřítomni:\n(6) Zdeněk Fejfar, Ing. Martin Jedlička, Ing. Hana Kuprová, Milan Paluska, Ivana Trčková, Ing. Petr Zedník\nOmluveni:\n(1) Ing. Petr Dürr\nNepřítomni:\n(0)\nDalší přítomní a hosté:\n\n\nPřítomno je 6 z 7 členů a rada je usnášeníschopná.\n\nJednání zahájeno 21.12.2026 v 15:05:08\n\n1. Určení zapisovatelů, předsedajícího, příp. ověřovatelů (bod číslo 1)\n\nPředkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nPředsedající navrhl jednotlivé členy pracovních komisí\n\nPředsedající:\nMilan Paluska\nZapisovatelé:\nPavlína Nepovímová\nZápis podepisující osoba:\nIng. Hana Kuprová, Ing. Martin Jedlička\n\nBod byl přijat bez hlasování.\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska\nProjednávání bodu bylo ukončeno\n2. Schválení programu jednání (bod číslo 2)\n\nPředkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nProgram jednání\n1. Určení zapisovatelů, předsedajícího, příp. ověřovatelů\n2. Schválení programu jednání\n3. Aktuální informace vedení města\n4. Rozpočtové opatření 13/2026\n5. Zveřejnění záměru na pronájem části pozemku č. parc. 1934/3 (lokalita sídliště)\n6. Změna termínu plnění Usnesení č. UR-274-30/26 (bod číslo 7)\n7. Uzavření Dodatku č. 1 k \"Pachtovní smlouvě-vodovodní síť Pečky\"\n8. Uzavření Dodatku č. 1 k „Pachtovní smlouvě-kanalizace\"\n9. Zadání VZMR \"IP audio systém Harmonys\"\n10. Sazebník úhrad pro účetní období roku 2027\n11. Kontrola plnění usnesení\n12. Diskuse, různé\n13. Úkoly vyplývající z jednání rady města\n\n\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Milan Paluska\n\nRada města schvaluje návrh programu jednání.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-404-46/26\nzodpovídá:\n\ntermín:\nIHNED (21. 12. 2026)\nProjednávání bodu bylo ukončeno\n3. Aktuální informace vedení města (bod číslo 3)\n\nPředkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nstarosta města\n\n- informace o termínech zasedání ZM v roce 2027: 10.3., 9.6., 8.9., 10.11., 15.12.\n\n- identifikované poruchy vodovodního řadu v minulém týdnu, byly odstraněny dvě poruchy vody\n\n- informace o opravě střechy nad školní družinou\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska\n\nRada bere informace k bodu č. 3 - Aktuální informace vedení města na vědomí.\n\nProjednávání bodu bylo ukončeno\n4. Rozpočtové opatření 13/2026 (bod číslo 4)\n\nPředkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nPředkládáme rozpočtová opatření v kompetenci RM.\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Milan Paluska\n\nRada města schvaluje rozpočtová opatření č. 13/2026.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-405-46/26\nzodpovídá:\n\ntermín:\nIHNED (7. 12. 2026)\nProjednávání bodu bylo ukončeno\n5. Zveřejnění záměru na pronájem části pozemku č. parc. 1934/3 (lokalita sídliště) (bod číslo 5)\n\nPředkladatel: Jana Najbrtová\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nPředkládáme radě města žádost █​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​, který požaduje pronájem části pozemku č. parc. 1934/3 v k.ú. Pečky-lokalita sídliště. Na tento pozemek by chtěl umístit zahradní domek, kde by uskladnil 3-kolový elektrický vozík. Na základě této žádosti navrhujeme zveřejnit záměr (za stejných podmínek jako u plechové garáže v majetku █​█​█​█​█​█​█​█​█​ u čp. 746-748).\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Ing. Martin Jedlička, Milan Paluska\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Jana Najbrtová\n\nRada města Pečky schvaluje zveřejnit záměr na pronájem části pozemku č. parc. 1934/3 (cca do 10 m2) v obci a k.ú. Pečky u bytového domu čp. 794-796 za těchto podmínek:\n\n-pronájem se týká části pozemku na stavbu zahradního domku u bytového domu čp. 794-796 (cca do 10 m2)\n\n-nájem činí 200,- Kč/stání/měsíc (tzn. 2.400,- Kč/rok)\n\n-nájemní smlouva bude uzavřena od 1.2. 2027 na dobu neurčitou s výpovědní lhůtou 3 měsíce\n\n-pronajímatel zajistí sepsání nájemní smlouvy\n\nHlasování\npro:\n0\nproti\n5\nzdržel se:\n1\nnehlasoval:\n0\nNávrh nebyl přijat\nProjednávání bodu bylo ukončeno\n6. Změna termínu plnění Usnesení č. UR-274-30/26 (bod číslo 7) (bod číslo 6)\n\nPředkladatel: Jana Najbrtová\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nDovolujeme si požádat o prodloužení termínu plnění úkolu vyplývajícího z Usnesení RM č. UR-274-30/26 (Žádost o odkoupení pozemku č. parc. 1467/1 v obci a k.ú. Pečky-█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​█​). Důvodem prodloužení termínu je další předložená žádost na tento pozemek (█​█​█​█​█​█​█​█​. Oba žadatele obdrželi písemné vyrozumění, že jejich požadavek bude předložen na prvním zasedání ZM v roce 2027.\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska, Ing. Hana Kuprová, Ing. Martin Jedlička\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Jana Najbrtová\n\nRada města schvaluje prodloužení termínu plnění usnesení UR-274-30/26 z termínu 31.12. 2026 na termín 30.6. 2027.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-406-46/26\nzodpovídá:\nJana Najbrtová\ntermín:\n30. 6. 2027\nProjednávání bodu bylo ukončeno\n7. Uzavření Dodatku č. 1 k \"Pachtovní smlouvě-vodovodní síť Pečky\" (bod číslo 7)\n\nPředkladatel: Jana Najbrtová\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nDle Pachtovní smlouvy ze dne 22.12. 2025, čl.5, bod 5.3 si jako Propachtovatel vyhrazujeme právo jednostranně navýšit Pachtovné pro následující kalendářní rok, a to o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se bude navyšovat vždy k prvnímu měsíci toho kterého kalendářního roku trvání této smlouvy s tím, že Propachtovatel tuto skutečnost bez zbytečného odkladu oznámí písemně Pachtýři. Míra inflace k 31.10. 2026 činí 2,4%. tzn. 6,366.000,-Kč/rok (nájem hrazený za rok 2026) x 1,024 = 6,518.784,-kč/rok (+DPH).\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Ivana Trčková, Milan Paluska, Zdeněk Fejfar, Ing. Petr Zedník\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Jana Najbrtová\n\nRada města schvaluje uzavřít Dodatek č. 1 k „Pachtovní smlouvě-vodovodní síť Pečky“ ze dne 22.12. 2025 mezi Městem Pečky a Pečeckými službami, s.r.o.. Předmětem dodatku bude navýšení Pachtovného o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se od 1.1. 2027 zvyšuje na 6,518.784,-Kč/rok+DPH.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-407-46/26\nzodpovídá:\nJana Najbrtová\ntermín:\n28. 2. 2027\nProjednávání bodu bylo ukončeno\n8. Uzavření Dodatku č. 1 k „Pachtovní smlouvě-kanalizace\" (bod číslo 8)\n\nPředkladatel: Jana Najbrtová\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nDle Pachtovní smlouvy ze dne 22.12.2025, čl.5, bod 5.3 si jako Propachtovatel vyhrazujeme právo jednostranně navýšit Pachtovné pro následující kalendářní rok, a to o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se bude navyšovat vždy k prvnímu měsíci toho kterého kalendářního roku trvání této smlouvy s tím, že Propachtovatel tuto skutečnost bez zbytečného odkladu oznámí písemně Pachtýři. Míra inflace k 31.10. 2026 činí 2,4%. tzn. 5,595.000,-Kč/rok (nájem hrazený za rok 2026) x 1,024 = 5,729.280,-kč/rok (+DPH).\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska, Zdeněk Fejfar\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Jana Najbrtová\n\nRada města schvaluje uzavřít Dodatek č. 1 k „Pachtovní smlouvě-kanalizace\" ze dne 22.12. 2025 mezi Městem Pečky a Pečeckými službami, s.r.o. Předmětem dodatku bude navýšení Pachtovného o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se od 1.1. 2027 zvyšuje na 5,729.280,-Kč/rok+DPH.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-408-46/26\nzodpovídá:\nJana Najbrtová\ntermín:\n28. 2. 2027\nProjednávání bodu bylo ukončeno\n9. Zadání VZMR \"IP audio systém Harmonys\" (bod číslo 9)\n\nPředkladatel: Michala Dekiská\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nZákladní škola Pečky, okres Kolín, IČ: 49862456, příspěvková organizace Města Pečky, jako zadavatel, provedla za účelem zadání VZMR na dodávky k akci \"IP audio systém Harmonys\" průzkum trhu.\n\nNa základě doručených nabídek navrhuje zadavatel uzavření objednávky mezi Základní školou Pečky, okres Kolín a vybraným dodavatelem VISTECH s.r.o., se sídlem: Újezdská 296, 252 43 Průhonice, IČ: 07781806, za cenu 471 942,00 Kč bez DPH, tj. 571 049,82 Kč včetně DPH.\n\nV souladu s ust. čl. 4. bodu 4) Pravidel k zadávání VZMR v platném znění předkládá zadavatel úmysl zadat objednávku RM ke schválení.\n\nDále Základní škola Pečky, okres Kolín žádá o souhlas s převodem finančních prostředků ve výši 360 000,00 Kč z rezervního fondu do fondu investic a následné čerpání investičního fondu ve výši 571 049,82 Kč na pořízení IP audio systému Harmonys.\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska, Ing. Martin Jedlička, Ing. Hana Kuprová, Zdeněk Fejfar\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Michala Dekiská\n\nRada města schvaluje uzavření objednávky mezi Základní školou Pečky, okres Kolín a vybraným dodavatelem VISTECH s.r.o., se sídlem: Újezdská 296, 252 43 Průhonice, IČ: 07781806, na plnění veřejné zakázky malého rozsahu na dodávky k akci \"IP audio systém Harmonys\" za cenu 471 942,00 Kč bez DPH, tj. 571 049,82 Kč včetně DPH.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-409-46/26\nzodpovídá:\nMichala Dekiská\ntermín:\n31. 12. 2026\n\nPředsedající zahájil hlasování o návrhu usnesení \"B\" v tomto znění:\n\nNavrhovatel: Michala Dekiská\n\nRada města schvaluje Základní škole Pečky, okres Kolín převod finančních prostředků ve výši 360 000,00 Kč z rezervního fondu do fondu investic a následné čerpání investičního fondu ve výši 571 049,82 Kč na pořízení IP audio systému Harmonys.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh B. byl přijat jako usnesení číslo: UR-410-46/26\nzodpovídá:\nMichala Dekiská\ntermín:\n31. 3. 2027\nProjednávání bodu bylo ukončeno\n10. Sazebník úhrad pro účetní období roku 2027 (bod číslo 10)\n\nPředkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nDůvodová zpráva:\n\nPodle zákona č.106/1999 Sb., o svobodném přístupu k informacím, může fyzická nebo právnická osoba požádat Městský úřad Pečky a jeho orgány o informaci. Pokud jde o obsáhlejší informaci spojenou s vyhledáváním archivních podkladů, lze po žadateli požadovat finanční úhradu. Sazebník úhrad stanovuje výši nákladů na přípravu a zpracování informace, jakož i náklady na mimořádně rozsáhlé vyhledání informace. Kopírování dokumentů v oboustranném formátu. Sazba je odvozena z nákladů na platy a ostatní osobní náklady s vyhledáním informace spojené.\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska\n\nPředsedající zahájil hlasování o návrhu usnesení \"A\" v tomto znění:\n\nNavrhovatel: Milan Paluska\n\nRada města schvaluje upravený Sazebník úhrad pro rok 2027. Sazba za hodinu výkonu se zvyšuje na 370 Kč.\n\nHlasování\npro:\n6\nproti\n0\nzdržel se:\n0\nnehlasoval:\n0\nNávrh A. byl přijat jako usnesení číslo: UR-411-46/26\nzodpovídá:\n\ntermín:\nIHNED (21. 12. 2026)\nProjednávání bodu bylo ukončeno\n11. Kontrola plnění usnesení (bod číslo 11)\n\nPředkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska, Pavlína Nepovímová\nProjednávání bodu bylo ukončeno\n12. Diskuse, různé (bod číslo 12)\n\nPředkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska, Ing. Hana Kuprová\n\nRada bere informace k bodu č. 12 - Diskuse, různé na vědomí.\n\nProjednávání bodu bylo ukončeno\n13. Úkoly vyplývající z jednání rady města (bod číslo 13)\n\nPředkladatel: Milan Paluska\n\nProjednávání bodu bylo zahájeno\n\nDiskuze zahájena\n\nK tomuto bodu se vyjádřili: Milan Paluska\n\nRada bere informace k bodu č. 13 - Úkoly vyplývající z jednání rady města na vědomí.\n\nProjednávání bodu bylo ukončeno\n\nJednání ukončeno 21.12.2026 v 15:53:48\n\n\nOvěřeno ověřovateli:\n1)   22. 12. 2026 11:23\nIng. Martin Jedlička\n2)   22. 12. 2026 10:38\nIng. Hana Kuprová"
+  },
+  "resolutions": {
+    "status": "ok",
+    "url": "https://mesto-pecky.usneseni.cz/verejne/deb4042c-f88a-11f1-8f00-0242c0a80002/usneseni/",
+    "fetched_at": "2026-12-29T09:48:40.883Z",
+    "items": [
+      {
+        "number_raw": "UR-404-46/26",
+        "detail_id": 170086,
+        "detail_url": "https://mesto-pecky.usneseni.cz/verejne/usneseni/170086?mod=rada",
+        "agenda_item_raw": "Schválení programu jednání",
+        "text_verbatim": "Rada města schvaluje návrh programu jednání.",
+        "cell_text_raw": "Bod programu: Schválení programu jednání\n\nText přijatého usnesení: \nRada města schvaluje návrh programu jednání.",
+        "date_raw": "21. 12. 2026",
+        "date_iso": "2026-12-21",
+        "responsible_raw": "",
+        "deadline_raw": "IHNED (21. 12. 2026)",
+        "vote": {
+          "raw_text": "pro: 6 proti: 0 zdržel se: 0",
+          "pro": {
+            "count": 6,
+            "names": null,
+            "raw": "6"
+          },
+          "proti": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          },
+          "zdrzel_se": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          }
+        },
+        "detail": {
+          "number_raw": "UR-404-46/26",
+          "text_verbatim": "Rada města schvaluje návrh programu jednání.",
+          "typ_raw": "Standardní usnesení",
+          "zodpovida_raw": "",
+          "prijato_raw": "21. 12. 2026 na jednání č. 46/2026",
+          "prijato_date_iso": "2026-12-21",
+          "prijato_meeting_label": "46/2026",
+          "termin_raw": "IHNED (21. 12. 2026)",
+          "ukonceno_raw": "21. 12. 2026",
+          "ukonceno_date_iso": "2026-12-21",
+          "fields_raw": {
+            "Číslo usnesení": "UR-404-46/26",
+            "Typ usnesení": "Standardní usnesení",
+            "Text usnesení": "Rada města schvaluje návrh programu jednání.",
+            "Zodpovídá": "",
+            "Přijato": "21. 12. 2026 na jednání č. 46/2026",
+            "Termín": "IHNED (21. 12. 2026)",
+            "Ukončeno": "21. 12. 2026"
+          }
+        }
+      },
+      {
+        "number_raw": "UR-405-46/26",
+        "detail_id": 170527,
+        "detail_url": "https://mesto-pecky.usneseni.cz/verejne/usneseni/170527?mod=rada",
+        "agenda_item_raw": "Rozpočtové opatření 13/2026",
+        "text_verbatim": "Rada města schvaluje rozpočtová opatření č. 13/2026.",
+        "cell_text_raw": "Bod programu: Rozpočtové opatření 13/2026\n\nText přijatého usnesení: \nRada města schvaluje rozpočtová opatření č. 13/2026.",
+        "date_raw": "21. 12. 2026",
+        "date_iso": "2026-12-21",
+        "responsible_raw": "",
+        "deadline_raw": "IHNED (7. 12. 2026)",
+        "vote": {
+          "raw_text": "pro: 6 proti: 0 zdržel se: 0",
+          "pro": {
+            "count": 6,
+            "names": null,
+            "raw": "6"
+          },
+          "proti": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          },
+          "zdrzel_se": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          }
+        },
+        "detail": {
+          "number_raw": "UR-405-46/26",
+          "text_verbatim": "Rada města schvaluje rozpočtová opatření č. 13/2026.",
+          "typ_raw": "Standardní usnesení",
+          "zodpovida_raw": "",
+          "prijato_raw": "21. 12. 2026 na jednání č. 46/2026",
+          "prijato_date_iso": "2026-12-21",
+          "prijato_meeting_label": "46/2026",
+          "termin_raw": "IHNED (7. 12. 2026)",
+          "ukonceno_raw": "7. 12. 2026",
+          "ukonceno_date_iso": "2026-12-07",
+          "fields_raw": {
+            "Číslo usnesení": "UR-405-46/26",
+            "Typ usnesení": "Standardní usnesení",
+            "Text usnesení": "Rada města schvaluje rozpočtová opatření č. 13/2026.",
+            "Zodpovídá": "",
+            "Přijato": "21. 12. 2026 na jednání č. 46/2026",
+            "Termín": "IHNED (7. 12. 2026)",
+            "Ukončeno": "7. 12. 2026"
+          }
+        }
+      },
+      {
+        "number_raw": "UR-406-46/26",
+        "detail_id": 170268,
+        "detail_url": "https://mesto-pecky.usneseni.cz/verejne/usneseni/170268?mod=rada",
+        "agenda_item_raw": "Změna termínu plnění Usnesení č. UR-274-30/26 (bod číslo 7)",
+        "text_verbatim": "Rada města schvaluje prodloužení termínu plnění usnesení UR-274-30/26 z termínu 31.12. 2026 na termín 30.6. 2027.",
+        "cell_text_raw": "Bod programu: Změna termínu plnění Usnesení č. UR-274-30/26 (bod číslo 7)\n\nText přijatého usnesení: \nRada města schvaluje prodloužení termínu plnění usnesení UR-274-30/26 z termínu 31.12. 2026 na termín 30.6. 2027.",
+        "date_raw": "21. 12. 2026",
+        "date_iso": "2026-12-21",
+        "responsible_raw": "Jana Najbrtová",
+        "deadline_raw": "30. 6. 2027",
+        "vote": {
+          "raw_text": "pro: 6 proti: 0 zdržel se: 0",
+          "pro": {
+            "count": 6,
+            "names": null,
+            "raw": "6"
+          },
+          "proti": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          },
+          "zdrzel_se": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          }
+        },
+        "detail": {
+          "number_raw": "UR-406-46/26",
+          "text_verbatim": "Rada města schvaluje prodloužení termínu plnění usnesení UR-274-30/26 z termínu 31.12. 2026 na termín 30.6. 2027.",
+          "typ_raw": "Standardní usnesení",
+          "zodpovida_raw": "Jana Najbrtová",
+          "prijato_raw": "21. 12. 2026 na jednání č. 46/2026",
+          "prijato_date_iso": "2026-12-21",
+          "prijato_meeting_label": "46/2026",
+          "termin_raw": "30. 6. 2027",
+          "ukonceno_raw": "",
+          "ukonceno_date_iso": null,
+          "fields_raw": {
+            "Číslo usnesení": "UR-406-46/26",
+            "Typ usnesení": "Standardní usnesení",
+            "Text usnesení": "Rada města schvaluje prodloužení termínu plnění usnesení UR-274-30/26 z termínu 31.12. 2026 na termín 30.6. 2027.",
+            "Zodpovídá": "Jana Najbrtová",
+            "Přijato": "21. 12. 2026 na jednání č. 46/2026",
+            "Termín": "30. 6. 2027"
+          }
+        }
+      },
+      {
+        "number_raw": "UR-407-46/26",
+        "detail_id": 170271,
+        "detail_url": "https://mesto-pecky.usneseni.cz/verejne/usneseni/170271?mod=rada",
+        "agenda_item_raw": "Uzavření Dodatku č. 1 k \"Pachtovní smlouvě-vodovodní síť Pečky\"",
+        "text_verbatim": "Rada města schvaluje uzavřít Dodatek č. 1 k „Pachtovní smlouvě-vodovodní síť Pečky“ ze dne 22.12. 2025 mezi Městem Pečky a Pečeckými službami, s.r.o.. Předmětem dodatku bude navýšení Pachtovného o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se od 1.1. 2027 zvyšuje na 6,518.784,-Kč/rok+DPH.",
+        "cell_text_raw": "Bod programu: Uzavření Dodatku č. 1 k \"Pachtovní smlouvě-vodovodní síť Pečky\"\n\nText přijatého usnesení: \nRada města schvaluje uzavřít Dodatek č. 1 k „Pachtovní smlouvě-vodovodní síť Pečky“ ze dne 22.12. 2025 mezi Městem Pečky a Pečeckými službami, s.r.o.. Předmětem dodatku bude navýšení Pachtovného o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se od 1.1. 2027 zvyšuje na 6,518.784,-Kč/rok+DPH.",
+        "date_raw": "21. 12. 2026",
+        "date_iso": "2026-12-21",
+        "responsible_raw": "Jana Najbrtová",
+        "deadline_raw": "28. 2. 2027",
+        "vote": {
+          "raw_text": "pro: 6 proti: 0 zdržel se: 0",
+          "pro": {
+            "count": 6,
+            "names": null,
+            "raw": "6"
+          },
+          "proti": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          },
+          "zdrzel_se": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          }
+        },
+        "detail": {
+          "number_raw": "UR-407-46/26",
+          "text_verbatim": "Rada města schvaluje uzavřít Dodatek č. 1 k „Pachtovní smlouvě-vodovodní síť Pečky“ ze dne 22.12. 2025 mezi Městem Pečky a Pečeckými službami, s.r.o.. Předmětem dodatku bude navýšení Pachtovného o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se od 1.1. 2027 zvyšuje na 6,518.784,-Kč/rok+DPH.",
+          "typ_raw": "Standardní usnesení",
+          "zodpovida_raw": "Jana Najbrtová",
+          "prijato_raw": "21. 12. 2026 na jednání č. 46/2026",
+          "prijato_date_iso": "2026-12-21",
+          "prijato_meeting_label": "46/2026",
+          "termin_raw": "28. 2. 2027",
+          "ukonceno_raw": "",
+          "ukonceno_date_iso": null,
+          "fields_raw": {
+            "Číslo usnesení": "UR-407-46/26",
+            "Typ usnesení": "Standardní usnesení",
+            "Text usnesení": "Rada města schvaluje uzavřít Dodatek č. 1 k „Pachtovní smlouvě-vodovodní síť Pečky“ ze dne 22.12. 2025 mezi Městem Pečky a Pečeckými službami, s.r.o.. Předmětem dodatku bude navýšení Pachtovného o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se od 1.1. 2027 zvyšuje na 6,518.784,-Kč/rok+DPH.",
+            "Zodpovídá": "Jana Najbrtová",
+            "Přijato": "21. 12. 2026 na jednání č. 46/2026",
+            "Termín": "28. 2. 2027"
+          }
+        }
+      },
+      {
+        "number_raw": "UR-408-46/26",
+        "detail_id": 170272,
+        "detail_url": "https://mesto-pecky.usneseni.cz/verejne/usneseni/170272?mod=rada",
+        "agenda_item_raw": "Uzavření Dodatku č. 1 k „Pachtovní smlouvě-kanalizace\"",
+        "text_verbatim": "Rada města schvaluje uzavřít Dodatek č. 1 k „Pachtovní smlouvě-kanalizace\" ze dne 22.12. 2025 mezi Městem Pečky a Pečeckými službami, s.r.o. Předmětem dodatku bude navýšení Pachtovného o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se od 1.1. 2027 zvyšuje na 5,729.280,-Kč/rok+DPH.",
+        "cell_text_raw": "Bod programu: Uzavření Dodatku č. 1 k „Pachtovní smlouvě-kanalizace\"\n\nText přijatého usnesení: \nRada města schvaluje uzavřít Dodatek č. 1 k „Pachtovní smlouvě-kanalizace\" ze dne 22.12. 2025 mezi Městem Pečky a Pečeckými službami, s.r.o. Předmětem dodatku bude navýšení Pachtovného o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se od 1.1. 2027 zvyšuje na 5,729.280,-Kč/rok+DPH.",
+        "date_raw": "21. 12. 2026",
+        "date_iso": "2026-12-21",
+        "responsible_raw": "Jana Najbrtová",
+        "deadline_raw": "28. 2. 2027",
+        "vote": {
+          "raw_text": "pro: 6 proti: 0 zdržel se: 0",
+          "pro": {
+            "count": 6,
+            "names": null,
+            "raw": "6"
+          },
+          "proti": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          },
+          "zdrzel_se": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          }
+        },
+        "detail": {
+          "number_raw": "UR-408-46/26",
+          "text_verbatim": "Rada města schvaluje uzavřít Dodatek č. 1 k „Pachtovní smlouvě-kanalizace\" ze dne 22.12. 2025 mezi Městem Pečky a Pečeckými službami, s.r.o. Předmětem dodatku bude navýšení Pachtovného o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se od 1.1. 2027 zvyšuje na 5,729.280,-Kč/rok+DPH.",
+          "typ_raw": "Standardní usnesení",
+          "zodpovida_raw": "Jana Najbrtová",
+          "prijato_raw": "21. 12. 2026 na jednání č. 46/2026",
+          "prijato_date_iso": "2026-12-21",
+          "prijato_meeting_label": "46/2026",
+          "termin_raw": "28. 2. 2027",
+          "ukonceno_raw": "",
+          "ukonceno_date_iso": null,
+          "fields_raw": {
+            "Číslo usnesení": "UR-408-46/26",
+            "Typ usnesení": "Standardní usnesení",
+            "Text usnesení": "Rada města schvaluje uzavřít Dodatek č. 1 k „Pachtovní smlouvě-kanalizace\" ze dne 22.12. 2025 mezi Městem Pečky a Pečeckými službami, s.r.o. Předmětem dodatku bude navýšení Pachtovného o míru roční inflace vyhlášené ČSÚ k 31. 10. roku předcházejícího kalendářnímu roku, pro které se má Pachtovné zvýšit. Pachtovné se od 1.1. 2027 zvyšuje na 5,729.280,-Kč/rok+DPH.",
+            "Zodpovídá": "Jana Najbrtová",
+            "Přijato": "21. 12. 2026 na jednání č. 46/2026",
+            "Termín": "28. 2. 2027"
+          }
+        }
+      },
+      {
+        "number_raw": "UR-409-46/26",
+        "detail_id": 170313,
+        "detail_url": "https://mesto-pecky.usneseni.cz/verejne/usneseni/170313?mod=rada",
+        "agenda_item_raw": "Zadání VZMR \"IP audio systém Harmonys\"",
+        "text_verbatim": "Rada města schvaluje uzavření objednávky mezi Základní školou Pečky, okres Kolín a vybraným dodavatelem VISTECH s.r.o., se sídlem: Újezdská 296, 252 43 Průhonice, IČ: 07781806, na plnění veřejné zakázky malého rozsahu na dodávky k akci \"IP audio systém Harmonys\" za cenu 471 942,00 Kč bez DPH, tj. 571 049,82 Kč včetně DPH.",
+        "cell_text_raw": "Bod programu: Zadání VZMR \"IP audio systém Harmonys\"\n\nText přijatého usnesení: \nRada města schvaluje uzavření objednávky mezi Základní školou Pečky, okres Kolín a vybraným dodavatelem VISTECH s.r.o., se sídlem: Újezdská 296, 252 43 Průhonice, IČ: 07781806, na plnění veřejné zakázky malého rozsahu na dodávky k akci \"IP audio systém Harmonys\" za cenu 471 942,00 Kč bez DPH, tj. 571 049,82 Kč včetně DPH.",
+        "date_raw": "21. 12. 2026",
+        "date_iso": "2026-12-21",
+        "responsible_raw": "Michala Dekiská",
+        "deadline_raw": "31. 12. 2026",
+        "vote": {
+          "raw_text": "pro: 6 proti: 0 zdržel se: 0",
+          "pro": {
+            "count": 6,
+            "names": null,
+            "raw": "6"
+          },
+          "proti": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          },
+          "zdrzel_se": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          }
+        },
+        "detail": {
+          "number_raw": "UR-409-46/26",
+          "text_verbatim": "Rada města schvaluje uzavření objednávky mezi Základní školou Pečky, okres Kolín a vybraným dodavatelem VISTECH s.r.o., se sídlem: Újezdská 296, 252 43 Průhonice, IČ: 07781806, na plnění veřejné zakázky malého rozsahu na dodávky k akci \"IP audio systém Harmonys\" za cenu 471 942,00 Kč bez DPH, tj. 571 049,82 Kč včetně DPH.",
+          "typ_raw": "Standardní usnesení",
+          "zodpovida_raw": "Michala Dekiská",
+          "prijato_raw": "21. 12. 2026 na jednání č. 46/2026",
+          "prijato_date_iso": "2026-12-21",
+          "prijato_meeting_label": "46/2026",
+          "termin_raw": "31. 12. 2026",
+          "ukonceno_raw": "",
+          "ukonceno_date_iso": null,
+          "fields_raw": {
+            "Číslo usnesení": "UR-409-46/26",
+            "Typ usnesení": "Standardní usnesení",
+            "Text usnesení": "Rada města schvaluje uzavření objednávky mezi Základní školou Pečky, okres Kolín a vybraným dodavatelem VISTECH s.r.o., se sídlem: Újezdská 296, 252 43 Průhonice, IČ: 07781806, na plnění veřejné zakázky malého rozsahu na dodávky k akci \"IP audio systém Harmonys\" za cenu 471 942,00 Kč bez DPH, tj. 571 049,82 Kč včetně DPH.",
+            "Zodpovídá": "Michala Dekiská",
+            "Přijato": "21. 12. 2026 na jednání č. 46/2026",
+            "Termín": "31. 12. 2026"
+          }
+        }
+      },
+      {
+        "number_raw": "UR-410-46/26",
+        "detail_id": 170316,
+        "detail_url": "https://mesto-pecky.usneseni.cz/verejne/usneseni/170316?mod=rada",
+        "agenda_item_raw": "Zadání VZMR \"IP audio systém Harmonys\"",
+        "text_verbatim": "Rada města schvaluje Základní škole Pečky, okres Kolín převod finančních prostředků ve výši 360 000,00 Kč z rezervního fondu do fondu investic a následné čerpání investičního fondu ve výši 571 049,82 Kč na pořízení IP audio systému Harmonys.",
+        "cell_text_raw": "Bod programu: Zadání VZMR \"IP audio systém Harmonys\"\n\nText přijatého usnesení: \nRada města schvaluje Základní škole Pečky, okres Kolín převod finančních prostředků ve výši 360 000,00 Kč z rezervního fondu do fondu investic a následné čerpání investičního fondu ve výši 571 049,82 Kč na pořízení IP audio systému Harmonys.",
+        "date_raw": "21. 12. 2026",
+        "date_iso": "2026-12-21",
+        "responsible_raw": "Michala Dekiská",
+        "deadline_raw": "31. 3. 2027",
+        "vote": {
+          "raw_text": "pro: 6 proti: 0 zdržel se: 0",
+          "pro": {
+            "count": 6,
+            "names": null,
+            "raw": "6"
+          },
+          "proti": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          },
+          "zdrzel_se": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          }
+        },
+        "detail": {
+          "number_raw": "UR-410-46/26",
+          "text_verbatim": "Rada města schvaluje Základní škole Pečky, okres Kolín převod finančních prostředků ve výši 360 000,00 Kč z rezervního fondu do fondu investic a následné čerpání investičního fondu ve výši 571 049,82 Kč na pořízení IP audio systému Harmonys.",
+          "typ_raw": "Standardní usnesení",
+          "zodpovida_raw": "Michala Dekiská",
+          "prijato_raw": "21. 12. 2026 na jednání č. 46/2026",
+          "prijato_date_iso": "2026-12-21",
+          "prijato_meeting_label": "46/2026",
+          "termin_raw": "31. 3. 2027",
+          "ukonceno_raw": "",
+          "ukonceno_date_iso": null,
+          "fields_raw": {
+            "Číslo usnesení": "UR-410-46/26",
+            "Typ usnesení": "Standardní usnesení",
+            "Text usnesení": "Rada města schvaluje Základní škole Pečky, okres Kolín převod finančních prostředků ve výši 360 000,00 Kč z rezervního fondu do fondu investic a následné čerpání investičního fondu ve výši 571 049,82 Kč na pořízení IP audio systému Harmonys.",
+            "Zodpovídá": "Michala Dekiská",
+            "Přijato": "21. 12. 2026 na jednání č. 46/2026",
+            "Termín": "31. 3. 2027"
+          }
+        }
+      },
+      {
+        "number_raw": "UR-411-46/26",
+        "detail_id": 170328,
+        "detail_url": "https://mesto-pecky.usneseni.cz/verejne/usneseni/170328?mod=rada",
+        "agenda_item_raw": "Sazebník úhrad pro účetní období roku 2027",
+        "text_verbatim": "Rada města schvaluje upravený Sazebník úhrad pro rok 2027. Sazba za hodinu výkonu se zvyšuje na 370 Kč.",
+        "cell_text_raw": "Bod programu: Sazebník úhrad pro účetní období roku 2027\n\nText přijatého usnesení: \nRada města schvaluje upravený Sazebník úhrad pro rok 2027. Sazba za hodinu výkonu se zvyšuje na 370 Kč.",
+        "date_raw": "21. 12. 2026",
+        "date_iso": "2026-12-21",
+        "responsible_raw": "",
+        "deadline_raw": "IHNED (21. 12. 2026)",
+        "vote": {
+          "raw_text": "pro: 6 proti: 0 zdržel se: 0",
+          "pro": {
+            "count": 6,
+            "names": null,
+            "raw": "6"
+          },
+          "proti": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          },
+          "zdrzel_se": {
+            "count": 0,
+            "names": null,
+            "raw": "0"
+          }
+        },
+        "detail": {
+          "number_raw": "UR-411-46/26",
+          "text_verbatim": "Rada města schvaluje upravený Sazebník úhrad pro rok 2027. Sazba za hodinu výkonu se zvyšuje na 370 Kč.",
+          "typ_raw": "Standardní usnesení",
+          "zodpovida_raw": "",
+          "prijato_raw": "21. 12. 2026 na jednání č. 46/2026",
+          "prijato_date_iso": "2026-12-21",
+          "prijato_meeting_label": "46/2026",
+          "termin_raw": "IHNED (21. 12. 2026)",
+          "ukonceno_raw": "21. 12. 2026",
+          "ukonceno_date_iso": "2026-12-21",
+          "fields_raw": {
+            "Číslo usnesení": "UR-411-46/26",
+            "Typ usnesení": "Standardní usnesení",
+            "Text usnesení": "Rada města schvaluje upravený Sazebník úhrad pro rok 2027. Sazba za hodinu výkonu se zvyšuje na 370 Kč.",
+            "Zodpovídá": "",
+            "Přijato": "21. 12. 2026 na jednání č. 46/2026",
+            "Termín": "IHNED (21. 12. 2026)",
+            "Ukončeno": "21. 12. 2026"
+          }
+        }
+      }
+    ]
+  }
 }

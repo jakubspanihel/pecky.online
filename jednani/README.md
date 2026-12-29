@@ -794,20 +794,24 @@ Nesprávný štítek je horší než žádný.
 
 ## Porovnání usnesení s usneseni.cz
 
-**Povinné při každé kontrole nových jednání** (i když žádné nepřibylo).
-Porovnávají se všechna usnesení rady a zastupitelstva: číslo, bod programu,
-text, počty hlasů a jména. **Přednost má vždy usneseni.cz:** liší-li se naše
-data, opraví se podle zdroje.
+**Porovnává se jen to, co v běhu přibylo:** nově přidané jednání rady nebo
+zastupitelstva s usneseními, případně jednání, u kterého běh doplnil zápis
+a usnesení. Celý archiv se znovu neporovnává (jednorázové porovnání proběhlo);
+nepřibylo-li nic, krok se přeskočí. U porovnávaných jednání se kontroluje číslo,
+bod programu, text, počty hlasů a jména. **Přednost má vždy usneseni.cz:**
+liší-li se naše data, opraví se podle zdroje.
 
-1. `python3 jednani/scripts/porovnat-usneseni.py priprav --vystup <scratchpad>/expected.json`
+1. Po zapsání dat a `python3 scripts/build.py`:
+   `python3 jednani/scripts/porovnat-usneseni.py priprav --vystup <scratchpad>/expected.json --jednani <datum>-<typ> [další]`
+   (např. `2026-12-21-rada`).
 2. V Claude in Chrome otevřít stránku usnesení kteréhokoli jednání
    (`links.resolutions`) a obsah `jednani/scripts/porovnat-usneseni.js` spustit
    přes `javascript_tool`.
 3. `expected.json` nahrát přes `file_upload` do políčka „porovnani-vstup“,
    pak spustit `UZ.spust()`.
-4. Průběh ukazuje `UZ.stav()`. Trvá zhruba 35 minut (jedna stránka na jednání,
-   6 s pauza). Karta musí zůstat vidět, na pozadí ji Chrome zpomalí.
-5. **Pomalu a po dávkách.** Pauzu nezkracovat. Po odpovědi 429 skript sám čeká
+4. Průběh ukazuje `UZ.stav()` (jedna stránka na jednání, 6 s pauza). Karta musí
+   zůstat vidět, na pozadí ji Chrome zpomalí.
+5. **Pomalu.** Pauzu nezkracovat. Po odpovědi 429 skript sám čeká
    3 minuty. Přímé stahování (curl, Python) server odmítá; ochranu neobcházet.
 6. Rozdíly jsou v `UZ.rozdily`. Každý před opravou ověřit na stránce (chyba může
    být i v porovnávání), opravit data jednání, přegenerovat odvozené soubory
@@ -1466,6 +1470,7 @@ PečkyBot přepisy nečte. Přepis lze použít k doplnění souboru
   (`agenda[].video_ts`, jinak začátek předchozího bodu + `duration_seconds`); bod bez ohlášení padne na nejbližší začátek odstavce (příznak „odhad“,
   zhruba 4 až 6 bodů na jednání, hranice může být o desítky sekund vedle). Bod, který by začal na stejném místě jako předchozí, se vynechá a nemá přepis (ZM 22. 4. 2026 body 8 a 9 byly stažené z programu; ZM 20. 9. 2023 body 13, 17 a 18 vyřazené nebo stažené, bez přepisu). Výsledek je v `prepisy-body.json`, pak `prepisy-po-bodech.py`.
   Stejně jsou přepsaná jednání 15. 6., 10. 8., 21. 9., 20. 10., 23. 11. a 14. 12. 2022, 15. 2., 21. 6. a 9. 8. 2023 skriptem `jednani/scripts/whisper-prepisy.py <datum> <složka pro zvuk>` (má-li jednání MP3 v `jednani/Data/audio-sync/`, bere zvuk z něj).
+  Stejně jsou přepsaná jednání 16. 6., 15. 9., 20. 10., 10. 11. a 8. 12. 2021, 9. 2. a 30. 3. 2022. Ta nemají video, zdrojem je MP3 z webu města (`audio_offset: 0`, časy jsou časy v MP3).
 - Přepis (i opravený) obsahuje chyby, hlavně ve jménech a názvech. Citaci, jméno ani
   číslo z něj nepřebírat bez ověření ve videu.
 
@@ -1716,7 +1721,7 @@ nemlčet.
 
 ### Kontrola nových/doplněných jednání na usneseni.cz (Claude in Chrome)
 
-Součástí každého běhu je i „Porovnání usnesení s usneseni.cz“ (výše).
+U nově přidaných nebo doplněných jednání patří k běhu i „Porovnání usnesení s usneseni.cz“ (výše).
 
 Lehký, poloautomatický postup pro pravidelnou kontrolu, jestli na
 [mesto-pecky.usneseni.cz/verejne/](https://mesto-pecky.usneseni.cz/verejne/)
@@ -2204,10 +2209,8 @@ python3 jednani/scripts/prepisy-po-bodech.py                       # prepisy/bod
     17 (konec záznamu) byly chybné a 2. 12. 2026 se z `prepisy-body.json`
     odstranily. Obecně: bod, který se stahuje nebo vyřazuje z programu,
     do `prepisy-body.json` nepatří, i když mu skript navrhne „odhad“.
-- **Přiznaná mezera:** bez titulků na YouTube jsou zastupitelstva z 25. 5.,
-  15. 6., 10. 8., 21. 9., 20. 10., 23. 11., 14. 12. 2022 a z 15. 2., 21. 6.,
-  9. 8. 2023. Přepis ani textový přepis po bodech nemají. `youtube-prepisy.py`
-  to zkusí znovu při každém běhu; nic doplňovat ručně.
+- **Bez titulků:** jednání bez titulků na YouTube (10 z let 2022 a 2023) a bez videa (7 z let 2021 a 2022)
+  jsou přepsaná ze zvuku modelem Whisper. Bez přepisu je jen ZM 25. 5. 2026, které nemá záznam.
 - **K ověření v přepisech** (např. „212 2024“ v ZM 2. 4. 2025, 2:40:27 –
   datum, které může být 2. 12. nebo 21. 2.): neřešit průběžně. Projít
   najednou, až bude přepisů alespoň 20 s nevyřešeným „K ověření“ v `.zmeny.md`

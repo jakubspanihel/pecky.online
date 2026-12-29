@@ -25,21 +25,24 @@ Vedení města chtělo pro radu pověření, aby mohla rychleji reagovat na dra�
 > Karel Krištoufek (kristoufekk), radní: „Ta myšlenka byla taková, aby jsme u těch nákupů, případně u těch dražeb, byli flexibilnější“
 Krištoufek dodal, že starosta může sám složit rezervační poplatek do ==150 000 Kč==. Většina rezervačních smluv je ale smlouvou o budoucí smlouvě, kterou bez zastupitelstva podepsat nelze. Švejnohová navrhla připravit vlastní rezervační smlouvu města a počítat s ní v rozpočtu.
 Starosta souhlasil, že se takovou formou lze zabývat. Zastupitelé vzali informaci po zhruba 11 minutách na vědomí a neschvalovali nic.
++ Související: jednani:2023-08-09-zastupitelstvo#bod-6
 ### Úpravna vody, čistírna a kulturní dům
 Úpravna vody měla podle starosty ==hotovou hrubou stavbu==, během srpna měla dostat střechu a do konce prázdnin okna a dveře. Intenzifikace čistírny odpadních vod byla hotová a předaná, od ==15. srpna== měla jít do ročního zkušebního provozu.
 Rekonstrukce kulturního střediska se potýkala s neočekávanými nálezy a mezerami v projektu. Termínem byl ==konec září==, starosta za jeho dodržení nechtěl dát ruku do ohně. Pokračovala také výměna elektroinstalace na 1. stupni základní školy a rekonstrukce topení v domě služeb.
-+ Související: voda
++ Související: jednani:2023-08-09-zastupitelstvo#bod-3, voda
 ### Kabiny a lávka přes Výrovku
 Město podle starosty získalo dotaci Národní sportovní agentury na kabiny. Rekonstrukce měla začít kolem 13. listopadu a kabiny se mají otevřít počátkem června 2024.
 Lávka přes Výrovku byla zpět na místě, ale kovové rošty z ní někdo ukradl a nové se měly teprve osadit. Na podzim ji měl zhotovitel na vlastní náklady zvednout nad první povodňový stupeň.
++ Související: jednani:2023-08-09-zastupitelstvo#bod-3
 ### Směny pozemků
 Ondřej Schulz se ptal, zda má město zájem o pozemky v okolních katastrech, které by se daly směnit se zemědělci. Starosta navrhl schůzku a uvedl, že pozemky na směnu budou potřeba pro pozemkové úpravy a obchvat.
 Zmínil také možnou směnu pásu orné půdy u asfaltového hřiště u chatek. Město by ho mohlo využít pro rozšíření parku, muselo by ale do tří let změnit územní plán.
-+ Související: obchvat
++ Související: jednani:2023-08-09-zastupitelstvo#bod-8, obchvat
 ### Participativní rozpočet a zápisy z jednání
 Švejnohová upozornila, že participativní rozpočet na rok 2023 není vyhlášený, přestože na něj rozpočet pamatuje. Starosta odpověděl, že pro něj chce nejdřív nastavit podmínky a konkrétní okruhy, například po vzoru Českého Brodu. Za nepovedený označil asfalt pod podchodem, kde se drží kaluž.
 Švejnohová požádala, aby město projekt nezastavovalo, nebo o jeho konci nechalo hlasovat. Starosta uvedl, že by k tomu vedení mělo zaujmout stanovisko do příštího zasedání.
 Švejnohová dále namítla, že podle nového jednacího řádu má zápis do deseti dnů stručně popsat rozpravu, a to se nestalo. Tajemnice Pavlína Nepovímová odpověděla, že podle ministerstva stačí zvukový záznam. Starosta slíbil vyžádat od ministerstva vnitra písemnou odpověď a případně jednací řád upravit.
++ Související: jednani:2023-08-09-zastupitelstvo#bod-9
 ### Průběh jednání
 Přítomno bylo ==18 z 21 zastupitelů==; Tomáš Vodička, Martin Jedlička a Lubomír Metelák byli omluveni. Lenka Třísková odešla v 18:36. Program zastupitelé schválili jednomyslně (UZ-30-4/23; 18 : 0 : 0).
 Petr Dürr pozval na oslavy výročí založení hasičů 9. září na náměstí. Starosta ohlásil další zasedání na 13. září, nakonec se konalo 20. 9. 2023 (ZM 20. 9. 2023).

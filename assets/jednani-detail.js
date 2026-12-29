@@ -626,7 +626,11 @@ function jZaznamyHtml(m){
   const audioHtml = audioUrl
     ? `<a class="meeting-cta meeting-audio" href="${jEscapeHtml(audioUrl)}" target="_blank" rel="noopener" title="Zvukový záznam jednání (mp3)">${J_ZVUK}Audio</a>`
     : '';
-  return livestreamHtml + videoHtml + audioHtml;
+  // přepis záznamu: otevře první bod programu, který ho má, a rozbalí v něm „Text“
+  const prepisHtml = !future && (m.agenda || []).some(a => jMaPrepis(m, a))
+    ? `<button type="button" class="meeting-cta meeting-prepis" title="Experimentální funkce! Přepis audio záznamu">${J_TEXT_IKONA}Textový přepis</button>`
+    : '';
+  return livestreamHtml + videoHtml + audioHtml + prepisHtml;
 }
 
 // rozbalí/sbalí detail bodu (důvodová zpráva, usnesení). Rozbalený smí být jen jeden bod a ostatní
@@ -886,6 +890,17 @@ document.getElementById('jednani-results').addEventListener('click', (e) => {
   }
   const prepisTl = e.target.closest('.agenda-prepis-tl');
   if (prepisTl) { jPrepniPrepis(prepisTl); return; }
+  const prepisVse = e.target.closest('.meeting-prepis');   // tlačítko „Textový přepis“ pod záznamem jednání
+  if (prepisVse) {
+    const tl1 = prepisVse.closest('.meeting-row').querySelector('.agenda-item .agenda-prepis-tl');
+    if (!tl1) return;
+    const li1 = tl1.closest('.agenda-item');
+    jSetAgendaItem(li1, true);
+    if (li1.querySelector(':scope > .agenda-prepis').hidden) jPrepniPrepis(tl1);
+    jUkazBod(li1);
+    history.replaceState(null, '', jHashBodu(li1.dataset.bod));
+    return;
+  }
   const btn = e.target.closest('.info-icon');
   if (!btn) return;
   const textEl = btn.parentElement.querySelector('.info-toggle-text');

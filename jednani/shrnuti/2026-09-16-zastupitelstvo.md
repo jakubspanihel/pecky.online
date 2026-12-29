@@ -21,7 +21,7 @@ Podle vedení je potřeba rozestavěnou část zakonzervovat kvůli provozu ško
 Zazněla otázka, zda se nepromlčela desetiletá lhůta, protože dílčí předání proběhlo v srpnu 2016 a závěrečný předávací protokol zatím nebyl nalezen. Starosta uvedl, že stanovisko zatím doporučuje interní šetření a trestní oznámení až po získání dokladů. Švejnohová a Metelák doporučili neprodlené podání na neznámého pachatele.
 Předsedkyně kontrolního výboru uvedla, že se výbor sešel narychlo a bez usnesení, a nabídla vedení součinnost. Starosta oznámil další zasedání na ==7. 10. 2026== od 16:30 kvůli dodatku ke smlouvě o dílo.
 Na otázku k úvěru na tělocvičnu vedení uvedlo, že jde o jednání s poskytovatelem a dotaz právníkům.
-+ Související: telocvicna
++ Související: jednani:2026-09-16-zastupitelstvo#bod-6, telocvicna
 ### Kolárna u nádraží
 Zastupitelé schválili záměr Integrované dopravy Středočeského kraje postavit kolárnu u nádraží včetně financování zpevněné cesty z rozpočtu města (UZ-40-6/26; 18 pro, 1 se zdržel). Podle důvodové zprávy jde o uzamykatelnou kolárnu na pozemku města a o pilotní projekt spolupráce kraje a města s realizací do konce roku 2026.
 Smlouvu o zřízení práva stavby na 20 let schválili stejným poměrem hlasů (UZ-41-6/26; 18 : 0 : 1). Podle přepisu jde o box pro asi 30 kol s kamerou, který zaplatí kraj, zatímco město hradí přístupovou cestu. V diskusi zazněl dotaz na soulad s koncepcí z roku 2017, která počítala s kolárnou s veřejným WC; vedení uvedlo, že obojí lze sloučit a že kolárna nevyžaduje stavební povolení.
@@ -32,7 +32,7 @@ Obě darovací smlouvy, na pozemky včetně veřejné infrastruktury a na cesty 
 ### Pečecké služby: hospodaření a další postup
 Podnět předložila Švejnohová. Usnesení se nepřijalo. Fejfar uvedl, že společnost je ztrátová hlavně kvůli vodnému a stočnému a odpadům, že za posledních 12 měsíců přibylo poruch o 300 až 400 % a že ztráta za první pololetí 2026 činí podle něj 160 000 Kč. Vydatnost zdroje v Tatcích klesá, podle odhadu na 9 l/s proti potřebným 12 l/s, proto město doplňuje vodu z Kolína.
 Čísla jsou ze strojového přepisu a je třeba je ověřit. Bod trval 17 min.
-+ Související: voda
++ Související: jednani:2026-09-16-zastupitelstvo#bod-20, voda
 ### Půjčka, zřizovací listina a služebnost
 Zastupitelé schválili půjčku z Fondu rozvoje bydlení ==200 000 Kč== na obnovu střechy; šlo o jedinou žádost (UZ-36-6/26; 19 : 0 : 0). Zrušili usnesení UZ-18-4/26 a schválili změnu přílohy zřizovací listiny Pečovatelské služby o byt v čp. 1042 pro zázemí zaměstnanců (UZ-37-6/26 a UZ-38-6/26). Schválili také smlouvu o smlouvě budoucí o zřízení služebnosti inženýrské sítě pro přechod pro chodce u křižovatky Tř. Jana Švermy a Hellichovy (UZ-39-6/26; 19 : 0 : 0).
 ### Úkoly pro vedení města a lípa na náměstí
@@ -41,8 +41,10 @@ Zastupitelé uložili vedení města zpracovat a předložit inventuru všech st
 Podle strojového přepisu je od 1. 9. 2026 novým jednatelem Pečeckých služeb ==Michal Pavlas==, dříve vedoucí technických služeb v Poděbradech; jméno je třeba ověřit. Dokončená je oprava ulice Přátelství, obnova dětských hřišť ve Velkých Chvalovicích a na sídlišti, koupelna v domě s pečovatelskou službou a v hasičské zbrojnici a nový povrch sportovní haly. Město získalo dotace přibližně ==450 000 Kč== na přechod v ulici Hellichova a na další etapu výměny veřejného osvětlení.
 Slavnostní dokončení Bačova je ==25. 9. 2026== v 9:00. Stavební úřad nemá vedoucí a v inzerci hledá náhradu.
 Ve zprávě o městské policii zazněly podle přepisu údaje za čtyři roky činnosti: 853 událostí, 74 odchycených psů a 390 100 Kč vybraných pokut; čísla jsou nejistá.
++ Související: jednani:2026-09-16-zastupitelstvo#bod-3, jednani:2026-09-16-zastupitelstvo#bod-5
 ### Diskuse občanů a kontrola plnění usnesení
 Diskuse občanů a kontrola plnění usnesení trvaly dohromady 25 min. Zazněly dotazy na uschlé stromy a náhradní výsadbu, kroniky za léta 2022 až 2025, které jdou do tisku, strategický plán města a vyhodnocení akčního plánu, přejezd v ulici Petra Bezruče, bezpečnost křižovatky a provoz aut v parku.
++ Související: jednani:2026-09-16-zastupitelstvo#bod-22, jednani:2026-09-16-zastupitelstvo#bod-21
 ### Průběh jednání
 Na začátku bylo přítomno 19 z 21 zastupitelů, omluveni byli Petr Dürr a Šárka Horynová. Program zastupitelé schválili 14 hlasy, jeden byl proti a čtyři se zdrželi (UZ-34-6/26). Vodička před tím navrhl vypustit devět až deset bodů, k nimž podle něj chyběly podklady; protinávrh nebyl přijat.
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

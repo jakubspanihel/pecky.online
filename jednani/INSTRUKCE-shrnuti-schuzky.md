@@ -318,10 +318,17 @@ Kratší úryvky uvnitř věty zůstávají v odstavci v „…“ (kurzívou). 
   build, neznámá položka shodí build. Pravidla: nejvýš tři odkazy; jen když cílová
   stránka obsahuje data k tématu oddílu (podle tabulky témat → sekcí v
   `CLAUDE.md`), ne obecné „viz Jednání“; nejdřív konkrétní (usnesení, bod
-  programu), pak sekce; neodkazovat na jednání, ke kterému článek patří, ani
+  programu), pak sekce; z vlastního jednání jen body programu (viz další bod), ani
   na usnesení, která už jsou v textu odstavce; **osoby se v Související
   neuvádějí**. Většina oddílů blok mít nemá. Řádek je pod posledním odstavcem
   oddílu a PečkyBot ho nečte.
+- **Odkazy na body programu (jen zastupitelstvo).** Každý oddíl, který
+  odpovídá bodu programu, má v Souvisejících odkaz na ten bod. Má-li oddíl
+  v textu číslo usnesení, doplní ho build sám. Oddíl bez usnesení (informace,
+  diskuse) ho dostane ručně: `jednani:<datum>-zastupitelstvo#bod-N`; stejně
+  i bod bez usnesení v oddílu, který shrnuje víc bodů. Nejvýš tři body na
+  oddíl (nad rámec limitu tří ostatních odkazů). Oddíl, který žádnému bodu
+  neodpovídá (např. „Průběh jednání“), zůstane bez odkazu.
 - **Zvýraznění důležitých informací** `==text==` (v článku tučně): částky,
   data a termíny, jména, výsledek hlasování a další údaj, na kterém bod
   stojí. Střídmě, nejvýš dvě až tři zvýraznění na odstavec, každé

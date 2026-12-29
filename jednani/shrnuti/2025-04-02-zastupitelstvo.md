@@ -24,9 +24,10 @@ Podle vedení už pozemky patří městu a žádný projekt se nepřipravoval. �
 ### Prodej pozemků, kontrolní výbor a diskuse
 Rada prodej pozemků parc. č. 1449/205 a 1449/206 nedoporučila. Předsedající předložil návrh usnesení o schválení prodeje a oznámil, že nebyl schválen; počty hlasů se z přepisu nezjistí. Kontrolní výbor ze zasedání 19. 3. 2025 uvedl drobná zjištění, například potřebu zapisovat čas doručení nabídek při prodeji obálkovou metodou a zaznamenávat schůzky rady s řediteli organizací.
 Diskuse se týkala knihy k výročí města: starosta uvedl, že tisk může být odložen a kniha představena v září. Pečecké desítky 8. 3. 2025 se zúčastnilo 540 dospělých a 190 dětí z devíti zemí; další ročník je ==14. 3. 2026==. Starosta oznámil slavnostní zasedání ke 100 letům povýšení města na sobotu ==26. 4. 2025== ve 14:00 v kulturním středisku a mši v neděli 27. 4. 2025.
-+ Související: pozemky
++ Související: jednani:2025-04-02-zastupitelstvo#bod-11, jednani:2025-04-02-zastupitelstvo#bod-16, jednani:2025-04-02-zastupitelstvo#bod-13, pozemky
 ### Informace vedení města a městská policie
 Starosta uvedl, že rekonstrukce Bačova je ve finální fázi, zeleň a terénní úpravy mají být hotové do konce června, a že ve Velkých Chvalovicích začala stavba cyklostezky v ulici Milčická za provozu. Audit Středočeského kraje hospodaření města proběhl bez zjištěných pochybení. Městská policie měřila radarem jednou a pokuty činily zhruba 9 000 Kč. Proběhlo první jednání se starosty okolních obcí o rozšíření působnosti městské policie za příspěvek na činnost strážníků. Údaje jsou ze strojového přepisu.
++ Související: jednani:2025-04-02-zastupitelstvo#bod-3, jednani:2025-04-02-zastupitelstvo#bod-5
 ### Průběh jednání
 Na začátku bylo přítomno 19 z 21 zastupitelů, Jaroslav Železný a Jaroslava Vosecká byli omluveni. Program zastupitelé schválili 18 hlasy, jeden se zdržel (UZ-10-2/25).
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

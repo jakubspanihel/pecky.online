@@ -23,9 +23,10 @@ Zastupitelé schválili dotace nad 250 000 Kč: TJ Sokol Pečky ==700 000 Kč== 
 ### Informace vedení města a investice
 Starosta představil novou jednatelku Pečeckých služeb ==Zuzanu Hegrovou==. Zastupitelka se ptala na výběr jednatelů obou městských společností a starosta uvedl, že postup konzultoval s právníky. Na Bačově je dokončený páteřní vodovod a dešťová kanalizace; přechod na Třídě Jana Švermy se má začít stavět po 1. 4. 2026.
 U prameniště v Tatcích hladina vody v zimě klesla a vedení ji monitoruje. U Mlýnského náhonu propadla vodohospodářská část stavebního povolení a dotace nebyla získána ani po odvolání. Zastupitel upozornil na plán Ministerstva dopravy rozšířit trať Pořičany–Kolín s možným zahájením kolem roku 2030. Informace vedení trvaly 13 min a bod o investicích 12 min.
-+ Související: voda
++ Související: jednani:2026-03-04-zastupitelstvo#bod-3, jednani:2026-03-04-zastupitelstvo#bod-4, voda
 ### Městská policie
 Městská policie od ledna do 20. 2. 2026 řešila ==31 událostí==: 9 podnětů občanů, 5 na žádost Policie ČR, 6 zjištěných hlídkou, 8 z městského úřadu a 2 z kamerového systému. Rozšířil se kamerový dohled v parku a u školy a byla nalezena jedna injekční stříkačka. Bod trval 5 min.
++ Související: jednani:2026-03-04-zastupitelstvo#bod-5
 ### Další body a diskuse
 Další oddávající členkou zastupitelstva se stala ==Alena Švejnohová== (UZ-5-1/26; 20 : 0 : 0). Kontrolní výbor se sešel 18. 2. 2026, zkontroloval zápisy rady od 24. 11. 2025 do 9. 2. 2026 a zápisy zastupitelstva z 12. 11. a 17. 12. 2025 a nevznesl připomínky. Do Fondu rozvoje bydlení s úrokem 1,75 % ročně nepřišla do 28. 2. žádná žádost.
 V kontrole plnění usnesení, která trvala 15 min, starosta uvedl, že dům čp. 179 v ulici Bačovská je nabízen za 5 mil. Kč a že jeho koupi osobně nepodporuje. Část zastupitelů namítala, že měl být bod předložen k hlasování. Věc se vrátila na zastupitelstvo 22. 4. 2026 (UZ-11-2/26).

@@ -19,7 +19,7 @@ Zastupitelé schválili kupní smlouvu s Pečeckými službami na převod vodoho
 + Související: voda
 ### Tělocvična a investice
 Vedení uvedlo, že u dostavby tělocvičny je stavební povolení a převzatá dokumentace se připomínkuje; stavba se bez zajištěného financování nezahájí. Počítá se s kombinací dotací a velkého úvěru se splácením 8 až 12 let a dotace zatím nejsou vypsány. Investiční akce zastupitelé projednávali 21 min.
-+ Související: telocvicna
++ Související: jednani:2023-12-20-zastupitelstvo#bod-3, jednani:2023-12-20-zastupitelstvo#bod-4, telocvicna
 ### PALMA development a General Property X
 Zastupitelé schválili novou dohodu o spolupráci s firmou PALMA development (UZ-64-8/23; 12 pro, 4 proti, 2 se zdrželi). Developer od záměru stavby devíti rodinných domů odstoupil a příspěvek městu se snížil na 2 × 800 000 Kč. Schválili odkup pozemků parc. č. 832/54 (==562 m²==) a 832/115 (==356 m²==) za ==486 540 Kč== (UZ-65-8/23; 15 pro, 1 proti, 2 se zdrželi). Dodatek č. 1 k dohodě s General Property X, který mění povrch chodníků a vjezdů, zastupitelé jen vzali na vědomí; bod trval 30 min. Dodatek schválili 21. 2. 2024.
 + Související: pozemky

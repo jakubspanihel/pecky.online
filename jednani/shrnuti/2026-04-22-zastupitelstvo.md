@@ -27,14 +27,17 @@ Harmonogram je nastaven tak, aby se dal ředitel jmenovat před koncem pověřen
 ### Stavby a investice
 Vedení informovalo, že v ulicích Letohradská a Prokopa Holého je hotový vodovod a betonují se obruby. Na Bačově se v ulici Jungmannova připravují podkladní vrstvy; vodovod je natlakovaný a rozbory vody vyhověly. Smlouva o dostavbě školy je podepsaná a proběhla první schůzka se zhotovitelem.
 Při dohledávání ve stavebních denících vedení zjistilo, že pilotáž při stavbě školní jídelny úplně nesouhlasí s dokumentací předanou projektantovi dostavby; předávací protokol nenalezeno. Piloty se podle zastupitele při stavbě jídelny posunuly kvůli kanalizaci. Na příští týden byla sjednána schůzka se zhotovitelem, projektantem a technickým dozorem; dopad na cenu ani termín zatím nebyl znám. Přechod u Hellichovy ulice se má začít stavět ==27. 4. 2026==.
++ Související: jednani:2026-04-22-zastupitelstvo#bod-3
 ### Železnice a úkol k nádraží
 Zastupitel upozornil na plánované rozšíření trati Pořičany–Kolín o další koleje; studie je z prosince 2021 a zahájení se uvádí kolem roku 2030. Místostarosta uvedl, že projekty jsou podle informací ze Správy železnic prověřovány a mohou se zdržet. Zastupitelé uložili vedení města jednat se SUDOP, ministerstvem dopravy a Správou železnic o průběhu zpracování projektové dokumentace pečeckého nádraží a předat jim požadavky města (UZ-13-2/26; 19 : 0 : 0). Bod trval 26 min.
 ### Městská policie
 Ve zprávě o činnosti městské policie zazněly podle přepisu za období od 5. 3. do 14. 4. 2026 údaje o ==44 událostech==, z nichž 13 bylo na žádost Policie ČR, 8 z úřadu a 2 z kamerového systému, a o odchytu tří psů. Město užívá zapůjčený certifikovaný radar, nový přístroj má být dodán asi v polovině roku. Strážníci slouží v pracovní dny do 19:00 a při akcích i o víkendech.
 Nepřetržitá služba by podle vedení i zastupitele vyžadovala nejméně 14 lidí. Bod trval 13 min.
++ Související: jednani:2026-04-22-zastupitelstvo#bod-5
 ### Diskuse občanů a různé
 Diskuse občanů trvala 29 min. Zazněl dotaz na keře u cyklostezky ve Velkých Chvalovicích a dotaz zástupce uskupení Pečky NEXT na pravidla komunikace města na sociálních sítích; starosta uvedl, že město etický kodex nemá. Zastupitelé se vraceli k lhůtám pro odpovědi na jejich dotazy, ke kronice města a ke kácení stromů v parku. Zazněl návrh připomenout čestného občana pátera Benedikta Holotu, například stromem nebo pojmenováním nové ulice.
 V bodu Různé zástupce pořadatelů vyhodnotil Pečeckou desítku ==14. 3. 2026==: podle přepisu se jí zúčastnilo asi 570 dospělých a 170 dětí. Zastupitelé pozvali na Noc kostelů, Mašinku 30. 5. a pálení čarodějnic 30. 4.
++ Související: jednani:2026-04-22-zastupitelstvo#bod-13, jednani:2026-04-22-zastupitelstvo#bod-15
 ### Průběh jednání
 Přítomno bylo 19 z 21 zastupitelů, Karel Krištoufek a Pavel Sedláček byli omluveni. Program zastupitelé schválili 19 hlasy po stažení dvou bodů o dohodě s firmou General Property X (UZ-7-2/26); vedení uvedlo, že developer nestihl vybudovat, co měl městu předat, a body se vrátí zřejmě v červnu. Schválení programu trvalo 24 min.
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

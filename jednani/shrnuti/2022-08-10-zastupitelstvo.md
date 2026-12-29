@@ -31,7 +31,7 @@ Stanislav Jiran byl proti, podle něj taková podpora církve není na místě. 
 ### Obchvat: smlouvy o budoucí koupi
 Starostka uvedla, že projektant předal Středočeskému kraji koncept dokumentace pro územní řízení a kraj k němu může dát připomínky. Protihluková opatření kraj zapracoval na své náklady. Pozemky zatím nelze vykupovat po přesně zaměřených částech, chybí k tomu územní rozhodnutí a geometrické plány.
 Město proto navrhuje ==smlouvy o smlouvě budoucí kupní== s platností pěti let. Zastupitelé dostali vzor smlouvy i znalecký posudek a první konkrétní smlouvy měly přijít na další zasedání. S vlastníky klíčových pozemků pod budoucím kruhovým objezdem se jedná o směně, zatím bez dohody. Bod neměl usnesení.
-+ Související: obchvat, jednani:2022-09-21-zastupitelstvo
++ Související: jednani:2022-08-10-zastupitelstvo#bod-8, obchvat, jednani:2022-09-21-zastupitelstvo
 ### Katastrální hranice a pozemky
 Zastupitelé schválili změnu hranice mezi katastry Peček a Velkých Chvalovic v rámci pozemkových úprav (UZ-51-5/22; 16 : 0 : 0). Hranice nově povede Pečeckým potokem, takže kvůli některým parcelám nebude nutné stavět mosty. Pečky podle Vodičky předají Chvalovicím něco přes hektar a získají necelý hektar. Vlastníci pozemků zůstávají stejní.
 Město přijalo tři dary pozemků a spoluvlastnických podílů (UZ-57-5/22 až UZ-59-5/22) a schválilo čtyři odkupy (UZ-60-5/22 až UZ-63-5/22), například podíl na orné půdě v Radimi za ==99 000 Kč==. Podle Vodičky město oslovilo 200 majitelů půdy a chce získat přes 30 ha pro polní cesty, remízky a směny. Za ornou půdu nabízí 50 Kč za m², za ostatní plochy 35 Kč.
@@ -40,8 +40,10 @@ Prodán byl pozemek o výměře 4 m² za 932 Kč (UZ-64-5/22). Žadatelé ho pot
 ### Informace vedení: bydlení, dotace a lampy
 Vedení města představilo novou tajemnici Pavlínu Nepovímovou. U modulárního sociálního bydlení zůstala jako jediná vhodná lokalita Letohradská ulice. Moduly jsou ale vyprodané, takže se dřív než v létě 2023 bydlet nebude.
 Pečovatelská služba uspěla se žádostí o dotaci ==2,26 mil. Kč== na stropní kolejový systém, nábytek a dva elektromobily. Od 1. 8. mohou lidé na radnici v pondělí od 13 do 16 hodin zjistit, zda mají nárok na příspěvek na bydlení. Projekt u nádraží získal po šesti měsících souhlas správy železnic. Město také vytipovalo ==159 svítidel==, která by se mohla vyměnit za úsporná.
++ Související: jednani:2022-08-10-zastupitelstvo#bod-4
 ### Škola, kontrolní výbor a diskuse
 Na žádost ředitele základní školy o řešení nedostatku místa Vodička oznámil, že se zpracovává demografická studie. Podle statika, kterého vedení přizvalo, lze v podkroví školy vybudovat další učebny. Pečovatelská služba vrátila městu místnost v čp. 1042 (UZ-55-5/22; 15 : 0 : 1).
 Kontrolní výbor podle Palusky prověřil dohody o provedení práce a o pracovní činnosti a ty obsahovaly všechny náležitosti. Na Krištoufkův dotaz k jejich počtu úředníci uvedli, že počet dohod neodpovídá počtu lidí.
 Po termínu byly dva úkoly z usnesení, oba kvůli čekání na doklady k převodům pozemků. Na závěr zazněly pozvánka na nedělní mši a setkání na farní zahradě a výzva dodat příspěvky k volbám do novin do 31. 8.
++ Související: jednani:2022-08-10-zastupitelstvo#bod-13, jednani:2022-08-10-zastupitelstvo#bod-23
 *Článek vychází z programu, usnesení a strojového přepisu záznamu, který obsahuje chyby; citace a údaje z přepisu je třeba ověřit ve videu.*

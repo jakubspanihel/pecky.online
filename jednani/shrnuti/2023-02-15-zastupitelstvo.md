@@ -28,7 +28,7 @@ Na stavbě úpravny vody byla podle starosty hotová stavební jáma a podkladn�
 Zastupitelka ==Ivana Trčková== se ptala minulého vedení, proč stavbu nepodmínilo dotací, když by město jinak zaplatilo ==57 milionů Kč==. ==Alena Švejnohová== odpověděla, že vlastní zdroj vody a nezávislost na Kolínu považovali za zásadní. V rozpravě zazněla také námitka, že ani po úpravě reverzní osmózou nebude voda dosahovat doporučených hodnot vodivosti.
 U čistírny odpadních vod je technologická přestávka a práce mají pokračovat od března. Kulturní středisko má být podle starosty zkolaudované do konce srpna. U předpolí základní umělecké školy vedení kritizovalo zhotovitele a termín prodloužilo do konce února.
 Další investice se týkaly dopravy. Vedení uvedlo, že shromažďuje podklady pro dopravní studii celého města, a solární osvětlení za hřbitovem komplikují ořešáky.
-+ Související: voda
++ Související: jednani:2023-02-15-zastupitelstvo#bod-4, voda
 ### Obchvat a pozemky
 Starosta informoval o schůzce s projektanty a zástupcem krajské správy silnic k obchvatu. Projekční kancelář chce dokumentaci dovést k územnímu rozhodnutí zhruba na přelomu září a října. Město zároveň oslovuje majitele pozemků.
 Zastupitelé schválili koupi orné půdy o výměře ==12 345 m²== za ==934 445 Kč== (UZ-9-1/23; 20 : 0 : 0). Na pozemku má vést obchvat, část bude zeleň a zbytek zůstane ornou půdou. Krištoufek na závěr jednání za dohodu starostovi poděkoval.
@@ -37,14 +37,20 @@ V Dobřichově město koupí pozemek o výměře 155 m² u rybníka za 5 425 Kč
 ### Nové Pečecké noviny
 Místostarosta Fejfar uvedl, že se připravuje první číslo. Rada schválila pravidla a redakční radu, noviny bude editovat ==Karolína Skrčená==. Vyjde ==1 000 výtisků== zdarma na odběrných místech a elektronická verze; prostor v nich dostane každý zastupitel.
 Vodička vytkl, že se o uzávěrce 10. února zastupitelé včas nedozvěděli, a označil limit znaků pro články i vyjádření opozice za příliš nízký. Švejnohová chtěla zachovat roznos seniorům do schránek. Starosta odpověděl, že pravidla se mohou změnit a noviny se budou doručovat i do domu s pečovatelskou službou.
-+ Související: zpravodaj
++ Související: jednani:2023-02-15-zastupitelstvo#bod-3, zpravodaj
 ### Jednosměrka v ulici V Kaštánkách
 Předsedkyně kontrolního výboru ==Iveta Dvořáková== uvedla, že výbor 10. 1. našel všechna usnesení plněná v termínu. Otevřela také otázku rušení jednosměrného provozu v ulici V Kaštánkách. Starosta hájil kroky rady k obnovení obousměrného provozu stížnostmi obyvatel a dopravou před základní školou.
 Vodička namítl, že jednosměrku v únoru 2021 schválilo zastupitelstvo, a proto ji nemůže zrušit rada. Švejnohová s ním souhlasila a změnu označila za nehospodárnou. Starosta odpověděl, že se rada bude muset k upozornění postavit.
++ Související: jednani:2023-02-15-zastupitelstvo#bod-5
+### Pozemkové úpravy a kulturní akce
+V rámci komplexních pozemkových úprav probíhalo místní šetření, při kterém se s vlastníky upřesňují hranice pozemků. Rada pověřila starostu zastupováním města a Vodička upozornil, že jednání sboru zástupců nebude jednoduché, protože v něm sedí i významní vlastníci pozemků pod obchvatem.
+Hasiči budou v září 2023 slavit ==145 let== od založení sboru a chystá se i oslava ==110 let== od vysvěcení kostela sv. Václava. Vodička žádal přehled městských akcí, aby se nepřekrývaly s akcemi dobrovolníků. Vedení uvedlo, že se připravuje sdílený kalendář, který bude i na webu města.
++ Související: jednani:2023-02-15-zastupitelstvo#bod-3
 ### Městská policie a odměny
 Podle místostarosty ==Martina Jedličky== město vybralo nového strážníka, který má nastoupit od 1. 4.; strážníci pak budou čtyři. Policie dostala starší služební auto, zdravotnickou výbavu s defibrilátorem a alkoholtestr. Od začátku roku do 15. 2. řešila 4 pokuty v dopravě za 800 Kč a 20 domluv řidičům.
 Starosta uvedl, že odměny uvolněných zastupitelů se od 1. 1. 2023 zvýšily o 10 %. Rada zvýšení pro neuvolněné nenavrhla, nikdo jiný také ne a o bodu se nehlasovalo.
 > Milan Urban (urbanm), zastupitel: „po dvou měsících funkci nemá cenu zvyšovat si odměny neuvolněným členům zastupitelstva.“
++ Související: jednani:2023-02-15-zastupitelstvo#bod-6, jednani:2023-02-15-zastupitelstvo#bod-7
 ### Klima, územní plán a rozpočet
 Zastupitelé schválili smlouvu o partnerství v Paktu starostů Podlipanska pro klima a energii s příspěvkem 78 488 Kč (UZ-2-1/23; 20 : 0 : 0). Starosta uvedl, že zářijové zamítnutí bylo potřeba napravit, protože město k paktu už fakticky přistoupilo. Rozpočtové opatření č. 1/2023 prošlo jednomyslně (UZ-3-1/23).
 Do změny č. 2 územního plánu zastupitelé zařadili pozemky ve Velkých Chvalovicích jako plochy pro výrobu a služby (UZ-5-1/23; 18 : 0 : 2). Podle místostarosty jde o nápravu podle skutečného stavu. Alena Švejnohová přestane na vlastní žádost oddávat (UZ-4-1/23).
@@ -52,7 +58,7 @@ Do změny č. 2 územního plánu zastupitelé zařadili pozemky ve Velkých Chv
 ### Informace a pozvánky
 Starosta uvedl, že rada darovala 20 000 Kč na pomoc po zemětřesení v Sýrii a Turecku. U plánované prodejny Billa směrem na Vrbovou Lhotu upozornil na problém s odbočovacím pruhem u sousedního domu. Otevření se podle něj chystá na Velikonoce 2024.
 Jiří Katrnoška pozval na 43. ročník Pečecké desítky ==11. 3.== Vodička žádal informace o záměru chodníku směrem na Ratenice. Další zasedání má být v dubnu.
-+ Související: kalendar
++ Související: jednani:2023-02-15-zastupitelstvo#bod-3, jednani:2023-02-15-zastupitelstvo#bod-22, kalendar
 ### Průběh jednání
 Přítomno bylo 20 z 21 zastupitelů, Lubomír Metelák byl omluven. Program s jednou změnou zastupitelé schválili jednomyslně (UZ-1-1/23; 20 : 0 : 0). Nejdéle, 36 min, trval bod o táboře.
 *Článek vychází z programu, usnesení a ze strojového přepisu záznamu, který obsahuje chyby; citace a údaje z přepisu je třeba ověřit ve videu. Zápis z diskuse nebyl čten.*

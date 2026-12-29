@@ -15,7 +15,7 @@ Střednědobý výhled rozpočtu na období 2025–2027 zastupitelé schválili 
 + Související: pokladna
 ### Dostavba učeben a tělocvičny
 V rozpočtu 2025 je ==5 mil. Kč== na administrativní přípravu a výběrové řízení; podle vedení se má řízení vypsat do tří měsíců a stavba by měla začít zhruba v červnu. Odhad ceny je kolem 170 mil. Kč, při dotaci kolem 30 mil. Kč by spoluúčast města činila přibližně 140 mil. Kč; cena může vyjít v rozmezí 120 až 250 mil. Kč. Po vysoutěžení rozhodne zastupitelstvo.
-+ Související: telocvicna
++ Související: jednani:2024-12-18-zastupitelstvo#bod-11, telocvicna
 ### Pozemky a veřejná infrastruktura
 Zastupitelé schválili smlouvu o koupi nemovitých věcí včetně veřejné infrastruktury od firmy PALMA development za ==10 000 Kč== bez DPH (UZ-65-6/24; 20 : 0 : 0). Jde o komunikaci, chodníky, park (hodnota 3,9 mil. Kč), vodovod (1,1 mil. Kč) a splaškovou kanalizaci (1,5 mil. Kč). Vodička namítl, že v podkladech chyběla informace o uschlých stromech; vedení uvedlo, že investor má stromy vyměnit na podzim 2025.
 Zastupitelé schválili také smlouvu o smlouvě budoucí o zřízení služebnosti inženýrské sítě podél ulice Milčická ve Velkých Chvalovicích, asi 700 m (UZ-64-6/24; 20 : 0 : 0).
@@ -27,6 +27,7 @@ Zastupitelé schválili smlouvu o spolupráci před výstavbou vodovodní infras
 Zastupitelé schválili aktualizaci Akčního plánu 2024–2026 (UZ-59-6/24; 16 : 0 : 4), rozpočtová opatření č. 15/2024 (UZ-62-6/24), Akční plán 2025–2026 Strategie BESIP (UZ-67-6/24), vyhlášku o pohybu psů na veřejném prostranství (UZ-68-6/24), výsadbu tří lip (UZ-70-6/24) a pověřili Tomáše Vodičku dalším oddávajícím členem zastupitelstva (UZ-69-6/24).
 ### Informace vedení města
 Městská policie vybrala v roce 2024 na pokutách 177 800 Kč. Vodička upozornil, že z plánovaných 141 mil. Kč investic bylo k 30. 11. proinvestováno 34 mil. Kč; vedení vysvětlilo, že faktury přicházejí se zpožděním. Iveta Dvořáková oznámila rezignaci na mandát ke konci roku. Pozvánky: silvestrovský ohňostroj a městský ples ==25. 1. 2025==.
++ Související: jednani:2024-12-18-zastupitelstvo#bod-3, jednani:2024-12-18-zastupitelstvo#bod-4, jednani:2024-12-18-zastupitelstvo#bod-5
 ### Průběh jednání
 Přítomno bylo 20 z 21 zastupitelů, Lubomír Metelák byl omluven. Program zastupitelé schválili jednomyslně (UZ-58-6/24; 20 : 0 : 0).
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

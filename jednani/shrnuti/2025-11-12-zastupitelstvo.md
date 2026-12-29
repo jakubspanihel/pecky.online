@@ -29,10 +29,11 @@ Zastupitelé pověřili starostu jednat s realitní kanceláří ERA reality o o
 ### Zdravotní středisko, rozpočet a městská policie
 Starosta po jednání s vedením společnosti Mediklinic uvedl, že všechny tři lékařky dostaly výpověď. Společnost se podle něj snaží zajistit péči; zubař skončil koncem října. Navrhl, aby zastupitelstvo v prosinci zvážilo finanční pobídku pro lékaře nebo vybavení ordinace.
 Předseda finančního výboru ==Karel Krištoufek== podle přepisu uvedl, že pracovní návrh rozpočtu na rok 2026 počítá se schodkem 70 mil. Kč a po plánovaných investicích zbude na účtu asi 50 mil. Kč. Dofinancování tělocvičny může vyžadovat dalších zhruba 120 až 150 mil. Kč. Údaje je třeba ověřit ve videu. Městská policie za dva měsíce řešila 35 událostí, z toho 15 na oznámení občanů.
-+ Související: telocvicna
++ Související: jednani:2025-11-12-zastupitelstvo#bod-4, jednani:2025-11-12-zastupitelstvo#bod-5, jednani:2025-11-12-zastupitelstvo#bod-7, telocvicna
 ### Informace vedení města, diskuse a různé
 Na Bačově se pokračuje kanalizací a vodovodem v ulici Jungmannova a na Renčínově náměstí. Průtahem Pečkami se opravují přídlažby, akce Středočeského kraje za asi 6 mil. Kč. Reklamovaná propadlá silnice u vjezdu do Peček se má opravit do konce roku při týdenní plné uzávěře. Kontrolní výbor se sešel 30. 10. 2025, zkontroloval zápisy rady od 19. 5. do 25. 8. a neměl připomínky. Zastupitelka namítla, že údaje o plnění rozpočtu k 30. 9. jsou starší o měsíc a půl.
 Diskuse občanů trvala 33 min. Zazněly pozvánky na výsadbu dubu zimního na počest výročí města ==17. 11. 2025== a na advent 29. a 30. 11. Poslední zastupitelstvo roku je plánováno na 17. 12. 2025 od 16:30.
++ Související: jednani:2025-11-12-zastupitelstvo#bod-6, jednani:2025-11-12-zastupitelstvo#bod-8, jednani:2025-11-12-zastupitelstvo#bod-14
 ### Průběh jednání
 Na začátku bylo přítomno 18 z 21 zastupitelů, Tomáš Vodička a Jaroslava Vosecká byli omluveni. Tomáš Růžička přišel v 17:26.
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

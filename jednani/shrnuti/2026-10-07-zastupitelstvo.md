@@ -17,6 +17,7 @@ Zastupitel ==Milan Urban== se ptal na spodní vodu a podloží. Technický dozor
 Mimo usnesení, podle strojového přepisu záznamu, požádala Švejnohová o zaslání trestního oznámení zastupitelům. Ptala se, kdo ho připravil a zda byli projektant a technický dozor osloveni kvůli dohodě o prodloužení promlčecí doby. Starosta uvedl, že zatím nikdo vyzván nebyl, protože právní kancelář chtěla nejdřív znalecký posudek a vyčíslení škody.
 Několik soudních znalců v oboru zakládání staveb odmítlo; příští týden se má uskutečnit schůzka na místě s odborníkem z ČVUT. Zazněly rozdílné názory na to, zda je nutné dohodu o promlčení uzavírat už nyní.
 Na dotaz Ondřeje Schulze zástupkyně města uvedla, že se zatím neplatí žádné penále a částka za prodlení není vyčíslena. Starosta ==Milan Paluska== k dotazu Tomáše Vodičky uvedl, že pronájem jeřábu stojí přibližně ==90 000 Kč== měsíčně a jeřáb má zmizet koncem října, protože jeho odvoz jako nadměrného nákladu musí povolit policie.
++ Související: jednani:2026-10-07-zastupitelstvo#bod-6
 ### Rozpočtová opatření č. 10/2026
 Zastupitelé schválili rozpočtová opatření č. 10/2026 (UZ-49-7/26; 20 pro). Výdaje na sběr a svoz odpadů se zvyšují o ==950 tisíc Kč==, výdaje na obnovu dětského hřiště na sídlišti se o stejnou částku snižují, protože se hřiště podařilo zrealizovat levněji. V roce 2025 stály odpady 8,4 mil. Kč, čerpání za leden až září 2026 je 6,9 mil. Kč. Rozprava trvala necelou minutu.
 + Související: pokladna
@@ -27,9 +28,11 @@ Podle starosty rada na bodu neměla jednotný názor; pozemky leží poblíž pr
 + Související: pozemky
 ### Úkoly a kontrola plnění usnesení
 Z jednání nevzešel žádný písemný úkol. Vodička oznámil, že návrh na prohlášení lípy na náměstí za památný strom byl odeslán datovou schránkou, že se se Správou železnic vyřizuje úprava přejezdu u vlečky pro cyklisty a že průvodcovská služba města získá klíče ke kostelu v Dobřichově.
++ Související: jednani:2026-10-07-zastupitelstvo#bod-7, jednani:2026-10-07-zastupitelstvo#bod-5
 ### Diskuse občanů
 Diskuse trvala 22 min. Zazněla pozvánka na 32. ročník Podzimní pečecké desítky ==28. 10. 2026==; start je v parku, předtím je vzpomínka u pomníku T. G. Masaryka. Na dotaz k uschlým stromům na sídlišti starosta uvedl, že existuje posudek a plán kácení, který se kvůli hnízdění ptáků odloží na dobu po opadu listí. Z bezpečnostních důvodů byl jako první pokácen ořešák u fary.
 Schulz předal podnět majitelů nemovitosti u spořitelny na zápach z kanalizace. Vedení města uvedlo, že zváží proplach a trvalé řešení přinese projekt zatáčky u podchodu.
++ Související: jednani:2026-10-07-zastupitelstvo#bod-6
 ### Průběh jednání
 Jednání trvalo 1 h 1 min, na začátku bylo přítomno 19 z 21 zastupitelů, Karel Krištoufek byl omluven. Tomáš Růžička přišel v 16:36. Zastupitelstvo přijalo čtyři usnesení (UZ-47-7/26 až UZ-50-7/26). Starosta se na závěr rozloučil s dosavadním zastupitelstvem, protože se volby konaly o dva dny později, a poděkoval zastupitelům, kteří už nekandidují.
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*

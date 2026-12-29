@@ -38,13 +38,20 @@ Plnění rozpočtu k 30. 4. 2023 a závěrečný účet svazku obcí Pečecký r
 Starosta uvedl, že dokončení kulturního střediska se posouvá na ==konec září==. Intenzifikace čistírny odpadních vod se blížila předání a zkušebnímu provozu na rok; zdržela ji mimo jiné studená voda na jaře. Úpravna vody měla prakticky vyzděnou hrubou stavbu a voda po jejím spuštění podle něj zdraží.
 Na prvním stupni základní školy se připravovala elektroinstalace ve druhém a třetím patře. Tajemnice Pavlína Nepovímová oznámila nástup nové referentky stavebního odboru a nové výběrové řízení na referenta investic.
 Na Vodičkovy dotazy vedení odpovědělo, že o dotace z programů, které dříve doporučil, město kvůli vytíženosti nežádalo. S fotovoltaikou čeká na energetickou analýzu městských budov, očekávanou na přelomu září a října. Proti navrhovanému zvýšení hlukových limitů, které by se týkalo i obchvatu, podle starosty město v rámci svazku obcí podepsalo petici.
-+ Související: voda, obchvat
++ Související: jednani:2023-06-21-zastupitelstvo#bod-3, jednani:2023-06-21-zastupitelstvo#bod-5, voda, obchvat
+### Obchodní centrum, akce ve městě a dotace
+Chystané obchodní centrum se podle starosty od dubna nikam neposunulo a na stavebním úřadě k němu neležela žádost o stavební povolení. Na úpravně vody právě skončila zátopová zkouška nádrží a starosta chtěl zhruba ve třetím čtvrtletí připravit odhad, kolik bude voda stát od dalšího roku.
+Vedení poděkovalo za uspořádání slavnosti Mašinka a sportovního dne, na kterém sportovní kluby představily své sporty dětem z prvního stupně.
+Fotovoltaiku na městské budovy komplikuje podle vedení jejich stav. U knihovny by se nejdřív měla vyměnit okna, zateplit fasáda a změnit vytápění.
++ Související: jednani:2023-06-21-zastupitelstvo#bod-3, voda
 ### Městská policie a radar
 Velitel městské policie Oto Poidinger uvedl za období od 10. 4. celkem ==59 událostí== a 29 přestupků s pokutami za 12 000 Kč. Nejvíce překročení rychlosti zachytil zapůjčený radar v Milčické ulici ve Velkých Chvalovicích.
 Radar má město půjčovat i dál. Starosta doplnil, že jedná o možnosti půjčovat si ho ze Sadské.
++ Související: jednani:2023-06-21-zastupitelstvo#bod-4
 ### Občané a různé
 Michal Müller navrhl workoutové hřiště, lepší kontejnerová stání, turistické mapy a cyklistickou věž u nádraží. Starosta odpověděl, že na věž lze získat dotaci, chybí ale vhodné místo, a slíbil odpovědět písemně nebo při schůzce. Na telefonický dotaz k rychlé jízdě ve Velkých Chvalovicích zazněl odkaz na chystaný ostrůvek.
 V diskusi Vodička vytýkal chybějící přehled kulturních akcí a zápisy některých komisí na webu města a ptal se na vyhodnocení strategického plánu. Tajemnice uvedla, že aktualizovaný plán dostane zastupitelstvo v září. Krištoufek odpověděl, že zápisy výborů a komisí na webu města jsou.
++ Související: jednani:2023-06-21-zastupitelstvo#bod-16, jednani:2023-06-21-zastupitelstvo#bod-17
 ### Průběh jednání
 Jednání trvalo 2 h 30 min, přítomno bylo 16 z 21 zastupitelů a přijato bylo 7 usnesení. Program zastupitelé doplnili o bod o provozu a stáhli z něj Strategii BESIP 2023–2030, tedy plán bezpečnosti silničního provozu (UZ-23-3/23; 16 : 0 : 0). Schválili ji 20. 12. 2023 (UZ-63-8/23). Zápis kontrolního výboru starosta navrhl projednat až v září, protože předsedkyně výboru chyběla.
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; citace a údaje z přepisu je třeba ověřit ve videu.*

@@ -23,14 +23,15 @@ Zastupitelé schválili prodej pozemku o výměře 45 m² (zeleň) třem spoluvl
 ### Informace o stavbách
 V informacích vedení města, které trvaly 33 min, starosta uvedl, že 1. a 2. etapa Bačova je dokončená. Na 3. a 4. etapu je podepsaná smlouva s firmou z druhého místa soutěže, protože vítěz ji z kapacitních důvodů nepodepsal; práce mají začít v říjnu a dražší je asi o 4,6 mil. Kč. Ve Velkých Chvalovicích se staví chodník a cyklostezka a ulice směrem na Milčice má být od 1. do 22. října uzavřená. Na Letohradské a v ulici Prokopa Holého se stavba zdržuje, protože kanalizace měla větší rozměr, než ukázala kamerová zkouška.
 V bodu o investičních akcích, který trval 30 min, zazněla informace o chodníku na Třídě 5. května, o přechodu ve Velkých Chvalovicích (osvětlení vychází zhruba na 1,4 mil. Kč) a o herních prvcích u Benešáku. Údaje jsou ze strojového přepisu a je třeba je ověřit ve videu.
-+ Související: telocvicna
++ Související: jednani:2025-09-17-zastupitelstvo#bod-3, telocvicna
 ### Dostavba tělocvičny, obchvat a zdravotní středisko
 Starosta uvedl, že se otevíraly obálky s nabídkami na dodavatele opěrné zdi, která je podmínkou zahájení stavby tělocvičny; zeď má být hotová do konce roku. Místostarosta ==Zdeněk Fejfar== doplnil, že právní firma připravuje výběrové řízení na zhotovitele celé stavby. Zastupitelka namítala, že se přes léto stavba nehýbala; vedení vysvětlilo, že se tři až čtyři měsíce řešila reklamace projektové dokumentace kvůli chybám statika.
 K obchvatu zaznělo, že Městský úřad Kolín vydal seznámení s podklady rozhodnutí před územním rozhodnutím. Starosta oznámil výpověď prostor od stomatologa; od konce října bude v Pečkách jen jeden zubní lékař.
-+ Související: obchvat
++ Související: jednani:2025-09-17-zastupitelstvo#bod-3, obchvat
 ### Městská policie, diskuse a různé
 Místostarosta ==Martin Jedlička== doplnil zprávu městské policie: strážníci vykrývají služby i proto, že služebna Policie ČR není plně obsazena, řešilo se napadení s použitím donucovacích prostředků a přestupky na nádraží. Bod trval 6 min.
 Starosta uvedl, že usnesení k pozemkové úpravě z 25. 6. 2025 není splněno, protože s největším vlastníkem zatím nejednal. Jednatel Pečeckých služeb oznámil odstoupení z funkce s pětiměsíční výpovědní dobou. Pozvánky: ==8. 10.== odhalení kamene zmizelých Františka Voláka, 28. 10. běh v parku a 22. 11. výsadba slivoní u Velkých Chvalovic.
++ Související: jednani:2025-09-17-zastupitelstvo#bod-4, jednani:2025-09-17-zastupitelstvo#bod-15, jednani:2025-09-17-zastupitelstvo#bod-17
 ### Průběh jednání
 Na začátku bylo přítomno 20 z 21 zastupitelů, Jaroslava Vosecká byla omluvena. Program zastupitelé schválili jednomyslně (UZ-40-4/25).
 *Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*
