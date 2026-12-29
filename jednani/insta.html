@@ -340,8 +340,8 @@
     // z computed stylů by pak způsobily překryv řádků (datum přes číslo jednání), proto se u textových
     // bloků ruší a layout klonu se přepočítá podle skutečného zalomení
     clone.querySelectorAll('.ji-hlavicka, .ji-title, .ji-sub, .ji-upozorneni, .ji-temata, .ji-temata li, .ji-text, .ji-termin, .ji-vote, .ji-live, .ji-pata, #ji-avatary, .banner-avatars')
-      .forEach(n => { n.style.removeProperty('height'); n.style.removeProperty('min-height'); });
-    clone.querySelectorAll('.ji-title, .ji-sub, .ji-pata').forEach(n => n.style.removeProperty('width'));
+      .forEach(n => { ['height','min-height','max-height','block-size','min-block-size','max-block-size'].forEach(v => n.style.removeProperty(v)); });
+    clone.querySelectorAll('.ji-title, .ji-sub, .ji-pata').forEach(n => ['width','inline-size','min-inline-size','max-inline-size'].forEach(v => n.style.removeProperty(v)));
     // samotné zrušení výšky nestačí: karta je flex sloupec s pevnou výškou, takže se zalomený
     // nadpis („Zastupitelstvo č. 10/2026“ na dva řádky) v klonu smrštil zpět na výšku jednoho
     // řádku a datum pod ním překrylo druhý řádek. Hlavička a patička se proto nesmějí
