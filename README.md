@@ -58,13 +58,13 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [O webu](o-webu/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | Politická uskupení na Facebooku: 45 nových příspěvků šesti účtů od konce října do 24. prosince, aktualizované počty reakcí a sledujících |
 | [Smlouvy](smlouvy/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | do tabulky „Nejnovější smlouvy“ doplněny 2 smlouvy z 7. a 16. 12. 2026; souhrnná čísla ponechána, Hlídač státu teď u skupiny vrací méně záznamů (162 místo 189) |
 | [Domů](domu/README.md) | odvozená | — | 28. 12. 2026 | banner na hru Prolet nad Pečkami |
 | [Obchvat](obchvat/README.md) | na vyžádání | 28. 12. 2026 | 28. 12. 2026 | nový titulek a úvod, seznam úkolů v banneru, výkup v kartě s grafem (107 parcel, rozdělení parcely 531), časová osa s jednáními z let 2022–2025 a sborem zástupců pro pozemkové úpravy |
 | [Jednání](jednani/README.md) | týdně | 28. 12. 2026 | 28. 12. 2026 | Všechna usnesení rady a zastupitelstva porovnána s usneseni.cz, texty 8 usnesení z roku 2026 opraveny podle zdroje; opraveny chybné štítky výsledku a zobrazení nepřijatých návrhů |
 | [Voda](voda/README.md) | na vyžádání | 28. 12. 2026 | 28. 12. 2026 | Úpravna vody a vodojem: doplněny údaje z jednání zastupitelstva od května 2022 do srpna 2023 podle strojového přepisu |
 | [Tělocvična](telocvicna/README.md) | týdně | 28. 12. 2026 | 28. 12. 2026 | Doplněno, co o tělocvičně zaznělo na zastupitelstvech od června 2022 do února 2023 (podle strojového přepisu) |
-| [O webu](o-webu/README.md) | týdně | 29. 12. 2026 | 28. 12. 2026 | Sociální sítě: večerní kontrola posledních příspěvků všech 55 zdrojů, nová aktivita 28. 12. u Města Pečky, TJ Sokol, U Marka a skupin Máme rádi Pečky, Hospůdka a NAŠE PEČKY - komunita |
 | [Kalendář](kalendar/README.md) | týdně | 29. 12. 2026 | 28. 12. 2026 | Nové akce ze sociálních sítí: Volné hraní pro děti 29. 12. v sokolovně a Turnaj prší 6. 2. 2027 ve Velkých Chvalovicích; doplněny údaje Tříkrálového koncertu a sbírky, provoz Pečeckých služeb a knihovny |
 | [Na oběd](naobed/README.md) | denně | 29. 12. 2026 | 29. 12. 2026 | Nové menu U Marka na 29. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 29. 12. (další den 4. 1. 2027) |
 | [Okolo Peček](okolo/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | sekce přejmenována z „Pro přespolní“; na mapě je nově 15 sousedních obcí (světlejší, bez znaku) kolem devíti obcí správního obvodu |

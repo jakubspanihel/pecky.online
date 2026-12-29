@@ -263,7 +263,7 @@ EXTRA_PAGES = {
         # o-webu/facebook-monitoring/uskupeni.py (statický snímek; zdrojová JSON
         # jsou v .gitignore). Po novém sběru: summary.py, uskupeni.py, build
         # a přepsat lastmod níže.
-        False, 'owebu', '2026-10-23'),
+        False, 'owebu', '2026-12-29'),
     'udmonitoring': (
         '/o-webu/uredni-deska-monitoring/',
         'Monitoring úřední desky města Pečky — Do Peček . cz',

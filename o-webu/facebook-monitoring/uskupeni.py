@@ -27,19 +27,19 @@ SOURCES = [
          kind='stránka', url='https://www.facebook.com/nasepecky', followers='cca 1 000 sledujících',
          color='var(--org-nasepecky)'),
     dict(id='facebook-peckynext', key='peckynext', name='Pečky NEXT', org='NAŠE PEČKY a Pečky NEXT',
-         kind='stránka', url='https://www.facebook.com/profile.php?id=61581314026896', followers='328 sledujících',
+         kind='stránka', url='https://www.facebook.com/profile.php?id=61581314026896', followers='338 sledujících',
          color='color-mix(in srgb, var(--org-nasepecky) 45%, #fff)'),
     dict(id='facebook-odspecky', key='odspecky', name='ODS a nezávislí Pečky', org='ODS a nezávislí',
-         kind='stránka', url='https://www.facebook.com/odspecky.cz', followers='265 sledujících',
+         kind='stránka', url='https://www.facebook.com/odspecky.cz', followers='266 sledujících',
          color='var(--org-ods)'),
     dict(id='facebook-peckypecakum', key='peckypecakum', name='Pečky Pečákům', org='Sdružení nezávislých kandidátů Pečky Pečákům',
-         kind='stránka', url='https://www.facebook.com/peckypecakum', followers='254 sledujících',
+         kind='stránka', url='https://www.facebook.com/peckypecakum', followers='258 sledujících',
          color='var(--org-snk-pecky-pecakum)'),
     dict(id='facebook-peckysrdcem', key='peckysrdcem', name='Pečky srdcem', org='Pečky srdcem',
-         kind='stránka', url='https://www.facebook.com/profile.php?id=61590557991395', followers='122 sledujících',
+         kind='stránka', url='https://www.facebook.com/profile.php?id=61590557991395', followers='152 sledujících',
          color='var(--org-pecky-srdcem)'),
     dict(id='facebook-lide-pro-pecky', key='lide-pro-pecky', name='Lidé pro Pečky a Velké Chvalovice', org='Lidé pro Pečky a Velké Chvalovice s podporou SPD',
-         kind='skupina', url='https://www.facebook.com/groups/1080849193521600', followers='54 členů', created='2024-11-30',
+         kind='skupina', url='https://www.facebook.com/groups/1080849193521600', followers='59 členů', created='2024-11-30',
          color='var(--org-lide-pro-pecky-spd)'),
 ]
 # Volby, vůči kterým se počítá aktivita před volbami: (rok, první den okna, poslední den voleb)
@@ -192,7 +192,7 @@ ZDROJE = {  # profil, ze kterého je příspěvek sdílený -> název (soukromé
     'odsceskybrod': 'ODS Český Brod', 'ODSPodebrady': 'ODS Poděbrady',
 }
 ZDROJE_OBECNE = {'reel': 'videa (reels)', 'photo': 'fotografie', 'groups': 'příspěvky ze skupin'}
-REF = date(2026, 10, 20)  # den sběru (counts_as_of)
+REF = date(2026, 12, 29)  # den sběru (counts_as_of)
 
 
 def cz_n(n, one, few, many):
