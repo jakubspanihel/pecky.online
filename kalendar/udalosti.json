@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated_from": "jednani/pecky-jednani.json (306 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4109 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (373 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (426 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
-  "updated": "2026-12-29"
+  "generated_from": "jednani/pecky-jednani.json (306 jednání), jednani/vybory.json + komise.json + skolska-rada.json (133 jednání výborů, komisí a školské rady), kalendar/akce.json (4121 akcí), kalendar/udalosti-volby.json (1 termínů), kalendar/afk-zapasy.json (47 zápasů v Pečkách), kalendar/svoz-odpadu.json (373 svozů), kalendar/sberny-dvur.json (145 termínů provozních dob), kalendar/sportovni-hala.json (426 rezervací sportovní haly), kalendar/astronomie.json (149 astronomických úkazů)",
+  "updated": "2026-12-30"
  },
  "org_sources": {
   "pececke-sluzby": [
@@ -280,6 +280,11 @@
     "n": 2
    },
    {
+    "name": "Facebook — Pečecká desítka",
+    "url": "https://www.facebook.com/Pececkadesitka/",
+    "n": 1
+   },
+   {
     "name": "Oficiální web města Pečky",
     "url": "http://pecky.cz",
     "n": 1
@@ -288,18 +293,13 @@
     "name": "Rezervační systém sportovní haly ParkHala (pecky.cz)",
     "url": "https://pecky.cz/default/default/21405_rezervacni-system",
     "n": 1
-   },
-   {
-    "name": "Facebook — Pečecká desítka",
-    "url": "https://www.facebook.com/Pececkadesitka/",
-    "n": 0
    }
   ],
   "pravoslavna-obec-dobrichov-pecky": [
    {
     "name": "Facebook skupina — Православна громада — Dobřichov-Pečky (pravoslavná obec)",
     "url": "https://www.facebook.com/groups/2810954552623451",
-    "n": 7
+    "n": 19
    }
   ],
   "u-marka-pecky": [
@@ -56408,6 +56408,23 @@
    "source_ref": "hala-2026-12-20-1900-nohejbal"
   },
   {
+   "id": "jednani-rada-2026-12-21",
+   "title": "Rada 46/2026",
+   "date": "2026-12-21",
+   "date_end": null,
+   "time": null,
+   "all_day": true,
+   "category": "rada",
+   "link": "/jednani/2026-12-21-rada/",
+   "description": "13 bodů programu",
+   "place": "obřadní síň, radnice",
+   "organizer": "mesto-pecky",
+   "organizer_name": "Město Pečky",
+   "image": null,
+   "note": null,
+   "source_ref": "deb4042c-f88a-11f1-8f00-0242c0a80002"
+  },
+  {
    "id": "akce-2026-12-21-prodej-vanocnich-kapru",
    "title": "Prodej vánočních kaprů",
    "date": "2026-12-21",
@@ -56639,23 +56656,6 @@
     ]
    ],
    "source_ref": "kurz-2026-12-21-tvorilek-1"
-  },
-  {
-   "id": "jednani-rada-2026-12-21",
-   "title": "Rada 46/2026",
-   "date": "2026-12-21",
-   "date_end": null,
-   "time": null,
-   "all_day": true,
-   "category": "rada",
-   "link": "/jednani/2026-12-21-rada/",
-   "description": "13 bodů programu",
-   "place": "obřadní síň, radnice",
-   "organizer": "mesto-pecky",
-   "organizer_name": "Město Pečky",
-   "image": null,
-   "note": null,
-   "source_ref": "deb4042c-f88a-11f1-8f00-0242c0a80002"
   },
   {
    "id": "kurz-2026-12-21-sportovky-pohybova-vsestrannost-1-st-zs",
@@ -58339,6 +58339,30 @@
    "source_ref": "svoz-papir-2027-01-01"
   },
   {
+   "id": "akce-2027-01-01-pravoslavna-bohosluzba-v-dobrichove",
+   "title": "Pravoslavná bohoslužba v Dobřichově",
+   "date": "2027-01-01",
+   "date_end": null,
+   "time": "15:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+   "description": "Novoroční moleben.",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "pravoslavna-obec-dobrichov-pecky",
+   "organizer_name": "Pravoslavná obec Dobřichov-Pečky",
+   "image": null,
+   "note": "Plakát je v ukrajinštině; název a popis jsou překlad.",
+   "zdroje": [
+    [
+     "facebook-group-pravoslavna-obec-dobrichov-pecky",
+     "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+     "Plakát Розклад Богослужінь на Січень 2027 року (FB skupina Православна громада — Dobřichov-Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-01-pravoslavna-bohosluzba-v-dobrichove"
+  },
+  {
    "id": "sberny-dvur-2027-01-02",
    "title": "[zavřeno] Sběrný dvůr",
    "tag": "",
@@ -58356,6 +58380,30 @@
    "image": null,
    "note": "V sobotu 2. 1. 2027 bude sběrný dvůr uzavřen; otevřen je v úterý 29. 12. a ve čtvrtek 31. 12. 2026 od 8:00 do 12:00 (příspěvek Pečeckých služeb na Facebooku, 21. 12. 2026).",
    "source_ref": "sberny-dvur-2027-01-02"
+  },
+  {
+   "id": "akce-2027-01-03-pravoslavna-bohosluzba-v-dobrichove",
+   "title": "Pravoslavná bohoslužba v Dobřichově",
+   "date": "2027-01-03",
+   "date_end": null,
+   "time": "09:30",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+   "description": "Hodinky 9:30, liturgie 10:00. 31. neděle po Padesátnici, před Narozením Krista, svatých otců.",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "pravoslavna-obec-dobrichov-pecky",
+   "organizer_name": "Pravoslavná obec Dobřichov-Pečky",
+   "image": null,
+   "note": "Plakát je v ukrajinštině; název a popis jsou překlad. Čas 9:30 je začátek hodinek, liturgie začíná v 10:00.",
+   "zdroje": [
+    [
+     "facebook-group-pravoslavna-obec-dobrichov-pecky",
+     "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+     "Plakát Розклад Богослужінь на Січень 2027 року (FB skupina Православна громада — Dobřichov-Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-03-pravoslavna-bohosluzba-v-dobrichove"
   },
   {
    "id": "hala-2027-01-03-1500-tenis",
@@ -60272,6 +60320,30 @@
    "source_ref": "kurz-2027-01-06-badminton-dospeli-st"
   },
   {
+   "id": "akce-2027-01-06-pravoslavna-bohosluzba-v-dobrichove",
+   "title": "Pravoslavná bohoslužba v Dobřichově",
+   "date": "2027-01-06",
+   "date_end": null,
+   "time": "19:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+   "description": "Vánoční štědrý večer (přísný půst), celonoční bdění.",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "pravoslavna-obec-dobrichov-pecky",
+   "organizer_name": "Pravoslavná obec Dobřichov-Pečky",
+   "image": null,
+   "note": "Plakát je v ukrajinštině; název a popis jsou překlad.",
+   "zdroje": [
+    [
+     "facebook-group-pravoslavna-obec-dobrichov-pecky",
+     "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+     "Plakát Розклад Богослужінь на Січень 2027 року (FB skupina Православна громада — Dobřichov-Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-06-pravoslavna-bohosluzba-v-dobrichove"
+  },
+  {
    "id": "kurz-2027-01-07-babysport-rodice-s-detmi",
    "title": "Babysport /rodiče s dětmi",
    "date": "2027-01-07",
@@ -60339,6 +60411,30 @@
     ]
    ],
    "source_ref": "kurz-2027-01-07-cviceni-na-zidli"
+  },
+  {
+   "id": "akce-2027-01-07-pravoslavna-bohosluzba-v-dobrichove",
+   "title": "Pravoslavná bohoslužba v Dobřichově",
+   "date": "2027-01-07",
+   "date_end": null,
+   "time": "09:30",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+   "description": "Hodinky 9:30, liturgie 10:00. Narození Pána Boha a Spasitele našeho Ježíše Krista.",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "pravoslavna-obec-dobrichov-pecky",
+   "organizer_name": "Pravoslavná obec Dobřichov-Pečky",
+   "image": null,
+   "note": "Plakát je v ukrajinštině; název a popis jsou překlad. Čas 9:30 je začátek hodinek, liturgie začíná v 10:00.",
+   "zdroje": [
+    [
+     "facebook-group-pravoslavna-obec-dobrichov-pecky",
+     "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+     "Plakát Розклад Богослужінь на Січень 2027 року (FB skupina Православна громада — Dobřichov-Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-07-pravoslavna-bohosluzba-v-dobrichove"
   },
   {
    "id": "kurz-2027-01-07-cviceni-maminek-s-detmi",
@@ -60797,6 +60893,30 @@
    "source_ref": "kurz-2027-01-08-cviceni-pro-seniory"
   },
   {
+   "id": "akce-2027-01-08-pravoslavna-bohosluzba-v-dobrichove",
+   "title": "Pravoslavná bohoslužba v Dobřichově",
+   "date": "2027-01-08",
+   "date_end": null,
+   "time": "09:30",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+   "description": "Hodinky 9:30, liturgie 10:00. Po svátku Narození Krista. Sbor Přesvaté Bohorodice.",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "pravoslavna-obec-dobrichov-pecky",
+   "organizer_name": "Pravoslavná obec Dobřichov-Pečky",
+   "image": null,
+   "note": "Plakát je v ukrajinštině; název a popis jsou překlad. Čas 9:30 je začátek hodinek, liturgie začíná v 10:00.",
+   "zdroje": [
+    [
+     "facebook-group-pravoslavna-obec-dobrichov-pecky",
+     "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+     "Plakát Розклад Богослужінь на Січень 2027 року (FB skupina Православна громада — Dobřichov-Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-08-pravoslavna-bohosluzba-v-dobrichove"
+  },
+  {
    "id": "kurz-2027-01-08-atelier-talent",
    "title": "Ateliér talent",
    "date": "2027-01-08",
@@ -61180,6 +61300,30 @@
     ]
    ],
    "source_ref": "kurz-2027-01-09-tanecni-kurz-pro-mladez-vecerni"
+  },
+  {
+   "id": "akce-2027-01-10-pravoslavna-bohosluzba-v-dobrichove",
+   "title": "Pravoslavná bohoslužba v Dobřichově",
+   "date": "2027-01-10",
+   "date_end": null,
+   "time": "09:30",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+   "description": "Hodinky 9:30, liturgie 10:00. Neděle po Narození Krista. Spravedlivých Josefa Snoubence, Davida krále a Jakuba, bratra Páně.",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "pravoslavna-obec-dobrichov-pecky",
+   "organizer_name": "Pravoslavná obec Dobřichov-Pečky",
+   "image": null,
+   "note": "Plakát je v ukrajinštině; název a popis jsou překlad. Čas 9:30 je začátek hodinek, liturgie začíná v 10:00.",
+   "zdroje": [
+    [
+     "facebook-group-pravoslavna-obec-dobrichov-pecky",
+     "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+     "Plakát Розклад Богослужінь на Січень 2027 року (FB skupina Православна громада — Dobřichov-Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-10-pravoslavna-bohosluzba-v-dobrichove"
   },
   {
    "id": "hala-2027-01-10-1200-soukroma-akce",
@@ -63114,6 +63258,30 @@
    "source_ref": "kurz-2027-01-14-cviceni-na-zidli"
   },
   {
+   "id": "akce-2027-01-14-pravoslavna-bohosluzba-v-dobrichove",
+   "title": "Pravoslavná bohoslužba v Dobřichově",
+   "date": "2027-01-14",
+   "date_end": null,
+   "time": "09:30",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+   "description": "Hodinky 9:30, liturgie 10:00. Obřezání Páně. Sv. Basil Veliký, arcibiskup kaisarejský (379).",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "pravoslavna-obec-dobrichov-pecky",
+   "organizer_name": "Pravoslavná obec Dobřichov-Pečky",
+   "image": null,
+   "note": "Plakát je v ukrajinštině; název a popis jsou překlad. Čas 9:30 je začátek hodinek, liturgie začíná v 10:00.",
+   "zdroje": [
+    [
+     "facebook-group-pravoslavna-obec-dobrichov-pecky",
+     "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+     "Plakát Розклад Богослужінь на Січень 2027 року (FB skupina Православна громада — Dobřichov-Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-14-pravoslavna-bohosluzba-v-dobrichove"
+  },
+  {
    "id": "kurz-2027-01-14-cviceni-maminek-s-detmi",
    "title": "Cvičení maminek s dětmi",
    "date": "2027-01-14",
@@ -63864,6 +64032,30 @@
    "source_ref": "hala-2027-01-17-0730-volejbal-turnaj-mladez"
   },
   {
+   "id": "akce-2027-01-17-pravoslavna-bohosluzba-v-dobrichove",
+   "title": "Pravoslavná bohoslužba v Dobřichově",
+   "date": "2027-01-17",
+   "date_end": null,
+   "time": "09:30",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+   "description": "Hodinky 9:30, liturgie 10:00. Neděle před Zjevením Páně. Sbor 70 apoštolů.",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "pravoslavna-obec-dobrichov-pecky",
+   "organizer_name": "Pravoslavná obec Dobřichov-Pečky",
+   "image": null,
+   "note": "Plakát je v ukrajinštině; název a popis jsou překlad. Čas 9:30 je začátek hodinek, liturgie začíná v 10:00.",
+   "zdroje": [
+    [
+     "facebook-group-pravoslavna-obec-dobrichov-pecky",
+     "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+     "Plakát Розклад Богослужінь на Січень 2027 року (FB skupina Православна громада — Dobřichov-Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-17-pravoslavna-bohosluzba-v-dobrichove"
+  },
+  {
    "id": "kurz-2027-01-17-taneční-deti",
    "title": "Taneční oddíl — děti (od 10 let)",
    "date": "2027-01-17",
@@ -64478,6 +64670,30 @@
    "source_ref": "kurz-2027-01-18-zeny-a-dorostenky"
   },
   {
+   "id": "akce-2027-01-18-pravoslavna-bohosluzba-v-dobrichove",
+   "title": "Pravoslavná bohoslužba v Dobřichově",
+   "date": "2027-01-18",
+   "date_end": null,
+   "time": "19:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+   "description": "Předvečer Zjevení Páně (přísný půst), celonoční bdění.",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "pravoslavna-obec-dobrichov-pecky",
+   "organizer_name": "Pravoslavná obec Dobřichov-Pečky",
+   "image": null,
+   "note": "Plakát je v ukrajinštině; název a popis jsou překlad.",
+   "zdroje": [
+    [
+     "facebook-group-pravoslavna-obec-dobrichov-pecky",
+     "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+     "Plakát Розклад Богослужінь на Січень 2027 року (FB skupina Православна громада — Dobřichov-Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-18-pravoslavna-bohosluzba-v-dobrichove"
+  },
+  {
    "id": "kurz-2027-01-18-badminton-dospeli-po",
    "title": "Badminton dospělí",
    "date": "2027-01-18",
@@ -64558,6 +64774,30 @@
     ]
    ],
    "source_ref": "kurz-2027-01-19-klubik-1"
+  },
+  {
+   "id": "akce-2027-01-19-pravoslavna-bohosluzba-v-dobrichove",
+   "title": "Pravoslavná bohoslužba v Dobřichově",
+   "date": "2027-01-19",
+   "date_end": null,
+   "time": "09:30",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+   "description": "Hodinky 9:30, liturgie 10:00. Svaté Zjevení Páně. Křest Pána Boha a Spasitele našeho Ježíše Krista. Velké svěcení vody.",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "pravoslavna-obec-dobrichov-pecky",
+   "organizer_name": "Pravoslavná obec Dobřichov-Pečky",
+   "image": null,
+   "note": "Plakát je v ukrajinštině; název a popis jsou překlad. Čas 9:30 je začátek hodinek, liturgie začíná v 10:00.",
+   "zdroje": [
+    [
+     "facebook-group-pravoslavna-obec-dobrichov-pecky",
+     "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+     "Plakát Розклад Богослужінь на Січень 2027 року (FB skupina Православна громада — Dobřichov-Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-19-pravoslavna-bohosluzba-v-dobrichove"
   },
   {
    "id": "kurz-2027-01-19-muzicirovani-pro-radost",
@@ -66498,6 +66738,30 @@
     ]
    ],
    "source_ref": "kurz-2027-01-23-tanecni-kurz-pro-mladez-vecerni"
+  },
+  {
+   "id": "akce-2027-01-24-pravoslavna-bohosluzba-v-dobrichove",
+   "title": "Pravoslavná bohoslužba v Dobřichově",
+   "date": "2027-01-24",
+   "date_end": null,
+   "time": "09:30",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+   "description": "Hodinky 9:30, liturgie 10:00. Neděle po Zjevení Páně. Ctihodný Theodosius Veliký, zakladatel společného mnišství.",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "pravoslavna-obec-dobrichov-pecky",
+   "organizer_name": "Pravoslavná obec Dobřichov-Pečky",
+   "image": null,
+   "note": "Plakát je v ukrajinštině; název a popis jsou překlad. Čas 9:30 je začátek hodinek, liturgie začíná v 10:00.",
+   "zdroje": [
+    [
+     "facebook-group-pravoslavna-obec-dobrichov-pecky",
+     "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+     "Plakát Розклад Богослужінь на Січень 2027 року (FB skupina Православна громада — Dobřichov-Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-24-pravoslavna-bohosluzba-v-dobrichove"
   },
   {
    "id": "kurz-2027-01-24-taneční-deti",
@@ -69037,6 +69301,30 @@
     ]
    ],
    "source_ref": "kurz-2027-01-30-tanecni-kurz-pro-mladez-vecerni"
+  },
+  {
+   "id": "akce-2027-01-31-pravoslavna-bohosluzba-v-dobrichove",
+   "title": "Pravoslavná bohoslužba v Dobřichově",
+   "date": "2027-01-31",
+   "date_end": null,
+   "time": "09:30",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+   "description": "Hodinky 9:30, liturgie 10:00. Neděle, sv. Athanasius a Cyril, arcibiskupové alexandrijští.",
+   "place": "Kostel Nejsvětější Trojice, Dobřichov",
+   "organizer": "pravoslavna-obec-dobrichov-pecky",
+   "organizer_name": "Pravoslavná obec Dobřichov-Pečky",
+   "image": null,
+   "note": "Plakát je v ukrajinštině; název a popis jsou překlad. Čas 9:30 je začátek hodinek, liturgie začíná v 10:00.",
+   "zdroje": [
+    [
+     "facebook-group-pravoslavna-obec-dobrichov-pecky",
+     "https://www.facebook.com/photo/?fbid=3132658960413416&set=g.2810954552623451",
+     "Plakát Розклад Богослужінь на Січень 2027 року (FB skupina Православна громада — Dobřichov-Pečky)"
+    ]
+   ],
+   "source_ref": "akce-2027-01-31-pravoslavna-bohosluzba-v-dobrichove"
   },
   {
    "id": "kurz-2027-01-31-taneční-deti",
@@ -82340,30 +82628,6 @@
    "source_ref": "kurz-2027-03-12-kluci-v-akci"
   },
   {
-   "id": "akce-2027-03-13-pececka-desitka",
-   "title": "Pečecká desítka",
-   "date": "2027-03-13",
-   "date_end": null,
-   "time": null,
-   "all_day": true,
-   "category": "akce",
-   "link": "https://www.pecky10km.cz",
-   "description": "47. ročník. Memoriál Jardy Kvačka, silniční běh 10 km.",
-   "place": "Park Svobody u hasičské zbrojnice, Pečky (prezentace ve Sportovní hale, Barákova 1039)",
-   "organizer": "bk-pecky",
-   "organizer_name": "Běžecký klub Pečky",
-   "image": null,
-   "note": "Datum oznámeno předem (sidebar „Krátce“ na pecky10km.cz), propozice ani startovné zatím nezveřejněny — registrace se očekává v říjnu nebo první polovině listopadu 2026. Čas startu zatím neznámý (v předchozích letech vždy 12:00), proto zatím nevyplněn.",
-   "zdroje": [
-    [
-     "web-pecky10km-cz",
-     "https://www.pecky10km.cz",
-     "Pečecká desítka — datum závodu 13. březen 2027 (sidebar Krátce)"
-    ]
-   ],
-   "source_ref": "akce-2027-03-13-pececka-desitka"
-  },
-  {
    "id": "hala-2027-03-13-0700-pececka-desitka-beh",
    "title": "Pečecká desítka běh",
    "date": "2027-03-13",
@@ -82399,6 +82663,35 @@
    "image": null,
    "note": null,
    "source_ref": "sberny-dvur-2027-03-13"
+  },
+  {
+   "id": "akce-2027-03-13-pececka-desitka",
+   "title": "Pečecká desítka",
+   "date": "2027-03-13",
+   "date_end": null,
+   "time": "12:00",
+   "all_day": false,
+   "category": "akce",
+   "link": "https://www.pecky10km.cz",
+   "description": "47. ročník. Memoriál Jardy Kvačka, silniční běh 10 km. Starty mládeže od 8:35, start hlavního běhu ve 12:00.",
+   "place": "Park Svobody u hasičské zbrojnice, Pečky (prezentace ve Sportovní hale, Barákova 1039)",
+   "organizer": "bk-pecky",
+   "organizer_name": "Běžecký klub Pečky",
+   "image": null,
+   "note": "Datum a čas startu podle plakátu na Facebooku Pečecké desítky (29. 12. 2026); propozice ani startovné zatím nezveřejněny.",
+   "zdroje": [
+    [
+     "web-pecky10km-cz",
+     "https://www.pecky10km.cz",
+     "Pečecká desítka — datum závodu 13. březen 2027 (sidebar Krátce)"
+    ],
+    [
+     "facebook-pececkadesitka",
+     "https://www.facebook.com/photo.php?fbid=1817554357040223&set=pb.100063570280286.-2207520000&type=3",
+     "Plakát Pečecká desítka — Memoriál Jardy Kvačka, 47. ročník, 13. 3. 2027 (Facebook Pečecká desítka)"
+    ]
+   ],
+   "source_ref": "akce-2027-03-13-pececka-desitka"
   },
   {
    "id": "kurz-2027-03-13-tanecni-kurz-pro-mladez-odpoledni",
