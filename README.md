@@ -58,6 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Domů](domu/README.md) | odvozená | — | 30. 12. 2026 | v bloku Nově na webu odkaz „Svoz odpadu 2027“ |
 | [Jednání](jednani/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Do článků ze zastupitelstev 1, 2 a 4–7/2026 doplněny citace z přepisů záznamů |
 | [O webu](o-webu/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Kontrola sociálních sítí: aktualizované počty a data poslední aktivity u U Marka, Pečecké desítky, pravoslavné skupiny Dobřichov-Pečky a Hasičů Pečky |
 | [Kalendář](kalendar/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Cvičení Sokola „Ženy a dorostenky“ (25 termínů od 4. 1. 2027): doplněn popis a jako zdroj příspěvek na Facebooku z 30. 12. 2026 |
@@ -67,7 +68,6 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [Na oběd](naobed/README.md) | denně | 30. 12. 2026 | 30. 12. 2026 | Nové menu U Marka na 30. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 30. 12. (další den 4. 1. 2027) |
 | [Usnesení](usneseni/README.md) | odvozená | 29. 12. 2026 | 29. 12. 2026 | 8 nových usnesení RM 46/2026 s termíny a odpovědnými osobami; doplněna data ukončení |
 | [Smlouvy](smlouvy/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | do tabulky „Nejnovější smlouvy“ doplněny 2 smlouvy z 7. a 16. 12. 2026; souhrnná čísla ponechána, Hlídač státu teď u skupiny vrací méně záznamů (162 místo 189) |
-| [Domů](domu/README.md) | odvozená | — | 28. 12. 2026 | banner na hru Prolet nad Pečkami |
 | [Okolo Peček](okolo/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | sekce přejmenována z „Pro přespolní“; na mapě je nově 15 sousedních obcí (světlejší, bez znaku) kolem devíti obcí správního obvodu |
 | [Pečecké noviny](noviny/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | číslo 12/2026 v archivu a článek o 9. zasedání zastupitelstva v přehledu Pečecké noviny vs. DoPeček.cz |
 | [Prostory](prostory/README.md) | odvozená | 29. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |
