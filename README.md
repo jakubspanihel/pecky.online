@@ -60,7 +60,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 |---|---|---|---|---|
 | [Jednání](jednani/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Do článků ze zastupitelstev 1, 2 a 4–7/2026 doplněny citace z přepisů záznamů |
 | [O webu](o-webu/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Kontrola sociálních sítí: aktualizované počty a data poslední aktivity u U Marka, Pečecké desítky, pravoslavné skupiny Dobřichov-Pečky a Hasičů Pečky |
-| [Kalendář](kalendar/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Nové akce ze sociálních sítí: lednové pravoslavné bohoslužby v Dobřichově (12 termínů), doplněn čas startu Pečecké desítky 13. 3. 2027 |
+| [Kalendář](kalendar/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Cvičení Sokola „Ženy a dorostenky“ (25 termínů od 4. 1. 2027): doplněn popis a jako zdroj příspěvek na Facebooku z 30. 12. 2026 |
 | [Obchvat](obchvat/README.md) | na vyžádání | 29. 12. 2026 | 29. 12. 2026 | Časová osa: doplněno jednání zastupitelstva z 26. 4. 2023 |
 | [Voda](voda/README.md) | na vyžádání | 29. 12. 2026 | 29. 12. 2026 | Vodojem, časová osa: pachtovné za vodovod a kanalizaci od roku 2027 vyšší o 2,4 % (RM 46/2026) |
 | [Tělocvična](telocvicna/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | Časová osa: RM 46/2026, informace o opravě střechy nad školní družinou |
