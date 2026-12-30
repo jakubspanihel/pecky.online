@@ -13,6 +13,8 @@ Zastupitelstvo města Pečky schválilo 24. 6. 2026 úvěr 100 mil. Kč od Česk
 Zastupitelé zrušili usnesení UZ-10-2/26 z 22. 4. 2026 o přijetí nabídky UniCredit Bank (UZ-22-4/26; 14 pro, 5 se zdrželo). Důvodová zpráva uvádí, že úvěrová smlouva s bankou nebude uzavřena pro nedodržení podmínek nabídky. Zastupitelé pak schválili úvěr ==100 000 000 Kč== od České spořitelny na dostavbu učeben a tělocvičny v ZŠ Pečky (UZ-23-4/26; 18 pro, 1 se zdržel). Sazba je ==5 let fixní==, čerpání je plánováno od ledna 2027 do března 2028 a splácení od dubna 2028 do března 2038.
 Finanční výbor má podle § 119 zákona o obcích úvěr průběžně sledovat a zprávu předkládat nejméně jednou ročně (UZ-24-4/26; 19 : 0 : 0). Podle strojového přepisu záznamu byla fixní sazba ==4,34 %==, původní nabídka měla 4,1 %. Vedení uvedlo, že celkové úroky mají činit 25 až 26 mil. Kč a splátky přibližně 12,5 mil. Kč ročně. Předčasné splacení za fixace stojí podle vedení 3 % zbývající jistiny.
 ==Alena Švejnohová== požadovala komunikaci s bankou a kritizovala postup. Vedení odpovědělo, že banka návrh smlouvy nedodala. Předseda finančního výboru ==Karel Krištoufek== vysvětlil rozdíl mezi fixní a pohyblivou sazbou; alternativou byla nabídka ČSOB 1M PRIBOR + 0,02 %. Obě projednání trvala 32 a 46 min, dohromady téměř 80 min.
+Alena Švejnohová k postupu banky uvedla:
+> Alena Švejnohová (svejnohovaa), zastupitelka: „Banka, pokud něco nedodržela, tak bysme to měli vymáhat.“
 + Související: telocvicna, pokladna
 ### Dodatky ke smlouvě o dílo na tělocvičnu
 Zastupitelé svěřili radě pravomoc schvalovat a podepisovat dodatky ke smlouvě o dostavbě učeben a tělocvičny, jejichž potřeba vznikne při stavbě, do nárůstu ceny o ==5 %== z vysoutěžené ceny bez DPH (UZ-25-4/26; 18 pro, 1 se zdržel). Podle místostarosty se limit týká i očekávaných víceprací kvůli pilotám. Rozpočet na stavbu pro rok 2026 je 30 mil. Kč a v září se počítá s rozpočtovým opatřením.
@@ -34,9 +36,11 @@ Uložili také vedení města doplnit seznam podkladů studie o dokument SUDOP P
 Zastupitelé rozšířili bezplatně užívaný majetek Pečovatelské služby o byt v čp. 1042 pro zázemí zaměstnanců (UZ-18-4/26; 19 : 0 : 0); usnesení bylo později zrušeno a nahrazeno (ZM 6/2026). Žádost o odkoupení pozemku o výměře ==312 m²== na náměstí za nabídnutých ==218 400 Kč== nájemcem zastupitelé neschválili; rada prodej nedoporučila.
 ### Informace vedení města a městská policie
 Podle strojového přepisu se představil nový ředitel ZŠ od 1. 8. 2026 ==Tibor Flašík==, který uvedl, že strategii školy předloží za 9 až 12 měsíců. Starosta uvedl, že statik požaduje u tělocvičny doplnit pilotáž o mikropiloty, jejich dopad na cenu není vyčíslen a kontrolní dny jsou každý čtvrtek. Oznámil také rezignaci jednatelky Pečeckých služeb k 25. 8. 2026 a vypsání nového výběrového řízení.
+Tibor Flašík popsal svůj způsob vedení školy.
+> Tibor Flašík (flasikt): „jsem nikdy nebyl solista a vždycky hraju týmově“
 Ve zprávě městské policie zazněla za dva měsíce data o 33 blokových událostech, 3 odchytech psů a 2 nalezených injekčních stříkačkách; policie jedná ve třech strážnících. Po víkendovém výpadku vody vedení uvedlo, že elektrocentrála na úpravně a prameništi je nekompatibilní. Čerpadla v Tatcích nejsou v dobrém stavu a oprava je plánována na ==13. 7. 2026==. Údaje jsou z přepisu a je třeba je ověřit ve videu.
 + Související: jednani:2026-06-24-zastupitelstvo#bod-3, jednani:2026-06-24-zastupitelstvo#bod-4, voda
 ### Různé a průběh jednání
 Starosta oznámil schůzku s náměstkem hejtmanky a zástupci KSÚS o dopravě a obchvatu na 13. 7. 2026. Zazněla také pozvánka na letní slavnost v Kulturním domě 26. 6. 2026 a dětský den ve Velkých Chvalovicích 27. 6. 2026.
 Přítomno bylo 19 z 21 zastupitelů, Ladislav Kejda a Jaroslava Vosecká byli omluveni. Program schválili jednomyslně (UZ-17-4/26).
-*Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*
+*Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu.*

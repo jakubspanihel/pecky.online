@@ -12,7 +12,11 @@ Zastupitelstvo města Pečky schválilo 4. 3. 2026 výběr sdružení MARHOLD a 
 ### Dodavatel dostavby učeben a tělocvičny
 Zastupitelé schválili rozhodnutí o výběru dodavatele v otevřeném nadlimitním řízení, sdružení MARHOLD a.s. a POHL cz, a.s., a smlouvu o dílo za ==168 614 851 Kč== bez DPH (UZ-2-1/26; 18 pro, 2 se zdrželi). Podle důvodové zprávy jde o nabídku, kterou doporučila hodnotící komise a rada (UR-54-5/26). Bod trval ==45 min==, tedy téměř třetinu jednání.
 Starosta ==Milan Paluska== označil stavbu za nejdražší investiční akci v historii města. Město ji podle něj nezaplatí z vlastních prostředků a bude potřebovat úvěr ==100 mil. Kč==. Dosavadní výdaje na přípravu činí podle strojového přepisu záznamu asi 11 mil. Kč. Ředitel ZŠ uvedl, že má škola kapacitu 720 žáků a navštěvuje ji téměř 770.
+Starosta bod uvedl slovy o rozsahu výdaje.
+> Milan Paluska (paluskam), starosta: „Ta zakázka je nejdražší investiční akce v historii peček, si troufnu říct.“
 Dvě zastupitelky navrhovaly zakázku znovu soutěžit nebo zvážit nižší cenu a upozornily na vícenáklady, provoz a omezení investic v letech 2027 a 2028. Jiní zastupitelé poukázali na to, že bez vybraného dodavatele hrozí ztráta bodů při žádosti o dotaci Národní sportovní agentury a že stavba bude jen dražší. Místostarosta ==Zdeněk Fejfar== vysvětlil, že rozpočet pro soutěž vznikl v letech 2023 až 2024, že projekt prošel více než 400 připomínkami a že lze počítat jen s drobnějšími dotacemi. Právní služby při zadávacím řízení stály asi 140 000 Kč. Jeden zastupitel se ptal, zda projekt počítá s piloty z dřívější stavby jídelny, které vznikly pro užší rozsah.
+K rozsahu projektu vystoupila Ivana Trčková.
+> Ivana Trčková (trckovai), zastupitelka: „Trošku si myslím, že ten projekt je takovej kudrlinkatej. Je to nafouklý do enormních rozměrů.“
 + Související: telocvicna
 ### Rozpočtová opatření č. 1/2026
 Rozpočtová opatření prošla jednomyslně (UZ-3-1/26; 20 : 0 : 0). Snižují výdaje na revitalizaci Mlýnského náhonu, která byla podmíněna dotací, a zvyšují výdaje například na projektovou dokumentaci pod shybkou o 600 tis. Kč a souvislou údržbu chodníku na Třídě 5. května. Vedení uvedlo, že 150 000 Kč se týká přípojného místa na úpravně vody, aby šla v nouzi připojit elektrocentrála.
@@ -30,7 +34,9 @@ Městská policie od ledna do 20. 2. 2026 řešila ==31 událostí==: 9 podnět�
 ### Další body a diskuse
 Další oddávající členkou zastupitelstva se stala ==Alena Švejnohová== (UZ-5-1/26; 20 : 0 : 0). Kontrolní výbor se sešel 18. 2. 2026, zkontroloval zápisy rady od 24. 11. 2025 do 9. 2. 2026 a zápisy zastupitelstva z 12. 11. a 17. 12. 2025 a nevznesl připomínky. Do Fondu rozvoje bydlení s úrokem 1,75 % ročně nepřišla do 28. 2. žádná žádost.
 V kontrole plnění usnesení, která trvala 15 min, starosta uvedl, že dům čp. 179 v ulici Bačovská je nabízen za 5 mil. Kč a že jeho koupi osobně nepodporuje. Část zastupitelů namítala, že měl být bod předložen k hlasování. Věc se vrátila na zastupitelstvo 22. 4. 2026 (UZ-11-2/26).
+Starosta svůj postoj k domu zdůvodnil potřebou peněz na školu.
+> Milan Paluska (paluskam), starosta: „Město bude potřebovat opravdu každou korunu, protože si budeme brát úvěr 100 milionů na školu.“
 V diskusi o obchvatu zazněly informace, že územní rozhodnutí je pravomocné, ale výkup pozemků čeká na geometrický plán a nové odhady cen. K lékařské péči starosta uvedl, že jedna lékařka působí dočasně, dvě další jsou předjednány a v Pečkách zůstal jediný zubní lékař. Organizátor pozval na 46. ročník Pečecké desítky ==14. 3. 2026==.
 ### Průběh jednání
 Na začátku bylo přítomno 19 z 21 zastupitelů, Jaroslava Vosecká byla omluvena. Lubomír Metelák přišel v 16:36. Program zastupitelé schválili 20 hlasy (UZ-1-1/26).
-*Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*
+*Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu.*

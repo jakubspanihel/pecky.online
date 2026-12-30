@@ -17,8 +17,12 @@ K nutriím se zástupci vedení odvolali na jedinou cenovou nabídku firmy na 20
 + Související: pokladna
 ### Tělocvična: zakládání je pozastavené
 V informačním bodu bez usnesení, který trval 20 min, starosta ==Milan Paluska== uvedl, že zakládání stavby je pozastaveno, protože piloty neodpovídají projektu. Čeká se na vyjádření generálního projektanta a geotechnika a na návrh nového řešení. Zátěžovou zkoušku na stávajících pilotách nelze provést, protože na nich stojí budova. Cenová nabídka projektanta ani harmonogram zatím nejsou.
+Starosta stav stavby shrnul takto:
+> Milan Paluska (paluskam), starosta: „Bylo tedy pozastaveno zakládání té stavby, protože ty piloty neodpovídají tomu, podle čeho to projektanti projektovali.“
 Podle vedení je potřeba rozestavěnou část zakonzervovat kvůli provozu školní jídelny přes zimu a odstranit jeřáb; náklady jsou předběžně vyčíslené a měl je upřesnit kontrolní den 17. 9. 2026. Právní kancelář zaslala stanovisko ke vzniklé škodě. Podle vedení mu chybí některé podklady a bude doplněno.
 Zazněla otázka, zda se nepromlčela desetiletá lhůta, protože dílčí předání proběhlo v srpnu 2016 a závěrečný předávací protokol zatím nebyl nalezen. Starosta uvedl, že stanovisko zatím doporučuje interní šetření a trestní oznámení až po získání dokladů. Švejnohová a Metelák doporučili neprodlené podání na neznámého pachatele.
+Alena Švejnohová řekla, že lhůta se možná dá ještě zachránit, a vyzvala vedení k rychlému postupu.
+> Alena Švejnohová (svejnohovaa), zastupitelka: „já být vám, abych ji využila, jo, ať vám to teda řeknou právníci, ale ať to nedělají týdny, protože tady jde opravdu jako vo dny.“
 Předsedkyně kontrolního výboru uvedla, že se výbor sešel narychlo a bez usnesení, a nabídla vedení součinnost. Starosta oznámil další zasedání na ==7. 10. 2026== od 16:30 kvůli dodatku ke smlouvě o dílo.
 Na otázku k úvěru na tělocvičnu vedení uvedlo, že jde o jednání s poskytovatelem a dotaz právníkům.
 + Související: jednani:2026-09-16-zastupitelstvo#bod-6, telocvicna
@@ -47,4 +51,6 @@ Diskuse občanů a kontrola plnění usnesení trvaly dohromady 25 min. Zazněly
 + Související: jednani:2026-09-16-zastupitelstvo#bod-22, jednani:2026-09-16-zastupitelstvo#bod-21
 ### Průběh jednání
 Na začátku bylo přítomno 19 z 21 zastupitelů, omluveni byli Petr Dürr a Šárka Horynová. Program zastupitelé schválili 14 hlasy, jeden byl proti a čtyři se zdrželi (UZ-34-6/26). Vodička před tím navrhl vypustit devět až deset bodů, k nimž podle něj chyběly podklady; protinávrh nebyl přijat.
-*Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu. V podkladech není ověřená citace, proto je článek bez ní.*
+Vodička svůj protinávrh zdůvodnil takto:
+> Tomáš Vodička (vodickat), zastupitel: „vynechal jsem z něj devět nebo 10 bodů, ke kterým nám nebyly poskytnuty všechny podklady, o které jsme požádali nebo které byly přislíbeny.“
+*Článek vychází z programu, důvodových zpráv, usnesení a strojového přepisu záznamu, který obsahuje chyby; údaje z přepisu je třeba ověřit ve videu.*

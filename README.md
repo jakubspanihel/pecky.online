@@ -58,7 +58,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
-| [Jednání](jednani/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Hledání prohledává i přepisy záznamů zastupitelstva a odkazuje na nalezené místo |
+| [Jednání](jednani/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Do článků ze zastupitelstev 1, 2 a 4–7/2026 doplněny citace z přepisů záznamů |
 | [O webu](o-webu/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Kontrola sociálních sítí: aktualizované počty a data poslední aktivity u U Marka, Pečecké desítky, pravoslavné skupiny Dobřichov-Pečky a Hasičů Pečky |
 | [Kalendář](kalendar/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Nové akce ze sociálních sítí: lednové pravoslavné bohoslužby v Dobřichově (12 termínů), doplněn čas startu Pečecké desítky 13. 3. 2027 |
 | [Obchvat](obchvat/README.md) | na vyžádání | 29. 12. 2026 | 29. 12. 2026 | Časová osa: doplněno jednání zastupitelstva z 26. 4. 2023 |
