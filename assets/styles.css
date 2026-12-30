@@ -2018,3 +2018,33 @@ body.kal-filters-open{overflow:hidden;}
 .kal-save-btn:hover{background:var(--burgundy-deep); transform:translateY(-1px);}
 #kal-filters .kal-hr{border-top-color:var(--ink-soft);}
 #kal-filters .kal-row, #kal-filters .kal-search{background:var(--white);}
+
+/* ===== Časová osa se stromem let (Obchvat, Tělocvična) ===== */
+.osa-split{margin-top:var(--space-9);}
+.osa-strom{display:none;}
+.osa-rok{scroll-margin-top:calc(var(--nav-h,0px) + var(--title-h,0px) + 16px);}
+.osa-rok + .osa-rok{margin-top:var(--space-9);}
+.osa-rok h4{margin:0 0 var(--space-4); font-size:var(--fs-12);}
+.osa-rok ol{list-style:none; margin:0; padding:0 0 0 var(--space-7); border-left:2px solid var(--line);}
+.osa-udalost{position:relative; margin:0; padding:var(--space-4) 0; scroll-margin-top:calc(var(--nav-h,0px) + var(--title-h,0px) + 16px);}
+.osa-udalost::before{content:""; position:absolute; left:calc(-1 * var(--space-7) - 6px); top:calc(var(--space-4) + 4px); width:10px; height:10px; box-sizing:border-box; border:2px solid var(--line); border-radius:var(--radius-round); background:var(--material);}
+.osa-udalost-kdy{display:block; font-family:var(--font-mono); font-size:var(--fs-3); color:var(--ink-soft);}
+.osa-stitek{display:inline-block; margin-left:var(--space-3); padding:0 var(--space-3); border-radius:var(--radius-pill); background:var(--burgundy-soft); color:var(--burgundy-deep); font-family:var(--font-body); font-weight:var(--fw-semibold);}
+.osa-udalost p{margin:var(--space-1) 0 0; font-size:var(--fs-7); line-height:1.55;}
+.osa-udalost h5{margin:var(--space-1) 0 0; font-size:var(--fs-10); font-weight:var(--fw-bold); line-height:1.3;}
+.osa-udalost--hlavni{margin:var(--space-4) 0; padding:var(--space-6) var(--space-7); border:1px solid var(--burgundy); border-radius:var(--radius-box); background:var(--white);}
+.osa-udalost--hlavni::before{left:calc(-1 * var(--space-7) - 10px); top:var(--space-7); width:16px; height:16px; border-color:var(--burgundy); background:var(--burgundy);}
+.osa-udalost--hlavni .osa-udalost-kdy{color:var(--burgundy); font-weight:var(--fw-bold);}
+@media (min-width:768px){
+  .osa-split{display:grid; grid-template-columns:minmax(190px,250px) minmax(0,1fr); gap:28px; align-items:start;}
+  .osa-strom{display:block; position:sticky; top:calc(var(--nav-h,0px) + var(--title-h,0px) + 8px); max-height:calc(100vh - var(--nav-h,0px) - var(--title-h,0px) - 24px); overflow-y:auto; border-right:1px solid var(--line); padding-right:var(--space-6);}
+  .osa-strom ul{list-style:none; margin:0; padding:0;}
+  .osa-strom li{margin:0;}
+  .osa-strom a{display:block; padding:var(--space-2) var(--space-4); border-radius:var(--radius-sm); color:var(--ink); text-decoration:none;}
+  .osa-strom a:hover{background:var(--material-deep);}
+  .osa-strom a:focus-visible{outline:2px solid var(--gold); outline-offset:1px;}
+  .osa-strom-rok{font-weight:var(--fw-bold);}
+  .osa-strom a.osa-strom-udalost{padding-left:var(--space-9); font-size:var(--fs-6); line-height:1.35; color:var(--burgundy);}
+  .osa-strom a.active{background:var(--burgundy); color:var(--white);}
+}
+.osa-udalost p.osa-smlouva{margin-top:var(--space-4); padding:var(--space-4) var(--space-6); border-left:3px solid var(--burgundy-soft); background:var(--white);}

@@ -47,3 +47,12 @@ Závazná pravidla pro úpravy vzhledu a sdílených částí webu; doplňují `
   nepsat. Změny uvnitř popupu (přepínání jednání apod.) dělat přes
   `history.replaceState`, ne `pushState`, aby jedno „zpět“ zavřelo celý popup.
 - **Stav načítání** (`.search-status`) je vždy `<h3 class="search-status">` s `<span class="spinner" aria-hidden="true"></span>` před textem (vzor: Jednání) a po načtení v něm zůstává jen počet záznamů. Platí pro každou novou sekci s načítáním dat.
+
+## Časová osa
+- Dlouhou časovou osu (Obchvat, Tělocvična) stavět na sdílené komponentě:
+  `.osa-split` = strom let `nav.osa-strom` (na úzké obrazovce skrytý)
+  a `.osa-udalosti` s bloky `section.osa-rok#osa-<rok>`. Záznam je
+  `li.osa-udalost`, hlavní milník navíc `.osa-udalost--hlavni` s nadpisem
+  `h5` a odkazem ve stromu; štítek u data `.osa-stitek`. Styly jsou
+  v `assets/styles.css`, zvýraznění roku a skok řeší `assets/common.js`.
+  Řadí se od nejnovějších. Vlastní CSS ani skript pro osu na stránce nepsat.

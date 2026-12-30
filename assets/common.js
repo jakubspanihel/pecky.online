@@ -605,3 +605,23 @@ document.addEventListener('click', e => {
   };
   ['pointerdown', 'focusin', 'click', 'auxclick', 'contextmenu'].forEach(t => document.addEventListener(t, prepis, true));
 })();
+
+// ===== Časová osa se stromem let: zvýrazní rok, který je právě vidět; skok bez přepsání hashe =====
+(function () {
+  const nav = document.querySelector('.osa-strom');
+  if (!nav) return;
+  const roky = [...document.querySelectorAll('.osa-rok')];
+  nav.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  const oznac = () => {
+    let rok = roky[0];
+    roky.forEach(r => { if (r.getBoundingClientRect().top < window.innerHeight * 0.4) rok = r; });
+    nav.querySelectorAll('.osa-strom-rok').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + rok.id));
+  };
+  window.addEventListener('scroll', oznac, { passive: true });
+  oznac();
+})();

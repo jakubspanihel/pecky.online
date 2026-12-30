@@ -40,17 +40,24 @@ běhu.
    níže, kde teprve zápis prozradil částku i větu o odpovědnosti).
 3. **Zapiš do `content/telocvicna.html`** (needit vygenerovaný
    `telocvicna/index.html` — přepíše ho příští build). Kam co patří:
-   - nový vývoj s datem → nový řádek v tabulce **„Zastavení stavby
-     v roce 2026“** (nejnovější nahoře); události před rokem 2026 →
-     tabulka **„Historie projektu“**
+   - nový vývoj s datem → nový záznam `li.osa-udalost` v **časové ose**
+     (`section.osa-rok` příslušného roku, nejnovější nahoře; datum
+     v `span.osa-udalost-kdy`, text v `p`). Nový rok patří i do stromu
+     `nav.osa-strom`. Jen zásadní událost dostane třídu
+     `osa-udalost--hlavni`, `id`, nadpis `h5` a odkaz ve stromu
+     (komponenta: `assets/README.md` → „Časová osa“)
+   - nová smlouva nebo dodatek → štítek `span.osa-stitek` „Smlouva“ /
+     „Dodatek ke smlouvě“ u data a odstavec `p.osa-smlouva` (název, cena
+     bez DPH, schválení, text smlouvy). Je-li v ose záznam o téže události,
+     doplnit ho do něj, jinak založit nový s datem podpisu nebo schválení
    - změna ceny, termínu nebo rozsahu → **stat-grid** a perex nahoře
    - citace/postoj radnice → **„Co přesně říká radnice“**
    - co zápis nezodpovídá (dopad na termín, konečná cena, odpovědnost)
      → **„Otevřené otázky“** jako přiznaná mezera
    - nový příspěvek Facebooku města o tělocvičně nebo stavbě u ZŠ (podle
      monitoringu, `o-webu/facebook-monitoring/facebook-mestopecky/*.json`)
-     → řádek nahoře v tabulce **„Z facebooku města“** (datum a `popis`
-     s odkazem na příspěvek)
+     → v časové ose štítek `span.osa-stitek` „Facebook“ u záznamu o téže
+     události, jinak nový záznam (datum, `popis`, odkaz na příspěvek)
 4. **Ověřenost.** Co je doložené zápisem, označ `.stamp` „ověřeno“
    s uvedením jednání a data. Co je tvrzení jedné strany (politik,
    Facebook), drž jako jednostranné tvrzení pod jménem, ne jako závěr.
@@ -117,7 +124,7 @@ Zdroj čten přes claude-in-chrome — usneseni.cz blokuje `web_fetch`
 - Kdo konkrétně (v rámci Ateliéru A11) odpovídá za vadné údaje o délce
   pilot — zápis RM 4/2015 potvrdil aspoň firmu a rok, ale ne
   konkrétní osobu ani to, že šlo o „kolaudační“ dokumentaci, jak tvrdí
-  Švejnohová. Dosud nedohledáno, viz „Historie projektu“.
+  Švejnohová. Dosud nedohledáno, viz časová osa.
 - Zhotovitel stavby vývařovny: **DMC CZ, s.r.o., Brno** (viz [`HISTORIE.md`](HISTORIE.md),
   „Doplněno 6. 10. 2026“). Nedohledáno zůstává, kdo z firmy/subdodavatelů prováděl
   základy a piloty — ověřit např. na Hlídači státu (smlouva 2015) nebo

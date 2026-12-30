@@ -579,3 +579,15 @@ Zdroje se znovu neprocházely.
 ## Doplněno 29. 12. 2026: Rada 46/2026
 
 Do časové osy přidána informace vedení města o opravě střechy nad školní družinou (RM 21. 12. 2026, bod 3, bez usnesení). Jiný bod k dostavbě Rada 46/2026 neměla.
+
+## Doplněno 30. 12. 2026: časová osa se stromem let
+
+Tabulky „Poslední události“, „Příprava stavby a financování“ a „Historie projektu“
+jsou sloučené do jedné osy se stromem let a 13 zvýrazněnými milníky (stejná
+komponenta jako na Obchvatu). Vodorovný pás „Utržené piloty a zastavení stavby“
+je zrušený; jeho karta z 3. 10. 2026 (Aktuality města bez zprávy o zastavení)
+do osy převedena nebyla. Zdroje se znovu neprocházely.
+Tabulky „Smlouvy a dodatky“ (i ke školní kuchyni) jsou rozdělené do osy: 21 smluv
+a dodatků se štítkem, Dodatek č. 3 (ZM 10/2026) dostal jen štítek.
+Tabulka „Z facebooku města“ (16 příspěvků) je v ose: 14 záznamů dostalo štítek
+„Facebook“, příspěvky z 26. 11. a 15. 10. 2026 mají nové záznamy.
