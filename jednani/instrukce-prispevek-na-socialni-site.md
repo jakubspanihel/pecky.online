@@ -27,8 +27,9 @@ odesláním ověřují na živém webu, ne z paměti.
   s kartou pokaždé počítá. Když karta vyprší nebo není schválena,
   znovu se neposílá bez ověření nepřítomnosti a hlásí se to jako
   chyba. Výsledek se hlásí zvlášť za každý účet a nikdy se znovu
-  neposílá na účet, kde Story už vyšla. Příspěvky do feedu se dál
-  publikují přímo na obě platformy.
+  neposílá na účet, kde Story už vyšla. Příspěvky do feedu se na
+  Instagram publikují přímo, na Facebook se plánují přes kalendář
+  Panelu pro tvůrce (viz níže, rozhodnutí uživatele 30. 12. 2026).
 - **Jeden text pro obě platformy.** Facebook a Instagram dostanou
   stejný popisek; jediný rozdíl jsou hashtagy, které patří jen na
   Instagram. Na Facebooku se hashtagy nepíšou.
@@ -65,6 +66,53 @@ odesláním ověřují na živém webu, ne z paměti.
 - Popisek se uživateli ukazuje **společně s obrázkem** ke schválení
   všude tam, kde schválení vyžaduje samotný příspěvek (viz typy níže);
   schválený text se pak nemění.
+
+## Feed příspěvek na Facebook — plánování přes Panel pro tvůrce
+
+Feed příspěvky (Jednání 3:4, Pečecké noviny, jednorázové feed
+příspěvky) se na Facebook **Pečky Bot** nepublikují přímo, ale
+plánují v kalendáři Panelu pro tvůrce:
+https://www.facebook.com/professional_dashboard/content_calendar/
+Facebook je pak vydá sám v naplánovaný čas, bez schvalovací karty
+v okamžiku publikování (ověřeno 30. 12. 2026 pro obrázkový
+příspěvek profilu). Story se takto plánovat nedají a dál se posílají
+přímo na Instagram i Facebook s jednorázovou kartou (viz obecná
+pravidla výše).
+
+Postup pro libovolnou AI s prohlížečem (Muse, Claude v Chrome apod.):
+
+1. Ověř, že prohlížeč je na facebook.com přihlášený jako
+   **Pečky Bot**. Když přihlášení chybí nebo se nezdaří, nic
+   neplánuj, běh označ jako neúplný a nahlaš „nepodařilo se
+   ověřit“ — nikdy z nepřihlášeného či neúplného načtení neusuzuj,
+   že příspěvek neexistuje.
+2. **Zákaz duplicit:** před plánováním zkontroluj kalendář Panelu
+   pro tvůrce i evidenci v Plánovači, že tentýž příspěvek už není
+   naplánovaný ani publikovaný. Když si nejsi jistá, neplánuj
+   a nahlaš to.
+3. V kalendáři klikni na den vydání (minulé dny jsou neaktivní),
+   v dialogu „Naplánovat příspěvek“ zvol „Přidat“.
+4. V editoru ověř autora Pečky Bot a okruh „Veřejné“. Vlož
+   schválený popisek (facebooková verze: klikací https odkaz, bez
+   hashtagů) a nahraj skutečný obrázek. Prázdný příspěvek
+   naplánovat nejde.
+5. Nastav čas vydání (Europe/Prague, kroky po 5 minutách;
+   u Jednání a Novin nejbližší možný čas, u jednorázových čas
+   určený uživatelem), potvrď „Hotovo“ a nakonec tlačítkem
+   „Naplánovat příspěvek“ v editoru. Existuje horní mez plánování —
+   když čas nejde potvrdit, nahlaš to a čas svévolně nezkracuj.
+6. **Ověření:** vrať se do kalendáře a ověř, že příspěvek je
+   v daný den a čas v kalendáři, se správným obrázkem i popiskem.
+   Bez tohoto ověření nehlas naplánování jako hotové.
+7. **Evidence v Plánovači:** facebookový stav „naplánováno“
+   s plánovaným časem, ne „publikováno“; odkaz na příspěvek doplň
+   až po vydání (zkontroluj po čase vydání). Instagram se eviduje
+   zvlášť jako dosud.
+8. Když plánování selže (přihlášení, změněné rozhraní, odmítnutý
+   čas), příspěvek neposílej přímo bez pokynu uživatele; nahlaš
+   přesně, co selhalo, a nech rozhodnutí na něm. Naplánovaný
+   příspěvek jde upravit či zrušit jen v kalendáři Facebooku, ne
+   z Plánovače.
 
 ## Typy příspěvků
 
@@ -149,11 +197,21 @@ odesláním ověřují na živém webu, ne z paměti.
     uživatele 22. 12. 2026). Zdroj Pečecké noviny v plánovači je
     zapnutý; archiv na dopecek.cz/noviny se kontroluje denně ráno
     proti poslednímu publikovanému číslu a nové číslo se hned
-    vygeneruje a publikuje přímo na obě platformy, nejdřív na
-    Instagram, pak na Facebook — případná povolovací karta Facebooku
-    nesmí blokovat Instagram. Nic nového
+    vygeneruje a publikuje na Instagram a na Facebook naplánuje
+    přes kalendář Panelu pro tvůrce (viz výše) na nejbližší možný
+    čas — Facebook tak žádnou povolovací kartu nepotřebuje
+    a Instagram neblokuje. Nic nového
     = žádný příspěvek ani hlášení. Prosincové číslo 2026 už vyšlo
     20. 12. 2026, další příspěvek patří až dalšímu novému číslu.
+
+- **Jednorázový feed příspěvek**
+  - Platformy: podle volby uživatele (Instagram, Facebook, nebo
+    obojí). Formát podle zadání (např. 4:5 Instagram, široký
+    Facebook). Popisek podle obecných pravidel, hashtagy jen
+    Instagram.
+  - Schvalování: vždy jednotlivě a předem. Na Facebook se plánuje
+    přes kalendář Panelu pro tvůrce na čas určený uživatelem
+    (viz výše), na Instagram se publikuje či plánuje přímo.
 
 - **Jednorázová výstraha / oznámení — Story**
   - Např. odstávka vody, uzavírka, změna provozu. Platformy: podle

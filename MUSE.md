@@ -47,6 +47,8 @@ Claudovy.
   `jednani/instrukce-prispevek-na-socialni-site.md` a řídit se jím —
   je to jeden zdroj pravdy pro typy příspěvků, platformy a textové
   popisky; tady ani v instrukcích běhů se jeho obsah neduplikuje.
+  Feed příspěvky se na Facebook plánují přes kalendář Panelu pro
+  tvůrce, Story dál přímo s kartou — postup je v tomtéž souboru.
 
 ## Kalendář Story
 
