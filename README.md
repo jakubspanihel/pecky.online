@@ -59,15 +59,15 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
 | [Jednání](jednani/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Hledání prohledává i přepisy záznamů zastupitelstva a odkazuje na nalezené místo |
-| [O webu](o-webu/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | Politická uskupení na Facebooku: 45 nových příspěvků šesti účtů od konce října do 24. prosince, aktualizované počty reakcí a sledujících |
+| [O webu](o-webu/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Kontrola sociálních sítí: aktualizované počty a data poslední aktivity u U Marka, Pečecké desítky, pravoslavné skupiny Dobřichov-Pečky a Hasičů Pečky |
+| [Kalendář](kalendar/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Nové akce ze sociálních sítí: lednové pravoslavné bohoslužby v Dobřichově (12 termínů), doplněn čas startu Pečecké desítky 13. 3. 2027 |
 | [Obchvat](obchvat/README.md) | na vyžádání | 29. 12. 2026 | 29. 12. 2026 | Časová osa: doplněno jednání zastupitelstva z 26. 4. 2023 |
 | [Voda](voda/README.md) | na vyžádání | 29. 12. 2026 | 29. 12. 2026 | Vodojem, časová osa: pachtovné za vodovod a kanalizaci od roku 2027 vyšší o 2,4 % (RM 46/2026) |
 | [Tělocvična](telocvicna/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | Časová osa: RM 46/2026, informace o opravě střechy nad školní družinou |
-| [Na oběd](naobed/README.md) | denně | 29. 12. 2026 | 29. 12. 2026 | Nové menu U Marka na 29. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 29. 12. (další den 4. 1. 2027) |
+| [Na oběd](naobed/README.md) | denně | 30. 12. 2026 | 30. 12. 2026 | Nové menu U Marka na 30. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 30. 12. (další den 4. 1. 2027) |
 | [Usnesení](usneseni/README.md) | odvozená | 29. 12. 2026 | 29. 12. 2026 | 8 nových usnesení RM 46/2026 s termíny a odpovědnými osobami; doplněna data ukončení |
 | [Smlouvy](smlouvy/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | do tabulky „Nejnovější smlouvy“ doplněny 2 smlouvy z 7. a 16. 12. 2026; souhrnná čísla ponechána, Hlídač státu teď u skupiny vrací méně záznamů (162 místo 189) |
 | [Domů](domu/README.md) | odvozená | — | 28. 12. 2026 | banner na hru Prolet nad Pečkami |
-| [Kalendář](kalendar/README.md) | týdně | 29. 12. 2026 | 28. 12. 2026 | Nové akce ze sociálních sítí: Volné hraní pro děti 29. 12. v sokolovně a Turnaj prší 6. 2. 2027 ve Velkých Chvalovicích; doplněny údaje Tříkrálového koncertu a sbírky, provoz Pečeckých služeb a knihovny |
 | [Okolo Peček](okolo/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | sekce přejmenována z „Pro přespolní“; na mapě je nově 15 sousedních obcí (světlejší, bez znaku) kolem devíti obcí správního obvodu |
 | [Pečecké noviny](noviny/README.md) | týdně | 19. 12. 2026 | 19. 12. 2026 | číslo 12/2026 v archivu a článek o 9. zasedání zastupitelstva v přehledu Pečecké noviny vs. DoPeček.cz |
 | [Prostory](prostory/README.md) | odvozená | 29. 12. 2026 | 14. 12. 2026 | Dům služeb čp. 184: k záměru pronájmu po vinotéce doplněno usnesení UR-384-44/26 a začátek smlouvy od 5. 1. 2027 |

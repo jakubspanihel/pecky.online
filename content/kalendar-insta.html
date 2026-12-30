@@ -227,9 +227,9 @@
     // z computed stylů a smršťování ve flex sloupci by pak způsobily překryv řádků
     // (jako datum přes číslo jednání v Jednání insta), proto se u hlavičky a patičky ruší
     clone.querySelectorAll('.today-hlavicka, .today-den, .today-datum, .today-pata')
-      .forEach(n => { n.style.removeProperty('height'); n.style.removeProperty('min-height'); n.style.removeProperty('max-height'); n.style.removeProperty('flex-basis'); n.style.setProperty('flex-shrink', '0'); });
-    clone.querySelectorAll('.today-den, .today-datum, .today-pata').forEach(n => n.style.removeProperty('width'));
-    clone.querySelectorAll('.today-seznam').forEach(n => { n.style.removeProperty('height'); n.style.setProperty('min-height', '0'); });
+      .forEach(n => { ['height','min-height','max-height','block-size','min-block-size','max-block-size','flex-basis'].forEach(v => n.style.removeProperty(v)); n.style.setProperty('flex-shrink', '0'); });
+    clone.querySelectorAll('.today-den, .today-datum, .today-pata').forEach(n => ['width','inline-size','min-inline-size','max-inline-size'].forEach(v => n.style.removeProperty(v)));
+    clone.querySelectorAll('.today-seznam').forEach(n => { n.style.removeProperty('height'); n.style.removeProperty('block-size'); n.style.setProperty('min-height', '0'); });
     clone.style.position = 'static'; clone.style.margin = '0';
     for (const img of clone.querySelectorAll('img')) {
       const blob = await (await fetch(img.src)).blob();
