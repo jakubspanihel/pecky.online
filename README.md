@@ -58,9 +58,9 @@ se sem, na stránku samotnou se nic ručně nepíše.
 
 | Sekce | Režim | Kontrola | Změna | Co naposledy |
 |---|---|---|---|---|
+| [Jednání](jednani/README.md) | týdně | 30. 12. 2026 | 30. 12. 2026 | Hledání prohledává i přepisy záznamů zastupitelstva a odkazuje na nalezené místo |
 | [O webu](o-webu/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | Politická uskupení na Facebooku: 45 nových příspěvků šesti účtů od konce října do 24. prosince, aktualizované počty reakcí a sledujících |
 | [Obchvat](obchvat/README.md) | na vyžádání | 29. 12. 2026 | 29. 12. 2026 | Časová osa: doplněno jednání zastupitelstva z 26. 4. 2023 |
-| [Jednání](jednani/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | RM 46/2026: doplněn zápis, 8 usnesení, shrnutí a článek; opraveno čtení nadpisů bodů v zápise |
 | [Voda](voda/README.md) | na vyžádání | 29. 12. 2026 | 29. 12. 2026 | Vodojem, časová osa: pachtovné za vodovod a kanalizaci od roku 2027 vyšší o 2,4 % (RM 46/2026) |
 | [Tělocvična](telocvicna/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | Časová osa: RM 46/2026, informace o opravě střechy nad školní družinou |
 | [Na oběd](naobed/README.md) | denně | 29. 12. 2026 | 29. 12. 2026 | Nové menu U Marka na 29. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 29. 12. (další den 4. 1. 2027) |

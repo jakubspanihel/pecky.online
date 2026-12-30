@@ -85,7 +85,7 @@
 <main>
   <section class="panel active" id="panel-jednani">
     <h2 class="title display">Jednání rady, zastupitelstva, výborů a komisí</h2>
-    <p class="lastmod" data-date="2026-12-29">Poslední kontrola: 29. 12. 2026</p>
+    <p class="lastmod" data-date="2026-12-30">Poslední kontrola: 30. 12. 2026</p>
     <p class="lede perex" id="jednani-stats">U každého je program, usnesení a výsledky hlasování. Stačí zadat slovo a zobrazí se, kde se o něm jednalo.</p>
 
     <div class="list-control">
@@ -422,6 +422,7 @@
         </div>
       </div>`;
     }
+    if (h.kind === 'prepis') return jRenderHitPrepis(h, rawQuery, typeTag);
     if (h.kind === 'res') {
       const r = h.r;
       const counts = jVoteCounts(r);
@@ -515,6 +516,60 @@
     return true;
   }
 
+  // Přepisy záznamů zastupitelstva (jednani/prepisy/body/<id>.json, dohromady asi 1,5 MB po stažení): stahují se
+  // při prvním hledání souběžně s texty jednání; do té doby jsou vidět shody z programu a usnesení
+  let J_PREPISY_HLEDANI = null, J_PREPISY_STAV = '';   // '' nezačalo | 'nacitam' | 'hotovo' | 'chyba' (část chybí)
+  function jNactiPrepisy(){
+    if (J_PREPISY_STAV) return;
+    J_PREPISY_STAV = 'nacitam';
+    const json = url => fetch(url).then(x => { if (!x.ok) throw new Error('HTTP ' + x.status); return x.json(); });
+    let chyb = 0;
+    json('/jednani/prepisy/body/zacatky.json').then(z => Promise.all(Object.keys(z).filter(k => !k.startsWith('_')).map(id =>
+      json('/jednani/prepisy/body/' + id + '.json').then(d => {
+        const body = Object.entries(d.body).map(([n, useky]) => ({n, useky: useky.map(([s, t]) => {
+          const text = t.replace(/\s*>>\s*/g, ' – ').trim().normalize('NFC');
+          return {s, text, norm: jNorm(text)};
+        })}));
+        return [id, body];
+      }).catch(() => { chyb++; return null; })
+    ))).then(vse => {
+      J_PREPISY_HLEDANI = new Map(vse.filter(Boolean));
+      J_PREPISY_STAV = chyb ? 'chyba' : 'hotovo';
+    }).catch(() => {
+      J_PREPISY_HLEDANI = new Map();
+      J_PREPISY_STAV = 'chyba';
+    }).then(() => { if (hSlova(document.getElementById('jednani-search').value, 2).length) jRunSearch(); });
+  }
+
+  // úryvek kolem první shody, zarovnaný na celá slova
+  function jUryvek(usek, hledac){
+    const at = Math.max(0, Math.min(...hledac.vzory.map(v => usek.norm.search(v))));
+    let od = Math.max(0, at - 140), az = Math.min(usek.text.length, at + 220);
+    if (od) od = usek.text.indexOf(' ', od) + 1;
+    if (az < usek.text.length) az = usek.text.lastIndexOf(' ', az);
+    return (od ? '… ' : '') + usek.text.slice(od, az) + (az < usek.text.length ? ' …' : '');
+  }
+
+  function jRenderHitPrepis(h, rawQuery, typeTag){
+    const m = h.m, usek = h.useky[h.i];
+    const bod = h.bod ? h.bod.t : 'Bod ' + h.n;
+    const url = `${jUrlJednani(m._id)}#bod-${encodeURIComponent(h.n)}&p=${h.i}&q=${encodeURIComponent(rawQuery.trim())}`;
+    const video = /[?&]v=([\w-]{11})/.exec(m.links.youtube || '');
+    return `<div class="hit-card">
+      <div class="hit-meta">
+        ${typeTag}
+        <span class="hit-label">${jEscapeHtml(m.label || '')}</span>
+        <span class="hit-date">${jFormatDate(m.date)}</span>
+      </div>
+      <div class="hit-item">${jHighlight(bod, rawQuery)} <span class="tag" title="Strojový přepis záznamu, může obsahovat chyby">z přepisu záznamu</span></div>
+      <div class="hit-text">${jHighlight(jUryvek(usek, hHledac(rawQuery, 2)), rawQuery)}</div>
+      <div class="hit-footer">
+        <a href="${jEscapeHtml(url)}">přepis bodu${h.pocet > 1 ? ` (míst se shodou: ${h.pocet})` : ''}</a>
+        ${video ? `<a href="https://www.youtube.com/watch?v=${video[1]}&amp;t=${Math.floor(usek.s)}s" target="_blank" rel="noopener">▶ video od tohoto místa ↗</a>` : ''}
+      </div>
+    </div>`;
+  }
+
   function jRunSearch(){
     if (!JEDNANI_DB) return;
     const rawQuery = document.getElementById('jednani-search').value;
@@ -540,6 +595,7 @@
       });
       return;
     }
+    jNactiPrepisy();
 
     const hits = [];
     meetings.forEach(m => {
@@ -558,15 +614,26 @@
           hits.push({ m, a, kind: 'agenda' });
         }
       });
+      // jedna karta na bod: první odstavec přepisu se všemi hledanými slovy
+      const prepis = J_PREPISY_HLEDANI && J_PREPISY_HLEDANI.get(jSlugForMeeting(m));
+      (prepis || []).forEach(({n, useky}) => {
+        const shody = useky.map((u, i) => hledac.test(u.norm) ? i : -1).filter(i => i >= 0);
+        if (shody.length) hits.push({ m, kind: 'prepis', n, useky, i: shody[0], pocet: shody.length,
+          bod: hl.agenda.find(a => String(a.n) === n) });
+      });
     });
 
+    const nacitaPrepisy = J_PREPISY_STAV === 'nacitam'
+      ? ' <span class="spinner" aria-hidden="true"></span>Prohledávám přepisy záznamů…'
+      : J_PREPISY_STAV === 'chyba' ? ' Část přepisů se nepodařilo načíst.' : '';
+
     if (!hits.length) {
-      statusEl.textContent = 'Žádné shody pro „' + rawQuery.trim() + '“.';
-      resultsEl.innerHTML = '<p class="lede">Zkuste jiné klíčové slovo, nebo změňte filtr typu výše.</p>';
+      statusEl.innerHTML = (J_PREPISY_STAV === 'nacitam' ? '' : 'Žádné shody pro „' + jEscapeHtml(rawQuery.trim()) + '“.') + nacitaPrepisy;
+      resultsEl.innerHTML = J_PREPISY_STAV === 'nacitam' ? '' : '<p class="lede">Zkuste jiné klíčové slovo, nebo změňte filtr typu výše.</p>';
       return;
     }
     const meetingCount = new Set(hits.map(h => h.m.uuid || h.m.id)).size;
-    statusEl.textContent = `${hits.length} shod v ${meetingCount} jednáních`;
+    statusEl.innerHTML = `${hits.length} shod v ${meetingCount} jednáních` + nacitaPrepisy;
     resultsEl.innerHTML = hits.map(h => jRenderHit(h, rawQuery)).join('');
   }
 

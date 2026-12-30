@@ -952,14 +952,26 @@ function jStrankaHtml(m){
   </div></div>`;
 }
 
+// odkaz z hledání v přepisu (#bod-7&p=3&q=slovo): otevře přepis bodu, doroluje na odstavec a zvýrazní hledaná slova
+async function jOdstavecPrepisu(li, index, dotaz){
+  const tl = li.querySelector('.agenda-prepis-tl'), box = li.querySelector(':scope > .agenda-prepis');
+  if (!tl || !box) return;
+  if (box.hidden) await jPrepniPrepis(tl);
+  const p = box.querySelectorAll('p:not(.agenda-prepis-pozn)')[index];
+  if (!p) return;
+  p.innerHTML = hZvyrazni(p.innerHTML, hSlova(dotaz, 2));
+  setTimeout(() => p.scrollIntoView({behavior: 'smooth', block: 'center'}), 300);   // až se přepis rozbalí
+}
+
 // #bod-7 v adrese: bod programu se otevře a krátce zvýrazní
 function jBodZHashe(){
-  const mm = /^#bod-(.+)$/.exec(location.hash);
+  const mm = /^#bod-([^&]+)(?:&p=(\d+)(?:&q=(.*))?)?$/.exec(location.hash);
   if (!mm) return;
   const bod = decodeURIComponent(mm[1]);
   const li = [...document.querySelectorAll('#jednani-results .agenda-item')].find(x => x.dataset.bod === bod);
   if (!li) return;
   jSetAgendaItem(li, true);
+  if (mm[2]) { jOdstavecPrepisu(li, Number(mm[2]), decodeURIComponent(mm[3] || '')); return; }
   jUkazBod(li);
   li.classList.add('agenda-item--flash');
   setTimeout(() => li.classList.remove('agenda-item--flash'), 2500);

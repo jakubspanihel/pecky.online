@@ -124,6 +124,13 @@ Typ v názvu složky: `rada`, `zastupitelstvo`, `financni-vybor`, `kontrolni-vyb
 Texty pro hledání (`hledani-RRRR.json`, asi 1 MB gzip) se stahují až při prvním hledání
 (`jNactiHledani()`). Hash `#rada`, `#zastupitelstvo`, `#hledat=…` dál nastavuje filtr a hledání.
 
+**Hledání v přepisech:** s prvním hledáním se souběžně stahují i `prepisy/body/<id>.json`
+všech jednání uvedených v `prepisy/body/zacatky.json` (asi 1,5 MB po stažení, `jNactiPrepisy()`
+v `content/jednani.html`); shody z programu a usnesení jsou vidět hned, přepisy se doplní.
+Za každý bod vznikne nejvýš jedna karta (první odstavec se všemi hledanými slovy) s odkazem
+`/jednani/<id>/#bod-N&p=<odstavec>&q=<dotaz>`, který otevře přepis, doroluje na odstavec
+a zvýrazní slova (`jOdstavecPrepisu()`). Nové přepisy se do hledání zahrnou samy.
+
 **Stránka jednání** `/jednani/<id>/` je vyskakovací okno jako detail osoby (šablona
 `content/jednani-detail.html`, bez hlavičky a patičky, `a.overlay-close` vrací o krok zpět).
 V HTML je titulek, popis, témata a program pro vyhledávače; obsah vykreslí `jednaniStranka()`
