@@ -33,7 +33,11 @@
 <meta name="twitter:description" content="PečkyBot létá nad Pečkami a sbírá kroužky.">
 <meta name="twitter:image" content="https://dopecek.cz/hra/og-image.png">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
+<meta name="apple-mobile-web-app-title" content="Prolet nad Pečkami">
 <title>Prolet nad Pečkami</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -183,6 +187,7 @@
   }
   #credit{position:fixed;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:4;
     font-size:10px;color:rgba(20,48,60,.75);background:rgba(244,251,255,.55);border-radius:999px;padding:2px 8px;pointer-events:none}
+  #credit a{pointer-events:auto}
   #finishOverlay,#startOverlay{position:fixed;inset:0;z-index:9;display:none;place-items:center;padding:20px;pointer-events:none}
   #finishOverlay.open,#startOverlay.open{display:grid}
   #finishCard,#startCard{position:relative;pointer-events:auto;text-align:center;background:rgba(10,38,52,.82);color:#f4fbff;border-radius:24px;
@@ -248,7 +253,6 @@
 <aside id="routePanel" aria-label="Seznam trasy">
   <div id="routeListView">
     <header><h2 id="routeTitle">Trasa proletu</h2><button id="routeClose" aria-label="Zavřít trasu">×</button></header>
-    <div class="sub" id="routeSub" style="padding:0 18px 12px;font-size:12.5px;line-height:1.45;color:#47616e">Mapa je podle skutečných geodat © přispěvatelé <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (<a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>).</div>
     <ol id="routeList"></ol>
   </div>
   <div id="routeDetail" hidden>
@@ -273,7 +277,7 @@
   </div>
 </aside>
 
-<div id="credit">Mapa © přispěvatelé OpenStreetMap · terén Copernicus DEM</div>
+<div id="credit">Mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap</a> (<a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener" style="color:inherit">ODbL</a>) · terén Copernicus DEM</div>
 
 <div id="startOverlay" class="open" role="dialog" aria-label="Start proletu">
   <div id="startCard">
