@@ -65,7 +65,7 @@ se sem, na stránku samotnou se nic ručně nepíše.
 | [Obchvat](obchvat/README.md) | na vyžádání | 29. 12. 2026 | 29. 12. 2026 | Časová osa: doplněno jednání zastupitelstva z 26. 4. 2023 |
 | [Voda](voda/README.md) | na vyžádání | 29. 12. 2026 | 29. 12. 2026 | Vodojem, časová osa: pachtovné za vodovod a kanalizaci od roku 2027 vyšší o 2,4 % (RM 46/2026) |
 | [Tělocvična](telocvicna/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | Časová osa: RM 46/2026, informace o opravě střechy nad školní družinou |
-| [Na oběd](naobed/README.md) | denně | 30. 12. 2026 | 30. 12. 2026 | Nové menu U Marka na 30. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 30. 12. (další den 4. 1. 2027) |
+| [Na oběd](naobed/README.md) | denně | 31. 12. 2026 | 30. 12. 2026 | Nové menu U Marka na 30. 12.; Siňorita a U Stříkačky zatím bez dnešního menu i oznámení (nejnovější lístky z 22. 12. a 24. 11.); školní jídelna bez jídelníčku na 30. 12. (další den 4. 1. 2027) |
 | [Usnesení](usneseni/README.md) | odvozená | 29. 12. 2026 | 29. 12. 2026 | 8 nových usnesení RM 46/2026 s termíny a odpovědnými osobami; doplněna data ukončení |
 | [Smlouvy](smlouvy/README.md) | týdně | 29. 12. 2026 | 29. 12. 2026 | do tabulky „Nejnovější smlouvy“ doplněny 2 smlouvy z 7. a 16. 12. 2026; souhrnná čísla ponechána, Hlídač státu teď u skupiny vrací méně záznamů (162 místo 189) |
 | [Okolo Peček](okolo/README.md) | na vyžádání | 23. 12. 2026 | 23. 12. 2026 | sekce přejmenována z „Pro přespolní“; na mapě je nově 15 sousedních obcí (světlejší, bez znaku) kolem devíti obcí správního obvodu |
