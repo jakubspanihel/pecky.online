@@ -4416,8 +4416,18 @@ PHOTOS.forEach(function(P){
   var L=LANDMARKS[P.landmark];
   P.groundY=terrainH(P.x,P.z);
   /* bod focení nad vrcholem modelu, ať dron místo vidí celé
-     a nenabourá do něj; zóna focení je kolem něj */
-  P.photoH=Math.max(20,Math.min(42,(L.topY-P.groundY)+9));
+     a nenabourá do něj; zóna focení je kolem něj. Rybník
+     Benešák je plochý a terén u něj nejnižší ze všech foto
+     míst, takže z vrcholu rákosí vycházela foto pozice jen
+     20 jednotek nad terénem a zóna focení (±16 kolem ní)
+     končila pod běžnou výškou letu dronu; spodní polovinu
+     zóny navíc ořezává minimální výška letu 17 nad terénem,
+     takže se tlačítko Vyfotit nad rybníkem při normálním
+     letu neaktivovalo. Foto pozice rybníka je proto výš,
+     32 jednotek nad terénem: zóna pak překrývá výšky, ve
+     kterých dron běžně létá, a celá hladina je v záběru. */
+  var minPhotoH=P.landmark===7?32:20;
+  P.photoH=Math.max(minPhotoH,Math.min(42,(L.topY-P.groundY)+9));
   P.photoPos=new THREE.Vector3(P.x,P.groundY+P.photoH,P.z);
   P.topY=L.topY; P.liftX=L.liftX; P.liftZ=L.liftZ; P.liftR=L.liftR;
 });
@@ -5173,7 +5183,11 @@ function resetLevel2(fromPlaneEnd){
   if(typeof closeDetail==='function')closeDetail();
   closeFinish(false);
   stopConfetti();
-  state.order=[0,1,2,3]; state.step=0; state.current=0;
+  /* pořadí foto úkolů podle PHOTOS, ať po přidání dalšího
+     foto místa nechybí v trase (dřív pevně [0,1,2,3], takže
+     páté místo nikdy nebylo dalším cílem) */
+  state.order=PHOTOS.map(function(_,i){return i;});
+  state.step=0; state.current=state.order[0];
   state.done=PHOTOS.map(function(){return false;});
   state.finished=false; state.time=0;
   state.photos={}; state.photoReady=-1;
