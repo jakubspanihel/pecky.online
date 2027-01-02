@@ -709,7 +709,19 @@ var LANDMARKS=[
     (21 + 6 jednotek), aby šel pohodlně proletět. */
  {name:"Zámek Radim", lat:50.071686, lon:15.009562, rot:0.42, scale:0.62, ringY:28, ringOff:14,
   fact:"Renesanční zámek v saském stylu nechal na počátku 17. století postavit Karel Záruba z Hustířan; dvoupatrová východní část byla dokončena roku 1610. Ve sklepení se dochovala funkční černá kuchyně a v patře malované záklopové stropy.",
-  source:"Zdroje modelu a popisu: půdorys v OpenStreetMap (way 259195667), fotografie a popis na cs.wikipedia.org/wiki/Radim_(zámek) a web zámku zamek-radim.cz."}
+  source:"Zdroje modelu a popisu: půdorys v OpenStreetMap (way 259195667), fotografie a popis na cs.wikipedia.org/wiki/Radim_(zámek) a web zámku zamek-radim.cz."},
+ /* střed mostu podle křížení silnice z Peček do Ratenic
+    s Výrovkou v OpenStreetMap (silniční úsek mezi body
+    440,5/-75,8 a 449,3/-76,9 v herních jednotkách);
+    model buildBridge níže stál na mapě jako kulisa
+    ve stejné poloze a od 2. 1. 2027 je plnohodnotným
+    bodem prvního levelu. Natočení 0,12 rad sleduje
+    směr silničního úseku přes řeku. Kruh je ve výšce
+    24 jednotek nad terénem, nad podlahou letu
+    17 jednotek, takže jde pohodlně proletět. */
+ {name:"Most přes Výrovku", lat:50.091052, lon:15.048689, rot:0.12, scale:1, ringY:24, ringOff:12,
+  fact:"Silniční most na cestě z Peček do Ratenic a hned vedle něj lávka cyklostezky Ratenice–Pečky, otevřené 2. října 2013. Lávka měří 28 metrů, má světlé ocelové oblouky, červené zábradlí a mostovku z dřevěných fošen; její konstrukce je navržená tak, aby pilíře nezasahovaly do toku Výrovky.",
+  source:"Zdroje modelu a popisu: poloha silnice, cyklostezky a Výrovky v OpenStreetMap, fotografie cyklostezky Ratenice–Pečky na pececkyregion.cz a Ratenický zpravodaj 1/2013 a 2/2013 na ratenice.cz."}
 ];
 LANDMARKS.forEach(function(L){var p=latLonToXZ(L.lat,L.lon); L.x=p.x; L.z=p.z;});
 /* čip nad tlačítkem Start: počet kroužků podle počtu bodů na mapě
@@ -2866,9 +2878,12 @@ function buildLandmark(idx){
   }else if(idx===12){ /* minirozhledna na Pičhoře: model
              buildPichora níže, dřív kulisa na mapě, teď bod */
     return buildPichora();
-  }else{ /* zámek Radim: model buildCastle níže, dřív kulisa
-             na mapě, od 1. 1. 2027 bod prvního levelu */
+  }else if(idx===13){ /* zámek Radim: model buildCastle níže,
+             dřív kulisa na mapě, od 1. 1. 2027 bod */
     return buildCastle();
+  }else{ /* most přes Výrovku: model buildBridge níže, dřív
+             kulisa na mapě, od 2. 1. 2027 bod prvního levelu */
+    return buildBridge();
   }
   return g;
 }
@@ -4015,7 +4030,13 @@ function buildCastle(){
 
 /* Most přes Výrovku na silnici z Peček do Ratenic a hned vedle
    lávka cyklostezky Pečky–Ratenice (otevřená roku 2013). Silnice
-   i řeka jsou v mapě, přidáme mostovku, zábradlí a opěry. */
+   i řeka jsou v mapě, přidáme mostovku, zábradlí a opěry.
+   Lávka je zpřesněná podle fotografií cyklostezky
+   Ratenice–Pečky (pececkyregion.cz) a popisu konstrukce
+   v Ratenickém zpravodaji 1/2013: světlé ocelové
+   příhradové oblouky po obou stranách, červené zábradlí
+   s hustými svislými výplněmi a tmavá mostovka
+   z dřevěných fošen; skutečná lávka měří 28 metrů. */
 function buildBridge(){
   var g=new THREE.Group();
   var concrete=0xb9bcb4, stone=0x9a9484, steel=0x3d5c48;
@@ -4052,23 +4073,51 @@ function buildBridge(){
         emissiveIntensity:0.55,roughness:0.4}));
     lamp.position.set(lx,6.25,-1.35); g.add(lamp);
   });
-  /* cyklolávka severně od silnice: dřevěná mostovka, ocelové zábradlí */
+  /* cyklolávka severně od silnice: tmavá dřevěná mostovka,
+     červené zábradlí a světlé ocelové oblouky jako
+     na fotografiích otevřené cyklostezky */
   var lavka=new THREE.Group();
+  var archSteel=0xd7dde2, railRed=0xd92323;
+  function beam(x1,y1,x2,y2,z,r,c){
+    var len=Math.hypot(x2-x1,y2-y1);
+    var m=cyl(r,r,len,c,(x1+x2)/2,(y1+y2)/2,z,10);
+    m.rotation.z=Math.atan2(y2-y1,x2-x1)-Math.PI/2;
+    lavka.add(m); return m;
+  }
+  function archY(x){ return 1.65+2.95*(1-(x/12)*(x/12)); }
   for(var seg=-1;seg<=1;seg++){
-    var deck=box(8.4,0.32,2.1,0x9a7a52,seg*8.2,1.55+Math.abs(seg)*-0.28,0);
+    var deck=box(8.4,0.32,2.1,0x7a5230,seg*8.2,1.55+Math.abs(seg)*-0.28,0);
     deck.rotation.z=seg*-0.035; lavka.add(deck);
   }
   for(var plank=-11.5;plank<=11.5;plank+=1.15)
-    lavka.add(box(0.16,0.1,2.1,0x7d6242,plank,1.78-Math.abs(plank)*0.012,0));
+    lavka.add(box(0.16,0.1,2.1,0x5f3f24,plank,1.78-Math.abs(plank)*0.012,0));
   [-0.98,0.98].forEach(function(rz){
-    lavka.add(box(24,0.13,0.13,0x6a7a70,0,3,rz));
-    lavka.add(box(24,0.09,0.09,0x6a7a70,0,2.55,rz));
-    for(var px2=-11.4;px2<=11.4;px2+=2.28)
-      lavka.add(cyl(0.06,0.06,1.3,0x6a7a70,px2,2.4,rz,6));
+    /* červené madlo a husté svislé výplně zábradlí */
+    lavka.add(box(24,0.16,0.16,railRed,0,3,rz));
+    lavka.add(box(24,0.14,0.14,archSteel,0,1.78,rz));
+    for(var px2=-11.4;px2<=11.41;px2+=0.76)
+      lavka.add(cyl(0.045,0.045,1.22,railRed,px2,2.39,rz,6));
+    /* světlý ocelový oblouk těsně vně zábradlí, složený
+       z krátkých trubkových dílců po parabolické křivce */
+    var az=rz+(rz<0?-0.12:0.12);
+    for(var ai=0;ai<16;ai++){
+      var ax1=-12+ai*1.5, ax2=ax1+1.5;
+      beam(ax1,archY(ax1),ax2,archY(ax2),az,0.17,archSteel);
+    }
+    /* příhradové vzpěry mezi mostovkou a obloukem:
+       svislice a diagonály mířící ke středu rozpětí */
+    [-9,-6,-3,0,3,6,9].forEach(function(nx){
+      beam(nx,1.78,nx,archY(nx),az,0.09,archSteel);
+    });
+    [[-9,-6],[-6,-3],[-3,0]].forEach(function(pr){
+      beam(pr[0],1.78,pr[1],archY(pr[1]),az,0.08,archSteel);
+      beam(-pr[0],1.78,-pr[1],archY(-pr[1]),az,0.08,archSteel);
+    });
   });
   [-8.6,8.6].forEach(function(ax){ lavka.add(box(2.6,2.2,2.8,stone,ax,0.1,0)); });
   [-1,1].forEach(function(sd){
-    var lRamp=box(6.5,0.3,2.1,0x9a7a52,sd*14.8,0.95,0);
+    /* asfaltové nájezdy cyklostezky na obou koncích lávky */
+    var lRamp=box(6.5,0.3,2.1,0x4f5961,sd*14.8,0.95,0);
     lRamp.rotation.z=sd*-0.16; lavka.add(lRamp);
   });
   lavka.position.z=-4.6; g.add(lavka);
@@ -4409,7 +4458,6 @@ function buildCemetery(){
    update vezme první bod, který ještě není v LANDMARKS,
    a udělá z jeho kulisy plnohodnotný bod s kroužkem */
 var FUTURE_POI=[
-  {name:"Most přes Výrovku", model:"buildBridge"},
   {name:"Hřiště ve Velkých Chvalovicích", model:"sportoviště"},
   {name:"Městský hřbitov", model:"buildCemetery",
    lat:50.090504, lon:15.013948,
@@ -4454,11 +4502,11 @@ var sceneryLifts=[];
      prvního levelu v LANDMARKS výše (stejný model buildCastle,
      stejná poloha, natočení i měřítko, takže na mapě stojí
      jen jednou a jeho vrchol drží podlahu letu přes LANDMARKS) */
-  var bridge=buildBridge();
-  bridge.position.set(445,terrainH(445,-76)+0.25,-76);
-  bridge.rotation.y=-0.04;
-  scene.add(bridge);
-  sceneryLifts.push({topY:terrainH(445,-76)+3,liftX:445,liftZ:-76,liftR:10});
+  /* most přes Výrovku už nestojí jako kulisa: od 2. 1. 2027
+     je bodem prvního levelu v LANDMARKS výše (stejný model
+     buildBridge, stejná poloha, natočení podle silničního
+     úseku přes řeku, takže na mapě stojí jen jednou
+     a jeho vrchol drží podlahu letu přes LANDMARKS) */
   /* minirozhledna na Pičhoře už nestojí jako kulisa: od
      31. 12. 2026 je bodem prvního levelu v LANDMARKS výše
      (stejný model buildPichora, stejná poloha i natočení) */
